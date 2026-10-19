@@ -1,8 +1,36 @@
-import React from 'react';
+import { useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ZeroLogo } from './ZeroLogo';
 
 export function Hero() {
+  // The 3D scene is decorative and large, so load it after first render and
+  // skip it for users who prefer reduced motion or reduced data usage.
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (prefersReducedMotion || saveData) return;
+
+    let idleId: number | undefined;
+    const loadScene = () => {
+      const run = () => {
+        import('@splinetool/viewer').catch(() => {
+          // Decorative only; the hero remains fully usable without it.
+        });
+      };
+      idleId = typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(run, { timeout: 2000 }) : window.setTimeout(run, 200);
+    };
+
+    if (document.readyState === 'complete') loadScene();
+    else window.addEventListener('load', loadScene, { once: true });
+
+    return () => {
+      window.removeEventListener('load', loadScene);
+      if (idleId === undefined) return;
+      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
+    };
+  }, []);
+
   const scrollToContact = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -14,7 +42,7 @@ export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Spline 3D Animation */}
-      <div className="absolute inset-0 w-full h-full">
+      <div className="absolute inset-0 w-full h-full" aria-hidden="true">
         <spline-viewer
           url="https://prod.spline.design/SAuY8WrPJDiN8qeI/scene.splinecode"
           style={{
@@ -41,7 +69,7 @@ export function Hero() {
           <div className="text-left">
             <div className="inline-flex items-center px-4 py-2 rounded-full border border-primary/20 bg-primary/5 mb-6 animate-fade-in-up">
               <ZeroLogo className="h-4 w-4 text-primary mr-2" />
-              <span className="text-sm text-primary">Enterprise Security Solutions</span>
+              <span className="text-sm text-primary">Cybersecurity Consulting</span>
             </div>
             
             <h1 className="text-5xl lg:text-7xl font-bold text-white mb-6 animate-fade-in-up leading-tight" style={{ animationDelay: '0.2s' }}>
@@ -52,8 +80,8 @@ export function Hero() {
             </h1>
             
             <p className="text-xl text-gray-300 mb-8 animate-fade-in-up max-w-xl" style={{ animationDelay: '0.4s' }}>
-              Enterprise-grade cybersecurity consulting for organizations that demand excellence. 
-              We protect your assets with next-generation security solutions.
+              Cybersecurity consulting for organizations that take security seriously.
+              We help you identify risks, strengthen your defenses, and protect what matters most.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>

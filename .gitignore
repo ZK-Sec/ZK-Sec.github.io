@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .bolt/
 
+
+# Local environment (see .env.example)
+.env

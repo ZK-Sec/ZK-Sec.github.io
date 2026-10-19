@@ -1,7 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 
 interface ScrollAnimationProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }
 
@@ -28,11 +28,7 @@ export function ScrollAnimation({ children, className = '' }: ScrollAnimationPro
       observer.observe(elementRef.current);
     }
 
-    return () => {
-      if (elementRef.current) {
-        observer.unobserve(elementRef.current);
-      }
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (

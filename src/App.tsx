@@ -1,28 +1,33 @@
-import React, { useState, useEffect, FormEvent } from 'react';
+import { useState, useEffect, useRef, FormEvent } from 'react';
 import { Lock, Server, Globe, Users, FileCheck, Zap, Trophy, Target } from 'lucide-react';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ScrollAnimation } from './components/ScrollAnimation';
 import { Hero } from './components/Hero';
 import { ZeroLogo } from './components/ZeroLogo';
-import emailjs from '@emailjs/browser';
 import toast, { Toaster } from 'react-hot-toast';
+import { CONTACT_RECIPIENT, ContactErrors, ContactSendError, sendContactMessage, validateContactForm } from './lib/contact';
 
-// Initialize EmailJS with your public key
-emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
+const SPLASH_DURATION_MS = 1200;
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   const [formData, setFormData] = useState({
     company: '',
     email: '',
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState<ContactErrors>({});
+  const submittingRef = useRef(false);
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    // The page renders underneath the splash screen, so it only hides content briefly.
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 3000);
+    }, SPLASH_DURATION_MS);
 
     return () => clearTimeout(timer);
   }, []);
@@ -33,51 +38,57 @@ function App() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+
+    const validationErrors = validateContactForm(formData);
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) return;
+
+    // Hidden field that people never see; bots that fill every input are rejected.
+    if (honeypotRef.current?.value) {
+      toast.error('The message could not be sent. Please try again.');
+      return;
+    }
+
+    submittingRef.current = true;
     setIsSubmitting(true);
 
     try {
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        {
-          to_name: "Zero Knowledge Security",
-          from_name: formData.company,
-          from_email: formData.email,
-          message: formData.message,
-          reply_to: formData.email,
-          to_email: "mithat@zeroknowledges.com"
-        }
-      );
-
-      toast.success('Message sent successfully!');
+      await sendContactMessage(formData);
+      toast.success("Message sent successfully! We'll be in touch soon.");
       setFormData({ company: '', email: '', message: '' });
     } catch (error) {
-      console.error('Email error:', error);
-      toast.error('Failed to send message. Please try again.');
+      toast.error(error instanceof ContactSendError ? error.message : 'Failed to send message. Please try again.', {
+        duration: 8000,
+      });
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
 
-  if (isLoading) {
-    return <LoadingScreen />;
-  }
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800">
+      {isLoading && <LoadingScreen />}
       <Toaster position="top-right" />
       {/* Navigation */}
-      <div className="fixed w-full z-50 px-4 top-6 animate-fade-in">
-        <nav className="max-w-7xl mx-auto bg-gray-900/30 backdrop-blur-sm rounded-3xl border-2 border-gray-800/30 shadow-xl shadow-black/10">
-          <div className="px-6 sm:px-8 lg:px-10">
+      <div className="fixed w-full z-50 px-3 sm:px-4 top-6 animate-fade-in">
+        <nav aria-label="Main" className="max-w-7xl mx-auto bg-gray-900/70 backdrop-blur-md rounded-3xl border-2 border-gray-800/30 shadow-xl shadow-black/10">
+          <div className="px-3 sm:px-8 lg:px-10">
             <div className="flex h-16 items-center justify-between">
-              <div className="flex items-center">
-                <ZeroLogo className="h-8 w-8 text-primary" />
-                <span className="ml-2 text-xl company-name bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent">
+              <a href="#" className="flex items-center min-w-0" aria-label="Zero Knowledge Security, back to top">
+                <ZeroLogo className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-primary" />
+                <span className="ml-2 text-[13px] sm:text-xl truncate company-name bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent">
                   Zero Knowledge Security
                 </span>
-              </div>
-              <div className="hidden md:flex items-center space-x-8">
+              </a>
+              <button
+                onClick={scrollToContact}
+                className="lg:hidden ml-3 shrink-0 bg-gradient-to-r from-primary to-primary-hover text-gray-900 px-3 sm:px-4 py-2 min-h-[44px] rounded-full font-semibold text-sm"
+              >
+                Contact
+              </button>
+              <div className="hidden lg:flex items-center space-x-8">
                 <a 
                   href="#about" 
                   className="text-gray-300 hover:bg-gradient-to-r hover:from-primary hover:to-primary-hover hover:bg-clip-text hover:text-transparent transition-all hover:scale-105"
@@ -108,6 +119,7 @@ function App() {
         </nav>
       </div>
 
+      <main>
       <Hero />
 
       {/* About Section */}
@@ -125,7 +137,7 @@ function App() {
               </h2>
             </div>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              We're on a mission to revolutionize cybersecurity through innovative solutions and unparalleled expertise.
+              We help organizations understand and reduce their security risk through practical, expert-led guidance.
             </p>
           </ScrollAnimation>
 
@@ -159,7 +171,7 @@ function App() {
               {
                 icon: <ZeroLogo className="h-8 w-8 text-primary" />,
                 title: "Expert Team",
-                description: "Industry-leading security professionals"
+                description: "Experienced security professionals"
               },
               {
                 icon: <Users className="h-8 w-8 text-primary" />,
@@ -174,7 +186,7 @@ function App() {
               {
                 icon: <Target className="h-8 w-8 text-primary" />,
                 title: "Innovation",
-                description: "Cutting-edge security solutions"
+                description: "Modern approaches to evolving threats"
               }
             ].map((value, index) => (
               <ScrollAnimation key={index}>
@@ -234,7 +246,7 @@ function App() {
               {
                 icon: <Zap className="h-8 w-8 text-primary" />,
                 title: "Incident Response",
-                description: "24/7 security incident detection and response capabilities."
+                description: "Guidance to contain, investigate, and recover from security incidents."
               }
             ].map((service, index) => (
               <ScrollAnimation key={index}>
@@ -259,9 +271,9 @@ function App() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             {[
-              { value: "100%", label: "Commitment to Security" },
-              { value: "99.9%", label: "Threat Detection Rate" },
-              { value: "24/7", label: "Security Monitoring" }
+              { value: "Tailored", label: "Engagements scoped to your environment" },
+              { value: "Actionable", label: "Clear, prioritized recommendations" },
+              { value: "Confidential", label: "Your information handled with discretion" }
             ].map((stat, index) => (
               <ScrollAnimation key={index}>
                 <div>
@@ -289,16 +301,28 @@ function App() {
             </p>
           </ScrollAnimation>
           <ScrollAnimation className="max-w-xl mx-auto">
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} noValidate className="space-y-6">
+              <div className="hidden" aria-hidden="true">
+                <input ref={honeypotRef} type="text" name="website" tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="transform transition-all hover:scale-[1.01]">
                 <input
                   type="text"
                   placeholder="Company Name"
                   value={formData.company}
                   onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                  aria-label="Name or company"
+                  aria-invalid={!!errors.company}
+                  aria-describedby={errors.company ? 'company-error' : undefined}
+                  name="company"
+                  autoComplete="organization"
+                  maxLength={200}
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                  className={`w-full px-4 py-3 rounded-lg bg-gray-800 border text-white placeholder-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all ${
+                    errors.company ? 'border-red-500' : 'border-gray-700'
+                  }`}
                 />
+                {errors.company && <p id="company-error" role="alert" className="mt-2 text-sm text-red-400">{errors.company}</p>}
               </div>
               <div className="transform transition-all hover:scale-[1.01]">
                 <input
@@ -306,23 +330,41 @@ function App() {
                   placeholder="Business Email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  aria-label="Email address"
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? 'email-error' : undefined}
+                  name="email"
+                  autoComplete="email"
+                  maxLength={254}
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                  className={`w-full px-4 py-3 rounded-lg bg-gray-800 border text-white placeholder-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all ${
+                    errors.email ? 'border-red-500' : 'border-gray-700'
+                  }`}
                 />
+                {errors.email && <p id="email-error" role="alert" className="mt-2 text-sm text-red-400">{errors.email}</p>}
               </div>
               <div className="transform transition-all hover:scale-[1.01]">
                 <textarea
                   placeholder="How can we help?"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  aria-label="Message"
+                  aria-invalid={!!errors.message}
+                  aria-describedby={errors.message ? 'message-error' : undefined}
+                  name="message"
+                  maxLength={5000}
                   required
                   rows={4}
-                  className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                  className={`w-full px-4 py-3 rounded-lg bg-gray-800 border text-white placeholder-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all ${
+                    errors.message ? 'border-red-500' : 'border-gray-700'
+                  }`}
                 ></textarea>
+                {errors.message && <p id="message-error" role="alert" className="mt-2 text-sm text-red-400">{errors.message}</p>}
               </div>
               <button 
                 type="submit"
                 disabled={isSubmitting}
+                aria-busy={isSubmitting}
                 className={`w-full bg-primary text-gray-900 px-8 py-3 rounded-lg transition-all font-semibold ${
                   isSubmitting ? 'opacity-75 cursor-not-allowed' : 'hover:bg-primary-hover hover:scale-105'
                 }`}
@@ -334,6 +376,8 @@ function App() {
         </div>
       </section>
 
+      </main>
+
       {/* Footer */}
       <footer className="bg-gray-900 border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 py-12">
@@ -344,28 +388,28 @@ function App() {
                 <span className="ml-2 company-name text-white">Zero Knowledge Security</span>
               </div>
               <p className="text-gray-400 text-sm">
-                Leading the way in enterprise cybersecurity solutions.
+                Cybersecurity consulting for modern organizations.
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4 text-white">Services</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li className="hover:text-primary transition-colors cursor-pointer">Security Assessment</li>
-                <li className="hover:text-primary transition-colors cursor-pointer">Infrastructure Security</li>
-                <li className="hover:text-primary transition-colors cursor-pointer">Cloud Security</li>
-                <li className="hover:text-primary transition-colors cursor-pointer">Compliance & Audit</li>
+              <h2 className="font-semibold mb-4 text-white">Services</h2>
+              <ul className="space-y-1 text-gray-400">
+                <li><a href="#services" className="inline-block py-1 hover:text-primary transition-colors">Security Assessment</a></li>
+                <li><a href="#services" className="inline-block py-1 hover:text-primary transition-colors">Infrastructure Security</a></li>
+                <li><a href="#services" className="inline-block py-1 hover:text-primary transition-colors">Cloud Security</a></li>
+                <li><a href="#services" className="inline-block py-1 hover:text-primary transition-colors">Compliance & Audit</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4 text-white">Contact</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li className="hover:text-primary transition-colors cursor-pointer">Contact Us</li>
-                <li className="hover:text-primary transition-colors cursor-pointer">Support</li>
+              <h2 className="font-semibold mb-4 text-white">Contact</h2>
+              <ul className="space-y-1 text-gray-400">
+                <li><a href="#contact" className="inline-block py-1 hover:text-primary transition-colors">Contact Us</a></li>
+                <li><a href={`mailto:${CONTACT_RECIPIENT}`} className="inline-block py-1 hover:text-primary transition-colors">{CONTACT_RECIPIENT}</a></li>
               </ul>
             </div>
           </div>
           <div className="mt-12 pt-8 border-t border-gray-800 text-center text-gray-400 text-sm">
-            © 2025 Zero Knowledge Security. All rights reserved.
+            © {new Date().getFullYear()} Zero Knowledge Security. All rights reserved.
           </div>
         </div>
       </footer>

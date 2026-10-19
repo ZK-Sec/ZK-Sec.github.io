@@ -1,9 +1,8 @@
-import React from 'react';
 import { ZeroLogo } from './ZeroLogo';
 
 export function LoadingScreen() {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-gray-900" role="status" aria-live="polite">
       {/* Animated grid background */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(204,115,248,0.03)_1.5px,transparent_1.5px),linear-gradient(to_right,rgba(204,115,248,0.03)_1.5px,transparent_1.5px)] bg-[size:44px_44px] animate-[grid_20s_linear_infinite]"></div>
@@ -26,9 +25,9 @@ export function LoadingScreen() {
         </div>
         
         {/* Loading text with enhanced visibility */}
-        <h2 className="mt-8 text-2xl font-bold bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent animate-pulse drop-shadow-[0_0_2px_rgba(204,115,248,0.5)]">
+        <p className="mt-8 text-2xl font-bold bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent animate-pulse drop-shadow-[0_0_2px_rgba(204,115,248,0.5)]">
           Loading...
-        </h2>
+        </p>
       </div>
     </div>
   );

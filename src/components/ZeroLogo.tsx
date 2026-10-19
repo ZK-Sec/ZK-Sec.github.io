@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface ZeroLogoProps {
   className?: string;
 }
@@ -10,6 +8,8 @@ export function ZeroLogo({ className = "h-6 w-6" }: ZeroLogoProps) {
       viewBox="0 0 100 100" 
       className={`${className} zero-logo`}
       xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
     >
       {/* Background circle */}
       <circle 
