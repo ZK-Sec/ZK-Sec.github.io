@@ -3,7 +3,7 @@ import Site from '../../layouts/Site.astro';
 import EngagementCards from '../../components/EngagementCards.astro';
 import { services } from '../../lib/services';
 ---
-<Site title="Cybersecurity Services" description="Explore security assessment, cloud security, audit readiness, infrastructure security, security training, and incident response services.">
+<Site title="Cybersecurity Services" description="Compare web and API reviews, external attack surface monitoring, AI application security, and workshops. Explore cloud, audit, and infrastructure consulting.">
   <section class="section page-intro catalog-intro">
     <div class="wrap">
       <h1>Cybersecurity services</h1>
@@ -29,6 +29,15 @@ import { services } from '../../lib/services';
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+  <section class="section wrap">
+    <div class="project-panel">
+      <div>
+        <h2>Have a release or customer deadline?</h2>
+        <p>Share the target date and what you need reviewed. We can define the relevant systems, deliverables, and access before work begins.</p>
+      </div>
+      <a class="button" href="/contact/">Discuss your project <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </Site>

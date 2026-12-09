@@ -75,21 +75,6 @@ export const guides = [
       { title: 'Plan for practice and follow-up', text: 'Use examples in an agreed training environment. Assign one owner to keep the workshop checklist current and agree when the team will review whether it helped.' },
     ],
   },
-  {
-    slug: 'customer-security-review-evidence',
-    seoTitle: 'Customer Security Review Evidence Checklist',
-    engagement: 'application-security-review',
-    title: 'What to share in a customer security review',
-    description: 'Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.',
-    brief: ['Exact customer question and requested evidence format', 'Application release or environment covered', 'Customer deadline and authorized recipients', 'Internal owners for the summary, approvals, and remediation updates'],
-    references: [{ title: 'OWASP Web Security Testing Guide reporting guidance', href: 'https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/' }],
-    sections: [
-      { title: 'Confirm the evidence the customer expects', text: 'Ask which product, environment, review date, and scope the customer needs covered. If they use the term penetration test report, clarify whether they need a full report, an executive summary, or a separate statement of scope.' },
-      { title: 'Agree on two audiences up front', text: 'Engineering needs details to verify and fix findings. A customer reviewer typically needs to understand when the assessment took place, what it covered, and the status of relevant remediation. Include the intended recipients and format in the written scope.' },
-      { title: 'Record known limitations and outstanding work', text: 'Explain what was in scope and what was excluded. Distinguish planned remediation from fixes that have been independently verified. Ask the owner of the release decision to approve how open items are described.' },
-      { title: 'Control the handoff', text: 'Review the customer-facing version with the parties authorized to approve it. Agree on the approved recipients and secure delivery channel before sharing anything beyond the initial brief.' },
-    ],
-  },
 ] as const;
 
 export const webGuide = {
@@ -99,6 +84,22 @@ export const webGuide = {
   description: 'What to prepare for a web application or API security review, from application scope and test access to reporting and fix verification.',
 };
 
+export const customerEvidenceGuide = {
+  slug: 'customer-security-review-evidence',
+  seoTitle: 'Customer Security Review Evidence Checklist',
+  engagement: 'application-security-review',
+  title: 'What to share in a customer security review',
+  description: 'Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.',
+  brief: ['Exact customer question and requested evidence format', 'Application release or environment covered', 'Customer deadline and authorized recipients', 'Internal owners for the summary, approvals, and remediation updates'],
+  references: [{ title: 'OWASP Web Security Testing Guide reporting guidance', href: 'https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/' }],
+  sections: [
+    { title: 'Confirm the evidence the customer expects', text: 'Ask which product, environment, review date, and scope the customer needs covered. If they use the term penetration test report, clarify whether they need a full report, an executive summary, or a separate statement of scope.' },
+    { title: 'Agree on two audiences up front', text: 'Engineering needs details to verify and fix findings. A customer reviewer typically needs to understand when the assessment took place, what it covered, and the status of relevant remediation. Include the intended recipients and format in the written scope.' },
+    { title: 'Record known limitations and outstanding work', text: 'Explain what was in scope and what was excluded. Distinguish planned remediation from fixes that have been independently verified. Ask the owner of the release decision to approve how open items are described.' },
+    { title: 'Control the handoff', text: 'Review the customer-facing version with the parties authorized to approve it. Agree on the approved recipients and secure delivery channel before sharing anything beyond the initial brief.' },
+  ],
+} as const;
+
 export const sampleReport = {
   slug: 'sample-security-review-summary',
   title: 'Sample security review executive summary',
@@ -106,4 +107,4 @@ export const sampleReport = {
 };
 
 export const scopingGuides = [webGuide, ...guides];
-export const resources = [...scopingGuides, sampleReport];
+export const resources = [...scopingGuides, customerEvidenceGuide, sampleReport];

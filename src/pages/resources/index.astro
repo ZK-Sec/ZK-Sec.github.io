@@ -1,16 +1,20 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { sampleReport, scopingGuides } from '../../lib/resources';
+import { customerEvidenceGuide, sampleReport, scopingGuides } from '../../lib/resources';
 ---
 <Site title="Cybersecurity Buyer Guides" description="Scoping checklists for web and API reviews, external attack surface management, AI application security, cloud reviews, and workshops, plus an example report.">
   <section class="section page-intro catalog-intro">
     <div class="wrap">
       <h1>Cybersecurity buyer guides</h1>
       <p class="lede">Prepare the scope, internal owners, and deliverables before requesting a security engagement.</p>
+      <nav class="catalog-nav" aria-label="On this page">
+        <a href="#scoping-checklists">Scoping checklists <span aria-hidden="true">↓</span></a>
+        <a href="#reporting-evidence">Reports and customer evidence <span aria-hidden="true">↓</span></a>
+      </nav>
     </div>
   </section>
-  <section class="section wrap catalog-section">
-    <h2>Engagement checklists</h2>
+  <section class="section wrap catalog-section" id="scoping-checklists">
+    <h2>Scoping checklists</h2>
     <div class="cards offer-cards">
       {scopingGuides.map(({ slug, title, description }) => (
         <article class="card linked-card resource-card">
@@ -21,14 +25,17 @@ import { sampleReport, scopingGuides } from '../../lib/resources';
       ))}
     </div>
   </section>
-  <section class="section band">
+  <section class="section band" id="reporting-evidence">
     <div class="wrap">
-      <div class="project-panel">
-        <div>
-          <h2>{sampleReport.title}</h2>
-          <p>{sampleReport.description}</p>
-        </div>
-        <a class="button button-outline" href={`/resources/${sampleReport.slug}/`}>View sample <span aria-hidden="true">→</span></a>
+      <h2>Reports and customer evidence</h2>
+      <div class="cards offer-cards">
+        {[sampleReport, customerEvidenceGuide].map(({ slug, title, description }) => (
+          <article class="card linked-card resource-card">
+            <h3><a href={`/resources/${slug}/`}>{title}</a></h3>
+            <p>{description}</p>
+            <span class="text-link" aria-hidden="true">{slug === sampleReport.slug ? 'View the sample' : 'Read the guide'} →</span>
+          </article>
+        ))}
       </div>
     </div>
   </section>

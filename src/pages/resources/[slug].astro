@@ -2,12 +2,12 @@
 import Site from '../../layouts/Site.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import GuideBrief from '../../components/GuideBrief.astro';
-import { guides } from '../../lib/resources';
+import { customerEvidenceGuide, guides } from '../../lib/resources';
 import { offers } from '../../lib/offers';
 import { services } from '../../lib/services';
 
 export function getStaticPaths() {
-  return guides.map((guide) => {
+  return [...guides, customerEvidenceGuide].map((guide) => {
     const offer = offers.find(({ slug }) => slug === guide.engagement);
     const service = services.find(({ slug }) => slug === guide.engagement);
     const engagement = offer ?? service;
