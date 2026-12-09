@@ -113,6 +113,15 @@ const pageTitle = `${title} | ${brand}`;
 
 
 <script>
+  const header = document.querySelector<HTMLElement>('.header-inner');
+  if (header && typeof ResizeObserver === 'function') {
+    const updateAnchorOffset = () => {
+      const offset = Math.ceil(header.getBoundingClientRect().bottom + 12);
+      document.documentElement.style.setProperty('--anchor-offset', `${offset}px`);
+    };
+    new ResizeObserver(updateAnchorOffset).observe(header);
+  }
+
   const compactNav = document.querySelector<HTMLDetailsElement>('.compact-nav');
   if (compactNav) {
     document.addEventListener('keydown', (event) => {

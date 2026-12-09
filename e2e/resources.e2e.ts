@@ -19,3 +19,13 @@ test('a buyer can copy the cloud brief and open the correct inquiry', async ({ p
   await page.getByRole('link', { name: 'Request a scoped quote' }).click();
   await expect(page.getByLabel('Engagement')).toHaveValue('cloud-security');
 });
+
+test('the sample is printable with its scope and without site controls', async ({ page }) => {
+  await page.goto('/resources/sample-security-review-summary/');
+  await expect(page.getByRole('button', { name: 'Print sample' })).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('heading', { name: 'Sample security review executive summary' })).toBeVisible();
+  await expect(page.getByText('Reviewed scope', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Request a scoped quote' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Print sample' })).toBeHidden();
+});

@@ -12,7 +12,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-block-start: 112px; }
+html { scroll-padding-block-start: var(--anchor-offset, 112px); }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 a { color: inherit; }
@@ -388,7 +388,7 @@ a.card {
 .header-inner nav > a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 740px) {
-  html { scroll-padding-block-start: 88px; }
+  html { scroll-padding-block-start: var(--anchor-offset, 88px); }
   .site-header { inset-block-start: 12px; }
   .header-inner { flex-wrap: nowrap; padding-inline: .75rem; min-height: 60px; }
   .header-inner nav { flex-wrap: nowrap; gap: .65rem; }

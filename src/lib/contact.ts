@@ -28,7 +28,9 @@ export function getEmailJSConfig(env: Record<string, string | undefined> = {
   const publicKey = env.VITE_EMAILJS_PUBLIC_KEY?.trim();
   const serviceId = env.VITE_EMAILJS_SERVICE_ID?.trim();
   const templateId = env.VITE_EMAILJS_TEMPLATE_ID?.trim();
-  if (!publicKey || !serviceId || !templateId) return null;
+  if (!publicKey || publicKey === 'your_public_key') return null;
+  if (!serviceId || serviceId === 'service_xxxxxxx') return null;
+  if (!templateId || templateId === 'template_xxxxxxx') return null;
   return { publicKey, serviceId, templateId };
 }
 

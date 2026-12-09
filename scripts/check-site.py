@@ -1,10 +1,16 @@
+from argparse import ArgumentParser
 from gzip import compress
 from html.parser import HTMLParser
+from json import loads
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
-ROOT = Path("dist")
+parser = ArgumentParser()
+parser.add_argument("--directory", default="dist", type=Path)
+parser.add_argument("--require-contact-form", action="store_true")
+args = parser.parse_args()
+ROOT = args.directory
 DOMAIN = "www.zeroknowledges.com"
 ORIGIN = f"https://{DOMAIN}"
 
@@ -21,11 +27,19 @@ class Page(HTMLParser):
         self.navigation = []
         self.entry_assets = set()
         self.ids = []
+        self.contact_configured = False
+        self.in_schema = False
+        self.schemas = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if attributes.get("id"):
             self.ids.append(attributes["id"])
+        if attributes.get("data-configured") == "yes":
+            self.contact_configured = True
+        if tag == "script" and attributes.get("type") == "application/ld+json":
+            self.in_schema = True
+            self.schemas.append("")
         if tag == "h1":
             self.headings += 1
         if tag == "title":
@@ -48,10 +62,14 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "script":
+            self.in_schema = False
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        if self.in_schema:
+            self.schemas[-1] += data
 
 
 assert (ROOT / "CNAME").read_text().strip() == DOMAIN
@@ -87,6 +105,16 @@ for file, page in pages.items():
     descriptions.add(page.description)
     titles.add(page.title)
 
+    for raw_schema in page.schemas:
+        schema = loads(raw_schema)
+        assert schema.get("@context") == "https://schema.org", f"{file}: missing Schema.org context"
+        if schema.get("@type") in {"Organization", "Service"}:
+            assert schema.get("url") == page.canonical, f"{file}: structured URL differs from canonical"
+        if schema.get("@type") == "BreadcrumbList":
+            crumbs = schema["itemListElement"]
+            assert crumbs and crumbs[-1].get("item") == page.canonical, f"{file}: breadcrumb destination differs from canonical"
+
+
     if file.name == "index.html":
         directory = file.parent.relative_to(ROOT).as_posix()
         path = "/" if directory == "." else f"/{directory}/"
@@ -114,6 +142,10 @@ for file, page in pages.items():
             assert unquote(url.fragment) in pages[destination].ids, f"{file}: missing anchor in {target}"
 
 assert canonicals == set(entries), "Sitemap and canonical pages differ"
+if args.require_contact_form:
+    contact_page = pages.get(ROOT / "contact" / "index.html")
+    assert contact_page and contact_page.contact_configured, "The release must include a configured contact form"
+
 reachable = set()
 pending = ["/"]
 while pending:

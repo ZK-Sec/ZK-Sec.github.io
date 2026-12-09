@@ -46,3 +46,12 @@ test('the configured form reserves its layout while its script loads', async ({ 
   await expect(send).toBeEnabled();
   expect((await next.boundingBox())?.y).toBe(before);
 });
+
+test('missing URLs show the styled recovery page with an actual 404 response', async ({ page }) => {
+  const response = await page.goto('/this-offer-does-not-exist/');
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
+  await page.getByRole('link', { name: 'Browse services' }).click();
+  await expect(page.getByRole('heading', { name: 'Cybersecurity services' })).toBeVisible();
+});

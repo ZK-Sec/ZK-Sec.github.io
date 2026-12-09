@@ -83,4 +83,11 @@ test('the header keeps service content visible when text is doubled', async ({ p
     return !!header && !!heading && !!nav && header.bottom <= heading.top && nav.right <= innerWidth;
   });
   expect(result).toBe(true);
+  await page.getByRole('link', { name: 'Defined engagements' }).click();
+  const anchorReveal = await page.evaluate(() => {
+    const header = document.querySelector('.header-inner')?.getBoundingClientRect();
+    const target = document.querySelector('#defined-engagements')?.getBoundingClientRect();
+    return !!header && !!target && target.top >= header.bottom;
+  });
+  expect(anchorReveal).toBe(true);
 });

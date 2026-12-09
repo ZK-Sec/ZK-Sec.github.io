@@ -36,6 +36,14 @@ describe('validateContactForm', () => {
 });
 
 describe('getEmailJSConfig', () => {
+  it('keeps the email fallback for the example environment values', () => {
+    expect(getEmailJSConfig({
+      VITE_EMAILJS_PUBLIC_KEY: 'your_public_key',
+      VITE_EMAILJS_SERVICE_ID: 'service_xxxxxxx',
+      VITE_EMAILJS_TEMPLATE_ID: 'template_xxxxxxx',
+    })).toBeNull();
+  });
+
   it('returns null when any variable is missing', () => {
     expect(getEmailJSConfig({ VITE_EMAILJS_PUBLIC_KEY: 'pk', VITE_EMAILJS_SERVICE_ID: 's' })).toBeNull();
   });
