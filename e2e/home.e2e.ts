@@ -86,6 +86,21 @@ test('on a compact screen both hero actions fit and skip navigation focuses the 
   await expect(page.getByRole('main')).toBeFocused();
 });
 
+test('the scoped quote fits in the first landscape view', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const { path, width, height } of [
+    { path: '/', width: 568, height: 320 },
+    { path: '/', width: 844, height: 390 },
+    { path: '/engagements/external-attack-surface-management/', width: 844, height: 390 },
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(path);
+    const quote = page.getByRole('main').getByRole('link', { name: /Request a scoped quote/ }).first();
+    const bounds = await quote.boundingBox();
+    expect(bounds && bounds.y + bounds.height, path).toBeLessThanOrEqual(height);
+  }
+});
+
 test('the compact navigation stays in the viewport and supports keyboard dismissal', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
