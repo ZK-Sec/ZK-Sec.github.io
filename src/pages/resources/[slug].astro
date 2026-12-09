@@ -1,5 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import GuideBrief from '../../components/GuideBrief.astro';
 import { guides } from '../../lib/resources';
 import { offers } from '../../lib/offers';
 
@@ -14,12 +16,22 @@ export function getStaticPaths() {
 const { guide, offer } = Astro.props;
 ---
 <Site title={guide.title} description={guide.description}>
-  <article class="section wrap prose">
-    <a class="text-link" href="/resources/">← Buyer guides</a>
+  <article class="section wrap guide-layout">
+    <div class="guide-heading">
+    <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current={guide.title} />
     <h1>{guide.title}</h1>
     <p class="lede">{guide.description}</p>
+    </div>
+    <div class="prose">
     {guide.sections.map(({ title, text }) => <section><h2>{title}</h2><p>{text}</p></section>)}
+    {'references' in guide && (
+      <section>
+        <h2>Further reading</h2>
+        <ul>{guide.references.map(({ title, href }) => <li><a href={href}>{title}</a></li>)}</ul>
+      </section>
+    )}
     <p>Explore the scope and deliverables for <a class="text-link" href={`/engagements/${offer.slug}/`}>{offer.title}</a>.</p>
-    <a class="button" href={`/contact/?engagement=${offer.slug}`}>Request a scoped quote</a>
+    </div>
+    <GuideBrief items={guide.brief} href={`/contact/?engagement=${offer.slug}`} />
   </article>
 </Site>

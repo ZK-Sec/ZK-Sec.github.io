@@ -1,7 +1,7 @@
 from gzip import compress
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path("dist")
@@ -20,9 +20,12 @@ class Page(HTMLParser):
         self.links = []
         self.navigation = []
         self.entry_assets = set()
+        self.ids = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if attributes.get("id"):
+            self.ids.append(attributes["id"])
         if tag == "h1":
             self.headings += 1
         if tag == "title":
@@ -59,9 +62,14 @@ canonicals = set()
 titles = set()
 descriptions = set()
 site_links = {}
+pages = {}
 for file in sorted(ROOT.rglob("*.html")):
     page = Page()
     page.feed(file.read_text())
+    assert len(page.ids) == len(set(page.ids)), f"{file}: duplicate element IDs"
+    pages[file] = page
+
+for file, page in pages.items():
     if file == ROOT / "index.html":
         entry_assets = [ROOT / target.lstrip("/") for target in page.entry_assets if target.startswith("/")]
         compressed_size = sum(len(compress(asset.read_bytes())) for asset in [file, *entry_assets])
@@ -87,12 +95,19 @@ for file in sorted(ROOT.rglob("*.html")):
 
     for target in page.links:
         url = urlsplit(target)
-        if url.netloc not in {"", DOMAIN} or not url.path.startswith("/"):
+        if url.netloc not in {"", DOMAIN} or url.scheme not in {"", "http", "https"}:
             continue
-        destination = ROOT / url.path.lstrip("/")
-        if url.path.endswith("/"):
-            destination /= "index.html"
+        if not url.path and url.fragment:
+            destination = file
+        elif url.path.startswith("/"):
+            destination = ROOT / url.path.lstrip("/")
+            if url.path.endswith("/"):
+                destination /= "index.html"
+        else:
+            continue
         assert destination.is_file(), f"{file}: broken link to {target}"
+        if url.fragment and destination in pages:
+            assert unquote(url.fragment) in pages[destination].ids, f"{file}: missing anchor in {target}"
 
 assert canonicals == set(entries), "Sitemap and canonical pages differ"
 reachable = set()

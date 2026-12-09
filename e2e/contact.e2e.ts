@@ -52,3 +52,9 @@ test('the mobile header preserves the selected offer and identifies invalid fiel
   await expect(company).toHaveAttribute('aria-invalid', 'true');
   await expect(page.getByRole('status')).toContainText('Please enter your name or company.');
 });
+
+test('a consulting service is selected when a buyer opens the inquiry', async ({ page }) => {
+  await page.goto('/services/cloud-security/');
+  await page.getByRole('main').getByRole('link', { name: 'Discuss your project' }).click();
+  await expect(page.getByLabel('Engagement')).toHaveValue('cloud-security');
+});

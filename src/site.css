@@ -471,3 +471,53 @@ html { scroll-padding-block-start: 112px; }
   .footer-brand { grid-column: 1 / -1; }
   .footer-links:last-child { grid-column: 1 / -1; }
 }
+
+.related-list { list-style: none; padding: 0; margin: 0 0 1.1rem; }
+.related-list a { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; }
+
+.hero-static-art {
+  position: absolute;
+  inset: clamp(5rem, 11vw, 9rem) 2% 2% 41%;
+  z-index: -4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(circle at center, transparent 0 42px, rgb(204 115 248 / 12%) 43px 44px, transparent 45px 66px),
+    radial-gradient(ellipse at center, rgb(104 43 148 / 38%), transparent 68%);
+  mask-image: radial-gradient(ellipse at center, #000 34%, transparent 76%);
+}
+.hero-static-art img { width: min(45%, 256px); height: auto; opacity: .8; }
+.home-hero:has(.scene-ready) .hero-static-art { visibility: hidden; }
+.home-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 6vw, 5rem);
+}
+.home-evidence .card { border-color: #514266; }
+.home-report-points { padding-inline-start: 1.15rem; margin-block: 0 .75rem; }
+.home-report-points li + li { margin-top: .4rem; }
+.home-cta { padding-top: 0; }
+
+@media (max-width: 740px) {
+  .hero-static-art { inset: 3rem -30% 0 30%; opacity: .65; }
+  .home-evidence { grid-template-columns: 1fr; }
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  gap: 1.75rem clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.guide-heading { grid-column: 1 / -1; max-width: 57rem; }
+.guide-heading h1 { font-size: clamp(2.4rem, 5.2vw, 4.65rem); }
+.guide-heading .lede { margin-bottom: 0; }
+.guide-brief { border-color: #514266; }
+.guide-brief .button { align-self: flex-start; }
+.guide-brief ul { margin-block: 0 1.15rem; padding-inline-start: 1.2rem; }
+.guide-brief li + li { margin-top: .5rem; }
+@media (max-width: 740px) {
+  .guide-layout { grid-template-columns: 1fr; }
+}

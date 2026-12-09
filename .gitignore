@@ -32,3 +32,4 @@ dist-ssr
 .astro/
 /test-results/
 /playwright-report/
+/.playwright-dist/

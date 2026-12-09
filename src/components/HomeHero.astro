@@ -21,6 +21,9 @@
 </script>
 
 <section class="home-hero" id="about">
+  <div class="hero-static-art" aria-hidden="true">
+    <img src="/favicon.svg" alt="" width="256" height="256" />
+  </div>
   <div id="home-scene" class="home-scene" aria-hidden="true" inert></div>
   <div class="wrap home-hero-inner">
     <div class="home-hero-copy">
@@ -49,10 +52,17 @@
       const viewer = document.createElement('spline-viewer');
       viewer.setAttribute('url', 'https://prod.spline.design/SAuY8WrPJDiN8qeI/scene.splinecode');
       viewer.setAttribute('loading', 'eager');
+      viewer.addEventListener('load-complete', () => scene.classList.add('scene-ready'), { once: true });
       scene.append(viewer);
       motion.addEventListener('change', () => {
-        if (motion.matches) viewer.remove();
-        else if (!connection?.saveData) scene.append(viewer);
+        if (motion.matches) {
+          scene.classList.remove('scene-ready');
+          viewer.remove();
+        }
+        else if (!connection?.saveData) {
+          viewer.addEventListener('load-complete', () => scene.classList.add('scene-ready'), { once: true });
+          scene.append(viewer);
+        }
       });
     } catch {
       // The hero content remains available when the decorative scene cannot load.

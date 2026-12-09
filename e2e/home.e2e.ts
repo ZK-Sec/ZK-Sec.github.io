@@ -14,6 +14,7 @@ test('the homepage respects the reduced-motion preference', async ({ page }) => 
   await page.goto('/');
   await expect(page.locator('#home-splash')).toBeHidden();
   await expect(page.locator('spline-viewer')).toHaveCount(0);
+  await expect(page.locator('.hero-static-art')).toBeVisible();
   await expect(page.getByRole('link', { name: /Request a scoped quote/ })).toBeVisible();
 });
 

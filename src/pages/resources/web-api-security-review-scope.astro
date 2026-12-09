@@ -1,18 +1,31 @@
 ---
 import Site from '../../layouts/Site.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import GuideBrief from '../../components/GuideBrief.astro';
+import { webGuide } from '../../lib/resources';
+
+const brief = [
+  'Application or API name and approximate scope',
+  'Reason for the review and target date',
+  'Available environments and user roles',
+  'Reporting audience and follow-up expectations',
+];
 ---
 <Site title="Web & API Security Review Scoping Checklist" description="What to prepare for a web application or API security review, from application scope and test access to reporting and fix verification.">
-  <article class="section wrap prose">
-    <a class="text-link" href="/resources/">← Buyer guides</a>
+  <article class="section wrap guide-layout">
+    <div class="guide-heading">
+    <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current={webGuide.title} />
     <h1>How to scope a web application and API security review</h1>
     <p class="lede">Use this checklist before requesting a quote for a release, a customer security review, or an enterprise deal.</p>
+    </div>
+    <div class="prose">
     <h2>Define the application boundary</h2>
     <p>List the application, APIs, user roles, and business workflows that matter. Identify who owns each component and which dependencies require separate approval.</p>
     <h2>Agree on access and timing</h2>
     <p>Identify the approved environment, available test accounts, and expected release or customer deadline. Share constraints such as maintenance windows and the process for escalating an unexpected issue.</p>
     <h2>Specify what stakeholders need back</h2>
     <p>Ask for a leadership summary, prioritized engineering findings, and an agreed process for verifying fixes. If a customer needs evidence, agree in advance on what can be shared and when.</p>
-    <h2>Illustrative report outline</h2>
+    <h2 id="report-outline">Illustrative report outline</h2>
     <p>This outline shows the structure of a deliverable for a hypothetical engagement.</p>
     <dl class="report-outline">
       <dt>Executive summary</dt><dd>Decision required, business impact, and the remediation priorities to discuss with leadership.</dd>
@@ -20,14 +33,10 @@ import Site from '../../layouts/Site.astro';
       <dt>Engineering findings</dt><dd>For each finding, the affected area, business impact, priority, recommended change, and proposed owner.</dd>
       <dt>Verification record</dt><dd>Which agreed fixes were reviewed, verification date, and any remaining action.</dd>
     </dl>
-    <h2>Prepare a short brief</h2>
-    <ul>
-      <li>Application or API name and approximate scope</li>
-      <li>Reason for the review and target date</li>
-      <li>Available environments and user roles</li>
-      <li>Reporting audience and follow-up expectations</li>
-    </ul>
+    <h2>Document applicable requirements</h2>
+    <p>If procurement names a security standard, agree on the relevant version, requirements, and evidence before kickoff. The <a href="https://asvs.owasp.org/">OWASP Application Security Verification Standard</a> is a reference for specifying web application security verification requirements.</p>
     <p>Share the brief with our team to discuss a <a class="text-link" href="/engagements/application-security-review/">Web &amp; API Security Review</a>.</p>
-    <a class="button" href="/contact/?engagement=application-security-review">Request a scoped quote</a>
+    </div>
+    <GuideBrief items={brief} href="/contact/?engagement=application-security-review" />
   </article>
 </Site>

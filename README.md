@@ -27,7 +27,7 @@ python3 scripts/check-site.py
 npm audit
 ```
 
-The build check verifies canonical URLs, sitemap coverage, unique page metadata, internal links, and the initial HTML, JavaScript, and CSS size. It also checks `CNAME` and `.nojekyll`, which GitHub Pages needs for the custom domain and Astro assets. Browser tests build with synthetic form values. Run the normal build again after them before serving or distributing `dist`.
+The build check verifies canonical URLs, sitemap coverage, unique page metadata, internal links, and the initial HTML, JavaScript, and CSS size. It also checks `CNAME` and `.nojekyll`, which GitHub Pages needs for the custom domain and Astro assets. Browser tests use synthetic form values and build in `.playwright-dist`. The normal build writes the release to `dist`.
 
 ## GitHub Pages launch
 

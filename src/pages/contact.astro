@@ -1,6 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import { offers } from '../lib/offers';
+import { services } from '../lib/services';
 import { CONTACT_RECIPIENT } from '../lib/contact';
 ---
 <Site title="Discuss Your Project" description="Contact Zero Knowledge Security to discuss your cybersecurity consulting needs and project scope.">
@@ -24,7 +25,12 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
         <label for="engagement">Engagement</label>
         <select id="engagement" name="engagement">
           <option value="">Help me scope a project</option>
-          {offers.map((offer) => <option value={offer.slug}>{offer.title}</option>)}
+          <optgroup label="Defined engagements">
+            {offers.map(({ slug, title }) => <option value={slug}>{title}</option>)}
+          </optgroup>
+          <optgroup label="Consulting services">
+            {services.map(({ slug, title }) => <option value={slug}>{title}</option>)}
+          </optgroup>
         </select>
         <label for="message">How can we help?</label>
         <textarea id="message" name="message" rows="5" required maxlength="5000" aria-describedby="form-note"></textarea>
