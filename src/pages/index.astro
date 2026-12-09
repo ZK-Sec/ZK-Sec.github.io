@@ -3,6 +3,7 @@ import Site from '../layouts/Site.astro';
 import HomeHero from '../components/HomeHero.astro';
 import EngagementCards from '../components/EngagementCards.astro';
 import { CONTACT_RECIPIENT } from '../lib/contact';
+import { founder } from '../lib/identity';
 
 const organization = {
   '@context': 'https://schema.org',
@@ -12,6 +13,12 @@ const organization = {
   url: Astro.site?.href,
   logo: new URL('/favicon.svg', Astro.site).href,
   email: CONTACT_RECIPIENT,
+  founder: {
+    '@type': 'Person',
+    '@id': new URL('/about/#founder', Astro.site).href,
+    name: founder.name,
+    sameAs: [founder.profile],
+  },
   sameAs: ['https://cz.linkedin.com/company/zero-knowledge-security'],
 };
 ---

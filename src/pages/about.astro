@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import { founder } from '../lib/identity';
 
 const approach = [
   { title: 'Define the scope', detail: 'Agree on the business goals, systems in scope, and questions the work should answer.' },
@@ -19,9 +20,9 @@ const approach = [
       <aside class="card founder-card" aria-labelledby="founder">
         <img src="/favicon.svg" alt="" width="56" height="56" />
         <p class="eyebrow">Founder</p>
-        <h2 id="founder">Mithat Gögebakan</h2>
+        <h2 id="founder">{founder.name}</h2>
         <p>His background spans application security engineering, security research, and leading security testing programs.</p>
-        <a class="text-link" href="https://cz.linkedin.com/in/mgogebakan/en">Professional background <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={founder.profile}>Professional background <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
   </section>
