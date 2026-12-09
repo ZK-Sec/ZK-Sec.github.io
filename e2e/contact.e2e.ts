@@ -28,7 +28,12 @@ test('visitor can retry or copy their inquiry after a provider failure', async (
       value: { writeText: async (text: string) => { Reflect.set(window, 'copiedInquiry', text); } },
     });
   });
+  let release = () => {};
+  const providerDelay = new Promise<void>((ready) => { release = ready; });
+  let requests = 0;
   await page.route('https://api.emailjs.com/api/v1.0/email/send', async (route) => {
+    requests++;
+    await providerDelay;
     await route.fulfill({ status: 500, body: 'Unavailable' });
   });
   await page.goto('/contact/?engagement=compliance-audit');
@@ -37,9 +42,18 @@ test('visitor can retry or copy their inquiry after a provider failure', async (
   await page.getByLabel('How can we help?').fill('We need help preparing for an audit.');
   const send = page.getByRole('button', { name: 'Send project inquiry' });
   await send.click();
+  try {
+    await expect(page.getByRole('status')).toHaveText('Sending…');
+    await expect(page.getByLabel('How can we help?')).toBeDisabled();
+    await page.locator('#lead-form').evaluate((form: HTMLFormElement) => form.requestSubmit());
+  } finally {
+    release();
+  }
 
   await expect(page.getByRole('status')).toContainText('The message could not be sent.');
+  expect(requests).toBe(1);
   await expect(send).toBeEnabled();
+  await expect(page.getByLabel('How can we help?')).toBeEnabled();
   await expect(page.getByLabel('Work email')).toHaveValue('security@example.com');
   await page.getByRole('button', { name: 'Copy inquiry details' }).click();
   await expect(page.getByRole('status')).toContainText('Inquiry copied.');

@@ -6,7 +6,7 @@ import { CONTACT_RECIPIENT, getEmailJSConfig } from '../lib/contact';
 
 const formConfigured = getEmailJSConfig() !== null;
 ---
-<Site title="Discuss Your Project" description="Contact Zero Knowledge Security to discuss your cybersecurity consulting needs and project scope.">
+<Site title="Contact and Project Inquiries" description="Discuss the scope, target date, and reporting needs for a cybersecurity review or workshop with Zero Knowledge Security.">
   <section class="section wrap contact-layout">
     <div class="contact-intro">
       <h1>Discuss your project</h1>
@@ -201,6 +201,7 @@ const formConfigured = getEmailJSConfig() !== null;
       }
 
       button.disabled = true;
+      fieldset.disabled = true;
       if (copy) copy.hidden = true;
       setStatus('Sending…', 'pending');
       const category = engagementCategory();
@@ -216,6 +217,7 @@ const formConfigured = getEmailJSConfig() !== null;
         setStatus(error instanceof ContactSendError ? error.message : 'Please email us directly.', 'error');
         if (copy && typeof navigator.clipboard?.writeText === 'function') copy.hidden = false;
       } finally {
+        fieldset.disabled = false;
         button.disabled = false;
       }
     });
