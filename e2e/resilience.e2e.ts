@@ -5,7 +5,7 @@ test.describe('when JavaScript is unavailable', () => {
 
   test('buyers can read the home page and open the email alternative', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Secure Your Digital Future' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'App security for SaaS teams' })).toBeVisible();
     await expect(page.locator('.hero-static-art')).toBeVisible();
     await page.getByRole('link', { name: 'Request a scoped quote' }).click();
     await expect(page.getByRole('link', { name: 'Open email draft' })).toHaveAttribute('href', /^mailto:/);
