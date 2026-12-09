@@ -14,7 +14,7 @@ test.describe('when JavaScript is unavailable', () => {
 });
 
 test('the 3D control recovers when its bundle is unavailable', async ({ page }) => {
-  await page.route('**/_astro/spline-viewer.*.js', (route) => route.abort());
+  await page.route('**/_astro/runtime.*.js', (route) => route.abort());
   await page.goto('/');
   await expect(page.locator('#home-splash')).toHaveCount(0);
   await page.getByRole('button', { name: 'Play 3D scene' }).click();

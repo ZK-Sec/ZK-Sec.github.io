@@ -165,7 +165,8 @@ body:not(.home) main { padding-top: 106px; }
   pointer-events: none;
 }
 .home-scene { z-index: -3; }
-.home-scene spline-viewer { display: block; width: 100%; height: 100%; }
+.home-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.home-scene.scene-ready canvas[data-ready="true"] { visibility: visible; }
 .home-hero::before {
   z-index: -2;
   content: '';

@@ -1,29 +1,39 @@
 import { expect, test } from '@playwright/test';
 
-test('the original branded splash clears and the mobile visitor can play the Spline scene', async ({ page }) => {
-  const viewerRequests: string[] = [];
+test('mobile can start and release the original Spline scene', async ({ page }) => {
+  const rendererRequests: string[] = [];
   page.on('request', (request) => {
-    if (request.url().includes('/_astro/spline-viewer')) viewerRequests.push(request.url());
+    if (request.url().includes('/_astro/runtime.')) rendererRequests.push(request.url());
   });
-  await page.route('https://prod.spline.design/**/scene.splinecode', (route) => route.abort());
+  await page.route('**/_astro/runtime.*.js', (route) => route.fulfill({
+    contentType: 'text/javascript',
+    body: 'export class Application { async load(url, variables, options) { await fetch(url, options); } dispose() { window.sceneDisposed = true; } }',
+  }));
+  await page.route('https://prod.spline.design/**/scene.splinecode', (route) => route.fulfill({
+    headers: { 'Access-Control-Allow-Origin': '*' },
+    body: 'test scene',
+  }));
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#home-splash')).toBeVisible();
   await expect(page.locator('#home-splash')).toHaveCount(0);
-  await expect(page.locator('spline-viewer')).toHaveCount(0);
-  expect(viewerRequests).toEqual([]);
+  await expect(page.locator('#home-scene canvas')).toHaveCount(0);
+  expect(rendererRequests).toEqual([]);
+
+  const sceneRequest = page.waitForRequest(/SAuY8WrPJDiN8qeI\/scene\.splinecode$/);
   await page.getByRole('button', { name: 'Play 3D scene' }).click();
-  await expect(page.locator('spline-viewer')).toHaveAttribute('url', /SAuY8WrPJDiN8qeI\/scene\.splinecode$/);
-  expect(viewerRequests).toHaveLength(1);
-  await expect(page.getByRole('heading', { name: 'Secure Your Digital Future' })).toBeVisible();
+  await sceneRequest;
+  await expect(page.locator('#home-scene canvas')).toBeVisible();
+  expect(rendererRequests).toHaveLength(1);
   await page.getByRole('button', { name: 'Stop 3D scene' }).click();
-  await expect(page.locator('spline-viewer')).toHaveCount(0);
+  await expect(page.locator('#home-scene canvas')).toHaveCount(0);
+  expect(await page.evaluate(() => Reflect.get(window, 'sceneDisposed'))).toBe(true);
 });
 
 test('the homepage respects the reduced-motion preference', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('#home-splash')).toBeHidden();
-  await expect(page.locator('spline-viewer')).toHaveCount(0);
+  await expect(page.locator('#home-scene canvas')).toHaveCount(0);
   await expect(page.locator('.hero-static-art')).toBeVisible();
   await expect(page.getByRole('link', { name: /Request a scoped quote/ })).toBeVisible();
 });

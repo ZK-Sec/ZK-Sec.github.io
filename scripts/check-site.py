@@ -142,6 +142,7 @@ for file, page in pages.items():
             assert unquote(url.fragment) in pages[destination].ids, f"{file}: missing anchor in {target}"
 
 assert canonicals == set(entries), "Sitemap and canonical pages differ"
+assert {"about", "services", "contact"} <= set(pages[ROOT / "index.html"].ids), "Keep legacy home section links"
 if args.require_contact_form:
     contact_page = pages.get(ROOT / "contact" / "index.html")
     assert contact_page and contact_page.contact_configured, "The release must include a configured contact form"

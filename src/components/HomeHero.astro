@@ -31,7 +31,7 @@
   })();
 </script>
 
-<section class="home-hero" id="about">
+<section class="home-hero">
   <div class="hero-static-art" aria-hidden="true">
     <img src="/favicon.svg" alt="" width="256" height="256" />
   </div>
@@ -53,6 +53,9 @@
   </div>
 </section>
 <script>
+  import type { Application } from '@splinetool/runtime';
+
+  const sceneURL = 'https://prod.spline.design/SAuY8WrPJDiN8qeI/scene.splinecode';
   const scene = document.getElementById('home-scene');
   const control = document.querySelector<HTMLButtonElement>('#scene-control');
   const status = document.getElementById('scene-status');
@@ -61,51 +64,75 @@
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
 
   if (scene && control && status) {
-    let viewer: HTMLElement | null = null;
-    let activeRequest: object | null = null;
-    let loadTimeout: number | undefined;
+    interface SceneAttempt {
+      abort: AbortController;
+      timer?: number;
+      canvas?: HTMLCanvasElement;
+      app?: Application;
+      ready: boolean;
+    }
+
+    let active: SceneAttempt | null = null;
     let automatic = true;
 
-    const pause = () => {
-      activeRequest = null;
+    const dispose = ({ app, canvas }: SceneAttempt) => {
+      try {
+        app?.dispose();
+      } catch {
+        // Keep the visual fallback available if the renderer fails during cleanup.
+      }
+      canvas?.remove();
+    };
+
+    const stop = () => {
+      const current = active;
+      active = null;
       automatic = false;
-      window.clearTimeout(loadTimeout);
+      window.clearTimeout(current?.timer);
+      current?.abort.abort();
+      if (current?.ready) dispose(current);
       scene.classList.remove('scene-ready');
-      viewer?.remove();
-      viewer = null;
       control.textContent = 'Play 3D scene';
       status.textContent = '';
     };
 
-    const showLoadError = () => {
-      pause();
-      status.textContent = 'The 3D scene could not load.';
-    };
-
     const play = async () => {
-      if (activeRequest) return;
+      if (active) return;
 
-      const request = {};
-      activeRequest = request;
+      const current: SceneAttempt = { abort: new AbortController(), ready: false };
+      active = current;
       control.textContent = 'Stop 3D scene';
       status.textContent = 'Loading 3D scene.';
-      loadTimeout = window.setTimeout(showLoadError, 20000);
-      try {
-        await import('@splinetool/viewer');
-        if (activeRequest !== request) return;
+      current.timer = window.setTimeout(() => {
+        if (active !== current) return;
+        stop();
+        status.textContent = 'The 3D scene could not load.';
+      }, 20000);
 
-        viewer = document.createElement('spline-viewer');
-        viewer.setAttribute('url', 'https://prod.spline.design/SAuY8WrPJDiN8qeI/scene.splinecode');
-        viewer.setAttribute('loading', 'eager');
-        viewer.addEventListener('load-complete', () => {
-          if (activeRequest !== request) return;
-          window.clearTimeout(loadTimeout);
-          scene.classList.add('scene-ready');
-          status.textContent = '';
-        }, { once: true });
-        scene.append(viewer);
+      try {
+        const { Application } = await import('@splinetool/runtime');
+        if (active !== current) return;
+
+        current.canvas = document.createElement('canvas');
+        scene.append(current.canvas);
+        current.app = new Application(current.canvas);
+        await current.app.load(sceneURL, undefined, { signal: current.abort.signal });
+        if (active !== current) {
+          dispose(current);
+          return;
+        }
+
+        current.ready = true;
+        current.canvas.dataset.ready = 'true';
+        window.clearTimeout(current.timer);
+        scene.classList.add('scene-ready');
+        status.textContent = '';
       } catch {
-        if (activeRequest === request) showLoadError();
+        dispose(current);
+        if (active === current) {
+          stop();
+          status.textContent = 'The 3D scene could not load.';
+        }
       }
     };
 
@@ -120,11 +147,11 @@
     control.hidden = false;
     control.addEventListener('click', () => {
       automatic = false;
-      if (activeRequest) pause();
+      if (active) stop();
       else void play();
     });
     motion.addEventListener('change', () => {
-      if (motion.matches) pause();
+      if (motion.matches) stop();
     });
 
     if (document.readyState === 'complete') scheduleScene();
