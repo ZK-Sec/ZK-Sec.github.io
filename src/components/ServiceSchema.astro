@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  url,
+  name: title,
+  description,
+  provider: { '@id': new URL('/#organization', Astro.site).href },
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />

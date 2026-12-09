@@ -1,6 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ServiceSchema from '../../components/ServiceSchema.astro';
 import { offers } from '../../lib/offers';
 import { resources } from '../../lib/resources';
 import { services } from '../../lib/services';
@@ -15,6 +16,7 @@ const related = offers.filter(({ slug }) => service.relatedOffers.includes(slug)
 const guide = resources.find(({ slug }) => slug === service.guideSlug);
 ---
 <Site title={service.title} description={service.description} contactHref={inquiry}>
+  <ServiceSchema title={service.title} description={service.description} />
   <section class="section page-intro">
     <div class="wrap">
       <Breadcrumbs trail={[{ title: 'Services', path: '/services/' }]} current={service.title} />

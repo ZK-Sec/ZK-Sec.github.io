@@ -105,8 +105,8 @@ for file, page in pages.items():
     descriptions.add(page.description)
     titles.add(page.title)
 
-    for raw_schema in page.schemas:
-        schema = loads(raw_schema)
+    schemas = [loads(raw_schema) for raw_schema in page.schemas]
+    for schema in schemas:
         assert schema.get("@context") == "https://schema.org", f"{file}: missing Schema.org context"
         if schema.get("@type") in {"Organization", "Service"}:
             assert schema.get("url") == page.canonical, f"{file}: structured URL differs from canonical"
@@ -114,6 +114,14 @@ for file, page in pages.items():
             crumbs = schema["itemListElement"]
             assert crumbs and crumbs[-1].get("item") == page.canonical, f"{file}: breadcrumb destination differs from canonical"
 
+    parts = file.relative_to(ROOT).parts
+    if len(parts) == 3 and parts[0] in {"engagements", "services"}:
+        service_schemas = [schema for schema in schemas if schema.get("@type") == "Service"]
+        assert len(service_schemas) == 1, f"{file}: expected one structured service"
+        service = service_schemas[0]
+        assert service.get("name") == page.title.partition(" | ")[0], f"{file}: structured service name differs from title"
+        assert service.get("description") == page.description, f"{file}: structured service description differs from metadata"
+        assert service.get("provider", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect service provider"
 
     if file.name == "index.html":
         directory = file.parent.relative_to(ROOT).as_posix()

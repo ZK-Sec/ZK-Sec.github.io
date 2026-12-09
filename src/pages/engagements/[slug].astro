@@ -1,6 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ServiceSchema from '../../components/ServiceSchema.astro';
 import { offers } from '../../lib/offers';
 import { scopingGuides } from '../../lib/resources';
 
@@ -11,16 +12,6 @@ export function getStaticPaths() {
 const { offer } = Astro.props;
 const inquiry = `/contact/?engagement=${offer.slug}`;
 const guide = scopingGuides.find(({ engagement: slug }) => slug === offer.slug);
-const url = new URL(Astro.url.pathname, Astro.site).href;
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  '@id': `${url}#service`,
-  url,
-  name: offer.title,
-  description: offer.description,
-  provider: { '@id': new URL('/#organization', Astro.site).href },
-};
 ---
 <Site
   title={offer.title}
@@ -28,7 +19,7 @@ const schema = {
   contactHref={inquiry}
   socialImage={{ src: `/social/${offer.slug}.jpg`, alt: `${offer.title} by Zero Knowledge Security` }}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
+  <ServiceSchema title={offer.title} description={offer.description} />
   <section class="section page-intro">
     <div class="wrap">
       <Breadcrumbs trail={[{ title: 'Services', path: '/services/' }]} current={offer.title} />
