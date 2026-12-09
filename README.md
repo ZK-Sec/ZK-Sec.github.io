@@ -1,5 +1,11 @@
 # Zero Knowledge Security
 
+Zero Knowledge Security provides independent product security consulting for SaaS teams preparing for product releases and enterprise customer reviews. Mithat Gögebakan founded the practice. The official site explains engagement scope and deliverables and publishes buyer guides and an illustrative report.
+
+- Company and founder background. [About Zero Knowledge Security](https://www.zeroknowledges.com/about/)
+- Web, API, and AI application security reviews, external attack surface management, and secure development workshops. [Service catalog](https://www.zeroknowledges.com/services/)
+- Scoping checklists and reporting examples. [Buyer guides](https://www.zeroknowledges.com/resources/)
+
 Static Astro site deployed from `main` to the `gh-pages` branch. The production URL is `https://www.zeroknowledges.com/`.
 
 The homepage shows static artwork by default and loads the 3D renderer when a visitor selects Play 3D scene. The scene is served from `public/scenes/home.splinecode` in Spline’s exported format. The vendored Draco 1.5.2 decoder and license are in `public/scenes/draco/`. The Astro config points the pinned Spline runtime at these local decoder files.
