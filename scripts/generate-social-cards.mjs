@@ -1,4 +1,4 @@
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { brand } from '../src/lib/identity.ts';
@@ -19,6 +19,33 @@ try {
     path: fileURLToPath(new URL('../public/favicon.png', import.meta.url)),
     omitBackground: true,
   });
+
+  // An ICO directory can point to PNG images at each favicon size.
+  const iconSizes = [16, 32];
+  const iconDirectory = Buffer.alloc(6 + 16 * iconSizes.length);
+  iconDirectory.writeUInt16LE(1, 2);
+  iconDirectory.writeUInt16LE(iconSizes.length, 4);
+  const iconImages = [];
+  let imageOffset = iconDirectory.length;
+  for (const [index, size] of iconSizes.entries()) {
+    const icon = page.locator('img');
+    await icon.evaluate((image, dimension) => {
+      image.width = dimension;
+      image.height = dimension;
+    }, size);
+    const png = await icon.screenshot({ omitBackground: true });
+    const entry = 6 + 16 * index;
+    iconDirectory[entry] = size;
+    iconDirectory[entry + 1] = size;
+    iconDirectory.writeUInt16LE(1, entry + 4);
+    iconDirectory.writeUInt16LE(32, entry + 6);
+    iconDirectory.writeUInt32LE(png.length, entry + 8);
+    iconDirectory.writeUInt32LE(imageOffset, entry + 12);
+    iconImages.push(png);
+    imageOffset += png.length;
+  }
+  await writeFile(new URL('../public/favicon.ico', import.meta.url), Buffer.concat([iconDirectory, ...iconImages]));
+
   await page.setContent(`<!doctype html>
 <html lang="en">
 <meta charset="UTF-8">
