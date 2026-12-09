@@ -1,0 +1,8 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+
+const attributes = Astro.props;
+---
+<Fragment set:html={'<!--email_off-->'} /><a {...attributes}><slot /></a><Fragment set:html={'<!--/email_off-->'} />

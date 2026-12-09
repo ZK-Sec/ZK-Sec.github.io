@@ -30,6 +30,7 @@ class SearchMetadata(PolicyMetadata):
     def __init__(self):
         super().__init__()
         self.canonicals = []
+        self.email_links = []
         self.robots_rules = set()
         self.in_title = False
         self.title = ""
@@ -40,6 +41,8 @@ class SearchMetadata(PolicyMetadata):
         attributes = dict(attrs)
         if tag == "link" and attributes.get("rel", "").lower() == "canonical":
             self.canonicals.append(attributes.get("href"))
+        if tag == "a" and (attributes.get("href") or "").startswith("mailto:"):
+            self.email_links.append(attributes["href"])
         if tag == "title":
             self.in_title = True
         if tag == "meta":
@@ -151,6 +154,8 @@ else:
                 candidate.feed((DIST / urlsplit(url).path.lstrip("/") / "index.html").read_text(encoding="utf-8"))
                 if (metadata.title, metadata.description) != (candidate.title, candidate.description):
                     errors.append(f"{url}: live title or description differs from the built release")
+                if metadata.email_links != candidate.email_links:
+                    errors.append(f"{url}: live email links differ from the built release")
         except (OSError, ValueError) as error:
             errors.append(f"{url}: {error}")
 
