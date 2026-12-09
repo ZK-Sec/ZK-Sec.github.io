@@ -53,3 +53,20 @@ test('inquiry analytics requires opt-in and excludes contact form content', asyn
     ['event', 'generate_lead', { engagement: 'ai-security-review' }],
   ]);
 });
+
+test('direct email intent records the selected offer only after opt-in', async ({ page }) => {
+  await page.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
+  await page.goto('/engagements/ai-security-review/');
+  const email = page.locator('.footer-email');
+  await email.evaluate((link) => link.addEventListener('click', (event) => event.preventDefault()));
+  await email.click();
+  expect(await page.evaluate(() => Reflect.get(window, 'dataLayer'))).toBeUndefined();
+
+  await page.getByRole('button', { name: 'Enable analytics' }).click();
+  await email.click();
+  const events = await page.evaluate(() => {
+    const layer: ArrayLike<unknown>[] = Reflect.get(window, 'dataLayer');
+    return layer.map((entry) => Array.from(entry)).filter(([command]) => command === 'event');
+  });
+  expect(events).toEqual([['event', 'inquiry_email_open', { engagement: 'ai-security-review' }]]);
+});

@@ -20,6 +20,7 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(socialImage.src, Astro.site);
+const emailCategory = new URL(contactHref, canonical).searchParams.get('engagement') || 'general';
 const brand = 'Zero Knowledge Security';
 const path = Astro.url.pathname;
 const home = path === '/';
@@ -107,7 +108,7 @@ const pageTitle = `${title} | ${brand}`;
         <div class="footer-links">
           <h2>Contact</h2>
           <a class="button button-outline" href={contactHref}>Discuss your project</a>
-          <a class="footer-email" href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</a>
+          <a class="footer-email" href={`mailto:${CONTACT_RECIPIENT}`} data-engagement={emailCategory}>{CONTACT_RECIPIENT}</a>
         </div>
       </div>
       <div class="wrap footer-legal">
@@ -120,6 +121,15 @@ const pageTitle = `${title} | ${brand}`;
 
 
 <script>
+  import { trackInquiry } from '../lib/analytics';
+
+  const footerEmail = document.querySelector<HTMLAnchorElement>('.footer-email');
+  if (footerEmail) {
+    footerEmail.addEventListener('click', () => {
+      trackInquiry('inquiry_email_open', footerEmail.dataset.engagement || 'general');
+    });
+  }
+
   const header = document.querySelector<HTMLElement>('.header-inner');
   if (header && typeof ResizeObserver === 'function') {
     const updateAnchorOffset = () => {
