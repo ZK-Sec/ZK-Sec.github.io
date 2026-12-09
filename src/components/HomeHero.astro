@@ -117,17 +117,17 @@
       status.textContent = '';
     };
 
-    const play = async () => {
+    const play = async (announce = true) => {
       if (active) return;
 
       const current: SceneAttempt = { abort: new AbortController(), ready: false };
       active = current;
       control.textContent = 'Stop 3D scene';
-      status.textContent = 'Loading 3D scene.';
+      status.textContent = announce ? 'Loading 3D scene.' : '';
       current.timer = window.setTimeout(() => {
         if (active !== current) return;
         stop();
-        status.textContent = 'The 3D scene could not load.';
+        if (announce) status.textContent = 'The 3D scene could not load.';
       }, 20000);
 
       try {
@@ -153,7 +153,7 @@
         dispose(current);
         if (active === current) {
           stop();
-          status.textContent = 'The 3D scene could not load.';
+          if (announce) status.textContent = 'The 3D scene could not load.';
         }
       }
     };
@@ -164,7 +164,7 @@
         const visible = !document.hidden && bounds.bottom > 0 && bounds.top < window.innerHeight;
         const slow = ['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
         if (automatic && visible && !motion.matches && !narrow.matches && !connection?.saveData && !slow) {
-          void play();
+          void play(false);
         }
       };
       // Give the opening artwork and main actions time to paint before the renderer starts.
