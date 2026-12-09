@@ -41,6 +41,7 @@ export const guides = [
     sections: [
       { title: 'Draw the boundaries of one feature', text: 'Identify the users, model provider, data stores, and connected tools for the feature you plan to release. Mark where customer or employee data moves between systems.' },
       { title: 'Document what the application may access and do', text: 'List which data each user role may retrieve and which actions the application can take. Identify consequential actions that require explicit human approval and who can grant it.' },
+      { title: 'Review providers and production changes', text: 'Record which providers receive prompts, files, or outputs and what your team has agreed about retention. Assign an owner to review changes to model versions, connected tools, or data sources before rollout.' },
       { title: 'Decide who owns release readiness', text: 'Agree on who approves the release, which controls require verification, and how to escalate unexpected data exposure or actions. Record accepted exceptions and their owners before launch.' },
     ],
   },
