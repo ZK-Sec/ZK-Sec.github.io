@@ -6,11 +6,16 @@ import { services } from '../lib/services';
 export const GET: APIRoute = ({ site }) => {
   const paths = [
     '/', '/services/', '/about/', '/contact/', '/privacy/', '/resources/', '/engagement-process/',
-    ...resources.map(({ slug }) => `/resources/${slug}/`),
     ...services.map(({ slug }) => `/services/${slug}/`),
     ...offers.map(({ slug }) => `/engagements/${slug}/`),
   ];
-  const urls = paths.map((path) => `<url><loc>${new URL(path, site)}</loc></url>`).join('');
+  const urls = [
+    ...paths.map((path) => `<url><loc>${new URL(path, site)}</loc></url>`),
+    ...resources.map(({ slug, publishedOn }) => {
+      const location = new URL(`/resources/${slug}/`, site);
+      return `<url><loc>${location}</loc><lastmod>${publishedOn.slice(0, 10)}</lastmod></url>`;
+    }),
+  ].join('');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`, {
     headers: { 'Content-Type': 'application/xml' },
   });

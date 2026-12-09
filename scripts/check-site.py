@@ -121,6 +121,11 @@ sitemap_ns = {"sitemap": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 assert sitemap.tag == f"{{{sitemap_ns['sitemap']}}}urlset", "Incorrect sitemap format"
 entries = [element.text for element in sitemap.findall("./sitemap:url/sitemap:loc", sitemap_ns)]
 assert entries and len(entries) == len(set(entries)), "Missing or duplicate sitemap entries"
+sitemap_dates = {
+    item.findtext("sitemap:loc", namespaces=sitemap_ns): item.findtext("sitemap:lastmod", namespaces=sitemap_ns)
+    for item in sitemap.findall("sitemap:url", sitemap_ns)
+    if item.find("sitemap:lastmod", sitemap_ns) is not None
+}
 
 canonicals = set()
 titles = set()
@@ -170,6 +175,9 @@ for file, page in pages.items():
         published = article.get("datePublished")
         assert published and page.meta.get("article:published_time") == published and published in page.visible_dates, (
             f"{file}: guide publication date must agree in the page, social metadata, and Article schema"
+        )
+        assert sitemap_dates.get(page.canonical) == (article.get("dateModified") or published)[:10], (
+            f"{file}: sitemap lastmod must reflect the latest dated content"
         )
         assert article.get("author", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect article author"
         assert article.get("publisher", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect article publisher"
