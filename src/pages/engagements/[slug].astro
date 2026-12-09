@@ -52,10 +52,29 @@ const schema = {
     </div>
   </section>
   {'followUp' in offer && (
-    <section class="section wrap prose">
-      <h2>{offer.followUp.title}</h2>
-      <p>{offer.followUp.description}</p>
-      <a class="text-link" href={`${inquiry}&scope=monitoring`}>Discuss managed monitoring <span aria-hidden="true">→</span></a>
+    <section class="section wrap exposure-plans">
+      <h2>Choose your exposure coverage</h2>
+      <p class="lede">Start with a baseline of the assets in scope. Add monitoring if you need to review changes as ownership, services, or environments evolve.</p>
+      <div class="exposure-plan-grid">
+        <article class="card">
+          <h3>One-time exposure baseline</h3>
+          <p>Use a point-in-time baseline to clarify ownership and set priorities after a migration, acquisition, or change in responsibility.</p>
+          <a class="text-link" href={`${inquiry}&scope=baseline`}>Request a baseline quote <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <h3>{offer.followUp.title}</h3>
+          <p>{offer.followUp.description}</p>
+          <a class="text-link" href={`${inquiry}&scope=monitoring`}>Discuss managed monitoring <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+  )}
+  {'examples' in offer && (
+    <section class="section wrap engagement-examples">
+      <h2>AI workflows we can scope</h2>
+      <ul class="approach-list">
+        {offer.examples.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+      </ul>
     </section>
   )}
   <section class="section wrap buyer-details">
@@ -94,3 +113,17 @@ const schema = {
     </div>
   </section>
 </Site>
+
+
+<style>
+  .exposure-plans, .engagement-examples { padding-bottom: 0; }
+  .exposure-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .exposure-plan-grid .card { border-color: #514266; }
+  @media (max-width: 740px) {
+    .exposure-plan-grid { grid-template-columns: 1fr; }
+  }
+</style>

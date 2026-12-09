@@ -43,6 +43,11 @@ export const offers = [
     result: 'AI release-readiness checklist',
     summary: 'Review where data moves and which actions an AI feature can take before it connects to production systems.',
     title: 'AI Application Security Review',
+    examples: [
+      { title: 'Internal knowledge assistants', detail: 'Check how existing access roles apply when an AI feature retrieves internal documents.' },
+      { title: 'Customer-facing AI features', detail: 'Map where customer data moves, which providers receive it, and how the application protects it.' },
+      { title: 'Agents that take actions', detail: 'Scope tool permissions, approval for consequential actions, and the records needed to review those decisions.' },
+    ],
     description: 'Review one AI application, retrieval-augmented generation workflow, or agent before it reaches production.',
     fit: 'For product and security teams launching an AI feature that uses internal data, connects to business systems, or can take actions through tools.',
     scope: 'Map where data travels and what the application can access. Review sensitive-data handling, untrusted inputs, permission boundaries, third-party model integrations, and human approval for consequential actions.',

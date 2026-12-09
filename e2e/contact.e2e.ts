@@ -84,3 +84,10 @@ test('the monitoring offer carries coverage into the inquiry', async ({ page }) 
   const updated = await page.getByRole('link', { name: 'Open a project email draft' }).getAttribute('href');
   expect(new URL(updated!).searchParams.get('subject')).toBe('Project inquiry: AI Application Security Review');
 });
+
+test('the exposure baseline has its own quote path', async ({ page }) => {
+  await page.goto('/engagements/external-attack-surface-management/');
+  await page.getByRole('link', { name: 'Request a baseline quote' }).click();
+  await expect(page.getByLabel('Engagement')).toHaveValue('external-attack-surface-management');
+  await expect(page.getByLabel('Exposure coverage')).toHaveValue('baseline');
+});
