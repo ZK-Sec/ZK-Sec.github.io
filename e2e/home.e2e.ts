@@ -122,6 +122,12 @@ test('the opening animation plays once per browser tab', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Request a scoped quote' })).toBeVisible();
 });
 
+test('a direct service section link opens without the intro covering it', async ({ page }) => {
+  await page.goto('/#services');
+  await expect(page.locator('#home-splash')).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Start with a defined engagement' })).toBeInViewport();
+});
+
 test('the header keeps service content visible when text is doubled', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto('/services/');
