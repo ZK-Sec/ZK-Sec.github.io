@@ -466,6 +466,7 @@ a.card {
   display: grid;
   place-items: center;
   pointer-events: none;
+  opacity: .55;
   background:
     repeating-radial-gradient(circle at center, transparent 0 42px, rgb(204 115 248 / 12%) 43px 44px, transparent 45px 66px),
     radial-gradient(ellipse at center, rgb(104 43 148 / 38%), transparent 68%);
