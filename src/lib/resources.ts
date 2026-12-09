@@ -1,4 +1,4 @@
-const firstPublication = '2026-12-09';
+const firstPublication = '2026-12-09T09:38:04Z';
 
 export const guides = [
   {
