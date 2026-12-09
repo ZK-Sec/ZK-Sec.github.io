@@ -29,11 +29,14 @@ Zero Knowledge Security was founded by Mithat Gögebakan. Teams agree on scope, 
 - [What to share in a customer security review](https://www.zeroknowledges.com/resources/customer-security-review-evidence/): Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.
 - [How to verify security fixes before release](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/): Plan a security retest, link fixes to original findings, and record what the evidence supports before approving a release.
 
-## Other consulting services
+## Threat intelligence and monitoring
 
 - [Cyber Threat Intelligence](https://www.zeroknowledges.com/services/cyber-threat-intelligence/): Get decision-ready intelligence on threats relevant to your industry, technology, and business priorities.
 - [Digital Risk Monitoring](https://www.zeroknowledges.com/services/digital-risk-monitoring/): Review public signs of brand impersonation and possible exposure tied to your organization, with clear priorities for follow-up.
 - [Detection Readiness Review](https://www.zeroknowledges.com/services/detection-readiness-review/): Assess whether your logging, alerts, and escalation procedures cover the threats that matter to your organization.
+
+## Other consulting services
+
 - [Cybersecurity Recruitment Support](https://www.zeroknowledges.com/services/cybersecurity-recruitment/): Hire cybersecurity talent with support from Zero Knowledge Security. We match your open role against our existing candidate pool and introduce suitable candidates when available.
 - [Security Risk Assessment](https://www.zeroknowledges.com/services/security-assessment/): Assess agreed security controls across your applications, infrastructure, or program and prioritize remediation by business impact.
 - [Cloud Security Review](https://www.zeroknowledges.com/services/cloud-security/): Review cloud identity, configuration, network boundaries, and logging. Get prioritized hardening guidance for the workloads in scope.
