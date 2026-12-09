@@ -55,6 +55,7 @@ export const guides = [
     references: [
       { title: 'AWS Well-Architected security design principles', href: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-design-principles.html' },
       { title: 'Azure Well-Architected security design checklist', href: 'https://learn.microsoft.com/en-us/azure/well-architected/security/checklist' },
+      { title: 'Google Cloud enterprise foundations blueprint', href: 'https://docs.cloud.google.com/architecture/blueprints/security-foundations?hl=en' },
     ],
     sections: [
       { title: 'Write down what the review covers', text: 'Start with the accounts, subscriptions, or projects owned by your organization. Identify the critical workloads and shared identity, network, and logging services that affect them. Assign a contact who can confirm what belongs in scope.' },
