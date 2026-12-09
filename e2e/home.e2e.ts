@@ -137,3 +137,18 @@ test('the header keeps service content visible when text is doubled', async ({ p
   });
   expect(anchorReveal).toBe(true);
 });
+
+test('buyer pages reflow when text is doubled on a compact screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/services/', '/engagements/ai-security-review/', '/resources/cloud-security-review-checklist/', '/contact/']) {
+    await page.goto(path);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
+    await expect.poll(() => page.evaluate(() => {
+      const header = document.querySelector('.header-inner')?.getBoundingClientRect();
+      const content = document.querySelector('main .breadcrumbs, main h1')?.getBoundingClientRect();
+      return !!header && !!content && header.bottom <= content.top
+        && document.documentElement.scrollWidth <= innerWidth;
+    }), { message: path }).toBe(true);
+  }
+});

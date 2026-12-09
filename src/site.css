@@ -13,7 +13,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-padding-block-start: var(--anchor-offset, 112px); }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-wrap: anywhere; }
 main { flex: 1; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
@@ -140,7 +140,7 @@ a.card:hover { border-color: var(--accent); }
 
 .header-inner .brand { min-height: 44px; font-weight: 850; }
 .header-inner .button { border-radius: 999px; }
-body:not(.home) main { padding-top: 106px; }
+body:not(.home) main { padding-top: max(106px, calc(var(--anchor-offset, 106px) - 4px)); }
 .skip { z-index: 50; }
 .button-outline {
   background: rgb(17 24 39 / 55%);
@@ -391,11 +391,11 @@ a.card {
 @media (max-width: 740px) {
   html { scroll-padding-block-start: var(--anchor-offset, 88px); }
   .site-header { inset-block-start: 12px; }
-  .header-inner { flex-wrap: nowrap; padding-inline: .75rem; min-height: 60px; }
+  .header-inner { flex-wrap: nowrap; padding-inline: min(.75rem, 3.75vw); min-height: 60px; }
   .header-inner nav { flex-wrap: nowrap; gap: .65rem; }
   .header-inner .brand-name { display: none; }
   .header-inner .brand { display: inline-flex; min-width: 44px; min-height: 44px; }
-  body:not(.home) main { padding-top: 86px; }
+  body:not(.home) main { padding-top: max(86px, calc(var(--anchor-offset, 86px) - 4px)); }
   .home-hero { min-height: 0; }
   .home-hero-inner { padding-block: clamp(6.75rem, 20svh, 10rem) clamp(2.5rem, 11svh, 5rem); }
   .home-hero h1 { font-size: clamp(2.65rem, 9.5vw, 3.2rem); }
@@ -558,7 +558,7 @@ a.card {
 
 .guide-jump { display: inline-flex; min-height: 44px; align-items: center; gap: .45rem; margin-top: .5rem; }
 @media (min-width: 741px) and (min-height: 700px) {
-  .guide-brief { position: sticky; top: 112px; }
+  .guide-brief { position: sticky; top: var(--anchor-offset, 112px); }
 }
 
 .sample-report { max-width: 56rem; }
@@ -667,6 +667,10 @@ a.card {
 }
 .contact-action[data-configured='yes'] .email-inquiry { display: none; }
 @media (scripting: none) {
+  .compact-nav summary { padding-inline: 0; }
+  .compact-nav summary [aria-hidden] { display: none; }
+  .header-inner nav { gap: min(.4rem, 8px); }
+  .header-inner nav > .button { padding-inline: min(.65rem, 3cqi); }
   .contact-action[data-configured='yes'] .email-inquiry { display: flex; }
   .contact-action[data-configured='yes'] .form { display: none; }
 }
