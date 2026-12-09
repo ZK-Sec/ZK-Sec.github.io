@@ -6,7 +6,7 @@ interface Props {
 
 const { items, href } = Astro.props;
 ---
-<aside class="card guide-brief" aria-labelledby="brief-heading">
+<aside class="card guide-brief" id="project-brief" aria-labelledby="brief-heading">
   <h2 id="brief-heading">Prepare a short brief</h2>
   <ul>{items.map((item) => <li>{item}</li>)}</ul>
   <a class="button" href={href}>Request a scoped quote</a>

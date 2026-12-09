@@ -4,23 +4,29 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import GuideBrief from '../../components/GuideBrief.astro';
 import { guides } from '../../lib/resources';
 import { offers } from '../../lib/offers';
+import { services } from '../../lib/services';
 
 export function getStaticPaths() {
   return guides.map((guide) => {
-    const offer = offers.find(({ slug }) => slug === guide.offer);
-    if (!offer) throw new Error(`Missing offer for ${guide.slug}`);
-    return { params: { slug: guide.slug }, props: { guide, offer } };
+    const offer = offers.find(({ slug }) => slug === guide.engagement);
+    const service = services.find(({ slug }) => slug === guide.engagement);
+    const engagement = offer ?? service;
+    if (!engagement) throw new Error(`Missing engagement for ${guide.slug}`);
+    const serviceHref = `/${offer ? 'engagements' : 'services'}/${engagement.slug}/`;
+    const contactHref = `/contact/?engagement=${engagement.slug}`;
+    return { params: { slug: guide.slug }, props: { guide, engagement, serviceHref, contactHref } };
   });
 }
 
-const { guide, offer } = Astro.props;
+const { guide, engagement, serviceHref, contactHref } = Astro.props;
 ---
-<Site title={guide.title} description={guide.description}>
+<Site title={guide.title} description={guide.description} contactHref={contactHref}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
     <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current={guide.title} />
     <h1>{guide.title}</h1>
     <p class="lede">{guide.description}</p>
+    <a class="text-link guide-jump" href="#project-brief">Jump to the project brief <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
     {guide.sections.map(({ title, text }) => <section><h2>{title}</h2><p>{text}</p></section>)}
@@ -30,8 +36,8 @@ const { guide, offer } = Astro.props;
         <ul>{guide.references.map(({ title, href }) => <li><a href={href}>{title}</a></li>)}</ul>
       </section>
     )}
-    <p>Explore the scope and deliverables for <a class="text-link" href={`/engagements/${offer.slug}/`}>{offer.title}</a>.</p>
+    <p>Explore the scope and deliverables for <a class="text-link" href={serviceHref}>{engagement.title}</a>.</p>
     </div>
-    <GuideBrief items={guide.brief} href={`/contact/?engagement=${offer.slug}`} />
+    <GuideBrief items={guide.brief} href={contactHref} />
   </article>
 </Site>

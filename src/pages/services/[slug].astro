@@ -2,6 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { offers } from '../../lib/offers';
+import { guides, webGuide } from '../../lib/resources';
 import { services } from '../../lib/services';
 
 export function getStaticPaths() {
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 const { service } = Astro.props;
 const inquiry = `/contact/?engagement=${service.slug}`;
 const related = offers.filter(({ slug }) => service.relatedOffers.includes(slug));
+const guide = [webGuide, ...guides].find(({ engagement }) => engagement === service.slug);
 ---
 <Site title={service.title} description={service.description} contactHref={inquiry}>
   <section class="section page-intro">
@@ -31,7 +33,10 @@ const related = offers.filter(({ slug }) => service.relatedOffers.includes(slug)
   </section>
   <section class="section band">
     <div class="wrap split">
-      <div><h2>Scope</h2><p>{service.scope}</p></div>
+      <div>
+        <h2>Scope</h2><p>{service.scope}</p>
+        {guide && <a class="text-link" href={`/resources/${guide.slug}/`}>{guide.title} <span aria-hidden="true">→</span></a>}
+      </div>
       <div>
         <h2>Related engagements</h2>
         <ul class="related-list">

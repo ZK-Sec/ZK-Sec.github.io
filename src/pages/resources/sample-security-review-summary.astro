@@ -1,0 +1,77 @@
+---
+import Site from '../../layouts/Site.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<Site
+  title="Sample Web & API Security Review Executive Summary"
+  description="An illustrative executive summary showing how scope, release decisions, remediation priorities, and verification can be communicated after a web and API security review."
+  contactHref="/contact/?engagement=application-security-review"
+>
+  <article class="section wrap prose sample-report">
+    <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current="Sample review summary" />
+    <h1>Sample security review executive summary</h1>
+    <p class="lede">An illustrative deliverable for a fictional SaaS release. It shows the reporting format and contains no customer findings or assurance statement.</p>
+
+    <button class="button button-outline sample-print" type="button" hidden>Print sample</button>
+    <header class="card sample-report-header">
+      <p class="eyebrow">Illustrative engagement</p>
+      <h2>Customer workspace release</h2>
+      <dl>
+        <div><dt>Decision</dt><dd>Whether to proceed with a limited customer rollout</dd></div>
+        <div><dt>Reviewed scope</dt><dd>Workspace application and associated API in an approved test environment</dd></div>
+        <div><dt>Excluded</dt><dd>Production infrastructure, payment systems, and third-party services</dd></div>
+      </dl>
+    </header>
+
+    <section>
+      <h2>What leadership needs to decide</h2>
+      <p>Before rollout, assign owners to the open access-control and monitoring work. Ask the release owner to confirm the evidence required to close each item and record any accepted exceptions.</p>
+    </section>
+    <section>
+      <h2>Illustrative remediation priorities</h2>
+      <dl class="report-outline">
+        <dt>Before rollout · Access boundaries</dt>
+        <dd>Define the approved workspace roles and confirm that the relevant application and API actions follow them. Proposed owner: product engineering. Example status: follow-up verification pending.</dd>
+        <dt>Before broader release · Operational visibility</dt>
+        <dd>Agree which administrative events the team needs to review and who owns the escalation path. Proposed owner: platform operations. Example status: remediation planned.</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Follow-up verification</h2>
+      <p>The follow-up record identifies the agreed changes reviewed, the environment used, and whether evidence supports closing each item. It also notes what verification remains outstanding.</p>
+    </section>
+    <section class="sample-next">
+      <h2>Request a summary for your stakeholders</h2>
+      <p>Use the <a href="/resources/web-api-security-review-scope/">scoping checklist</a> to identify the audience, decision, and reporting requirements before kickoff.</p>
+      <a class="button" href="/contact/?engagement=application-security-review">Request a scoped quote</a>
+    </section>
+  </article>
+</Site>
+
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>('.sample-print');
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  }
+</script>
+
+<style is:global>
+  @media print {
+    body:has(.sample-report) { display: block; min-height: auto; background: #fff; color: #141a29; }
+    body:has(.sample-report) .site-header,
+    body:has(.sample-report) .footer,
+    body:has(.sample-report) .skip,
+    .sample-report .breadcrumbs,
+    .sample-report .sample-print,
+    .sample-report .sample-next { display: none; }
+    body:has(.sample-report) main { padding: 0; }
+    .sample-report { width: auto; padding: 0; }
+    .sample-report h1 { font-size: 24pt; letter-spacing: normal; }
+    .sample-report h2 { font-size: 15pt; letter-spacing: normal; break-after: avoid; }
+    .sample-report .lede { font-size: 11pt; }
+    .sample-report p, .sample-report dd, .sample-report .eyebrow { color: #20283a; }
+    .sample-report .card { background: #fff; border-color: #475569; break-inside: avoid; }
+  }
+</style>

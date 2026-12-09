@@ -1,7 +1,7 @@
 export const guides = [
   {
     slug: 'external-attack-surface-management-checklist',
-    offer: 'external-attack-surface-management',
+    engagement: 'external-attack-surface-management',
     title: 'What to prepare for an external attack surface review',
     description: 'Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.',
     brief: ['Business units or owned domains in scope', 'Change prompting the review, such as an acquisition or migration', 'Baseline or recurring monitoring and the desired review cadence', 'Who should confirm asset ownership and receive priority findings'],
@@ -13,7 +13,7 @@ export const guides = [
   },
   {
     slug: 'ai-application-security-review-checklist',
-    offer: 'ai-security-review',
+    engagement: 'ai-security-review',
     title: 'AI application security checklist before launch',
     description: 'Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.',
     brief: ['The application or workflow and the release decision it supports', 'User roles, data categories and connected tools', 'Production target date and review owner', 'Controls that must be verified before release'],
@@ -24,13 +24,36 @@ export const guides = [
       { title: 'Decide who owns release readiness', text: 'Agree on who approves the release, which controls require verification, and how to escalate unexpected data exposure or actions. Record accepted exceptions and their owners before launch.' },
     ],
   },
+  {
+    slug: 'cloud-security-review-checklist',
+    engagement: 'cloud-security',
+    title: 'What to prepare for a cloud security review',
+    description: 'Define cloud ownership, workload boundaries, evidence access, and remediation priorities before commissioning a cloud security review.',
+    brief: ['Cloud platforms and business units in scope', 'Priority workloads and the decision driving the review', 'Who owns platform security, workload security, and remediation', 'Target date and evidence or reporting requirements'],
+    references: [
+      { title: 'AWS Well-Architected security design principles', href: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-design-principles.html' },
+      { title: 'Azure Well-Architected security design checklist', href: 'https://learn.microsoft.com/en-us/azure/well-architected/security/checklist' },
+    ],
+    sections: [
+      { title: 'Write down what the review covers', text: 'Start with the accounts, subscriptions, or projects owned by your organization. Identify the critical workloads and shared identity, network, and logging services that affect them. Assign a contact who can confirm what belongs in scope.' },
+      { title: 'Choose the controls that matter to the decision', text: 'For a migration, prioritize ownership and the boundaries between old and new environments. For an upcoming audit, distinguish the evidence that needs collecting from the control changes that need time to implement. For workload hardening, agree who will own each proposed change.' },
+      { title: 'Agree on evidence and read access', text: 'Identify what configuration evidence can be supplied and which review activities require a time-limited, read-only role. Agree on a secure channel before supplying tenant information or logs.' },
+      { title: 'Decide what the handoff should contain', text: 'Ask for priorities tied to the workloads affected, recommended owners, and a way to verify changes. Consider a separate leadership summary when multiple teams share remediation work.' },
+    ],
+  },
 ] as const;
 
 export const webGuide = {
   slug: 'web-api-security-review-scope',
-  offer: 'application-security-review',
+  engagement: 'application-security-review',
   title: 'How to scope a web application and API security review',
   description: 'What to prepare for a web application or API security review, from application scope and test access to reporting and fix verification.',
 };
 
-export const resources = [webGuide, ...guides];
+export const sampleReport = {
+  slug: 'sample-security-review-summary',
+  title: 'Sample security review executive summary',
+  description: 'See how a fictional SaaS release review communicates scope, remediation priorities, and verification to leadership.',
+};
+
+export const resources = [webGuide, ...guides, sampleReport];

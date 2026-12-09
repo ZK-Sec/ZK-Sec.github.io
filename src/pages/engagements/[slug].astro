@@ -2,7 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { offers } from '../../lib/offers';
-import { resources } from '../../lib/resources';
+import { guides, webGuide } from '../../lib/resources';
 
 export function getStaticPaths() {
   return offers.map((offer) => ({ params: { slug: offer.slug }, props: { offer } }));
@@ -10,7 +10,7 @@ export function getStaticPaths() {
 
 const { offer } = Astro.props;
 const inquiry = `/contact/?engagement=${offer.slug}`;
-const guide = resources.find(({ offer: slug }) => slug === offer.slug);
+const guide = [webGuide, ...guides].find(({ engagement: slug }) => slug === offer.slug);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const schema = {
   '@context': 'https://schema.org',
