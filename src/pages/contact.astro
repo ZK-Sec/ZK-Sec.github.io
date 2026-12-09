@@ -53,6 +53,7 @@ const formConfigured = getEmailJSConfig() !== null;
         <button class="button" type="submit">Send project inquiry</button>
         </fieldset>
         <p id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="button button-outline" id="copy-inquiry" type="button" hidden>Copy inquiry details</button>
         <p class="email-address">Prefer email? <a data-inquiry-email href={`mailto:${CONTACT_RECIPIENT}`}>Open a project email draft</a></p>
       </form>
     </div>
@@ -122,7 +123,8 @@ const formConfigured = getEmailJSConfig() !== null;
 
   const form = document.querySelector<HTMLFormElement>('#lead-form');
   const status = document.querySelector<HTMLElement>('#form-status');
-  const button = form?.querySelector<HTMLButtonElement>('button');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const copy = document.querySelector<HTMLButtonElement>('#copy-inquiry');
   const fieldset = form?.querySelector<HTMLFieldSetElement>('fieldset');
   const config = getEmailJSConfig();
   const engagement = form?.querySelector<HTMLSelectElement>('#engagement');
@@ -141,6 +143,17 @@ const formConfigured = getEmailJSConfig() !== null;
       status.dataset.state = state;
       status.textContent = message;
     };
+    const readContact = (fields: FormData) => ({
+      company: String(fields.get('company') ?? ''),
+      email: String(fields.get('email') ?? ''),
+      message: String(fields.get('message') ?? ''),
+    });
+    const withEngagement = (message: string) => {
+      if (!engagement?.value) return message;
+      const selected = engagement.selectedOptions[0].text;
+      const scope = exposureScope?.value && !exposureScope.disabled ? exposureScope.selectedOptions[0].text : '';
+      return `Engagement: ${selected}${scope ? `\nExposure coverage: ${scope}` : ''}\n\n${message}`;
+    };
     form.hidden = false;
     fieldset.disabled = false;
     if (fallback) fallback.hidden = true;
@@ -148,15 +161,20 @@ const formConfigured = getEmailJSConfig() !== null;
       if (trackInquiry('inquiry_form_start', engagementCategory())) form.removeEventListener('input', trackStart);
     };
     form.addEventListener('input', trackStart);
+    copy?.addEventListener('click', async () => {
+      const { company, email, message } = readContact(new FormData(form));
+      try {
+        await navigator.clipboard.writeText(`Name or company: ${company}\nWork email: ${email}\n${withEngagement(message)}`);
+        setStatus('Inquiry copied. Open the email draft to paste your details.', 'idle');
+      } catch {
+        setStatus('Could not copy. You can select your details in the form and copy them by hand.', 'error');
+      }
+    });
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (button.disabled) return;
       const fields = new FormData(form);
-      const data = {
-        company: String(fields.get('company') ?? ''),
-        email: String(fields.get('email') ?? ''),
-        message: String(fields.get('message') ?? ''),
-      };
+      const data = readContact(fields);
       const errors = validateContactForm(data);
       const invalid = Object.entries(errors)[0];
       if (invalid) {
@@ -183,22 +201,20 @@ const formConfigured = getEmailJSConfig() !== null;
       }
 
       button.disabled = true;
+      if (copy) copy.hidden = true;
       setStatus('Sending…', 'pending');
+      const category = engagementCategory();
       try {
-        const selected = engagement?.selectedOptions[0];
-        const scope = exposureScope?.value && !exposureScope.disabled ? exposureScope.selectedOptions[0].text : '';
-        const inquiry = selected?.value
-          ? { ...data, message: `Engagement: ${selected.text}${scope ? `\nExposure coverage: ${scope}` : ''}\n\n${data.message}` }
-          : data;
-        await sendContactMessage(inquiry, config);
+        await sendContactMessage({ ...data, message: withEngagement(data.message) }, config);
         form.reset();
         if (engagement) engagement.value = initialEngagement;
         if (exposureScope) exposureScope.value = initialScope;
         engagement?.dispatchEvent(new Event('change'));
         setStatus('Your project inquiry was sent.', 'success');
-        trackInquiry('generate_lead', selected?.value || 'general');
+        trackInquiry('generate_lead', category);
       } catch (error) {
         setStatus(error instanceof ContactSendError ? error.message : 'Please email us directly.', 'error');
+        if (copy && typeof navigator.clipboard?.writeText === 'function') copy.hidden = false;
       } finally {
         button.disabled = false;
       }

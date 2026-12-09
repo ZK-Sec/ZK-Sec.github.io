@@ -22,11 +22,16 @@ test('visitor can read a service and send a project inquiry', async ({ page }) =
   await expect(page.getByLabel('Work email')).toHaveValue('');
 });
 
-test('visitor can retry after a provider failure', async ({ page }) => {
+test('visitor can retry or copy their inquiry after a provider failure', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async (text: string) => { Reflect.set(window, 'copiedInquiry', text); } },
+    });
+  });
   await page.route('https://api.emailjs.com/api/v1.0/email/send', async (route) => {
     await route.fulfill({ status: 500, body: 'Unavailable' });
   });
-  await page.goto('/contact/');
+  await page.goto('/contact/?engagement=compliance-audit');
   await page.getByLabel('Name or company').fill('Example Organization');
   await page.getByLabel('Work email').fill('security@example.com');
   await page.getByLabel('How can we help?').fill('We need help preparing for an audit.');
@@ -36,6 +41,12 @@ test('visitor can retry after a provider failure', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('The message could not be sent.');
   await expect(send).toBeEnabled();
   await expect(page.getByLabel('Work email')).toHaveValue('security@example.com');
+  await page.getByRole('button', { name: 'Copy inquiry details' }).click();
+  await expect(page.getByRole('status')).toContainText('Inquiry copied.');
+  expect(await page.evaluate(() => Reflect.get(window, 'copiedInquiry')))
+    .toContain('Engagement: Compliance & Audit Readiness\n\nWe need help preparing for an audit.');
+  const email = await page.getByRole('link', { name: 'Open a project email draft' }).getAttribute('href');
+  expect(new URL(email!).searchParams.get('body')).not.toContain('We need help preparing for an audit.');
 });
 
 test('the mobile header preserves the selected offer and identifies invalid fields', async ({ page }) => {
