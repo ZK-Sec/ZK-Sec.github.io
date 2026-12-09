@@ -37,7 +37,9 @@ test('the configured form reserves its layout while its script loads', async ({ 
   try {
     await expect(send).toBeVisible();
     await expect(send).toBeDisabled();
-    await expect(page.getByRole('link', { name: 'Open a project email draft' })).toBeVisible();
+    const email = page.getByRole('link', { name: 'Open a project email draft' });
+    await expect(email).toBeVisible();
+    await expect(email).toHaveAttribute('href', /AI%20Application%20Security%20Review/);
     before = (await next.boundingBox())?.y;
   } finally {
     resume();

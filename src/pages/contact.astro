@@ -1,6 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
-import { exposureScopes, offers } from '../lib/offers';
+import { EASM_SLUG, exposureScopes, offers } from '../lib/offers';
 import { services } from '../lib/services';
 import { CONTACT_RECIPIENT, getEmailJSConfig } from '../lib/contact';
 
@@ -63,58 +63,42 @@ const formConfigured = getEmailJSConfig() !== null;
     </div>
   </section>
 </Site>
-<script>
-  import { trackInquiry } from '../lib/analytics';
-  import { EASM_SLUG } from '../lib/offers';
-  import { ContactSendError, getEmailJSConfig, sendContactMessage, validateContactForm } from '../lib/contact';
-  const form = document.querySelector<HTMLFormElement>('#lead-form');
-  const status = document.querySelector<HTMLElement>('#form-status');
-  const button = form?.querySelector<HTMLButtonElement>('button');
-  const fieldset = form?.querySelector<HTMLFieldSetElement>('fieldset');
-  const config = getEmailJSConfig();
-  const engagement = form?.querySelector<HTMLSelectElement>('#engagement');
+<script define:vars={{ exposureEngagement: EASM_SLUG }}>
+  // Prepare the email alternative before the form bundle loads.
+  const engagement = document.getElementById('engagement');
+  const scopeChoice = document.getElementById('exposure-scope-choice');
+  const exposureScope = document.getElementById('exposure-scope');
+  const emailLinks = document.querySelectorAll('[data-inquiry-email]');
+  const emailNote = document.getElementById('email-inquiry-note');
+  const contactContext = document.getElementById('contact-context');
+  const contextLink = document.getElementById('contact-context-link');
+
   const params = new URLSearchParams(location.search);
   const requested = params.get('engagement');
-  const scopeChoice = document.getElementById('exposure-scope-choice');
-  const exposureScope = form?.querySelector<HTMLSelectElement>('#exposure-scope');
   const requestedScope = params.get('scope');
-
-  if (engagement && requested && Array.from(engagement.options).some(({ value }) => value === requested)) {
+  if (Array.from(engagement.options).some(({ value }) => value === requested)) {
     engagement.value = requested;
   }
-  const initialEngagement = engagement?.value ?? '';
-  if (initialEngagement === EASM_SLUG && exposureScope && requestedScope
+  if (engagement.value === exposureEngagement
     && Array.from(exposureScope.options).some(({ value }) => value === requestedScope)) {
     exposureScope.value = requestedScope;
   }
-  const initialScope = exposureScope?.value ?? '';
-
-  const syncScopeChoice = () => {
-    const enabled = engagement?.value === EASM_SLUG;
-    if (scopeChoice) scopeChoice.hidden = !enabled;
-    if (exposureScope) exposureScope.disabled = !enabled;
-  };
-  const getScopeLabel = () => exposureScope?.value && !exposureScope.disabled
-    ? exposureScope.selectedOptions[0].text
-    : '';
-  const fallback = document.querySelector<HTMLElement>('#email-inquiry');
-  const emailLinks = document.querySelectorAll<HTMLAnchorElement>('[data-inquiry-email]');
-  const emailNote = document.querySelector<HTMLElement>('#email-inquiry-note');
-  const contactContext = document.getElementById('contact-context');
-  const contextLink = document.querySelector<HTMLAnchorElement>('#contact-context-link');
 
   const updateInquiryDetails = () => {
-    const option = engagement?.value ? engagement.selectedOptions[0] : undefined;
+    const exposureSelected = engagement.value === exposureEngagement;
+    scopeChoice.hidden = !exposureSelected;
+    exposureScope.disabled = !exposureSelected;
+
+    const option = engagement.value ? engagement.selectedOptions[0] : undefined;
     const title = option?.text ?? '';
     const serviceHref = option?.dataset.serviceHref;
-    if (contactContext && contextLink) {
-      contactContext.hidden = !serviceHref;
-      if (serviceHref) {
-        contextLink.href = serviceHref;
-        contextLink.textContent = title;
-      }
+    contactContext.hidden = !serviceHref;
+    if (serviceHref) {
+      contextLink.href = serviceHref;
+      contextLink.textContent = title;
     }
-    const scope = getScopeLabel();
+
+    const scope = exposureSelected && exposureScope.value ? exposureScope.selectedOptions[0].text : '';
     const label = [title, scope].filter(Boolean).join(' — ');
     const subject = label ? `Project inquiry: ${label}` : 'Project inquiry';
     for (const link of emailLinks) {
@@ -123,18 +107,30 @@ const formConfigured = getEmailJSConfig() !== null;
       url.searchParams.set('body', 'Company:\r\nScope or goal:\r\nTarget date (if known):\r\n');
       link.href = url.href.replaceAll('+', '%20');
     }
-    if (emailNote && label) {
-      emailNote.textContent = `For ${label}, include your company, what needs reviewing, and any target date.`;
-    }
+    emailNote.textContent = label
+      ? `For ${label}, include your company, what needs reviewing, and any target date.`
+      : 'Include your company, what needs reviewing, and any target date.';
   };
 
-  syncScopeChoice();
   updateInquiryDetails();
-  engagement?.addEventListener('change', () => {
-    syncScopeChoice();
-    updateInquiryDetails();
-  });
-  exposureScope?.addEventListener('change', updateInquiryDetails);
+  engagement.addEventListener('change', updateInquiryDetails);
+  exposureScope.addEventListener('change', updateInquiryDetails);
+</script>
+<script>
+  import { trackInquiry } from '../lib/analytics';
+  import { ContactSendError, getEmailJSConfig, sendContactMessage, validateContactForm } from '../lib/contact';
+
+  const form = document.querySelector<HTMLFormElement>('#lead-form');
+  const status = document.querySelector<HTMLElement>('#form-status');
+  const button = form?.querySelector<HTMLButtonElement>('button');
+  const fieldset = form?.querySelector<HTMLFieldSetElement>('fieldset');
+  const config = getEmailJSConfig();
+  const engagement = form?.querySelector<HTMLSelectElement>('#engagement');
+  const exposureScope = form?.querySelector<HTMLSelectElement>('#exposure-scope');
+  const initialEngagement = engagement?.value ?? '';
+  const initialScope = exposureScope?.value ?? '';
+  const fallback = document.querySelector<HTMLElement>('#email-inquiry');
+  const emailLinks = document.querySelectorAll<HTMLAnchorElement>('[data-inquiry-email]');
   const engagementCategory = () => engagement?.value || 'general';
   for (const link of emailLinks) {
     link.addEventListener('click', () => trackInquiry('inquiry_email_open', engagementCategory()));
@@ -190,7 +186,7 @@ const formConfigured = getEmailJSConfig() !== null;
       setStatus('Sending…', 'pending');
       try {
         const selected = engagement?.selectedOptions[0];
-        const scope = getScopeLabel();
+        const scope = exposureScope?.value && !exposureScope.disabled ? exposureScope.selectedOptions[0].text : '';
         const inquiry = selected?.value
           ? { ...data, message: `Engagement: ${selected.text}${scope ? `\nExposure coverage: ${scope}` : ''}\n\n${data.message}` }
           : data;
@@ -198,8 +194,7 @@ const formConfigured = getEmailJSConfig() !== null;
         form.reset();
         if (engagement) engagement.value = initialEngagement;
         if (exposureScope) exposureScope.value = initialScope;
-        syncScopeChoice();
-        updateInquiryDetails();
+        engagement?.dispatchEvent(new Event('change'));
         setStatus('Your project inquiry was sent.', 'success');
         trackInquiry('generate_lead', selected?.value || 'general');
       } catch (error) {
