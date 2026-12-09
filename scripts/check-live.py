@@ -26,6 +26,11 @@ class SecureRedirects(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, new_url)
 
 
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, new_url):
+        return None
+
+
 class SearchMetadata(PolicyMetadata):
     def __init__(self):
         super().__init__()
@@ -35,6 +40,7 @@ class SearchMetadata(PolicyMetadata):
         self.in_title = False
         self.title = ""
         self.description = ""
+        self.inquiry_email_links = []
 
     def handle_starttag(self, tag, attrs):
         super().handle_starttag(tag, attrs)
@@ -43,6 +49,8 @@ class SearchMetadata(PolicyMetadata):
             self.canonicals.append(attributes.get("href"))
         if tag == "a" and (attributes.get("href") or "").startswith("mailto:"):
             self.email_links.append(attributes["href"])
+        if tag == "a" and "data-inquiry-email" in attributes:
+            self.inquiry_email_links.append(attributes.get("href") or "")
         if tag == "title":
             self.in_title = True
         if tag == "meta":
@@ -81,6 +89,27 @@ for origin in ("http://zeroknowledges.com", "https://zeroknowledges.com", "http:
                 errors.append(f"{origin} ends at {response.geturl()}")
     except (OSError, ValueError) as error:
         errors.append(str(error))
+
+# Inspect the first response so a redirect chain cannot hide a scheme downgrade.
+direct = build_opener(NoRedirect())
+direct.addheaders = opener.addheaders
+alias_targets = {
+    "/index.html": "/",
+    "/contact?engagement=ai-security-review": "/contact/?engagement=ai-security-review",
+    "/services/index.html?utm_source=chatgpt.com": "/services/?utm_source=chatgpt.com",
+    "/engagements/ai-security-review": "/engagements/ai-security-review/",
+}
+for origin in (ORIGIN, "http://zeroknowledges.com", "https://zeroknowledges.com", "http://www.zeroknowledges.com"):
+    for alias, target in alias_targets.items():
+        try:
+            with direct.open(f"{origin}{alias}", timeout=TIMEOUT) as response:
+                errors.append(f"{origin}{alias}: returned {response.status} instead of a canonical redirect")
+        except HTTPError as error:
+            with error:
+                if error.code != 301 or error.headers.get("Location") != f"{ORIGIN}{target}":
+                    errors.append(f"{origin}{alias}: expected a direct 301 to {ORIGIN}{target}")
+        except OSError as error:
+            errors.append(f"{origin}{alias}: {error}")
 
 expected = {entry.text for entry in ElementTree.parse(DIST / "sitemap.xml").findall(".//{*}loc")}
 try:
@@ -152,6 +181,11 @@ else:
                     errors.append(f"{url}: indexing is blocked by a robots directive")
                 candidate = SearchMetadata()
                 candidate.feed((DIST / urlsplit(url).path.lstrip("/") / "index.html").read_text(encoding="utf-8"))
+                if url == f"{ORIGIN}/contact/" and (
+                    not candidate.inquiry_email_links or metadata.inquiry_email_links != candidate.inquiry_email_links
+                    or any(not link.startswith("mailto:") for link in metadata.inquiry_email_links)
+                ):
+                    errors.append("The live contact page does not preserve the built email draft links.")
                 if (metadata.title, metadata.description) != (candidate.title, candidate.description):
                     errors.append(f"{url}: live title or description differs from the built release")
                 if metadata.email_links != candidate.email_links:
@@ -178,4 +212,4 @@ except (OSError, ValueError) as error:
 if errors:
     raise SystemExit("\n".join(errors))
 
-print(f"Verified secure redirects, live robots and sitemap, metadata and CSP for {len(expected)} URLs, and the 404.")
+print(f"Verified canonical redirects, live robots and sitemap, contact email fallback, metadata and CSP for {len(expected)} URLs, and the 404.")
