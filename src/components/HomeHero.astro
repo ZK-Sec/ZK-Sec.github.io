@@ -73,6 +73,25 @@
       app?: Application;
       ready: boolean;
     }
+    let sceneInView = true;
+
+    const updateRendering = () => {
+      if (!active?.ready || !active.app) return;
+      const { app } = active;
+      if (sceneInView && !document.hidden) {
+        if (app.isStopped) app.play();
+      } else if (!app.isStopped) {
+        app.stop();
+      }
+    };
+
+    if (typeof IntersectionObserver === 'function') {
+      new IntersectionObserver(([entry]) => {
+        sceneInView = entry.isIntersecting;
+        updateRendering();
+      }).observe(scene);
+    }
+    document.addEventListener('visibilitychange', updateRendering);
 
     let active: SceneAttempt | null = null;
     let automatic = true;
@@ -126,6 +145,7 @@
 
         current.ready = true;
         current.canvas.dataset.ready = 'true';
+        updateRendering();
         window.clearTimeout(current.timer);
         scene.classList.add('scene-ready');
         status.textContent = '';

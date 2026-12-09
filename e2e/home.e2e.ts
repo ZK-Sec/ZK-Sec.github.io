@@ -41,15 +41,29 @@ test('the homepage respects the reduced-motion preference', async ({ page }) => 
 test.describe('desktop scene', () => {
   test.use({ viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false });
 
-  test('the buying actions are visible before the scene loads automatically', async ({ page }) => {
+  test('the desktop scene loads after the buying actions and pauses when scrolled away', async ({ page }) => {
     await page.route('**/_astro/runtime.*.js', (route) => route.fulfill({
       contentType: 'text/javascript',
-      body: 'export class Application { async load() {} dispose() {} }',
+      body: `
+        export class Application {
+          isStopped = false;
+          constructor(canvas) { this.canvas = canvas; }
+          async load() {}
+          stop() { this.isStopped = true; this.canvas.dataset.paused = 'true'; }
+          play() { this.isStopped = false; this.canvas.dataset.paused = 'false'; }
+          dispose() {}
+        }
+      `,
     }));
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Request a scoped quote' })).toBeVisible();
     await expect(page.locator('#home-scene canvas')).toHaveCount(0);
-    await expect(page.locator('#home-scene canvas[data-ready="true"]')).toBeVisible();
+    const canvas = page.locator('#home-scene canvas[data-ready="true"]');
+    await expect(canvas).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(canvas).toHaveAttribute('data-paused', 'true');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(canvas).toHaveAttribute('data-paused', 'false');
   });
 });
 
