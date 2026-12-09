@@ -3,7 +3,7 @@ import Site from '../layouts/Site.astro';
 import inquiryContext from '../lib/inquiry-context.js?raw';
 import { EASM_SLUG, exposureScopes, offers } from '../lib/offers';
 import { services } from '../lib/services';
-import { CONTACT_RECIPIENT, getEmailJSConfig } from '../lib/contact';
+import { CONTACT_RECIPIENT, getEmailJSConfig, PROJECT_INQUIRY_EMAIL } from '../lib/contact';
 
 const formConfigured = getEmailJSConfig() !== null;
 // This script prepares the email option even while the form module is still loading.
@@ -23,11 +23,11 @@ if (Astro.csp) {
         <a class="text-link" id="contact-context-link" href="/services/"></a>
       </p>
     </div>
-    <div class="contact-action" data-configured={formConfigured ? "yes" : "no"}>
+    <div id="contact-action" class="contact-action" data-configured={formConfigured ? "yes" : "no"}>
       <aside class="card email-inquiry" id="email-inquiry" aria-labelledby="email-inquiry-title">
         <h2 id="email-inquiry-title">Email your project brief</h2>
         <p id="email-inquiry-note">Include your company, what needs reviewing, and any target date. Keep credentials and internal evidence for an agreed secure channel.</p>
-        <a class="button" data-inquiry-email href={`mailto:${CONTACT_RECIPIENT}?subject=Project%20inquiry`}>Open email draft</a>
+        <a class="button" data-inquiry-email href={PROJECT_INQUIRY_EMAIL}>Open email draft</a>
         <p class="email-address"><a href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</a></p>
       </aside>
       <form class="card form" id="lead-form" method="post" hidden={!formConfigured}>
@@ -61,7 +61,7 @@ if (Astro.csp) {
         </fieldset>
         <p id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
         <button class="button button-outline" id="copy-inquiry" type="button" hidden>Copy inquiry details</button>
-        <p class="email-address">Prefer email? <a data-inquiry-email href={`mailto:${CONTACT_RECIPIENT}`}>Open a project email draft</a></p>
+        <p class="email-address">Prefer email? <a data-inquiry-email href={PROJECT_INQUIRY_EMAIL}>Open a project email draft</a></p>
       </form>
     </div>
     <div class="contact-next">
@@ -93,7 +93,7 @@ if (Astro.csp) {
     link.addEventListener('click', () => trackInquiry('inquiry_email_open', engagementCategory()));
   }
 
-  if (form && status && button && fieldset && config) {
+  if (form && status && button && fieldset && config && window.isSecureContext) {
     const setStatus = (message: string, state: 'idle' | 'pending' | 'success' | 'error') => {
       status.dataset.state = state;
       status.textContent = message;

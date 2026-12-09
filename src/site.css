@@ -819,5 +819,5 @@ a.card {
 @media (forced-colors: active) {
   .home-hero h1 span { background: none; color: CanvasText; }
   .button, .scene-control { border-color: ButtonText; }
-  .hero-field { display: none; }
+  .hero-field, .hero-static-art { display: none; }
 }

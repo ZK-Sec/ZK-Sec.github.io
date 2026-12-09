@@ -1,5 +1,10 @@
 (() => {
   // Prepare the email alternative before the form bundle loads.
+  const contactAction = document.getElementById('contact-action');
+  if (!window.isSecureContext) {
+    contactAction.dataset.configured = 'no';
+    document.getElementById('lead-form').hidden = true;
+  }
   const engagement = document.getElementById('engagement');
   const exposureEngagement = engagement.dataset.exposureEngagement;
   const scopeChoice = document.getElementById('exposure-scope-choice');
@@ -41,7 +46,6 @@
     for (const link of emailLinks) {
       const url = new URL(link.href);
       url.searchParams.set('subject', subject);
-      url.searchParams.set('body', 'Company:\r\nScope or goal:\r\nTarget date (if known):\r\nReporting or procurement requirements (if known):\r\n');
       link.href = url.href.replaceAll('+', '%20');
     }
     emailNote.textContent = label

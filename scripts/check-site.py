@@ -1,12 +1,13 @@
 from argparse import ArgumentParser
 from gzip import compress
-from html.parser import HTMLParser
 from json import loads
 from pathlib import Path
 from re import MULTILINE, findall
 from urllib.parse import unquote, urlsplit
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
+
+from csp_policy import PolicyMetadata
 
 parser = ArgumentParser()
 parser.add_argument("--directory", default="dist", type=Path)
@@ -17,7 +18,7 @@ DOMAIN = "www.zeroknowledges.com"
 ORIGIN = f"https://{DOMAIN}"
 
 
-class Page(HTMLParser):
+class Page(PolicyMetadata):
     def __init__(self):
         super().__init__()
         self.headings = 0
@@ -26,8 +27,8 @@ class Page(HTMLParser):
         self.title = ""
         self.title_count = 0
         self.in_title = False
-        self.in_head = False
         self.descriptions = []
+        self.visible_dates = []
         self.canonicals = []
         self.meta = {}
         self.robots_rules = set()
@@ -48,6 +49,7 @@ class Page(HTMLParser):
         return self.descriptions[0].strip() if self.descriptions else ""
 
     def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
         attributes = dict(attrs)
         if attributes.get("id"):
             self.ids.append(attributes["id"])
@@ -56,11 +58,11 @@ class Page(HTMLParser):
         if tag == "script" and attributes.get("type") == "application/ld+json":
             self.in_schema = True
             self.schemas.append("")
+        if tag == "time" and attributes.get("datetime"):
+            self.visible_dates.append(attributes["datetime"])
         if tag == "h1":
             self.headings += 1
             self.in_heading = True
-        if tag == "head":
-            self.in_head = True
         if tag == "title":
             assert self.in_head, "The title must be in the document head"
             self.title_count += 1
@@ -87,8 +89,7 @@ class Page(HTMLParser):
                     self.navigation.append(target)
 
     def handle_endtag(self, tag):
-        if tag == "head":
-            self.in_head = False
+        super().handle_endtag(tag)
         if tag == "title":
             self.in_title = False
         if tag == "h1":
@@ -97,6 +98,7 @@ class Page(HTMLParser):
             self.in_schema = False
 
     def handle_data(self, data):
+        super().handle_data(data)
         if self.in_title:
             self.title += data
         if self.in_heading:
@@ -137,6 +139,9 @@ for file, page in pages.items():
         compressed_size = sum(len(compress(asset.read_bytes())) for asset in [file, *entry_assets])
         assert compressed_size <= 36 * 1024, f"Initial home HTML, JS, and CSS exceed 36 KiB gzip: {compressed_size}"
         print(f"Initial home HTML, JS, and CSS: {compressed_size / 1024:.1f} KiB gzip.")
+    policy_error = page.policy_error()
+    assert policy_error is None, f"{file}: {policy_error}"
+
     assert page.headings == 1, f"{file}: expected one h1"
     assert page.title_count == 1 and page.title.strip() and page.title not in titles, f"{file}: missing or duplicate title"
     assert len(page.descriptions) == 1 and page.description and page.description not in descriptions, (
@@ -162,6 +167,10 @@ for file, page in pages.items():
         assert article.get("image") == page.meta.get("og:image"), f"{file}: article image differs from social image"
         assert set(article.get("citation", [])) <= set(page.links), f"{file}: citations must link to visible sources"
         assert article.get("description") == page.description, f"{file}: article description differs from metadata"
+        published = article.get("datePublished")
+        assert published and page.meta.get("article:published_time") == published and published in page.visible_dates, (
+            f"{file}: guide publication date must agree in the page, social metadata, and Article schema"
+        )
         assert article.get("author", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect article author"
         assert article.get("publisher", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect article publisher"
         assert page.meta["og:image"] == f"{ORIGIN}/social/{parts[1]}.jpg", f"{file}: incorrect article sharing image"

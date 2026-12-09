@@ -2,18 +2,19 @@
 import Site from '../../layouts/Site.astro';
 import EngagementCards from '../../components/EngagementCards.astro';
 import { sampleReport } from '../../lib/resources';
-import { services } from '../../lib/services';
+import { services, threatServices } from '../../lib/services';
 
 const recruitment = services.find(({ slug }) => slug === 'cybersecurity-recruitment');
-const consulting = services.filter((service) => service !== recruitment);
+const consulting = services.filter((service) => service !== recruitment && !threatServices.some(({ slug }) => slug === service.slug));
 ---
-<Site title="Cybersecurity Services" description="Explore web and API security reviews, external attack surface monitoring, AI application security, workshops, and cybersecurity recruitment support.">
+<Site title="Cybersecurity Services" description="Explore cybersecurity consulting, including web and API security, AI security, cyber threat intelligence, digital risk monitoring, and recruitment support.">
   <section class="section page-intro catalog-intro">
     <div class="wrap">
       <h1>Cybersecurity services</h1>
       <p class="lede">Choose an independent review for a product release or customer deadline. Explore consulting support for your wider security program.</p>
       <nav class="catalog-nav" aria-label="On this page">
         <a href="#defined-engagements">Defined engagements <span aria-hidden="true">↓</span></a>
+        <a href="#threat-intelligence">Threat intelligence and monitoring <span aria-hidden="true">↓</span></a>
         <a href="#consulting-services">Security consulting <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
@@ -32,7 +33,20 @@ const consulting = services.filter((service) => service !== recruitment);
       </div>
     </div>
   </section>
-  <section class="section band" id="consulting-services">
+  <section class="section band" id="threat-intelligence">
+    <div class="wrap">
+      <h2>Threat intelligence and monitoring</h2>
+      <ul class="consulting-list">
+        {threatServices.map(({ slug, title, description }) => (
+          <li>
+            <h3><a href={`/services/${slug}/`}>{title} <span aria-hidden="true">→</span></a></h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section" id="consulting-services">
     <div class="wrap">
       <h2>Security consulting</h2>
       <ul class="consulting-list">

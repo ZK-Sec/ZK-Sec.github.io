@@ -39,7 +39,7 @@ const organization = {
     '@type': 'Person',
     '@id': new URL('/about/#founder', Astro.site).href,
     name: founder.name,
-    sameAs: [founder.profile, founder.disclosureCredit],
+    sameAs: [founder.profile],
   },
   sameAs: ['https://cz.linkedin.com/company/zero-knowledge-security'],
 };
@@ -71,6 +71,7 @@ const website = {
       <EngagementCards />
       <div class="actions">
         <a class="text-link" href="/services/">View all cybersecurity services <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/services/#threat-intelligence">Threat intelligence and monitoring <span aria-hidden="true">→</span></a>
         <a class="text-link" href="/resources/">Read the buyer guides <span aria-hidden="true">→</span></a>
       </div>
     </div>

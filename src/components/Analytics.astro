@@ -54,13 +54,21 @@
       }
     };
 
-    applyPreference();
-    toggle.hidden = false;
-    window.addEventListener('storage', (event) => {
-      if (event.storageArea !== localStorage || (event.key !== storageKey && event.key !== null)) return;
+    const refreshPreference = () => {
       enabled = consentStored();
       toggle.disabled = false;
       applyPreference();
+    };
+
+    applyPreference();
+    toggle.hidden = false;
+    window.addEventListener('storage', (event) => {
+      if (event.storageArea === localStorage && (event.key === storageKey || event.key === null)) {
+        refreshPreference();
+      }
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) refreshPreference();
     });
     toggle.addEventListener('click', () => {
       try {

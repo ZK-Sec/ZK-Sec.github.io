@@ -23,6 +23,16 @@ test.describe('when JavaScript is unavailable', () => {
   });
 });
 
+test('an insecure connection shows the contextual email alternative', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'isSecureContext', { value: false }));
+  await page.goto('/contact/?engagement=ai-security-review');
+  await expect(page.locator('#lead-form')).toBeHidden();
+  const draft = page.getByRole('link', { name: 'Open email draft' });
+  await expect(draft).toHaveAttribute('href', /AI%20Application%20Security%20Review/);
+  const href = await draft.getAttribute('href');
+  expect(new URL(href!).searchParams.get('body')).toContain('Reporting or procurement requirements');
+});
+
 test('the 3D control recovers when its bundle is unavailable', async ({ page }) => {
   await page.route('**/_astro/runtime.*.js', (route) => route.abort());
   await page.goto('/');

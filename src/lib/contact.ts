@@ -1,7 +1,17 @@
 import { brand } from './identity';
 import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 
-export const CONTACT_RECIPIENT = 'mithat@zeroknowledges.com';
+export const CONTACT_RECIPIENT = 'contact@zeroknowledges.com';
+
+const briefTemplate = [
+  'Company:',
+  'Scope or goal:',
+  'Target date (if known):',
+  'Reporting or procurement requirements (if known):',
+  '',
+].join('\r\n');
+
+export const PROJECT_INQUIRY_EMAIL = `mailto:${CONTACT_RECIPIENT}?subject=Project%20inquiry&body=${encodeURIComponent(briefTemplate)}`;
 
 export interface ContactFormData {
   company: string;
