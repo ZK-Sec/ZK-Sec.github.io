@@ -1,6 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { offers } from '../../lib/offers';
+import EngagementCards from '../../components/EngagementCards.astro';
 import { services } from '../../lib/services';
 ---
 <Site title="Cybersecurity Services" description="Explore security assessment, cloud security, audit readiness, infrastructure security, security training, and incident response services.">
@@ -16,28 +16,19 @@ import { services } from '../../lib/services';
   </section>
   <section class="section wrap catalog-section" id="defined-engagements">
     <h2>Defined engagements</h2>
-    <div class="cards offer-cards">
-      {offers.map((offer) => (
-        <article class="card linked-card">
-          <h3><a href={`/engagements/${offer.slug}/`}>{offer.title}</a></h3>
-          <p>{offer.description}</p>
-          <span class="text-link" aria-hidden="true">View engagement <span aria-hidden="true">→</span></span>
-        </article>
-      ))}
-    </div>
+    <EngagementCards />
   </section>
   <section class="section band" id="consulting-services">
     <div class="wrap">
-    <h2>Consulting services</h2>
-    <div class="cards">
-      {services.map((service) => (
-        <article class="card linked-card">
-          <h3><a href={`/services/${service.slug}/`}>{service.title}</a></h3>
-          <p>{service.description}</p>
-          <span class="text-link" aria-hidden="true">View service <span aria-hidden="true">→</span></span>
-        </article>
-      ))}
-    </div>
+      <h2>Consulting services</h2>
+      <ul class="consulting-list">
+        {services.map(({ slug, title, description }) => (
+          <li>
+            <h3><a href={`/services/${slug}/`}>{title} <span aria-hidden="true">→</span></a></h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Site>

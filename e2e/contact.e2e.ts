@@ -58,3 +58,16 @@ test('a consulting service is selected when a buyer opens the inquiry', async ({
   await page.getByRole('main').getByRole('link', { name: 'Discuss your project' }).click();
   await expect(page.getByLabel('Engagement')).toHaveValue('cloud-security');
 });
+
+test('the email alternative tracks the selected engagement without copying form data', async ({ page }) => {
+  await page.goto('/contact/');
+  await page.getByLabel('Engagement').selectOption('ai-security-review');
+  await page.getByLabel('How can we help?').fill('Contact draft kept out of the email URL');
+
+  const draft = await page.getByRole('link', { name: 'Open a project email draft' }).getAttribute('href');
+  expect(draft).toBeTruthy();
+  const url = new URL(draft!);
+  expect(url.searchParams.get('subject')).toBe('Project inquiry: AI Application Security Review');
+  expect(url.searchParams.get('body')).toContain('Target date (if known):');
+  expect(url.searchParams.get('body')).not.toContain('Contact draft kept out of the email URL');
+});

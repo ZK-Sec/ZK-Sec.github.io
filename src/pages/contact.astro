@@ -14,7 +14,7 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
       <aside class="card email-inquiry" id="email-inquiry" aria-labelledby="email-inquiry-title">
         <h2 id="email-inquiry-title">Email your project brief</h2>
         <p id="email-inquiry-note">Include your company, what needs reviewing, and any target date.</p>
-        <a class="button" id="email-inquiry-link" href={`mailto:${CONTACT_RECIPIENT}?subject=Project%20inquiry`}>Open email draft</a>
+        <a class="button" data-inquiry-email href={`mailto:${CONTACT_RECIPIENT}?subject=Project%20inquiry`}>Open email draft</a>
         <p class="email-address"><a href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</a></p>
       </aside>
       <form class="card form" id="lead-form" method="post" hidden>
@@ -38,7 +38,7 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
         <p id="form-note">For your brief, include your goal and target date if known. Please keep credentials and sensitive incident details out of this form. See our <a href="/privacy/">privacy notice</a>.</p>
         <button class="button" type="submit">Send project inquiry</button>
         <p id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
-        <p class="email-address">Prefer email? <a href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</a></p>
+        <p class="email-address">Prefer email? <a data-inquiry-email href={`mailto:${CONTACT_RECIPIENT}`}>Open a project email draft</a></p>
       </form>
     </div>
     <div class="contact-next">
@@ -62,17 +62,25 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
   }
   const initialEngagement = engagement?.value ?? '';
   const fallback = document.querySelector<HTMLElement>('#email-inquiry');
-  const emailLink = document.querySelector<HTMLAnchorElement>('#email-inquiry-link');
+  const emailLinks = document.querySelectorAll<HTMLAnchorElement>('[data-inquiry-email]');
   const emailNote = document.querySelector<HTMLElement>('#email-inquiry-note');
 
-  if (initialEngagement && engagement && emailLink) {
-    const title = engagement.selectedOptions[0].text;
-    const email = new URL(emailLink.href);
-    email.searchParams.set('subject', `Project inquiry: ${title}`);
-    if (emailNote) emailNote.textContent = `For ${title}, include your company, what needs reviewing, and any target date.`;
-    email.searchParams.set('body', 'Company:\nScope or goal:\nTarget date (if known):\n');
-    emailLink.href = email.href.replaceAll('+', '%20');
-  }
+  const updateEmailDraft = () => {
+    const title = engagement?.value ? engagement.selectedOptions[0].text : '';
+    const subject = title ? `Project inquiry: ${title}` : 'Project inquiry';
+    for (const link of emailLinks) {
+      const url = new URL(link.href);
+      url.searchParams.set('subject', subject);
+      url.searchParams.set('body', 'Company:\r\nScope or goal:\r\nTarget date (if known):\r\n');
+      link.href = url.href.replaceAll('+', '%20');
+    }
+    if (emailNote && title) {
+      emailNote.textContent = `For ${title}, include your company, what needs reviewing, and any target date.`;
+    }
+  };
+
+  updateEmailDraft();
+  engagement?.addEventListener('change', updateEmailDraft);
 
   if (form && status && button && config) {
     const setStatus = (message: string, state: 'idle' | 'pending' | 'success' | 'error') => {
@@ -125,6 +133,7 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
         await sendContactMessage(inquiry, config);
         form.reset();
         if (engagement) engagement.value = initialEngagement;
+        updateEmailDraft();
         setStatus('Your project inquiry was sent.', 'success');
         const analyticsWindow = window as Window & { gtag?: (...args: unknown[]) => void };
         try {

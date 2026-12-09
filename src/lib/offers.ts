@@ -1,6 +1,11 @@
 export const offers = [
   {
     slug: 'application-security-review',
+    question: 'Can you verify fixes after the review?',
+    answer: 'Include the fixes and environments that need follow-up in the proposal. Verification records the agreed changes reviewed and any issue that remains open.',
+    trigger: 'Before a release or enterprise deal',
+    result: 'Prioritized remediation plan',
+    summary: 'A review tied to one release or customer decision, with an executive summary and a prioritized remediation plan.',
     title: 'Web & API Security Review',
     description: 'Get an independent review of one web application or API before a release, an enterprise deal, or a customer security review.',
     fit: 'For SaaS and product security teams with a defined application and an upcoming release or customer deadline.',
@@ -11,6 +16,11 @@ export const offers = [
   },
   {
     slug: 'external-attack-surface-management',
+    question: 'How do you handle assets without a confirmed owner?',
+    answer: 'Record the ownership gap and have the agreed customer contact confirm ownership or route it to the correct team. The baseline distinguishes confirmed assets from items still being checked.',
+    trigger: 'After a migration or acquisition',
+    result: 'Asset and exposure register',
+    summary: 'A baseline of known internet-facing assets and confirmed exposures, with optional recurring monitoring.',
     title: 'External Attack Surface Management',
     description: 'Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.',
     fit: 'For security teams managing cloud migrations, acquisitions, or an internet-facing estate spread across multiple owners.',
@@ -25,6 +35,11 @@ export const offers = [
   },
   {
     slug: 'ai-security-review',
+    question: 'Does the review cover permission to take actions?',
+    answer: 'For agents or tool-enabled workflows, the scope can cover which actions each role may initiate, approval for consequential actions, and the records needed to review those decisions.',
+    trigger: 'Before an AI feature goes live',
+    result: 'AI release-readiness checklist',
+    summary: 'A review of one AI application, retrieval workflow, or agent, including its access boundaries and release checks.',
     title: 'AI Application Security Review',
     description: 'Review the security and data controls of one AI application, RAG workflow, or agent before it reaches production.',
     fit: 'For product and security teams launching an AI feature that uses internal data, connects to business systems, or can take actions through tools.',
@@ -35,6 +50,11 @@ export const offers = [
   },
   {
     slug: 'secure-development-workshop',
+    question: 'Can we use findings from our own product?',
+    answer: 'Share sanitized themes or examples during scoping. We can use them to tailor the discussion and checklist, with practical exercises in an agreed training environment.',
+    trigger: 'When findings keep recurring',
+    result: 'Workshop and engineering checklist',
+    summary: 'A private practical workshop and reusable review checklist tailored to engineering teams.',
     title: 'Secure Development Workshop',
     description: 'Give engineering teams practical ways to prevent recurring web and API security issues through a private, role-based workshop.',
     fit: 'For engineering managers and AppSec teams looking to address recurring findings or prepare teams for an upcoming release.',

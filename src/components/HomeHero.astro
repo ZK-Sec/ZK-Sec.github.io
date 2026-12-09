@@ -34,49 +34,81 @@
         <a class="button" href="/contact/?engagement=application-security-review">Request a scoped quote <span aria-hidden="true">→</span></a>
         <a class="button button-outline" href="#services">View services</a>
       </div>
+      <div class="scene-tools">
+        <button class="scene-control" id="scene-control" type="button" hidden>Play 3D scene</button>
+        <span class="scene-status" id="scene-status" role="status"></span>
+      </div>
     </div>
   </div>
 </section>
 <script>
   const scene = document.getElementById('home-scene');
+  const control = document.querySelector<HTMLButtonElement>('#scene-control');
+  const status = document.getElementById('scene-status');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = window.matchMedia('(max-width: 740px), (pointer: coarse)');
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
 
-  async function loadScene() {
-    if (!scene || motion.matches || connection?.saveData) return;
+  if (scene && control && status) {
+    let viewer: HTMLElement | null = null;
+    let requested = false;
+    let automatic = true;
 
-    try {
-      await import('@splinetool/viewer');
-      if (motion.matches || connection?.saveData) return;
+    const pause = () => {
+      requested = false;
+      automatic = false;
+      scene.classList.remove('scene-ready');
+      viewer?.remove();
+      viewer = null;
+      control.textContent = 'Play 3D scene';
+      status.textContent = '';
+    };
 
-      const viewer = document.createElement('spline-viewer');
-      viewer.setAttribute('url', 'https://prod.spline.design/SAuY8WrPJDiN8qeI/scene.splinecode');
-      viewer.setAttribute('loading', 'eager');
-      viewer.addEventListener('load-complete', () => scene.classList.add('scene-ready'), { once: true });
-      scene.append(viewer);
-      motion.addEventListener('change', () => {
-        if (motion.matches) {
-          scene.classList.remove('scene-ready');
-          viewer.remove();
-        }
-        else if (!connection?.saveData) {
-          viewer.addEventListener('load-complete', () => scene.classList.add('scene-ready'), { once: true });
-          scene.append(viewer);
-        }
-      });
-    } catch {
-      // The hero content remains available when the decorative scene cannot load.
-    }
+    const play = async () => {
+      if (requested) return;
+
+      requested = true;
+      control.textContent = 'Stop 3D scene';
+      status.textContent = 'Loading 3D scene.';
+      try {
+        await import('@splinetool/viewer');
+        if (!requested || viewer) return;
+
+        viewer = document.createElement('spline-viewer');
+        const requestedViewer = viewer;
+        requestedViewer.setAttribute('url', 'https://prod.spline.design/SAuY8WrPJDiN8qeI/scene.splinecode');
+        requestedViewer.setAttribute('loading', 'eager');
+        requestedViewer.addEventListener('load-complete', () => {
+          if (viewer !== requestedViewer) return;
+          scene.classList.add('scene-ready');
+          status.textContent = '';
+        }, { once: true });
+        scene.append(requestedViewer);
+      } catch {
+        pause();
+        status.textContent = 'The 3D scene could not load.';
+      }
+    };
+
+    const scheduleScene = () => {
+      const autoPlay = () => {
+        if (automatic && !motion.matches && !narrow.matches && !connection?.saveData) void play();
+      };
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(autoPlay, { timeout: 2000 });
+      else window.setTimeout(autoPlay, 200);
+    };
+
+    control.hidden = false;
+    control.addEventListener('click', () => {
+      automatic = false;
+      if (requested) pause();
+      else void play();
+    });
+    motion.addEventListener('change', () => {
+      if (motion.matches) pause();
+    });
+
+    if (document.readyState === 'complete') scheduleScene();
+    else window.addEventListener('load', scheduleScene, { once: true });
   }
-
-  function scheduleScene() {
-    if (typeof window.requestIdleCallback === 'function') {
-      window.requestIdleCallback(() => void loadScene(), { timeout: 2000 });
-    } else {
-      window.setTimeout(() => void loadScene(), 200);
-    }
-  }
-
-  if (document.readyState === 'complete') scheduleScene();
-  else window.addEventListener('load', scheduleScene, { once: true });
 </script>

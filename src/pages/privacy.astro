@@ -2,12 +2,22 @@
 import Site from '../layouts/Site.astro';
 import { CONTACT_RECIPIENT } from '../lib/contact';
 ---
-<Site title="Privacy" description="How contact information submitted on the Zero Knowledge Security website is handled.">
-  <section class="section wrap prose">
-    <h1>Privacy</h1>
-    <p>When you send a project inquiry, we receive the name or company, email address, and message you provide. We use this information to respond to your inquiry and discuss the requested engagement.</p>
-    <p>Our website is hosted on GitHub Pages. The contact form uses EmailJS to deliver your message.</p>
-    <p>If you enable analytics from the site footer, Google Analytics measures page use and successful inquiry submissions. You can change your preference from the footer. Form fields are excluded from the analytics event.</p>
+<Site title="Website Privacy Notice" description="What Zero Knowledge Security collects through project inquiries, how website services are used, and where to send privacy requests.">
+  <article class="section wrap prose">
+    <h1>Website privacy notice</h1>
+    <p>This notice explains how this website handles project inquiries, optional analytics, and the 3D scene.</p>
+
+    <h2>Project inquiries</h2>
+    <p>When you contact us, we receive the name or company, email address, service selection, and message you choose to provide. We use these details to respond and discuss the requested engagement. Inquiries sent through the form are delivered through <a href="https://www.emailjs.com/legal/privacy-policy/">EmailJS</a>. A direct email uses your own email service.</p>
+    <p>Please keep credentials, confidential files, and sensitive incident details out of the initial inquiry. We can discuss an appropriate way to share those details during scoping.</p>
+
+    <h2>Optional website analytics</h2>
+    <p>If you enable analytics from the footer, Google Analytics measures page use and successful inquiry submissions. The inquiry event includes the selected service category. It excludes your name, email address, and message. The website stores your analytics choice in your browser. You can change it from the footer.</p>
+
+    <h2>Hosting and 3D artwork</h2>
+    <p>GitHub Pages hosts the website. When the 3D scene plays, your browser requests the scene from <a href="https://spline.design/privacy">Spline</a>. You can use the site and inquiry form with the 3D scene stopped.</p>
+
+    <h2>Contact</h2>
     <p>For questions about information you have submitted, email <a href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</a>.</p>
-  </section>
+  </article>
 </Site>

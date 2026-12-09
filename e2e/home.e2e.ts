@@ -1,12 +1,22 @@
 import { expect, test } from '@playwright/test';
 
-test('the original branded splash clears and the Spline viewer mounts', async ({ page }) => {
+test('the original branded splash clears and the mobile visitor can play the Spline scene', async ({ page }) => {
+  const viewerRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/_astro/spline-viewer')) viewerRequests.push(request.url());
+  });
   await page.route('https://prod.spline.design/**/scene.splinecode', (route) => route.abort());
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#home-splash')).toBeVisible();
   await expect(page.locator('#home-splash')).toHaveCount(0);
+  await expect(page.locator('spline-viewer')).toHaveCount(0);
+  expect(viewerRequests).toEqual([]);
+  await page.getByRole('button', { name: 'Play 3D scene' }).click();
   await expect(page.locator('spline-viewer')).toHaveAttribute('url', /SAuY8WrPJDiN8qeI\/scene\.splinecode$/);
+  expect(viewerRequests).toHaveLength(1);
   await expect(page.getByRole('heading', { name: 'Secure Your Digital Future' })).toBeVisible();
+  await page.getByRole('button', { name: 'Stop 3D scene' }).click();
+  await expect(page.locator('spline-viewer')).toHaveCount(0);
 });
 
 test('the homepage respects the reduced-motion preference', async ({ page }) => {

@@ -1,7 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import HomeHero from '../components/HomeHero.astro';
-import { offers } from '../lib/offers';
+import EngagementCards from '../components/EngagementCards.astro';
 import { CONTACT_RECIPIENT } from '../lib/contact';
 
 const organization = {
@@ -20,15 +20,7 @@ const organization = {
   <section class="section band" id="services">
     <div class="wrap">
       <h2>Start with a defined engagement</h2>
-      <div class="cards offer-cards">
-        {offers.map((service) => (
-          <article class="card linked-card">
-            <h3><a href={`/engagements/${service.slug}/`}>{service.title}</a></h3>
-            <p>{service.description}</p>
-            <span class="text-link" aria-hidden="true">View engagement <span aria-hidden="true">→</span></span>
-          </article>
-        ))}
-      </div>
+      <EngagementCards />
       <div class="actions">
         <a class="text-link" href="/services/">View all cybersecurity services <span aria-hidden="true">→</span></a>
         <a class="text-link" href="/resources/">Read the buyer guides <span aria-hidden="true">→</span></a>

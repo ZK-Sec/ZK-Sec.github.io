@@ -54,6 +54,8 @@ class Page(HTMLParser):
 
 assert (ROOT / "CNAME").read_text().strip() == DOMAIN
 assert (ROOT / ".nojekyll").is_file(), "Astro's _astro directory must be served by GitHub Pages"
+robots = (ROOT / "robots.txt").read_text().splitlines()
+assert f"Sitemap: {ORIGIN}/sitemap.xml" in robots, "robots.txt must advertise the canonical sitemap"
 sitemap = ElementTree.parse(ROOT / "sitemap.xml")
 entries = [element.text for element in sitemap.findall(".//{*}loc")]
 assert entries and len(entries) == len(set(entries)), "Missing or duplicate sitemap entries"

@@ -1,0 +1,13 @@
+---
+import { offers } from '../lib/offers';
+---
+<div class="cards offer-cards">
+  {offers.map(({ slug, title, trigger, summary, result }) => (
+    <article class="card linked-card engagement-card">
+      <p class="engagement-trigger">{trigger}</p>
+      <h3><a href={`/engagements/${slug}/`}>{title}</a></h3>
+      <p class="engagement-summary">{summary}</p>
+      <p class="engagement-result">{result}<span aria-hidden="true">→</span></p>
+    </article>
+  ))}
+</div>

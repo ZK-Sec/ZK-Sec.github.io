@@ -11,8 +11,19 @@ export function getStaticPaths() {
 const { offer } = Astro.props;
 const inquiry = `/contact/?engagement=${offer.slug}`;
 const guide = resources.find(({ offer: slug }) => slug === offer.slug);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  url,
+  name: offer.title,
+  description: offer.description,
+  provider: { '@id': new URL('/#organization', Astro.site).href },
+};
 ---
 <Site title={offer.title} description={offer.description} contactHref={inquiry}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
   <section class="section page-intro">
     <div class="wrap">
       <Breadcrumbs trail={[{ title: 'Services', path: '/services/' }]} current={offer.title} />
@@ -55,6 +66,10 @@ const guide = resources.find(({ offer: slug }) => slug === offer.slug);
       <details>
         <summary>How do we share confidential information?</summary>
         <p>Start with a high-level brief. Agree on confidentiality terms and a secure channel before sharing credentials, internal evidence, or sensitive details.</p>
+      </details>
+      <details>
+        <summary>{offer.question}</summary>
+        <p>{offer.answer}</p>
       </details>
       <p class="process-link"><a class="text-link" href="/engagement-process/">Engagement process and procurement <span aria-hidden="true">→</span></a></p>
     </div>
