@@ -1,0 +1,1 @@
+var e=`G-N19FJ6FCL1`,t=`ga-disable-${e}`;function n(e,t){if(Reflect.get(window,`ga-disable-G-N19FJ6FCL1`)!==!1)return!1;let n=window;if(!n.gtag)return!1;try{return n.gtag(`event`,e,{engagement:t}),!0}catch{return!1}}export{e as n,n as r,t};

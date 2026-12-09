@@ -1,3 +1,4 @@
+# Public pages are open to web search and AI retrieval crawlers.
 User-agent: *
 Allow: /
 

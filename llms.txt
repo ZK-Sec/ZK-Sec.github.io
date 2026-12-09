@@ -1,0 +1,40 @@
+# Zero Knowledge Security
+
+> Independent web, API, and AI application security reviews for SaaS teams preparing for product releases and enterprise customer reviews.
+
+Zero Knowledge Security was founded by Mithat Gögebakan. Teams agree on scope, deliverables, access, and evidence handling before work begins.
+
+## About and procurement
+
+- [About Zero Knowledge Security](https://www.zeroknowledges.com/about/): Founder background and public disclosure acknowledgments.
+- [Service catalog](https://www.zeroknowledges.com/services/): Overview of defined engagements and consulting services.
+- [Engagement process](https://www.zeroknowledges.com/engagement-process/): Scoping, access, evidence handling, delivery, and follow-up.
+- [Contact](https://www.zeroknowledges.com/contact/): Share the systems in scope and your target date.
+
+## Defined engagements
+
+- [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/): Get an independent web application or API security review for your SaaS product, with prioritized findings and optional verification of agreed fixes.
+- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/): Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.
+- [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/): Review an AI application, retrieval-augmented generation (RAG) workflow, or agent before launch. Get prioritized findings and a release checklist.
+- [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/): Give engineering teams practical ways to prevent recurring web and API security issues through a private, role-based workshop.
+
+## Buyer guides and sample report
+
+- [How to scope a web application and API security review](https://www.zeroknowledges.com/resources/web-api-security-review-scope/): What to prepare for a web application or API security review, from application scope and test access to reporting and fix verification.
+- [What to prepare for an external attack surface review](https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/): Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.
+- [AI application security checklist before launch](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/): Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.
+- [What to prepare for a cloud security review](https://www.zeroknowledges.com/resources/cloud-security-review-checklist/): Define cloud ownership, workload boundaries, evidence access, and remediation priorities before commissioning a cloud security review.
+- [How to scope a secure development workshop](https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/): Choose the audience, practical learning goals, and follow-up checks for a private secure development workshop.
+- [Sample security review executive summary](https://www.zeroknowledges.com/resources/sample-security-review-summary/): See an example executive summary and engineering finding for a fictional SaaS release, with scope, ownership, and verification status.
+- [What to share in a customer security review](https://www.zeroknowledges.com/resources/customer-security-review-evidence/): Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.
+- [How to verify security fixes before release](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/): Plan a security retest, link fixes to original findings, and record what the evidence supports before approving a release.
+
+## Other consulting services
+
+- [Cybersecurity Recruitment Support](https://www.zeroknowledges.com/services/cybersecurity-recruitment/): Hire cybersecurity talent with support from Zero Knowledge Security. We match your open role against our existing candidate pool and introduce suitable candidates when available.
+- [Security Risk Assessment](https://www.zeroknowledges.com/services/security-assessment/): Assess agreed security controls across your applications, infrastructure, or program and prioritize remediation by business impact.
+- [Cloud Security Review](https://www.zeroknowledges.com/services/cloud-security/): Review cloud identity, configuration, network boundaries, and logging. Get prioritized hardening guidance for the workloads in scope.
+- [Compliance & Audit Readiness](https://www.zeroknowledges.com/services/compliance-audit/): Prepare for a customer review or audit with a control gap assessment, an evidence checklist, and remediation priorities tied to your deadline.
+- [Infrastructure Security Review](https://www.zeroknowledges.com/services/infrastructure-security/): Review privileged access, network segmentation, and monitoring across critical systems to prioritize infrastructure hardening.
+- [Role-Based Security Training](https://www.zeroknowledges.com/services/security-training/): Build practical security skills through role-based training for employees and technical teams, with materials to reinforce key practices.
+- [Incident Response Readiness](https://www.zeroknowledges.com/services/incident-response/): Review incident response roles, escalation procedures, and recovery priorities before an exercise or after a change to your environment.
