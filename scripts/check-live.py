@@ -1,12 +1,13 @@
 """Read-only check of the built release against the public GitHub Pages site."""
 
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree
+
+from csp_policy import PolicyMetadata
 
 ORIGIN = "https://www.zeroknowledges.com"
 SITEMAP = f"{ORIGIN}/sitemap.xml"
@@ -25,7 +26,7 @@ class SecureRedirects(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, new_url)
 
 
-class SearchMetadata(HTMLParser):
+class SearchMetadata(PolicyMetadata):
     def __init__(self):
         super().__init__()
         self.canonicals = []
@@ -35,6 +36,7 @@ class SearchMetadata(HTMLParser):
         self.description = ""
 
     def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
         attributes = dict(attrs)
         if tag == "link" and attributes.get("rel", "").lower() == "canonical":
             self.canonicals.append(attributes.get("href"))
@@ -49,10 +51,12 @@ class SearchMetadata(HTMLParser):
                 self.robots_rules.update(rule.strip().lower() for rule in content.split(","))
 
     def handle_endtag(self, tag):
+        super().handle_endtag(tag)
         if tag == "title":
             self.in_title = False
 
     def handle_data(self, data):
+        super().handle_data(data)
         if self.in_title:
             self.title += data
 
@@ -133,6 +137,8 @@ else:
                 metadata = read_metadata(response)
                 if metadata.canonicals != [url]:
                     errors.append(f"{url}: unexpected canonical {metadata.canonicals}")
+                if error := metadata.policy_error():
+                    errors.append(f"{url}: {error}")
                 robots_headers = response.headers.get_all("X-Robots-Tag", [])
                 header_rules = {
                     directive.rsplit(":", maxsplit=1)[-1].strip().lower()
@@ -155,12 +161,16 @@ except HTTPError as error:
     with error as response:
         if error.code != 404:
             errors.append(f"Missing URL returned HTTP {error.code} instead of 404.")
-        elif not read_metadata(response).robots_rules & {"noindex", "none"}:
-            errors.append("The live 404 does not include a noindex directive.")
+        else:
+            metadata = read_metadata(response)
+            if not metadata.robots_rules & {"noindex", "none"}:
+                errors.append("The live 404 does not include a noindex directive.")
+            if error := metadata.policy_error():
+                errors.append(f"Live 404: {error}")
 except (OSError, ValueError) as error:
     errors.append(f"Could not verify the live 404: {error}")
 
 if errors:
     raise SystemExit("\n".join(errors))
 
-print(f"Verified secure redirects, live robots and sitemap, metadata for {len(expected)} URLs, and the 404.")
+print(f"Verified secure redirects, live robots and sitemap, metadata and CSP for {len(expected)} URLs, and the 404.")

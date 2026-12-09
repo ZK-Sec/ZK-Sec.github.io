@@ -113,3 +113,25 @@ test('analytics strips query details and respects a preference changed in anothe
   await expect(page.getByRole('button', { name: 'Enable analytics' })).toBeVisible();
   expect(await page.evaluate(() => Reflect.get(window, 'ga-disable-G-N19FJ6FCL1'))).toBe(true);
 });
+
+test('restoring a page refreshes its analytics preference', async ({ context, page }) => {
+  await context.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
+  await page.goto('/contact/');
+  await page.getByRole('button', { name: 'Enable analytics' }).click();
+  await page.getByLabel('How can we help?').fill('Current inquiry draft');
+  await page.evaluate(() => {
+    localStorage.setItem('zk-analytics', 'disabled');
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  });
+  await expect(page.getByRole('button', { name: 'Enable analytics' })).toBeVisible();
+  expect(await page.evaluate(() => Reflect.get(window, 'ga-disable-G-N19FJ6FCL1'))).toBe(true);
+  await expect(page.getByLabel('How can we help?')).toHaveValue('Current inquiry draft');
+});
+
+test('the high-contrast home keeps decorative artwork out of the reading area', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/');
+  await expect(page.locator('.hero-static-art')).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Product security for SaaS teams' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Request a scoped quote' })).toBeVisible();
+});

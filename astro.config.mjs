@@ -31,13 +31,12 @@ export default defineConfig({
         "default-src 'none'",
         "base-uri 'none'",
         "form-action 'self'",
-        "worker-src 'self' blob:",
         "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
         "connect-src 'self' blob: https://api.emailjs.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
       ],
       scriptDirective: {
-        // Draco compiles its local WebAssembly decoder. Analytics loads only after opt-in.
-        resources: ["'self'", "'wasm-unsafe-eval'", 'https://www.googletagmanager.com'],
+        // Analytics loads only after opt-in.
+        resources: ["'self'", 'https://www.googletagmanager.com'],
       },
     },
   },

@@ -8,7 +8,7 @@ Zero Knowledge Security provides independent product security consulting for Saa
 
 Static Astro site deployed from `main` to the `gh-pages` branch. The production URL is `https://www.zeroknowledges.com/`.
 
-The homepage shows static artwork by default and loads the 3D renderer when a visitor selects Play 3D scene. The scene is served from `public/scenes/home.splinecode` in Spline’s exported format. The vendored Draco 1.5.2 decoder and license are in `public/scenes/draco/`. The Astro config points the pinned Spline runtime at these local decoder files.
+The homepage shows static artwork by default and loads the 3D renderer when a visitor selects Play 3D scene. The scene is served from `public/scenes/home.splinecode` in Spline’s exported format. The vendored Draco 1.5.2 decoder and license are in `public/scenes/draco/`. The Astro config points the pinned Spline runtime at these local decoder files and keeps its MessagePack reader on the interpreted path so it works under the site’s Content Security Policy.
 
 ## Local development
 
@@ -21,7 +21,7 @@ npm run dev
 
 When offer titles, offer results, guide titles, descriptions, or branding change, run `npm run assets:social` with Playwright Chromium installed. The command rebuilds the homepage, offer, and resource sharing images and the PNG favicon from the site content and brand assets.
 
-Without EmailJS values the contact page offers an email draft. For local form testing, copy `.env.example` to `.env` and use test identifiers. Browser tests intercept EmailJS and avoid sending actual inquiries.
+The contact page offers an email draft when EmailJS is unconfigured or the browser is outside a secure context. For local form testing, copy `.env.example` to `.env` and use test identifiers. Browser tests intercept EmailJS and avoid sending actual inquiries.
 
 ## Release verification
 
@@ -37,14 +37,14 @@ python3 scripts/check-site.py
 npm audit
 ```
 
-The build check verifies canonical URLs, sitemap coverage, unique page metadata, social cards, structured data, internal links, and the initial HTML, JavaScript, and CSS size. It also checks `CNAME` and `.nojekyll`, which GitHub Pages needs for the custom domain and Astro assets. Browser tests use synthetic form values and build in `.playwright-dist`. The normal build writes the release to `dist`.
+The build check verifies the Content Security Policy, canonical URLs, sitemap coverage, unique page metadata, social cards, structured data, internal links, and the initial HTML, JavaScript, and CSS size. It also checks `CNAME` and `.nojekyll`, which GitHub Pages needs for the custom domain and Astro assets. Browser tests use synthetic form values and build in `.playwright-dist`. The normal build writes the release to `dist`.
 
 ## GitHub Pages launch
 
-1. Confirm Pages uses the root of `gh-pages` and the custom domain is `www.zeroknowledges.com`. Enable **Enforce HTTPS** and verify HTTP plus the apex domain resolve to the HTTPS canonical origin.
-2. Confirm `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, and `VITE_EMAILJS_TEMPLATE_ID` are set in GitHub Actions. Check the EmailJS origin allowlist and receiving inbox. These identifiers are embedded in the contact page bundle.
+1. Confirm Pages serves the root of `gh-pages` and lists `www.zeroknowledges.com` as its custom domain. Verify the origin certificate covers the custom domain before enabling origin HTTPS enforcement. If Cloudflare proxies the domain, check that its origin mode supports HTTPS redirects. Verify both HTTP hosts and the HTTPS apex redirect to the HTTPS canonical URL without a downgrade.
+2. Confirm `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, and `VITE_EMAILJS_TEMPLATE_ID` are set in GitHub Actions. Verify the EmailJS allowlist permits the canonical HTTPS origin. Confirm that the template uses a fixed receiving address and uses the visitor email only for replies. The service, template, and public-key identifiers are embedded in the contact page bundle.
 3. Merge the reviewed release branch into `main`. The deployment workflow tests the candidate before building it with the GitHub identifiers and publishing.
-4. Run `python3 scripts/check-live.py` against the built release to verify secure domain redirects, live robots and sitemap rules, page titles and descriptions, and the 404. Send an authorized test inquiry and confirm receipt and reply routing. Check analytics only after opting in. The inquiry funnel sends `inquiry_form_start`, `inquiry_email_open`, and `generate_lead` with the selected service category. An email draft click indicates intent and does not confirm delivery.
+4. Run `python3 scripts/check-live.py` against the built release to verify secure domain redirects, live robots and sitemap rules, page titles and descriptions, and the 404. Send an authorized test inquiry and confirm receipt and reply routing. Check analytics only after opting in. Verify the CDN preserves the scripts and styles hashed by the Content Security Policy. The inquiry funnel sends `inquiry_form_start`, `inquiry_email_open`, and `generate_lead` with the selected service category. An email draft click indicates intent and does not confirm delivery.
 5. Submit the production sitemap in Search Console. Review indexing and keep a baseline for search traffic and qualified inquiries.
 
 If a release breaks the live site, revert its merge on `main` and verify the resulting deployment. Keep the Pages domain and EmailJS settings associated with the production site.
