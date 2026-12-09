@@ -67,7 +67,7 @@ test.describe('desktop scene', () => {
   });
 });
 
-test('on a compact screen both hero actions fit and skip navigation focuses the content', async ({ page }) => {
+test('on a compact screen both hero actions fit and skip navigation focuses the content', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -79,7 +79,8 @@ test('on a compact screen both hero actions fit and skip navigation focuses the 
     expect(bounds && bounds.y + bounds.height).toBeLessThanOrEqual(568);
   }
 
-  await page.keyboard.press('Tab');
+  // WebKit's default keyboard preference requires Option+Tab to reach links.
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
@@ -100,6 +101,12 @@ test('the compact navigation stays in the viewport and supports keyboard dismiss
   await page.keyboard.press('Escape');
   await expect(nav.getByRole('link', { name: 'Guides' })).toBeHidden();
   await expect(disclosure).toBeFocused();
+
+  await page.setViewportSize({ width: 272, height: 568 });
+  await expect(disclosure).toHaveText(/Menu/);
+  await expect(nav.getByRole('link', { name: 'Services' })).toBeHidden();
+  await page.keyboard.press('Enter');
+  await expect(nav.getByRole('link', { name: 'Services' })).toBeVisible();
 });
 
 test('the opening animation plays once per browser tab', async ({ page }) => {

@@ -636,7 +636,7 @@ a.card {
 .guide-panel .button { align-self: flex-start; }
 
 
-.compact-nav-links .compact-services { display: none; }
+.compact-nav-links .compact-services, .compact-nav-menu { display: none; }
 @container (max-width: 42rem) {
   .header-inner .brand-name, .desktop-cta { display: none; }
   .header-inner nav { gap: .6rem; }
@@ -647,7 +647,8 @@ a.card {
   .compact-nav { display: block; }
 }
 @container (max-width: 15rem) {
-  .header-inner nav > .direct-services { display: none; }
+  .header-inner nav > .direct-services, .compact-nav-more { display: none; }
+  .compact-nav-menu { display: inline; }
   .compact-nav-links .compact-services { display: flex; }
 }
 

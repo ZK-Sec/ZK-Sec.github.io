@@ -67,7 +67,11 @@ const pageTitle = `${title} | ${brand}`;
             <a class="secondary-nav-link" href={href} aria-current={current}>{title}</a>
           ))}
           <details class="compact-nav">
-            <summary>More <span aria-hidden="true">⌄</span></summary>
+            <summary>
+              <span class="compact-nav-more">More</span>
+              <span class="compact-nav-menu">Menu</span>
+              <span aria-hidden="true">⌄</span>
+            </summary>
             <div class="compact-nav-links">
               <a class="compact-services" href="/services/" aria-current={servicesCurrent}>Services</a>
               {secondaryNav.map(({ title, href, current }) => (
