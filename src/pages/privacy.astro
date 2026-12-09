@@ -1,0 +1,13 @@
+---
+import Site from '../layouts/Site.astro';
+import { CONTACT_RECIPIENT } from '../lib/contact';
+---
+<Site title="Privacy" description="How contact information submitted on the Zero Knowledge Security website is handled.">
+  <section class="section wrap prose">
+    <h1>Privacy</h1>
+    <p>When you send a project inquiry, we receive the name or company, email address, and message you provide. We use this information to respond to your inquiry and discuss the requested engagement.</p>
+    <p>Our website is hosted on GitHub Pages. The contact form uses EmailJS to deliver your message.</p>
+    <p>If you enable analytics from the site footer, Google Analytics measures page use and successful inquiry submissions. You can change your preference from the footer. Form fields are excluded from the analytics event.</p>
+    <p>For questions about information you have submitted, email <a href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</a>.</p>
+  </section>
+</Site>

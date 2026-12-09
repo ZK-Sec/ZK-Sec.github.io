@@ -27,3 +27,8 @@ dist-ssr
 
 # Local environment (see .env.example)
 .env
+
+# Astro generated types
+.astro/
+/test-results/
+/playwright-report/

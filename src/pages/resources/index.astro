@@ -1,0 +1,22 @@
+---
+import Site from '../../layouts/Site.astro';
+import { resources } from '../../lib/resources';
+---
+<Site title="Cybersecurity Buyer Guides" description="Scoping checklists for web and API security reviews, external attack surface management, and AI application security.">
+  <section class="section page-intro">
+    <div class="wrap">
+      <h1>Cybersecurity buyer guides</h1>
+      <p class="lede">Prepare the scope, internal owners, and deliverables before requesting a security engagement.</p>
+    </div>
+  </section>
+  <section class="section wrap">
+    <div class="cards">
+      {resources.map((resource) => (
+        <a class="card" href={`/resources/${resource.slug}/`}>
+          <h2>{resource.title}</h2><p>{resource.description}</p>
+          <span class="text-link">Read the guide <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Site>

@@ -1,0 +1,26 @@
+---
+interface Props {
+  trail: { title: string; path: string }[];
+  current: string;
+}
+
+const { trail, current } = Astro.props;
+const items = [{ title: 'Home', path: '/' }, ...trail];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [...items, { title: current, path: Astro.url.pathname }].map(({ title, path }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: title,
+    item: new URL(path, Astro.site).href,
+  })),
+};
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {items.map(({ title, path }) => <li><a href={path}>{title}</a></li>)}
+    <li aria-current="page">{current}</li>
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />

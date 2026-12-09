@@ -20,7 +20,11 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_MESSAGE_LENGTH = 5000;
 const REQUEST_TIMEOUT_MS = 15000;
 
-export function getEmailJSConfig(env: Record<string, string | undefined> = import.meta.env): EmailJSConfig | null {
+export function getEmailJSConfig(env: Record<string, string | undefined> = {
+  VITE_EMAILJS_PUBLIC_KEY: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+  VITE_EMAILJS_SERVICE_ID: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  VITE_EMAILJS_TEMPLATE_ID: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+}): EmailJSConfig | null {
   const publicKey = env.VITE_EMAILJS_PUBLIC_KEY?.trim();
   const serviceId = env.VITE_EMAILJS_SERVICE_ID?.trim();
   const templateId = env.VITE_EMAILJS_TEMPLATE_ID?.trim();

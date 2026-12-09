@@ -1,0 +1,44 @@
+---
+import Site from '../layouts/Site.astro';
+import HomeHero from '../components/HomeHero.astro';
+import { offers } from '../lib/offers';
+import { CONTACT_RECIPIENT } from '../lib/contact';
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Zero Knowledge Security',
+  '@id': new URL('/#organization', Astro.site).href,
+  url: Astro.site?.href,
+  logo: new URL('/favicon.svg', Astro.site).href,
+  email: CONTACT_RECIPIENT,
+};
+---
+<Site title="Cybersecurity Consulting for SaaS Teams" description="Web and API security reviews, external attack surface management, and AI application security for SaaS and enterprise security teams.">
+  <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+  <HomeHero />
+  <section class="section band" id="services">
+    <div class="wrap">
+      <h2>Start with a defined engagement</h2>
+      <div class="cards offer-cards">
+        {offers.map((service) => (
+          <article class="card linked-card">
+            <h3><a href={`/engagements/${service.slug}/`}>{service.title}</a></h3>
+            <p>{service.description}</p>
+            <span class="text-link" aria-hidden="true">View engagement <span aria-hidden="true">→</span></span>
+          </article>
+        ))}
+      </div>
+      <div class="actions">
+        <a class="text-link" href="/services/">View all cybersecurity services <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/resources/">Read the buyer guides <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap" id="contact">
+    <h2>Tell us what you’re working on</h2>
+    <p class="lede">Share your goals, environment, and timeline so we can discuss a suitable scope.</p>
+    <p><a class="text-link" href="/about/">Meet the founder and see how we work <span aria-hidden="true">→</span></a></p>
+    <a class="button" href="/contact/">Discuss your project</a>
+  </section>
+</Site>

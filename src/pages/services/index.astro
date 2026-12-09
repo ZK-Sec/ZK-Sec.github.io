@@ -1,0 +1,43 @@
+---
+import Site from '../../layouts/Site.astro';
+import { offers } from '../../lib/offers';
+import { services } from '../../lib/services';
+---
+<Site title="Cybersecurity Services" description="Explore security assessment, cloud security, audit readiness, infrastructure security, security training, and incident response services.">
+  <section class="section page-intro catalog-intro">
+    <div class="wrap">
+      <h1>Cybersecurity services</h1>
+      <p class="lede">Scope a security review for an upcoming release, get a clear view of external exposure, or help your engineering team build secure software.</p>
+      <nav class="catalog-nav" aria-label="On this page">
+        <a href="#defined-engagements">Defined engagements <span aria-hidden="true">↓</span></a>
+        <a href="#consulting-services">Consulting services <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </section>
+  <section class="section wrap catalog-section" id="defined-engagements">
+    <h2>Defined engagements</h2>
+    <div class="cards offer-cards">
+      {offers.map((offer) => (
+        <article class="card linked-card">
+          <h3><a href={`/engagements/${offer.slug}/`}>{offer.title}</a></h3>
+          <p>{offer.description}</p>
+          <span class="text-link" aria-hidden="true">View engagement <span aria-hidden="true">→</span></span>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section band" id="consulting-services">
+    <div class="wrap">
+    <h2>Consulting services</h2>
+    <div class="cards">
+      {services.map((service) => (
+        <article class="card linked-card">
+          <h3><a href={`/services/${service.slug}/`}>{service.title}</a></h3>
+          <p>{service.description}</p>
+          <span class="text-link" aria-hidden="true">View service <span aria-hidden="true">→</span></span>
+        </article>
+      ))}
+    </div>
+    </div>
+  </section>
+</Site>

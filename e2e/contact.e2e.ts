@@ -1,0 +1,54 @@
+import { expect, test } from '@playwright/test';
+
+test('visitor can read a service and send a project inquiry', async ({ page }) => {
+  await page.route('https://api.emailjs.com/api/v1.0/email/send', async (route) => {
+    const payload = route.request().postDataJSON();
+    expect(payload.template_params.reply_to).toBe('security@example.com');
+    expect(payload.template_params.message).toContain('Engagement: Web & API Security Review');
+    await route.fulfill({ status: 200, body: 'OK' });
+  });
+
+  await page.goto('/');
+  await page.getByRole('link', { name: /Web & API Security Review/ }).click();
+  await expect(page.getByRole('heading', { name: 'Web & API Security Review', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Request a scoped quote' }).first().click();
+  await expect(page.getByLabel('Engagement')).toHaveValue('application-security-review');
+  await page.getByLabel('Name or company').fill('Example Organization');
+  await page.getByLabel('Work email').fill('security@example.com');
+  await page.getByLabel('How can we help?').fill('We are preparing for a cloud security assessment.');
+  await page.getByRole('button', { name: 'Send project inquiry' }).click();
+
+  await expect(page.getByRole('status')).toHaveText('Your project inquiry was sent.');
+  await expect(page.getByLabel('Work email')).toHaveValue('');
+});
+
+test('visitor can retry after a provider failure', async ({ page }) => {
+  await page.route('https://api.emailjs.com/api/v1.0/email/send', async (route) => {
+    await route.fulfill({ status: 500, body: 'Unavailable' });
+  });
+  await page.goto('/contact/');
+  await page.getByLabel('Name or company').fill('Example Organization');
+  await page.getByLabel('Work email').fill('security@example.com');
+  await page.getByLabel('How can we help?').fill('We need help preparing for an audit.');
+  const send = page.getByRole('button', { name: 'Send project inquiry' });
+  await send.click();
+
+  await expect(page.getByRole('status')).toContainText('The message could not be sent.');
+  await expect(send).toBeEnabled();
+  await expect(page.getByLabel('Work email')).toHaveValue('security@example.com');
+});
+
+test('the mobile header preserves the selected offer and identifies invalid fields', async ({ page }) => {
+  await page.goto('/engagements/ai-security-review/');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Contact' }).click();
+  await expect(page.getByLabel('Engagement')).toHaveValue('ai-security-review');
+
+  const company = page.getByLabel('Name or company');
+  await company.fill('   ');
+  await page.getByLabel('Work email').fill('security@example.com');
+  await page.getByLabel('How can we help?').fill('We are preparing for launch.');
+  await page.getByRole('button', { name: 'Send project inquiry' }).click();
+  await expect(company).toBeFocused();
+  await expect(company).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByRole('status')).toContainText('Please enter your name or company.');
+});

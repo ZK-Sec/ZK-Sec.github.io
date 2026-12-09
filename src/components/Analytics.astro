@@ -1,0 +1,72 @@
+<button type="button" id="analytics-toggle" hidden>Enable analytics</button>
+<script>
+  const measurementId = 'G-N19FJ6FCL1';
+  const storageKey = 'zk-analytics';
+  const toggle = document.querySelector<HTMLButtonElement>('#analytics-toggle');
+  const analyticsWindow = window as Window & {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  };
+
+  function consentStored() {
+    try {
+      return localStorage.getItem(storageKey) === 'enabled';
+    } catch {
+      return false;
+    }
+  }
+
+  function enableAnalytics() {
+    const dataLayer = analyticsWindow.dataLayer ??= [];
+    analyticsWindow.gtag = function () {
+      dataLayer.push(arguments);
+    };
+    analyticsWindow.gtag('js', new Date());
+    analyticsWindow.gtag('config', measurementId);
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    document.head.append(script);
+  }
+
+  if (toggle) {
+    const disableKey = 'ga-disable-G-N19FJ6FCL1';
+    const preferences = analyticsWindow as typeof analyticsWindow & { [disableKey]?: boolean };
+    let enabled = consentStored();
+    let loaded = false;
+    const applyPreference = () => {
+      preferences[disableKey] = !enabled;
+      toggle.textContent = enabled ? 'Disable analytics' : 'Enable analytics';
+      if (enabled && !loaded) {
+        enableAnalytics();
+        loaded = true;
+      }
+    };
+
+    applyPreference();
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      try {
+        localStorage.setItem(storageKey, enabled ? 'disabled' : 'enabled');
+        enabled = !enabled;
+        applyPreference();
+      } catch {
+        toggle.textContent = 'Analytics preference unavailable';
+        toggle.disabled = true;
+      }
+    });
+  }
+</script>
+
+<style>
+  button {
+    background: transparent;
+    border: 0;
+    color: var(--text-muted);
+    font: inherit;
+    min-height: 44px;
+    padding: 0;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
