@@ -9,6 +9,7 @@ interface Props {
   description: string;
   noindex?: boolean;
   articleHeadline?: string;
+  articlePublishedOn?: string;
   articleReferences?: readonly { href: string }[];
   contactHref?: string;
   socialImage?: { src: string; alt: string };
@@ -19,6 +20,7 @@ const {
   description,
   noindex = false,
   articleHeadline,
+  articlePublishedOn,
   articleReferences,
   contactHref = '/contact/',
   socialImage = { src: '/og-image.jpg', alt: `${brand} cybersecurity consulting` },
@@ -41,6 +43,8 @@ const article = articleHeadline && {
   '@type': 'Article',
   '@id': `${canonical.href}#article`,
   headline: articleHeadline,
+  datePublished: articlePublishedOn,
+  isPartOf: { '@id': new URL('/#website', Astro.site).href },
   image: image.href,
   citation: articleReferences?.map(({ href }) => href),
   description,
@@ -67,6 +71,7 @@ const article = articleHeadline && {
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
     <meta property="og:type" content={article ? 'article' : 'website'} />
+    {articlePublishedOn && <meta property="article:published_time" content={articlePublishedOn} />}
     <meta property="og:site_name" content={brand} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

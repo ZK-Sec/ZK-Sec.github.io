@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import GuideAttribution from '../../components/GuideAttribution.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import GuideBrief from '../../components/GuideBrief.astro';
 import { resourceSocialImage, verificationGuide, webGuide } from '../../lib/resources';
@@ -11,12 +12,13 @@ const brief = [
   'Reporting audience and follow-up expectations',
 ];
 ---
-<Site title={webGuide.seoTitle} description={webGuide.description} articleHeadline={webGuide.title} socialImage={resourceSocialImage(webGuide)} contactHref="/contact/?engagement=application-security-review">
+<Site title={webGuide.seoTitle} description={webGuide.description} articleHeadline={webGuide.title} articlePublishedOn={webGuide.publishedOn} articleReferences={webGuide.references} socialImage={resourceSocialImage(webGuide)} contactHref="/contact/?engagement=application-security-review">
   <article class="section wrap guide-layout">
     <div class="guide-heading">
     <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current={webGuide.title} />
     <h1>{webGuide.title}</h1>
     <p class="lede">Use this checklist before requesting a quote for a release, a customer security review, or an enterprise deal.</p>
+    <GuideAttribution publishedOn={webGuide.publishedOn} />
     <a class="text-link guide-jump" href="#project-brief">Jump to the project brief <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
@@ -40,7 +42,7 @@ const brief = [
     <p><a class="text-link" href="/resources/sample-security-review-summary/">Read a worked example of an executive summary <span aria-hidden="true">→</span></a>.</p>
     <p>Plan the evidence and release decision in advance with the <a href={`/resources/${verificationGuide.slug}/`}>security fix verification checklist</a>.</p>
     <h2>Document applicable requirements</h2>
-    <p>If procurement names a security standard, agree on the relevant version, requirements, and evidence before kickoff. The <a href="https://asvs.owasp.org/">OWASP Application Security Verification Standard</a> is a reference for specifying web application security verification requirements.</p>
+    <p>If procurement names a security standard, agree on the relevant version, requirements, and evidence before kickoff. The <a href={webGuide.references[0].href}>{webGuide.references[0].title}</a> is a reference for specifying web application security verification requirements.</p>
     <p>Share the brief with our team to discuss a <a class="text-link" href="/engagements/application-security-review/">Web &amp; API Security Review</a>.</p>
     </div>
     <GuideBrief items={brief} href="/contact/?engagement=application-security-review" />

@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import GuideAttribution from '../../components/GuideAttribution.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import GuideBrief from '../../components/GuideBrief.astro';
 import { customerEvidenceGuide, guides, resourceSocialImage, sampleReport, verificationGuide } from '../../lib/resources';
@@ -20,12 +21,13 @@ export function getStaticPaths() {
 
 const { guide, engagement, serviceHref, contactHref } = Astro.props;
 ---
-<Site title={guide.seoTitle} description={guide.description} articleHeadline={guide.title} articleReferences={'references' in guide ? guide.references : undefined} socialImage={resourceSocialImage(guide)} contactHref={contactHref}>
+<Site title={guide.seoTitle} description={guide.description} articleHeadline={guide.title} articlePublishedOn={guide.publishedOn} articleReferences={'references' in guide ? guide.references : undefined} socialImage={resourceSocialImage(guide)} contactHref={contactHref}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current={guide.title} />
       <h1>{guide.title}</h1>
       <p class="lede">{guide.description}</p>
+      <GuideAttribution publishedOn={guide.publishedOn} />
       <a class="text-link guide-jump" href="#project-brief">Jump to the project brief <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">

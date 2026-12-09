@@ -1,6 +1,9 @@
+const firstPublication = '2026-12-09';
+
 export const guides = [
   {
     slug: 'external-attack-surface-management-checklist',
+    publishedOn: firstPublication,
     seoTitle: 'External Attack Surface Review Checklist',
     engagement: 'external-attack-surface-management',
     title: 'What to prepare for an external attack surface review',
@@ -24,6 +27,7 @@ export const guides = [
   },
   {
     slug: 'ai-application-security-review-checklist',
+    publishedOn: firstPublication,
     seoTitle: 'AI Application Security Launch Checklist',
     engagement: 'ai-security-review',
     title: 'AI application security checklist before launch',
@@ -52,6 +56,7 @@ export const guides = [
   },
   {
     slug: 'cloud-security-review-checklist',
+    publishedOn: firstPublication,
     seoTitle: 'Cloud Security Review Checklist',
     engagement: 'cloud-security',
     title: 'What to prepare for a cloud security review',
@@ -71,6 +76,7 @@ export const guides = [
   },
   {
     slug: 'secure-development-workshop-scoping',
+    publishedOn: firstPublication,
     seoTitle: 'Secure Development Workshop Checklist',
     engagement: 'secure-development-workshop',
     title: 'How to scope a secure development workshop',
@@ -94,6 +100,8 @@ export const guides = [
 
 export const webGuide = {
   slug: 'web-api-security-review-scope',
+  references: [{ title: 'OWASP Application Security Verification Standard', href: 'https://asvs.owasp.org/' }],
+  publishedOn: firstPublication,
   seoTitle: 'Web & API Security Scoping Checklist',
   engagement: 'application-security-review',
   title: 'How to scope a web application and API security review',
@@ -102,6 +110,7 @@ export const webGuide = {
 
 export const customerEvidenceGuide = {
   slug: 'customer-security-review-evidence',
+  publishedOn: firstPublication,
   seoTitle: 'Customer Security Review Evidence Checklist',
   engagement: 'application-security-review',
   title: 'What to share in a customer security review',
@@ -127,6 +136,7 @@ export const customerEvidenceGuide = {
 
 export const verificationGuide = {
   slug: 'security-fix-verification-checklist',
+  publishedOn: firstPublication,
   seoTitle: 'Security Fix Verification Checklist',
   engagement: 'application-security-review',
   title: 'How to verify security fixes before release',
@@ -156,6 +166,7 @@ export const verificationGuide = {
 
 export const sampleReport = {
   slug: 'sample-security-review-summary',
+  publishedOn: firstPublication,
   seoTitle: 'Sample Security Review Executive Summary',
   title: 'Sample security review executive summary',
   description: 'See an example executive summary and engineering finding for a fictional SaaS release, with scope, ownership, and verification status.',

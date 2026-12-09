@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import GuideAttribution from '../../components/GuideAttribution.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/resources';
 ---
@@ -7,6 +8,7 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
   title={sampleReport.seoTitle}
   description={sampleReport.description}
   articleHeadline={sampleReport.title}
+  articlePublishedOn={sampleReport.publishedOn}
   socialImage={resourceSocialImage(sampleReport)}
   contactHref="/contact/?engagement=application-security-review"
 >
@@ -15,9 +17,11 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
     <h1>{sampleReport.title}</h1>
     <p class="lede">A fictional SaaS release review with an executive summary and an engineering finding. See how the scope, remediation owner, and verification status inform a rollout decision.</p>
 
+    <GuideAttribution publishedOn={sampleReport.publishedOn} />
+
     <button class="button button-outline sample-print" type="button" hidden>Print sample</button>
     <header class="card sample-report-header">
-      <p class="eyebrow">Zero Knowledge Security · Illustrative engagement</p>
+      <p class="eyebrow">Illustrative engagement</p>
       <h2>Customer workspace release</h2>
       <dl>
         <div><dt>Decision</dt><dd>Whether to proceed with a limited customer rollout</dd></div>
