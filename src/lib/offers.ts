@@ -52,14 +52,14 @@ export const offers = [
     summary: 'Review where data moves and which actions an AI feature can take before it connects to production systems.',
     title: 'AI Application Security Review',
     exampleSection: {
-      title: 'AI workflows we can scope',
+      title: 'What we review in RAG applications and AI agents',
       items: [
-        { title: 'Internal knowledge assistants', detail: 'Check how existing access roles apply when an AI feature retrieves internal documents.' },
+        { title: 'RAG document access', detail: 'For retrieval-augmented generation (RAG), agree which sources each user role or customer tenant may access. Check that those permissions apply to retrieval and to the sources shown in answers and citations.' },
         { title: 'Customer-facing AI features', detail: 'Map where customer data moves, which providers receive it, and how the application protects it.' },
-        { title: 'Agents that take actions', detail: 'Scope tool permissions, approval for consequential actions, and the records needed to review those decisions.' },
+        { title: 'AI agent tool permissions', detail: 'Agree which tools and actions each role can use, which actions require human approval, and what the team needs to record to review those decisions.' },
       ],
     },
-    description: 'Review an AI application, retrieval-augmented generation (RAG) workflow, or agent before launch. Get prioritized findings and a release checklist.',
+    description: 'Independent security reviews for SaaS AI applications, including RAG and AI agents. Assess document access, tool permissions, and release criteria.',
     fit: 'For product and security teams launching an AI feature that uses internal data, connects to business systems, or can take actions through tools.',
     scope: 'Map where data travels and what the application can access. Review sensitive-data handling, untrusted inputs, permission boundaries, third-party model integrations, and human approval for consequential actions.',
     brief: 'Describe the feature, intended users, kinds of data it handles, integrations, and planned release date.',
