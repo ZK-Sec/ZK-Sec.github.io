@@ -61,7 +61,9 @@
   const status = document.getElementById('scene-status');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = window.matchMedia('(max-width: 740px), (pointer: coarse)');
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const connection = (navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string };
+  }).connection;
 
   if (scene && control && status) {
     interface SceneAttempt {
@@ -138,10 +140,18 @@
 
     const scheduleScene = () => {
       const autoPlay = () => {
-        if (automatic && !motion.matches && !narrow.matches && !connection?.saveData) void play();
+        const bounds = scene.getBoundingClientRect();
+        const visible = !document.hidden && bounds.bottom > 0 && bounds.top < window.innerHeight;
+        const slow = ['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
+        if (automatic && visible && !motion.matches && !narrow.matches && !connection?.saveData && !slow) {
+          void play();
+        }
       };
-      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(autoPlay, { timeout: 2000 });
-      else window.setTimeout(autoPlay, 200);
+      // Give the opening artwork and main actions time to paint before the renderer starts.
+      window.setTimeout(() => {
+        if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(autoPlay, { timeout: 1000 });
+        else autoPlay();
+      }, 1500);
     };
 
     control.hidden = false;

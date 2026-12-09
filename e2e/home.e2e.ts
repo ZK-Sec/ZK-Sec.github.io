@@ -38,6 +38,21 @@ test('the homepage respects the reduced-motion preference', async ({ page }) => 
   await expect(page.getByRole('link', { name: /Request a scoped quote/ })).toBeVisible();
 });
 
+test.describe('desktop scene', () => {
+  test.use({ viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false });
+
+  test('the buying actions are visible before the scene loads automatically', async ({ page }) => {
+    await page.route('**/_astro/runtime.*.js', (route) => route.fulfill({
+      contentType: 'text/javascript',
+      body: 'export class Application { async load() {} dispose() {} }',
+    }));
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Request a scoped quote' })).toBeVisible();
+    await expect(page.locator('#home-scene canvas')).toHaveCount(0);
+    await expect(page.locator('#home-scene canvas[data-ready="true"]')).toBeVisible();
+  });
+});
+
 test('on a compact screen both hero actions fit and skip navigation focuses the content', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
