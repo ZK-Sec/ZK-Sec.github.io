@@ -3,7 +3,7 @@ import Site from '../../layouts/Site.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 ---
 <Site
-  title="Sample Web & API Security Review Executive Summary"
+  title="Sample Security Review Executive Summary"
   description="An illustrative executive summary showing how scope, release decisions, remediation priorities, and verification can be communicated after a web and API security review."
   contactHref="/contact/?engagement=application-security-review"
 >
@@ -43,7 +43,10 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
     <section class="sample-next">
       <h2>Request a summary for your stakeholders</h2>
       <p>Use the <a href="/resources/web-api-security-review-scope/">scoping checklist</a> to identify the audience, decision, and reporting requirements before kickoff.</p>
-      <a class="button" href="/contact/?engagement=application-security-review">Request a scoped quote</a>
+        <div class="actions">
+        <a class="button" href="/contact/?engagement=application-security-review">Request a scoped quote</a>
+        <a class="text-link" href="/resources/customer-security-review-evidence/">Plan the customer handoff <span aria-hidden="true">→</span></a>
+      </div>
     </section>
   </article>
 </Site>

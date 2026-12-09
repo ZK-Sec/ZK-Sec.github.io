@@ -1,6 +1,7 @@
 export const guides = [
   {
     slug: 'external-attack-surface-management-checklist',
+    seoTitle: 'External Attack Surface Review Checklist',
     engagement: 'external-attack-surface-management',
     title: 'What to prepare for an external attack surface review',
     description: 'Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.',
@@ -22,6 +23,7 @@ export const guides = [
   },
   {
     slug: 'ai-application-security-review-checklist',
+    seoTitle: 'AI Application Security Launch Checklist',
     engagement: 'ai-security-review',
     title: 'AI application security checklist before launch',
     description: 'Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.',
@@ -44,6 +46,7 @@ export const guides = [
   },
   {
     slug: 'cloud-security-review-checklist',
+    seoTitle: 'Cloud Security Review Checklist',
     engagement: 'cloud-security',
     title: 'What to prepare for a cloud security review',
     description: 'Define cloud ownership, workload boundaries, evidence access, and remediation priorities before commissioning a cloud security review.',
@@ -61,6 +64,7 @@ export const guides = [
   },
   {
     slug: 'secure-development-workshop-scoping',
+    seoTitle: 'Secure Development Workshop Checklist',
     engagement: 'secure-development-workshop',
     title: 'How to scope a secure development workshop',
     description: 'Choose the audience, practical learning goals, and follow-up checks for a private secure development workshop.',
@@ -69,6 +73,21 @@ export const guides = [
       { title: 'Choose the people who make the decision', text: 'Start with the engineers, reviewers, or product owners who can change the relevant workflow. If groups have different responsibilities or experience, decide whether to run separate sessions.' },
       { title: 'Turn repeated issues into a learning goal', text: 'Share sanitized themes from reviews or incidents, without client data or credentials. Agree on the concrete decision participants should be able to make after the session, such as which checks to include before a release.' },
       { title: 'Plan for practice and follow-up', text: 'Use examples in an agreed training environment. Assign one owner to keep the workshop checklist current and agree when the team will review whether it helped.' },
+    ],
+  },
+  {
+    slug: 'customer-security-review-evidence',
+    seoTitle: 'Customer Security Review Evidence Checklist',
+    engagement: 'application-security-review',
+    title: 'What to share in a customer security review',
+    description: 'Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.',
+    brief: ['Exact customer question and requested evidence format', 'Application release or environment covered', 'Customer deadline and authorized recipients', 'Internal owners for the summary, approvals, and remediation updates'],
+    references: [{ title: 'OWASP Web Security Testing Guide reporting guidance', href: 'https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/' }],
+    sections: [
+      { title: 'Confirm the evidence the customer expects', text: 'Ask which product, environment, review date, and scope the customer needs covered. If they use the term penetration test report, clarify whether they need a full report, an executive summary, or a separate statement of scope.' },
+      { title: 'Agree on two audiences up front', text: 'Engineering needs details to verify and fix findings. A customer reviewer typically needs to understand when the assessment took place, what it covered, and the status of relevant remediation. Include the intended recipients and format in the written scope.' },
+      { title: 'Record known limitations and outstanding work', text: 'Explain what was in scope and what was excluded. Distinguish planned remediation from fixes that have been independently verified. Ask the owner of the release decision to approve how open items are described.' },
+      { title: 'Control the handoff', text: 'Review the customer-facing version with the parties authorized to approve it. Agree on the approved recipients and secure delivery channel before sharing anything beyond the initial brief.' },
     ],
   },
 ] as const;

@@ -20,7 +20,7 @@ export function getStaticPaths() {
 
 const { guide, engagement, serviceHref, contactHref } = Astro.props;
 ---
-<Site title={guide.title} description={guide.description} contactHref={contactHref}>
+<Site title={guide.seoTitle} description={guide.description} contactHref={contactHref}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
     <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current={guide.title} />
