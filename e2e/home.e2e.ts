@@ -86,7 +86,7 @@ test('on a compact screen both hero actions fit and skip navigation focuses the 
   await expect(page.getByRole('main')).toBeFocused();
 });
 
-test('the compact navigation stays in the viewport and supports keyboard dismissal', async ({ page }) => {
+test('the compact navigation stays in the viewport and supports keyboard dismissal', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/services/');
@@ -107,6 +107,10 @@ test('the compact navigation stays in the viewport and supports keyboard dismiss
   await expect(nav.getByRole('link', { name: 'Services' })).toBeHidden();
   await page.keyboard.press('Enter');
   await expect(nav.getByRole('link', { name: 'Services' })).toBeVisible();
+  await nav.getByRole('link', { name: 'About' }).focus();
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(nav.getByRole('link', { name: 'Contact' })).toBeFocused();
+  await expect(nav.getByRole('link', { name: 'Services' })).toBeHidden();
 });
 
 test('the opening animation plays once per browser tab', async ({ page }) => {

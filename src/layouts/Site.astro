@@ -131,6 +131,11 @@ const pageTitle = `${title} | ${brand}`;
 
   const compactNav = document.querySelector<HTMLDetailsElement>('.compact-nav');
   if (compactNav) {
+    compactNav.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !compactNav.contains(event.relatedTarget)) {
+        compactNav.open = false;
+      }
+    });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && compactNav.open) {
         compactNav.open = false;
