@@ -71,6 +71,27 @@ test('direct email intent records the selected offer only after opt-in', async (
   expect(events).toEqual([['event', 'inquiry_email_open', { engagement: 'ai-security-review' }]]);
 });
 
+test('consented analytics recognizes a tagged ChatGPT visit without sending the URL query', async ({ page }) => {
+  await page.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
+  await page.goto('/?utm_source=chatgpt.com&utm_content=example&note=private');
+  expect(await page.evaluate(() => Reflect.get(window, 'dataLayer'))).toBeUndefined();
+
+  await page.getByRole('button', { name: 'Enable analytics' }).click();
+  const options = await page.evaluate(() => {
+    const layer: ArrayLike<unknown>[] = Reflect.get(window, 'dataLayer');
+    return layer.map((entry) => Array.from(entry)).find(([command]) => command === 'config')?.[2];
+  });
+  expect(options).toEqual({
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: new URL('/', page.url()).href,
+    page_referrer: '',
+    campaign_source: 'chatgpt.com',
+    campaign_medium: 'ai-assistant',
+    campaign_name: '(ai-assistant)',
+  });
+});
+
 test('analytics strips query details and respects a preference changed in another tab', async ({ context, page }) => {
   await context.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
   await page.goto('/contact/?engagement=ai-security-review');

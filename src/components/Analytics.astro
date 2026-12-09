@@ -24,11 +24,17 @@
     analyticsWindow.gtag('js', new Date());
     const pageLocation = new URL(location.pathname, location.origin);
     const referrer = document.referrer ? new URL(document.referrer) : null;
+    const fromChatGPT = new URLSearchParams(location.search).get('utm_source') === 'chatgpt.com';
     analyticsWindow.gtag('config', GA_MEASUREMENT_ID, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       page_location: pageLocation.href,
       page_referrer: referrer ? `${referrer.origin}${referrer.pathname}` : '',
+      ...(fromChatGPT && {
+        campaign_source: 'chatgpt.com',
+        campaign_medium: 'ai-assistant',
+        campaign_name: '(ai-assistant)',
+      }),
     });
     const script = document.createElement('script');
     script.async = true;
