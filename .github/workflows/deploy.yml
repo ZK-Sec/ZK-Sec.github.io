@@ -59,6 +59,19 @@ jobs:
           done
           npm run build
 
+      - name: Publish IndexNow ownership file
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ -z "$INDEXNOW_KEY" ]; then
+            exit 0
+          fi
+          if [[ ! "$INDEXNOW_KEY" =~ ^[a-zA-Z0-9-]{8,128}$ ]]; then
+            echo "::error::INDEXNOW_KEY must contain 8–128 letters, digits, or hyphens."
+            exit 1
+          fi
+          printf '%s' "$INDEXNOW_KEY" > "dist/$INDEXNOW_KEY.txt"
+
       - name: Validate published files
         run: python3 scripts/check-site.py --require-contact-form
 
