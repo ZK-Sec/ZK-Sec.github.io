@@ -5,13 +5,17 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree
 
 ORIGIN = "https://www.zeroknowledges.com"
 SITEMAP = f"{ORIGIN}/sitemap.xml"
 TIMEOUT = 15
 DIST = Path("dist")
+CRAWLER_AGENTS = (
+    "Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "OAI-SearchBot", "ChatGPT-User",
+    "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
+)
 
 
 class SecureRedirects(HTTPRedirectHandler):
@@ -79,8 +83,7 @@ try:
             errors.append("Live robots.txt does not advertise the canonical sitemap.")
         crawl_policy = RobotFileParser()
         crawl_policy.parse(robots)
-        for bot in ("Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot",
-                    "Claude-User", "PerplexityBot", "Perplexity-User"):
+        for bot in CRAWLER_AGENTS:
             blocked = sorted(url for url in expected | {f"{ORIGIN}/llms.txt"} if not crawl_policy.can_fetch(bot, url))
             if blocked:
                 errors.append(f"Live robots.txt blocks {bot} from {len(blocked)} candidate URLs.")
@@ -95,6 +98,19 @@ try:
             errors.append("Live llms.txt differs from the built release.")
 except (OSError, ValueError) as error:
     errors.append(f"Live llms.txt unavailable: {error}")
+
+candidate_home = SearchMetadata()
+candidate_home.feed((DIST / "index.html").read_text(encoding="utf-8"))
+for bot in CRAWLER_AGENTS:
+    request = Request(f"{ORIGIN}/", headers={"User-Agent": bot})
+    try:
+        with opener.open(request, timeout=TIMEOUT) as response:
+            metadata = read_metadata(response)
+            if (response.geturl() != f"{ORIGIN}/" or response.headers.get("CF-Mitigated")
+                    or metadata.canonicals != [f"{ORIGIN}/"] or metadata.title != candidate_home.title):
+                errors.append(f"{bot}: homepage response differs from the published canonical page.")
+    except (OSError, ValueError) as error:
+        errors.append(f"{bot}: homepage retrieval failed: {error}")
 
 try:
     with opener.open(SITEMAP, timeout=TIMEOUT) as response:
