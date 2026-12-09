@@ -69,6 +69,14 @@ export const guides = [
     title: 'How to scope a secure development workshop',
     description: 'Choose the audience, practical learning goals, and follow-up checks for a private secure development workshop.',
     brief: ['Attendee roles, approximate headcount, and experience level', 'Decisions or recurring issues the workshop should address', 'Technology stack and preferred delivery format', 'Who will own follow-up actions and how progress will be reviewed'],
+    example: {
+      title: 'Example agenda for a product team',
+      terms: [
+        { label: 'Review a design together', detail: 'Use a sanitized feature proposal to map who can take sensitive actions, which systems those actions affect, and where approvals belong.' },
+        { label: 'Write acceptance criteria', detail: 'Have engineers and reviewers agree which checks belong in the pull request, test environment, and release sign-off.' },
+        { label: 'Leave with an owner and review date', detail: 'Record which checklist items the team will adopt, who will update them, and which upcoming release will be used to see whether they helped.' },
+      ],
+    },
     sections: [
       { title: 'Choose the people who make the decision', text: 'Start with the engineers, reviewers, or product owners who can change the relevant workflow. If groups have different responsibilities or experience, decide whether to run separate sessions.' },
       { title: 'Turn repeated issues into a learning goal', text: 'Share sanitized themes from reviews or incidents, without client data or credentials. Agree on the concrete decision participants should be able to make after the session, such as which checks to include before a release.' },
