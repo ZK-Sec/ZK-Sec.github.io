@@ -15,7 +15,7 @@ Zero Knowledge Security was founded by Mithat Gögebakan. Teams agree on scope, 
 
 - [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/): Get an independent web application or API security review for your SaaS product, with prioritized findings and optional verification of agreed fixes.
 - [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/): Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.
-- [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/): Review an AI application, retrieval-augmented generation (RAG) workflow, or agent before launch. Get prioritized findings and a release checklist.
+- [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/): Independent security reviews for SaaS AI applications, including RAG and AI agents. Assess document access, tool permissions, and release criteria.
 - [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/): Give engineering teams practical ways to prevent recurring web and API security issues through a private, role-based workshop.
 
 ## Buyer guides and sample report
