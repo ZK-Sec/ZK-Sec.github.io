@@ -1,6 +1,7 @@
 ---
 import '../site.css';
 import Analytics from '../components/Analytics.astro';
+import { CONTACT_RECIPIENT } from '../lib/contact';
 
 interface Props {
   title: string;
@@ -106,6 +107,7 @@ const pageTitle = `${title} | ${brand}`;
         <div class="footer-links">
           <h2>Contact</h2>
           <a class="button button-outline" href={contactHref}>Discuss your project</a>
+          <a class="footer-email" href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</a>
         </div>
       </div>
       <div class="wrap footer-legal">

@@ -413,7 +413,7 @@ a.card {
 }
 
 .header-inner nav > a[aria-current]:not(.button) { text-decoration: underline; text-underline-offset: .3em; }
-.footer nav > a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer nav > a, .footer-email { display: inline-flex; align-items: center; min-height: 44px; }
 .buyer-details summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .buyer-details details p { margin: 0 0 .9rem; }
 
