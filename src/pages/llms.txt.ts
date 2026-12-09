@@ -1,0 +1,33 @@
+import type { APIRoute } from 'astro';
+import { brand, founder, positioning } from '../lib/identity';
+import { offers } from '../lib/offers';
+import { resources } from '../lib/resources';
+import { services } from '../lib/services';
+
+export const GET: APIRoute = ({ site }) => {
+  const link = (title: string, path: string, description: string) =>
+    `- [${title}](${new URL(path, site).href}): ${description}`;
+
+  const content = [
+    `# ${brand}`,
+    `> ${positioning.description}`,
+    `${brand} was founded by ${founder.name}. Teams agree on scope, deliverables, access, and evidence handling before work begins.`,
+    '## About and procurement',
+    [
+      link('About Zero Knowledge Security', '/about/', 'Founder background and public disclosure acknowledgments.'),
+      link('Service catalog', '/services/', 'Overview of defined engagements and consulting services.'),
+      link('Engagement process', '/engagement-process/', 'Scoping, access, evidence handling, delivery, and follow-up.'),
+      link('Contact', '/contact/', 'Share the systems in scope and your target date.'),
+    ].join('\n'),
+    '## Defined engagements',
+    offers.map(({ slug, title, description }) => link(title, `/engagements/${slug}/`, description)).join('\n'),
+    '## Buyer guides and sample report',
+    resources.map(({ slug, title, description }) => link(title, `/resources/${slug}/`, description)).join('\n'),
+    '## Other consulting services',
+    services.map(({ slug, title, description }) => link(title, `/services/${slug}/`, description)).join('\n'),
+  ].join('\n\n');
+
+  return new Response(`${content}\n`, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+};

@@ -1,0 +1,55 @@
+(() => {
+  // Prepare the email alternative before the form bundle loads.
+  const engagement = document.getElementById('engagement');
+  const exposureEngagement = engagement.dataset.exposureEngagement;
+  const scopeChoice = document.getElementById('exposure-scope-choice');
+  const exposureScope = document.getElementById('exposure-scope');
+  const emailLinks = document.querySelectorAll('[data-inquiry-email]');
+  const emailNote = document.getElementById('email-inquiry-note');
+  const defaultEmailNote = emailNote.textContent;
+  const contactContext = document.getElementById('contact-context');
+  const contextLink = document.getElementById('contact-context-link');
+
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('engagement');
+  const requestedScope = params.get('scope');
+  if (Array.from(engagement.options).some(({ value }) => value === requested)) {
+    engagement.value = requested;
+  }
+  if (engagement.value === exposureEngagement
+    && Array.from(exposureScope.options).some(({ value }) => value === requestedScope)) {
+    exposureScope.value = requestedScope;
+  }
+
+  const updateInquiryDetails = () => {
+    const exposureSelected = engagement.value === exposureEngagement;
+    scopeChoice.hidden = !exposureSelected;
+    exposureScope.disabled = !exposureSelected;
+
+    const option = engagement.value ? engagement.selectedOptions[0] : undefined;
+    const title = option?.text ?? '';
+    const serviceHref = option?.dataset.serviceHref;
+    contactContext.hidden = !serviceHref;
+    if (serviceHref) {
+      contextLink.href = serviceHref;
+      contextLink.textContent = title;
+    }
+
+    const scope = exposureSelected && exposureScope.value ? exposureScope.selectedOptions[0].text : '';
+    const label = [title, scope].filter(Boolean).join(' — ');
+    const subject = label ? `Project inquiry: ${label}` : 'Project inquiry';
+    for (const link of emailLinks) {
+      const url = new URL(link.href);
+      url.searchParams.set('subject', subject);
+      url.searchParams.set('body', 'Company:\r\nScope or goal:\r\nTarget date (if known):\r\nReporting or procurement requirements (if known):\r\n');
+      link.href = url.href.replaceAll('+', '%20');
+    }
+    emailNote.textContent = label
+      ? `For ${label}, include your company, what needs reviewing, and any target date. Keep credentials and internal evidence for an agreed secure channel.`
+      : defaultEmailNote;
+  };
+
+  updateInquiryDetails();
+  engagement.addEventListener('change', updateInquiryDetails);
+  exposureScope.addEventListener('change', updateInquiryDetails);
+})();

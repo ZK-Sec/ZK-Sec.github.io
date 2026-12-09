@@ -1,48 +1,16 @@
-<div id="home-splash" class="home-splash" aria-hidden="true" hidden>
-  <div class="splash-content">
-    <div class="splash-emblem"><img src="/favicon.svg" alt="" width="96" height="96" /></div>
-    <p>Loading…</p>
-  </div>
-</div>
-<script is:inline>
-  (() => {
-    if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    try {
-      if (sessionStorage.getItem('zk-home-intro') === 'seen') return;
-      sessionStorage.setItem('zk-home-intro', 'seen');
-    } catch {
-      // The intro can still play when browser storage is unavailable.
-    }
-
-    const splash = document.getElementById('home-splash');
-    if (!splash) return;
-
-    splash.hidden = false;
-    const dismiss = () => {
-      splash.remove();
-      window.clearTimeout(timer);
-      document.removeEventListener('focusin', dismiss);
-      document.removeEventListener('pointerdown', dismiss);
-    };
-    const timer = window.setTimeout(dismiss, 1200);
-    document.addEventListener('focusin', dismiss);
-    document.addEventListener('pointerdown', dismiss);
-  })();
-</script>
-
 <section class="home-hero">
   <div class="hero-static-art" aria-hidden="true">
-    <img src="/favicon.svg" alt="" width="256" height="256" />
+    <img src="/hero-security.svg" alt="" width="640" height="480" fetchpriority="high" />
   </div>
   <div id="home-scene" class="home-scene" aria-hidden="true" inert></div>
+  <div class="hero-field" aria-hidden="true"></div>
   <div class="wrap home-hero-inner">
     <div class="home-hero-copy">
-      <p class="eyebrow"><img src="/favicon.svg" alt="" width="16" height="16" /> Cybersecurity Consulting</p>
-      <h1>App security <span>for SaaS teams</span></h1>
-      <p class="lede">Get an independent web or API security review and a prioritized remediation plan before a release or enterprise deal.</p>
+      <p class="eyebrow">Cybersecurity consulting</p>
+      <h1>Product security <span>for SaaS teams</span></h1>
+      <p class="lede">Independent web, API, and AI application reviews with a clear remediation plan for releases and enterprise customer reviews.</p>
       <div class="actions">
-        <a class="button" href="/contact/?engagement=application-security-review">Request a scoped quote <span aria-hidden="true">→</span></a>
+        <a class="button" href="/contact/">Request a scoped quote <span aria-hidden="true">→</span></a>
         <a class="button button-outline" href="#services">View services</a>
       </div>
       <div class="scene-tools">
@@ -55,15 +23,11 @@
 <script>
   import type { Application } from '@splinetool/runtime';
 
-  const sceneURL = 'https://prod.spline.design/SAuY8WrPJDiN8qeI/scene.splinecode';
+  const sceneURL = '/scenes/home.splinecode';
   const scene = document.getElementById('home-scene');
   const control = document.querySelector<HTMLButtonElement>('#scene-control');
   const status = document.getElementById('scene-status');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = window.matchMedia('(max-width: 740px), (pointer: coarse)');
-  const connection = (navigator as Navigator & {
-    connection?: { saveData?: boolean; effectiveType?: string };
-  }).connection;
 
   if (scene && control && status) {
     interface SceneAttempt {
@@ -73,6 +37,8 @@
       app?: Application;
       ready: boolean;
     }
+
+    let active: SceneAttempt | null = null;
     let sceneInView = true;
 
     const updateRendering = () => {
@@ -93,9 +59,6 @@
     }
     document.addEventListener('visibilitychange', updateRendering);
 
-    let active: SceneAttempt | null = null;
-    let automatic = true;
-
     const dispose = ({ app, canvas }: SceneAttempt) => {
       try {
         app?.dispose();
@@ -108,26 +71,26 @@
     const stop = () => {
       const current = active;
       active = null;
-      automatic = false;
       window.clearTimeout(current?.timer);
       current?.abort.abort();
       if (current?.ready) dispose(current);
+      else current?.canvas?.remove();
       scene.classList.remove('scene-ready');
       control.textContent = 'Play 3D scene';
       status.textContent = '';
     };
 
-    const play = async (announce = true) => {
+    const play = async () => {
       if (active) return;
 
       const current: SceneAttempt = { abort: new AbortController(), ready: false };
       active = current;
       control.textContent = 'Stop 3D scene';
-      status.textContent = announce ? 'Loading 3D scene.' : '';
+      status.textContent = 'Loading 3D scene.';
       current.timer = window.setTimeout(() => {
         if (active !== current) return;
         stop();
-        if (announce) status.textContent = 'The 3D scene could not load.';
+        status.textContent = 'The 3D scene could not load.';
       }, 20000);
 
       try {
@@ -145,38 +108,21 @@
 
         current.ready = true;
         current.canvas.dataset.ready = 'true';
-        updateRendering();
         window.clearTimeout(current.timer);
         scene.classList.add('scene-ready');
         status.textContent = '';
+        updateRendering();
       } catch {
         dispose(current);
         if (active === current) {
           stop();
-          if (announce) status.textContent = 'The 3D scene could not load.';
+          status.textContent = 'The 3D scene could not load.';
         }
       }
     };
 
-    const scheduleScene = () => {
-      const autoPlay = () => {
-        const bounds = scene.getBoundingClientRect();
-        const visible = !document.hidden && bounds.bottom > 0 && bounds.top < window.innerHeight;
-        const slow = ['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
-        if (automatic && visible && !motion.matches && !narrow.matches && !connection?.saveData && !slow) {
-          void play(false);
-        }
-      };
-      // Give the opening artwork and main actions time to paint before the renderer starts.
-      window.setTimeout(() => {
-        if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(autoPlay, { timeout: 1000 });
-        else autoPlay();
-      }, 1500);
-    };
-
     control.hidden = false;
     control.addEventListener('click', () => {
-      automatic = false;
       if (active) stop();
       else void play();
     });
@@ -184,7 +130,5 @@
       if (motion.matches) stop();
     });
 
-    if (document.readyState === 'complete') scheduleScene();
-    else window.addEventListener('load', scheduleScene, { once: true });
   }
 </script>

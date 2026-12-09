@@ -84,6 +84,17 @@ test('a consulting service is selected when a buyer opens the inquiry', async ({
   await expect(page.getByLabel('Engagement')).toHaveValue('cloud-security');
 });
 
+test('a recruitment inquiry preserves the hiring context', async ({ page }) => {
+  await page.goto('/services/');
+  await page.getByRole('link', { name: 'Cybersecurity Recruitment Support' }).click();
+  await expect(page.getByRole('heading', { name: 'Cybersecurity Recruitment Support' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Scope', exact: true })).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: 'Discuss your hiring needs' }).first().click();
+  await expect(page.getByLabel('Engagement')).toHaveValue('cybersecurity-recruitment');
+  await expect(page.getByRole('link', { name: 'Open a project email draft' }))
+    .toHaveAttribute('href', /Cybersecurity%20Recruitment%20Support/);
+});
+
 test('the email alternative tracks the selected engagement without copying form data', async ({ page }) => {
   await page.goto('/contact/');
   await page.getByLabel('Engagement').selectOption('ai-security-review');

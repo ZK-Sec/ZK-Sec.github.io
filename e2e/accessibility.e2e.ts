@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('key buyer pages pass automated WCAG AA checks', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 
-  for (const path of ['/', '/services/', '/engagements/ai-security-review/', '/engagement-process/', '/contact/']) {
+  for (const path of ['/', '/services/', '/engagements/ai-security-review/', '/engagement-process/', '/about/', '/resources/sample-security-review-summary/', '/contact/']) {
     await page.goto(path);
     if (path === '/contact/') {
       await expect(page.getByRole('button', { name: 'Send project inquiry' })).toBeVisible();
@@ -69,4 +69,26 @@ test('direct email intent records the selected offer only after opt-in', async (
     return layer.map((entry) => Array.from(entry)).filter(([command]) => command === 'event');
   });
   expect(events).toEqual([['event', 'inquiry_email_open', { engagement: 'ai-security-review' }]]);
+});
+
+test('analytics strips query details and respects a preference changed in another tab', async ({ context, page }) => {
+  await context.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
+  await page.goto('/contact/?engagement=ai-security-review');
+  await page.getByRole('button', { name: 'Enable analytics' }).click();
+  const options = await page.evaluate(() => {
+    const layer: ArrayLike<unknown>[] = Reflect.get(window, 'dataLayer');
+    return layer.map((entry) => Array.from(entry)).find(([command]) => command === 'config')?.[2];
+  });
+  expect(options).toEqual({
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: new URL('/contact/', page.url()).href,
+    page_referrer: '',
+  });
+
+  const otherTab = await context.newPage();
+  await otherTab.goto('/privacy/');
+  await otherTab.getByRole('button', { name: 'Disable analytics' }).click();
+  await expect(page.getByRole('button', { name: 'Enable analytics' })).toBeVisible();
+  expect(await page.evaluate(() => Reflect.get(window, 'ga-disable-G-N19FJ6FCL1'))).toBe(true);
 });

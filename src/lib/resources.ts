@@ -19,6 +19,7 @@ export const guides = [
       { title: 'Start with known ownership', text: 'List company domains, business units, and public-facing services that you know about. Record who can confirm ownership and flag acquisitions or migrations where ownership is still being transferred.' },
       { title: 'Decide what counts as a material change', text: 'Agree on which newly public services, ownership gaps, or changes to business-critical assets should trigger review. Assign an owner to decide when a change is expected and when remediation is needed.' },
       { title: 'Separate the baseline from ongoing monitoring', text: 'Ask for an initial inventory, a prioritized exposure register, and a short review meeting. If you need recurring coverage, agree separately on review frequency, escalation contacts, and how closure will be tracked.' },
+      { title: 'Agree on a handoff for ownership gaps', text: 'Give each unresolved asset a person responsible for investigating ownership and a date for review. In a migration, record which team can retire the previous service and which team can confirm that replacement traffic is working. Carry unresolved records into the next review so they have an owner between reporting periods.' },
     ],
   },
   {
@@ -37,12 +38,16 @@ export const guides = [
       ],
     },
     brief: ['The application or workflow and the release decision it supports', 'User roles, data categories and connected tools', 'Production target date and review owner', 'Controls that must be verified before release'],
-    references: [{ title: 'NIST Generative Artificial Intelligence Profile', href: 'https://doi.org/10.6028/NIST.AI.600-1' }],
+    references: [
+      { title: 'NIST Generative Artificial Intelligence Profile', href: 'https://doi.org/10.6028/NIST.AI.600-1' },
+      { title: 'OWASP Top 10 for LLM and Generative AI Applications', href: 'https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/' },
+    ],
     sections: [
       { title: 'Draw the boundaries of one feature', text: 'Identify the users, model provider, data stores, and connected tools for the feature you plan to release. Mark where customer or employee data moves between systems.' },
       { title: 'Document what the application may access and do', text: 'List which data each user role may retrieve and which actions the application can take. Identify consequential actions that require explicit human approval and who can grant it.' },
       { title: 'Review providers and production changes', text: 'Record which providers receive prompts, files, or outputs and what your team has agreed about retention. Assign an owner to review changes to model versions, connected tools, or data sources before rollout.' },
       { title: 'Decide who owns release readiness', text: 'Agree on who approves the release, which controls require verification, and how to escalate unexpected data exposure or actions. Record accepted exceptions and their owners before launch.' },
+      { title: 'Define what would trigger another review', text: 'Tie the launch decision to the version of the workflow, its data access rules, and the tools it can use. Ask the release owner to revisit the decision if the app gets a new tool, starts handling a new data category, or moves from internal users to customers.' },
     ],
   },
   {
@@ -89,6 +94,7 @@ export const guides = [
 
 export const webGuide = {
   slug: 'web-api-security-review-scope',
+  seoTitle: 'Web & API Security Scoping Checklist',
   engagement: 'application-security-review',
   title: 'How to scope a web application and API security review',
   description: 'What to prepare for a web application or API security review, from application scope and test access to reporting and fix verification.',
@@ -102,6 +108,15 @@ export const customerEvidenceGuide = {
   description: 'Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.',
   brief: ['Exact customer question and requested evidence format', 'Application release or environment covered', 'Customer deadline and authorized recipients', 'Internal owners for the summary, approvals, and remediation updates'],
   references: [{ title: 'OWASP Web Security Testing Guide reporting guidance', href: 'https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/' }],
+  example: {
+    title: 'Illustrative summary for a customer reviewer',
+    terms: [
+      { label: 'Customer request', detail: 'Independent security review coverage for the upcoming customer workspace release.' },
+      { label: 'Reviewed scope', detail: 'The workspace application and its API in an approved test environment. The review excluded production infrastructure, payment systems, and third-party services.' },
+      { label: 'Current status', detail: 'Engineering has made an access-control change in staging. Independent verification is pending. The release owner will review that evidence before approving a limited rollout.' },
+      { label: 'Next update', detail: 'The review owner updates the customer when follow-up status is confirmed. Engineering findings stay in the internal report unless their release is approved.' },
+    ],
+  },
   sections: [
     { title: 'Confirm the evidence the customer expects', text: 'Ask which product, environment, review date, and scope the customer needs covered. If they use the term penetration test report, clarify whether they need a full report, an executive summary, or a separate statement of scope.' },
     { title: 'Agree on two audiences up front', text: 'Engineering needs details to verify and fix findings. A customer reviewer typically needs to understand when the assessment took place, what it covered, and the status of relevant remediation. Include the intended recipients and format in the written scope.' },
@@ -110,11 +125,46 @@ export const customerEvidenceGuide = {
   ],
 } as const;
 
+export const verificationGuide = {
+  slug: 'security-fix-verification-checklist',
+  seoTitle: 'Security Fix Verification Checklist',
+  engagement: 'application-security-review',
+  title: 'How to verify security fixes before release',
+  description: 'Plan a security retest, link fixes to original findings, and record what the evidence supports before approving a release.',
+  brief: [
+    'Finding IDs and owners for the changes you want reviewed',
+    'Release version, approved environment, and retest window',
+    'Agreed acceptance criteria and evidence available for each fix',
+    'Release decision date and owner for any remaining risks',
+  ],
+  sections: [
+    { title: 'Pick the findings that affect the release', text: 'Start with the remediation register. Link each item to its original finding, affected component, and owner. Flag issues that must be resolved before rollout and identify who can accept any remaining risk.' },
+    { title: 'Record which change is ready for verification', text: 'Capture the release or deployment identifier and the approved environment. Ask engineering to describe the change and any affected workflows. If verification uses a staging environment, document material differences from the intended release.' },
+    { title: 'Agree on evidence for closure', text: 'Write down what the reviewer must be able to confirm, what evidence they can access, and which original conditions the verification covers. Record follow-up work when the evidence covers only part of the change or the approved environment is unavailable.' },
+    { title: 'Keep implementation, verification, and risk decisions separate', text: 'Record the result as verified, still open, or pending verification. Link to evidence retained in the agreed location. When the release owner accepts an exception, record their decision, any temporary controls, and a date or condition for review.' },
+  ],
+  example: {
+    title: 'Example verification record for a SaaS release',
+    terms: [
+      { label: 'Finding and change', detail: 'ZK-01 · The engineering team updated a workspace approval workflow for the release candidate.' },
+      { label: 'Scope and evidence', detail: 'The reviewer checked the agreed workspace roles in staging and linked the evidence in the internal findings register.' },
+      { label: 'Result', detail: 'Verified in the release candidate for the agreed roles. The release owner still needs to confirm deployment of that version.' },
+      { label: 'Follow-up owner', detail: 'Product engineering records the deployment identifier. The release owner decides whether to proceed with broader rollout.' },
+    ],
+  },
+} as const;
+
 export const sampleReport = {
   slug: 'sample-security-review-summary',
+  seoTitle: 'Sample Security Review Executive Summary',
   title: 'Sample security review executive summary',
-  description: 'See how a fictional SaaS release review communicates scope, remediation priorities, and verification to leadership.',
+  description: 'See an example executive summary and engineering finding for a fictional SaaS release, with scope, ownership, and verification status.',
 };
 
 export const scopingGuides = [webGuide, ...guides];
-export const resources = [...scopingGuides, customerEvidenceGuide, sampleReport];
+export const reportingGuides = [sampleReport, customerEvidenceGuide, verificationGuide];
+export const resources = [...scopingGuides, ...reportingGuides];
+
+export function resourceSocialImage({ slug, seoTitle }: { slug: string; seoTitle: string }) {
+  return { src: `/social/${slug}.jpg`, alt: seoTitle };
+}

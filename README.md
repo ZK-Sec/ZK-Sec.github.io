@@ -2,6 +2,8 @@
 
 Static Astro site deployed from `main` to the `gh-pages` branch. The production URL is `https://www.zeroknowledges.com/`.
 
+The homepage shows static artwork by default and loads the 3D renderer when a visitor selects Play 3D scene. The scene is served from `public/scenes/home.splinecode` in Spline’s exported format. The vendored Draco 1.5.2 decoder and license are in `public/scenes/draco/`. The Astro config points the pinned Spline runtime at these local decoder files.
+
 ## Local development
 
 Use Node.js 24 and Python 3.
@@ -11,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-When offer titles or results change, run `npm run assets:social` with Playwright Chromium installed. The command rebuilds the four offer sharing images from the shared offer data.
+When offer titles, offer results, guide titles, descriptions, or branding change, run `npm run assets:social` with Playwright Chromium installed. The command rebuilds the homepage, offer, and resource sharing images and the PNG favicon from the site content and brand assets.
 
 Without EmailJS values the contact page offers an email draft. For local form testing, copy `.env.example` to `.env` and use test identifiers. Browser tests intercept EmailJS and avoid sending actual inquiries.
 
@@ -29,14 +31,55 @@ python3 scripts/check-site.py
 npm audit
 ```
 
-The build check verifies canonical URLs, sitemap coverage, unique page metadata, internal links, and the initial HTML, JavaScript, and CSS size. It also checks `CNAME` and `.nojekyll`, which GitHub Pages needs for the custom domain and Astro assets. Browser tests use synthetic form values and build in `.playwright-dist`. The normal build writes the release to `dist`.
+The build check verifies canonical URLs, sitemap coverage, unique page metadata, social cards, structured data, internal links, and the initial HTML, JavaScript, and CSS size. It also checks `CNAME` and `.nojekyll`, which GitHub Pages needs for the custom domain and Astro assets. Browser tests use synthetic form values and build in `.playwright-dist`. The normal build writes the release to `dist`.
 
 ## GitHub Pages launch
 
 1. Confirm Pages uses the root of `gh-pages` and the custom domain is `www.zeroknowledges.com`. Enable **Enforce HTTPS** and verify HTTP plus the apex domain resolve to the HTTPS canonical origin.
 2. Confirm `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, and `VITE_EMAILJS_TEMPLATE_ID` are set in GitHub Actions. Check the EmailJS origin allowlist and receiving inbox. These identifiers are embedded in the contact page bundle.
 3. Merge the reviewed release branch into `main`. The deployment workflow tests the candidate before building it with the GitHub identifiers and publishing.
-4. Run `python3 scripts/check-live.py` against the built release to verify domain redirects, the live sitemap, and candidate URLs. Send an authorized test inquiry and confirm receipt and reply routing. Check analytics only after opting in. The inquiry funnel sends `inquiry_form_start`, `inquiry_email_open`, and `generate_lead` with the selected service category. An email draft click indicates intent and does not confirm delivery.
+4. Run `python3 scripts/check-live.py` against the built release to verify secure domain redirects, live robots and sitemap rules, page titles and descriptions, and the 404. Send an authorized test inquiry and confirm receipt and reply routing. Check analytics only after opting in. The inquiry funnel sends `inquiry_form_start`, `inquiry_email_open`, and `generate_lead` with the selected service category. An email draft click indicates intent and does not confirm delivery.
 5. Submit the production sitemap in Search Console. Review indexing and keep a baseline for search traffic and qualified inquiries.
 
 If a release breaks the live site, revert its merge on `main` and verify the resulting deployment. Keep the Pages domain and EmailJS settings associated with the production site.
+
+## Brand positioning
+
+Zero Knowledge Security provides independent product security consulting for SaaS teams preparing for releases and enterprise customer reviews. Lead with web, API, and AI application security. Use external exposure management, workshops, and program consulting where the buyer’s scope calls for them.
+
+Describe the decision the work supports, the approved scope, and the deliverables the buyer can use. Explain that fix verification depends on the agreed scope. Use the public sample report to demonstrate reporting and link founder credentials to their original sources. Publish customer names, logos, and outcomes only with approval.
+
+## Organic search plan
+
+The site targets English-speaking product, engineering, and security teams evaluating an independent review. The terms below describe the intended search intent. Use Search Console impressions and queries after launch to validate them.
+
+| Priority | Search intent | Destination | Supporting content |
+| --- | --- | --- | --- |
+| 1 | Product security consulting for SaaS teams | `/` | `/services/` and `/engagement-process/` |
+| 1 | Web application and API security review | `/engagements/application-security-review/` | `/resources/web-api-security-review-scope/`, `/resources/sample-security-review-summary/`, `/resources/customer-security-review-evidence/`, and `/resources/security-fix-verification-checklist/` |
+| 1 | External attack surface management and managed monitoring | `/engagements/external-attack-surface-management/` | `/resources/external-attack-surface-management-checklist/` |
+| 1 | AI application, RAG, and agent security review | `/engagements/ai-security-review/` | `/resources/ai-application-security-review-checklist/` |
+| 2 | Private secure development workshop | `/engagements/secure-development-workshop/` | `/resources/secure-development-workshop-scoping/` |
+| 2 | Cloud configuration and identity security review | `/services/cloud-security/` | `/resources/cloud-security-review-checklist/` |
+| 2 | Security risk assessment and remediation planning | `/services/security-assessment/` | `/resources/sample-security-review-summary/` |
+| 2 | Audit readiness and control evidence | `/services/compliance-audit/` | `/resources/customer-security-review-evidence/` |
+| 2 | Internal infrastructure hardening review | `/services/infrastructure-security/` | `/engagement-process/` |
+| 2 | Role-based training for staff and technical teams | `/services/security-training/` | `/resources/secure-development-workshop-scoping/` |
+| 2 | Incident response planning and readiness review | `/services/incident-response/` | `/engagement-process/` |
+
+1. **Publish and verify.** Complete the launch checklist above, then inspect the home page and the priority engagement and guide URLs in Search Console. Check the HTTP status, rendered page, indexing eligibility, and Google-selected canonical. Submit `https://www.zeroknowledges.com/sitemap.xml` in the verified property.
+2. **Establish a baseline.** Track indexed canonical URLs, impressions, clicks, and CTR by landing page and query. Review available mobile Core Web Vitals field data. Track `generate_lead` separately from `inquiry_email_open` and assess inquiry quality from actual submissions.
+3. **Review after 28 days of data.** Compare page and query pairs with the preceding period when comparable data exists. Investigate indexing and canonical discrepancies first. Refine snippets on relevant pages with sustained impressions and weak CTR. When queries show unmet needs, improve the corresponding guide with original examples and connect it to the relevant service.
+4. **Build evidence over time.** Publish approved, anonymized engagement examples with the scope, decision, and verification outcome. Direct relevant partners and communities to the guides that answer their questions. Keep sample material visibly labeled and check factual claims before publication.
+
+### AI search and retrieval
+
+Public service and guide pages are available as static HTML. The homepage identifies the organization and links its catalog to the structured service pages. The public `/llms.txt` directory is generated from the same service and guide data and points to canonical HTML sources.
+
+The release checks verify that the sitemap and brief directory contain their expected pages, and that robots.txt allows search and retrieval crawlers for OpenAI, Anthropic, Perplexity, Google, and Bing. After deploying, check the edge separately for bot challenges. Search inclusion and recommendations depend on each provider. Treat the text directory as a supplemental source alongside public HTML and sitemap discovery.
+
+In Search Console and Bing Webmaster Tools, check sitemap processing and coverage for the homepage, primary engagements, and buyer guides. Track AI referrals in consented analytics where the referring origin is available. To assess citations, keep a fixed set of branded and unbranded buyer questions, and record the cited URL and the accuracy of the service description alongside the date and platform.
+
+### Local performance comparison
+
+The WebGL loading change was tested with 1,000 Chromium navigations across two builds, 25 URLs and four simulated device and network profiles. On desktop with WebGL disabled, the median homepage transfer from the local origin fell from 565 kB to 15 kB. In the slowest mobile profile, the median homepage LCP was 1.69 s in both builds. The comparison used cold browser contexts, gzip compression, and blocked third-party requests. Use Search Console field data to measure visitor performance after launch.

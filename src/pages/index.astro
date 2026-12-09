@@ -3,28 +3,68 @@ import Site from '../layouts/Site.astro';
 import HomeHero from '../components/HomeHero.astro';
 import EngagementCards from '../components/EngagementCards.astro';
 import { CONTACT_RECIPIENT } from '../lib/contact';
-import { founder } from '../lib/identity';
+import { brand, founder, positioning } from '../lib/identity';
+import { offers } from '../lib/offers';
+import { services } from '../lib/services';
+import { customerEvidenceGuide, sampleReport } from '../lib/resources';
+
+const buyerPaths = [
+  { title: 'Review a product release', detail: 'Assess critical workflows and access boundaries before rollout.', href: '/engagements/application-security-review/' },
+  { title: 'Prepare for a customer review', detail: 'Agree on the evidence your customer needs and what can be shared.', href: `/resources/${customerEvidenceGuide.slug}/` },
+  { title: 'Approve a security supplier', detail: 'Align on scope, access, evidence handling, and handoff before kickoff.', href: '/engagement-process/' },
+];
 
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Zero Knowledge Security',
+  name: brand,
   '@id': new URL('/#organization', Astro.site).href,
-  url: Astro.site?.href,
-  logo: new URL('/favicon.svg', Astro.site).href,
+  url: new URL('/', Astro.site).href,
+  description: positioning.description,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Cybersecurity services',
+    url: new URL('/services/', Astro.site).href,
+    itemListElement: [
+      ...offers.map(({ slug }) => `/engagements/${slug}/`),
+      ...services.map(({ slug }) => `/services/${slug}/`),
+    ].map((path) => ({
+      '@type': 'Offer',
+      itemOffered: { '@id': new URL(`${path}#service`, Astro.site).href },
+    })),
+  },
+  logo: new URL('/favicon.png', Astro.site).href,
   email: CONTACT_RECIPIENT,
   founder: {
     '@type': 'Person',
     '@id': new URL('/about/#founder', Astro.site).href,
     name: founder.name,
-    sameAs: [founder.profile],
+    sameAs: [founder.profile, founder.disclosureCredit],
   },
   sameAs: ['https://cz.linkedin.com/company/zero-knowledge-security'],
 };
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': new URL('/#website', Astro.site).href,
+  name: brand,
+  url: new URL('/', Astro.site).href,
+  inLanguage: 'en',
+  publisher: { '@id': organization['@id'] },
+};
 ---
-<Site title="Cybersecurity Consulting for SaaS Teams" description="Web and API security reviews, external attack surface management, and AI application security for SaaS and enterprise security teams.">
+<Site title={positioning.title} description={positioning.description}>
   <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+  <script type="application/ld+json" set:html={JSON.stringify(website)} />
   <HomeHero />
+  <nav class="wrap buyer-paths" aria-label="Common security objectives">
+    {buyerPaths.map(({ title, detail, href }) => (
+      <a href={href}>
+        <strong>{title} <span aria-hidden="true">→</span></strong>
+        <span>{detail}</span>
+      </a>
+    ))}
+  </nav>
   <section class="section band" id="services">
     <div class="wrap">
       <h2>Start with a defined engagement</h2>
@@ -37,28 +77,29 @@ const organization = {
   </section>
   <section class="section wrap home-evidence" id="about">
     <div>
-      <h2>Know what you’ll get before kickoff</h2>
-      <p class="lede">Agree on the assets, constraints and reporting needs at the start. Use the resulting priorities to assign remediation owners and plan follow-up.</p>
+      <h2>Evidence for the people making the decision</h2>
+      <p class="lede">Leadership needs to know what could delay a release. Engineering needs to know what to fix and how to verify it. Agree on both deliverables when you scope the review.</p>
       <div class="actions">
-        <a class="text-link" href="/engagement-process/">See the engagement process <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="/about/">About Zero Knowledge Security <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/engagement-process/">See how engagements work <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/about/">Meet the practice <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <aside class="card">
-      <h3>What a review report covers</h3>
-      <ul class="home-report-points">
-        <li>Executive summary and decisions for leadership</li>
-        <li>Scope, high-priority risks and proposed fixes</li>
-        <li>Verification status for agreed follow-up checks</li>
-      </ul>
-      <a class="text-link" href="/resources/sample-security-review-summary/">See a sample executive summary <span aria-hidden="true">→</span></a>
+    <aside class="card evidence-preview" aria-labelledby="sample-preview">
+      <p class="eyebrow">Illustrative deliverable</p>
+      <h3 id="sample-preview">Customer workspace release</h3>
+      <dl>
+        <div><dt>Decision</dt><dd>Proceed with a limited rollout?</dd></div>
+        <div><dt>Release condition</dt><dd>Verify workspace access boundaries.</dd></div>
+        <div><dt>Verification</dt><dd>Independent follow-up pending.</dd></div>
+      </dl>
+      <a class="text-link" href={`/resources/${sampleReport.slug}/`}>Read the sample report <span aria-hidden="true">→</span></a>
     </aside>
   </section>
   <section class="section wrap home-cta" id="contact">
     <div class="project-panel">
       <div>
-        <h2>Tell us what you’re working on</h2>
-        <p>Share your goal, environment and target date so we can suggest a scope.</p>
+        <h2>Scope your next security review</h2>
+        <p>Share the decision, systems in scope and target date so we can discuss the right engagement.</p>
       </div>
       <a class="button" href="/contact/">Discuss your project <span aria-hidden="true">→</span></a>
     </div>

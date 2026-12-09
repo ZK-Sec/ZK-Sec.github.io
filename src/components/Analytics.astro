@@ -22,7 +22,14 @@
       dataLayer.push(arguments);
     };
     analyticsWindow.gtag('js', new Date());
-    analyticsWindow.gtag('config', GA_MEASUREMENT_ID);
+    const pageLocation = new URL(location.pathname, location.origin);
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    analyticsWindow.gtag('config', GA_MEASUREMENT_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: pageLocation.href,
+      page_referrer: referrer ? `${referrer.origin}${referrer.pathname}` : '',
+    });
     const script = document.createElement('script');
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
@@ -43,6 +50,12 @@
 
     applyPreference();
     toggle.hidden = false;
+    window.addEventListener('storage', (event) => {
+      if (event.storageArea !== localStorage || (event.key !== storageKey && event.key !== null)) return;
+      enabled = consentStored();
+      toggle.disabled = false;
+      applyPreference();
+    });
     toggle.addEventListener('click', () => {
       try {
         localStorage.setItem(storageKey, enabled ? 'disabled' : 'enabled');

@@ -9,19 +9,14 @@ test('mobile can start and release the original Spline scene', async ({ page }) 
     contentType: 'text/javascript',
     body: 'export class Application { async load(url, variables, options) { await fetch(url, options); } dispose() { window.sceneDisposed = true; } }',
   }));
-  await page.route('https://prod.spline.design/**/scene.splinecode', (route) => route.fulfill({
-    headers: { 'Access-Control-Allow-Origin': '*' },
-    body: 'test scene',
-  }));
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#home-splash')).toBeVisible();
   await expect(page.locator('#home-splash')).toHaveCount(0);
   await expect(page.locator('#home-scene canvas')).toHaveCount(0);
   expect(rendererRequests).toEqual([]);
 
-  const sceneRequest = page.waitForRequest(/SAuY8WrPJDiN8qeI\/scene\.splinecode$/);
+  const sceneResponse = page.waitForResponse('**/scenes/home.splinecode');
   await page.getByRole('button', { name: 'Play 3D scene' }).click();
-  await sceneRequest;
+  expect((await sceneResponse).ok()).toBe(true);
   await expect(page.locator('#home-scene canvas')).toBeVisible();
   expect(rendererRequests).toHaveLength(1);
   await page.getByRole('button', { name: 'Stop 3D scene' }).click();
@@ -32,7 +27,6 @@ test('mobile can start and release the original Spline scene', async ({ page }) 
 test('the homepage respects the reduced-motion preference', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('#home-splash')).toBeHidden();
   await expect(page.locator('#home-scene canvas')).toHaveCount(0);
   await expect(page.locator('.hero-static-art')).toBeVisible();
   await expect(page.getByRole('link', { name: /Request a scoped quote/ })).toBeVisible();
@@ -41,7 +35,7 @@ test('the homepage respects the reduced-motion preference', async ({ page }) => 
 test.describe('desktop scene', () => {
   test.use({ viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false });
 
-  test('the desktop scene loads after the buying actions and pauses when scrolled away', async ({ page }) => {
+  test('the desktop scene loads on demand and pauses when scrolled away', async ({ page }) => {
     await page.route('**/_astro/runtime.*.js', (route) => route.fulfill({
       contentType: 'text/javascript',
       body: `
@@ -58,6 +52,7 @@ test.describe('desktop scene', () => {
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Request a scoped quote' })).toBeVisible();
     await expect(page.locator('#home-scene canvas')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Play 3D scene' }).click();
     const canvas = page.locator('#home-scene canvas[data-ready="true"]');
     await expect(canvas).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -128,18 +123,18 @@ test('the compact navigation stays in the viewport and supports keyboard dismiss
   await expect(nav.getByRole('link', { name: 'Services' })).toBeHidden();
 });
 
-test('the opening animation plays once per browser tab', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#home-splash')).toBeVisible();
-  await page.goto('/services/');
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#home-splash')).toBeHidden();
-  await expect(page.getByRole('link', { name: 'Request a scoped quote' })).toBeVisible();
+test('buyers can open the report and procurement paths from the homepage', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Read the sample report' }).click();
+  await expect(page.getByRole('heading', { name: 'Sample engineering finding' })).toBeVisible();
+  await page.goto('/');
+  const paths = page.getByRole('navigation', { name: 'Common security objectives' });
+  await paths.getByRole('link', { name: /Approve a security supplier/ }).click();
+  await expect(page.getByRole('heading', { name: 'From scope to closeout' })).toBeVisible();
 });
 
-test('a direct service section link opens without the intro covering it', async ({ page }) => {
+test('a direct service section link opens at the service catalog', async ({ page }) => {
   await page.goto('/#services');
-  await expect(page.locator('#home-splash')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Start with a defined engagement' })).toBeInViewport();
 });
 

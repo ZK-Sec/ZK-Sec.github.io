@@ -14,6 +14,7 @@ const { items, href } = Astro.props;
     <button class="button button-outline" id="brief-copy" type="button" hidden>Copy brief template</button>
   </div>
   <p class="brief-status" id="brief-status" role="status"></p>
+  <slot />
 </aside>
 <script>
   const copy = document.querySelector<HTMLButtonElement>('#brief-copy');

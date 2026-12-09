@@ -2,11 +2,14 @@
 import '../site.css';
 import Analytics from '../components/Analytics.astro';
 import { CONTACT_RECIPIENT } from '../lib/contact';
+import { brand, positioning } from '../lib/identity';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  articleHeadline?: string;
+  articleReferences?: readonly { href: string }[];
   contactHref?: string;
   socialImage?: { src: string; alt: string };
 }
@@ -15,22 +18,42 @@ const {
   title,
   description,
   noindex = false,
+  articleHeadline,
+  articleReferences,
   contactHref = '/contact/',
-  socialImage = { src: '/og-image.jpg', alt: 'Zero Knowledge Security logo and company name' },
+  socialImage = { src: '/og-image.jpg', alt: `${brand} cybersecurity consulting` },
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(socialImage.src, Astro.site);
 const emailCategory = new URL(contactHref, canonical).searchParams.get('engagement') || 'general';
-const brand = 'Zero Knowledge Security';
 const path = Astro.url.pathname;
 const home = path === '/';
 const services = path.startsWith('/services/') || path.startsWith('/engagements/');
 const servicesCurrent = path === '/services/' ? 'page' : services ? 'true' : undefined;
 const secondaryNav: { title: string; href: string; current?: 'page' | 'true' }[] = [
+  { title: 'Process', href: '/engagement-process/', current: path === '/engagement-process/' ? 'page' : undefined },
   { title: 'Guides', href: '/resources/', current: path === '/resources/' ? 'page' : path.startsWith('/resources/') ? 'true' : undefined },
   { title: 'About', href: '/about/', current: path === '/about/' ? 'page' : undefined },
 ];
 const pageTitle = `${title} | ${brand}`;
+const article = articleHeadline && {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${canonical.href}#article`,
+  headline: articleHeadline,
+  image: image.href,
+  citation: articleReferences?.map(({ href }) => href),
+  description,
+  mainEntityOfPage: canonical.href,
+  inLanguage: 'en',
+  author: {
+    '@type': 'Organization',
+    '@id': new URL('/#organization', Astro.site).href,
+    name: brand,
+    url: new URL('/', Astro.site).href,
+  },
+  publisher: { '@id': new URL('/#organization', Astro.site).href },
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -42,8 +65,8 @@ const pageTitle = `${title} | ${brand}`;
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{pageTitle}</title>
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="icon" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content={brand} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -57,12 +80,13 @@ const pageTitle = `${title} | ${brand}`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={socialImage.alt} />
+    {article && <script type="application/ld+json" set:html={JSON.stringify(article).replaceAll('<', '\\u003c')} />}
   </head>
   <body class:list={{ home }}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label={brand}><img src="/favicon.svg" alt="" width="34" height="34" /><span class="brand-name">{brand}</span></a>
+        <a class="brand" href="/" aria-label={brand}><img src="/brand-mark.svg" alt="" width="34" height="34" /><span class="brand-name">{brand}</span></a>
         <nav aria-label="Main navigation">
           <a class="direct-services" href="/services/" aria-current={servicesCurrent}>Services</a>
           {secondaryNav.map(({ title, href, current }) => (
@@ -89,8 +113,8 @@ const pageTitle = `${title} | ${brand}`;
     <footer class="footer">
       <div class="wrap footer-directory">
         <div class="footer-brand">
-          <a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36" />{brand}</a>
-          <p>Independent cybersecurity consulting for product and security teams.</p>
+          <a class="brand" href="/"><img src="/brand-mark.svg" alt="" width="36" height="36" />{brand}</a>
+          <p>{positioning.summary}</p>
         </div>
         <nav class="footer-links" aria-label="Security services">
           <h2>Security services</h2>

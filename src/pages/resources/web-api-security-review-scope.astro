@@ -2,7 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import GuideBrief from '../../components/GuideBrief.astro';
-import { webGuide } from '../../lib/resources';
+import { resourceSocialImage, verificationGuide, webGuide } from '../../lib/resources';
 
 const brief = [
   'Application or API name and approximate scope',
@@ -11,21 +11,24 @@ const brief = [
   'Reporting audience and follow-up expectations',
 ];
 ---
-<Site title="Web & API Security Scoping Checklist" description="What to prepare for a web application or API security review, from application scope and test access to reporting and fix verification." contactHref="/contact/?engagement=application-security-review">
+<Site title={webGuide.seoTitle} description={webGuide.description} articleHeadline={webGuide.title} socialImage={resourceSocialImage(webGuide)} contactHref="/contact/?engagement=application-security-review">
   <article class="section wrap guide-layout">
     <div class="guide-heading">
     <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current={webGuide.title} />
-    <h1>How to scope a web application and API security review</h1>
+    <h1>{webGuide.title}</h1>
     <p class="lede">Use this checklist before requesting a quote for a release, a customer security review, or an enterprise deal.</p>
     <a class="text-link guide-jump" href="#project-brief">Jump to the project brief <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
     <h2>Define the application boundary</h2>
     <p>List the application, APIs, user roles, and business workflows that matter. Identify who owns each component and which dependencies require separate approval.</p>
+    <p>Bring an application diagram, an API inventory or OpenAPI description if available, and a list of supported user roles. For a multi-tenant SaaS product, note where tenant boundaries apply and which approved test accounts represent each role.</p>
     <h2>Agree on access and timing</h2>
     <p>Identify the approved environment, available test accounts, and expected release or customer deadline. Share constraints such as maintenance windows and the process for escalating an unexpected issue.</p>
+    <p>Record the version the review will cover and material differences between the approved environment and production. If a third-party integration or administrative workflow falls outside the agreed scope, document who owns it and whether the release decision depends on separate evidence.</p>
     <h2>Specify what stakeholders need back</h2>
     <p>Ask for a leadership summary, prioritized engineering findings, and an agreed process for verifying fixes. If a customer needs evidence, agree in advance on what can be shared and when.</p>
+    <p>If the review supports a customer deadline, use the <a href="/resources/customer-security-review-evidence/">customer evidence checklist</a> to agree on recipients, approval, and the level of detail before commissioning the review.</p>
     <h2 id="report-outline">Illustrative report outline</h2>
     <p>This outline shows the structure of a deliverable for a hypothetical engagement.</p>
     <dl class="report-outline">
@@ -35,6 +38,7 @@ const brief = [
       <dt>Verification record</dt><dd>Which agreed fixes were reviewed, verification date, and any remaining action.</dd>
     </dl>
     <p><a class="text-link" href="/resources/sample-security-review-summary/">Read a worked example of an executive summary <span aria-hidden="true">→</span></a>.</p>
+    <p>Plan the evidence and release decision in advance with the <a href={`/resources/${verificationGuide.slug}/`}>security fix verification checklist</a>.</p>
     <h2>Document applicable requirements</h2>
     <p>If procurement names a security standard, agree on the relevant version, requirements, and evidence before kickoff. The <a href="https://asvs.owasp.org/">OWASP Application Security Verification Standard</a> is a reference for specifying web application security verification requirements.</p>
     <p>Share the brief with our team to discuss a <a class="text-link" href="/engagements/application-security-review/">Web &amp; API Security Review</a>.</p>

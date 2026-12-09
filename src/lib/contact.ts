@@ -1,3 +1,4 @@
+import { brand } from './identity';
 import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 
 export const CONTACT_RECIPIENT = 'mithat@zeroknowledges.com';
@@ -48,7 +49,7 @@ export function validateContactForm(data: ContactFormData): ContactErrors {
 export function buildTemplateParams(data: ContactFormData) {
   const email = data.email.trim();
   return {
-    to_name: 'Zero Knowledge Security',
+    to_name: brand,
     to_email: CONTACT_RECIPIENT,
     from_name: data.company.trim(),
     from_email: email,
@@ -71,7 +72,7 @@ export async function sendContactMessage(
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_, reject) => {
     timer = setTimeout(
-      () => reject(new ContactSendError('The request timed out. Please check your connection and try again.')),
+      () => reject(new ContactSendError('The request timed out before delivery could be confirmed. You can copy your inquiry and email us to follow up.')),
       REQUEST_TIMEOUT_MS,
     );
   });

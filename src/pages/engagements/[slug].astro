@@ -3,7 +3,7 @@ import Site from '../../layouts/Site.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ServiceSchema from '../../components/ServiceSchema.astro';
 import { offers } from '../../lib/offers';
-import { scopingGuides } from '../../lib/resources';
+import { customerEvidenceGuide, sampleReport, scopingGuides } from '../../lib/resources';
 
 export function getStaticPaths() {
   return offers.map((offer) => ({ params: { slug: offer.slug }, props: { offer } }));
@@ -60,11 +60,11 @@ const guide = scopingGuides.find(({ engagement: slug }) => slug === offer.slug);
       </div>
     </section>
   )}
-  {'examples' in offer && (
+  {'exampleSection' in offer && (
     <section class="section wrap engagement-examples">
-      <h2>AI workflows we can scope</h2>
+      <h2>{offer.exampleSection.title}</h2>
       <ul class="approach-list">
-        {offer.examples.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+        {offer.exampleSection.items.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
       </ul>
     </section>
   )}
@@ -94,6 +94,12 @@ const guide = scopingGuides.find(({ engagement: slug }) => slug === offer.slug);
         <h2>Prepare your brief</h2>
         <p>{guide.description}</p>
         <a class="text-link" href={`/resources/${guide.slug}/`}>{guide.title} <span aria-hidden="true">→</span></a>
+        {offer.slug === 'application-security-review' && (
+          <>
+            <a class="text-link" href={`/resources/${sampleReport.slug}/`}>See a sample executive summary <span aria-hidden="true">→</span></a>
+            <a class="text-link" href={`/resources/${customerEvidenceGuide.slug}/`}>Plan the customer evidence handoff <span aria-hidden="true">→</span></a>
+          </>
+        )}
       </aside>
     )}
   </section>

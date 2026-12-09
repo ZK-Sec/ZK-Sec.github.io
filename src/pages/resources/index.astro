@@ -1,15 +1,18 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { customerEvidenceGuide, sampleReport, scopingGuides, webGuide } from '../../lib/resources';
+import { reportingGuides, sampleReport, scopingGuides, webGuide } from '../../lib/resources';
 ---
-<Site title="Cybersecurity Buyer Guides" description="Scoping checklists for web and API reviews, external attack surface management, AI application security, cloud reviews, and workshops, plus an example report.">
+<Site title="Cybersecurity Buyer Guides" description="Scope an AppSec, AI, cloud, or attack surface review. See a sample security report and checklists for customer evidence and fix verification.">
   <section class="section page-intro catalog-intro">
     <div class="wrap">
       <h1>Cybersecurity buyer guides</h1>
       <p class="lede">Prepare the scope, internal owners, and deliverables before requesting a security engagement.</p>
+      <div class="actions">
+        <a class="button button-outline" href={`/resources/${sampleReport.slug}/`}>Read a sample report <span aria-hidden="true">→</span></a>
+      </div>
       <nav class="catalog-nav" aria-label="On this page">
         <a href="#scoping-checklists">Scoping checklists <span aria-hidden="true">↓</span></a>
-        <a href="#reporting-evidence">Reports and customer evidence <span aria-hidden="true">↓</span></a>
+        <a href="#reporting-evidence">Reporting and verification <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
   </section>
@@ -27,9 +30,9 @@ import { customerEvidenceGuide, sampleReport, scopingGuides, webGuide } from '..
   </section>
   <section class="section band" id="reporting-evidence">
     <div class="wrap">
-      <h2>Reports and customer evidence</h2>
+      <h2>Reporting and verification</h2>
       <div class="cards offer-cards">
-        {[sampleReport, customerEvidenceGuide].map(({ slug, title, description }) => (
+        {reportingGuides.map(({ slug, title, description }) => (
           <article class="card linked-card resource-card">
             <h3><a href={`/resources/${slug}/`}>{title}</a></h3>
             <p>{description}</p>
