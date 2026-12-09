@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import { customerEvidenceGuide, sampleReport } from '../lib/resources';
 
 const stages = [
   { title: 'Scope and proposal', detail: 'Tell us which systems or workflows need review and what decision the work supports. We discuss boundaries, exclusions, scheduling, and who should receive the deliverables before preparing a written scope.' },
@@ -44,26 +45,29 @@ const proposal = [
   </section>
   <section class="section band">
     <div class="wrap buyer-details">
-    <div>
-      <h2>Procurement questions</h2>
-      <details>
-        <summary>When should we raise vendor requirements?</summary>
-        <p>Include your vendor onboarding process, insurance requirements, or questionnaire in the initial brief. We can review these requirements before either party commits to a scope.</p>
-      </details>
-      <details>
-        <summary>How do we handle confidentiality and evidence?</summary>
-        <p>Flag any NDA, evidence-handling, data location, or retention requirements during scoping. Agree on a secure channel before sharing sensitive material or granting access.</p>
-      </details>
-      <details>
-        <summary>Can we define who receives the findings?</summary>
-        <p>Agree on recipients and reporting formats in the proposal. For a customer or executive audience, discuss what can be summarized separately from engineering findings.</p>
-      </details>
-    </div>
-    <aside class="card guide-panel">
-      <h2>Prepare a short brief</h2>
-      <p>Share the business goal, requested scope, target date, and any purchasing or reporting requirements.</p>
-      <a class="text-link" href="/resources/">See buyer checklists <span aria-hidden="true">→</span></a>
-    </aside>
+      <div>
+        <h2>Procurement questions</h2>
+        <details>
+          <summary>When should we raise vendor requirements?</summary>
+          <p>Include your vendor onboarding process, insurance requirements, or questionnaire in the initial brief. We can review these requirements before either party commits to a scope.</p>
+        </details>
+        <details>
+          <summary>How do we handle confidentiality and evidence?</summary>
+          <p>Flag any NDA, evidence-handling, data location, or retention requirements during scoping. Agree on a secure channel before sharing sensitive material or granting access.</p>
+        </details>
+        <details>
+          <summary>Can we define who receives the findings?</summary>
+          <p>Agree on recipients and reporting formats in the proposal. For a customer or executive audience, discuss what can be summarized separately from engineering findings.</p>
+          <p><a class="text-link" href={`/resources/${customerEvidenceGuide.slug}/`}>Plan a customer evidence handoff <span aria-hidden="true">→</span></a></p>
+        </details>
+      </div>
+      <aside class="card guide-panel">
+        <h2>Prepare a short brief</h2>
+        <p>Share the business goal, requested scope, target date, and any purchasing or reporting requirements.</p>
+        <a class="button" href="/contact/">Send your project brief <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/resources/">See buyer checklists <span aria-hidden="true">→</span></a>
+        <a class="text-link" href={`/resources/${sampleReport.slug}/`}>View a sample executive summary <span aria-hidden="true">→</span></a>
+      </aside>
     </div>
   </section>
 </Site>
