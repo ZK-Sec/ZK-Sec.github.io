@@ -30,6 +30,14 @@ const { guide, engagement, serviceHref, contactHref } = Astro.props;
     </div>
     <div class="prose">
     {guide.sections.map(({ title, text }) => <section><h2>{title}</h2><p>{text}</p></section>)}
+    {'example' in guide && (
+      <section>
+        <h2>{guide.example.title}</h2>
+        <dl class="report-outline">
+          {guide.example.terms.map(({ label, detail }) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}
+        </dl>
+      </section>
+    )}
     {'references' in guide && (
       <section>
         <h2>Further reading</h2>

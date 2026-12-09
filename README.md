@@ -34,7 +34,7 @@ The build check verifies canonical URLs, sitemap coverage, unique page metadata,
 1. Confirm Pages uses the root of `gh-pages` and the custom domain is `www.zeroknowledges.com`. Enable **Enforce HTTPS** and verify HTTP plus the apex domain resolve to the HTTPS canonical origin.
 2. Confirm `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, and `VITE_EMAILJS_TEMPLATE_ID` are set in GitHub Actions. Check the EmailJS origin allowlist and receiving inbox. These identifiers are embedded in the contact page bundle.
 3. Merge the reviewed release branch into `main`. The deployment workflow tests the candidate before building it with the GitHub identifiers and publishing.
-4. Run `python3 scripts/check-live.py` against the built release to verify domain redirects, the live sitemap, and candidate URLs. Send an authorized test inquiry and confirm receipt and reply routing. Check analytics only after opting in.
+4. Run `python3 scripts/check-live.py` against the built release to verify domain redirects, the live sitemap, and candidate URLs. Send an authorized test inquiry and confirm receipt and reply routing. Check analytics only after opting in. The inquiry funnel sends `inquiry_form_start`, `inquiry_email_open`, and `generate_lead` with the selected service category. An email draft click indicates intent and does not confirm delivery.
 5. Submit the production sitemap in Search Console. Review indexing and keep a baseline for search traffic and qualified inquiries.
 
 If a release breaks the live site, revert its merge on `main` and verify the resulting deployment. Keep the Pages domain and EmailJS settings associated with the production site.

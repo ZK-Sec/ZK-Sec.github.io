@@ -1,3 +1,5 @@
+export const EASM_SLUG = 'external-attack-surface-management';
+
 export const offers = [
   {
     slug: 'application-security-review',
@@ -15,7 +17,7 @@ export const offers = [
     deliverables: ['Executive summary for product and security stakeholders', 'Prioritized findings with remediation guidance', 'A follow-up review covering agreed fixes'],
   },
   {
-    slug: 'external-attack-surface-management',
+    slug: EASM_SLUG,
     question: 'How do you handle assets without a confirmed owner?',
     answer: 'Record the ownership gap and have the agreed customer contact confirm ownership or route it to the correct team. The baseline distinguishes confirmed assets from items still being checked.',
     trigger: 'After a migration or acquisition',
@@ -24,7 +26,7 @@ export const offers = [
     title: 'External Attack Surface Management',
     description: 'Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.',
     fit: 'For security teams managing cloud migrations, acquisitions, or an internet-facing estate spread across multiple owners.',
-    scope: 'Begin with agreed company domains and assets. Confirm ownership and review exposures within the approved scope.',
+    scope: 'Build an inventory across approved company domains and assets. Separate confirmed exposures from ownership gaps, and agree who will handle each priority.',
     brief: 'Share the company domains or business units in scope, recent changes, and whether you need a baseline or recurring monitoring.',
     quoteFactors: 'The scope of the estate, ownership validation, and any recurring review cadence shape the quote.',
     deliverables: ['Inventory of in-scope internet-facing assets and known owners', 'Prioritized exposure register with remediation recommendations', 'Baseline report and a review with your security team'],
@@ -41,9 +43,9 @@ export const offers = [
     result: 'AI release-readiness checklist',
     summary: 'Review where data moves and which actions an AI feature can take before it connects to production systems.',
     title: 'AI Application Security Review',
-    description: 'Review the security and data controls of one AI application, RAG workflow, or agent before it reaches production.',
+    description: 'Review one AI application, retrieval-augmented generation workflow, or agent before it reaches production.',
     fit: 'For product and security teams launching an AI feature that uses internal data, connects to business systems, or can take actions through tools.',
-    scope: 'Map where data travels and what the application can access. Review sensitive-data handling, permission boundaries, third-party model integrations, and human approval for consequential actions.',
+    scope: 'Map where data travels and what the application can access. Review sensitive-data handling, untrusted inputs, permission boundaries, third-party model integrations, and human approval for consequential actions.',
     brief: 'Describe the feature, intended users, kinds of data it handles, integrations, and planned release date.',
     quoteFactors: 'The number of supported workflows, integration and data boundaries, and release criteria shape the quote.',
     deliverables: ['Architecture and data-flow review with key trust boundaries', 'Prioritized security findings with recommended controls and owners', 'Release-readiness checklist with verification criteria'],
@@ -63,4 +65,9 @@ export const offers = [
     quoteFactors: 'Audience size, workshop format, and the level of tailoring shape the quote.',
     deliverables: ['Facilitated workshop for your engineering team', 'Reference checklist for code reviews and release planning', 'Suggested follow-up actions for engineering leads'],
   },
+] as const;
+
+export const exposureScopes = [
+  { value: 'baseline', label: 'One-time exposure baseline' },
+  { value: 'monitoring', label: 'Baseline plus managed monitoring' },
 ] as const;

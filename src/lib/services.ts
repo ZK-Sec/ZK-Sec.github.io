@@ -1,6 +1,8 @@
 export const services = [
   {
     slug: 'security-assessment',
+    timing: 'Before committing remediation budget, after a material change to the environment, or when leadership needs a clearer view of relevant risks.',
+    brief: ['Name the business decision the assessment should support.', 'List the teams or systems that own the controls in scope.', 'Share which existing evidence or previous findings can inform the review.'],
     relatedOffers: ['application-security-review', 'ai-security-review'],
     title: 'Security Assessment',
     description: 'Identify security gaps across your environment and turn the findings into a prioritized remediation plan.',
@@ -9,6 +11,8 @@ export const services = [
   },
   {
     slug: 'cloud-security',
+    timing: 'When moving workloads, inheriting a new tenant, or preparing cloud controls and evidence for a customer or audit review.',
+    brief: ['List the accounts or subscriptions you own and the priority workloads.', 'Identify platform and workload owners who can confirm boundaries.', 'Tell us if the engagement needs to use a documented baseline or particular reporting format.'],
     relatedOffers: ['external-attack-surface-management', 'ai-security-review'],
     title: 'Cloud Security',
     description: 'Review cloud identity, configuration, and monitoring to reduce exposure across your environments.',
@@ -17,6 +21,8 @@ export const services = [
   },
   {
     slug: 'compliance-audit',
+    timing: 'When an upcoming customer due-diligence review or audit creates a deadline for control improvements and documentation.',
+    brief: ['Identify the framework or customer requirements and the audit window.', 'List the controls with known evidence gaps and who owns them.', 'Share what the assessor expects to see, where that is known.'],
     relatedOffers: ['application-security-review', 'ai-security-review'],
     title: 'Compliance & Audit Readiness',
     description: 'Understand control gaps, organize evidence, and prepare your teams for an upcoming audit.',
@@ -25,6 +31,8 @@ export const services = [
   },
   {
     slug: 'infrastructure-security',
+    timing: 'Following network changes or consolidation, or when a team needs to review administrative access and monitoring across critical systems.',
+    brief: ['Identify the infrastructure components approved for review.', 'Name the owners of identity, network, and operations controls.', 'Share constraints on access, change windows, and availability.'],
     relatedOffers: ['external-attack-surface-management'],
     title: 'Infrastructure Security',
     description: 'Review how critical systems are segmented, administered, and monitored.',
@@ -33,6 +41,8 @@ export const services = [
   },
   {
     slug: 'security-training',
+    timing: 'When software or security teams need a shared baseline, or when employee roles require different security learning goals.',
+    brief: ['Identify the attendee groups and starting skill levels.', 'Describe recurring decisions or mistakes the training should address.', 'Share the preferred delivery format and how you want to measure completion.'],
     relatedOffers: ['secure-development-workshop'],
     title: 'Security Training',
     description: 'Build practical security skills for employees and technical teams.',
@@ -41,9 +51,11 @@ export const services = [
   },
   {
     slug: 'incident-response',
+    timing: 'When your team is preparing for an exercise, updating escalation procedures, or acting on lessons from a previous incident.',
+    brief: ['Name the decision-makers, technical leads, and communications owners.', 'List the plans or exercise scenarios you want reviewed.', 'Share how you route urgent incidents through your established response channels.'],
     relatedOffers: ['external-attack-surface-management'],
-    title: 'Incident Response',
-    description: 'Prepare for security incidents and get guidance on containment, investigation, and recovery.',
+    title: 'Incident Response Readiness',
+    description: 'Prepare for security incidents with clear responsibilities, escalation paths, and recovery plans.',
     scope: 'We help teams clarify responsibilities and plan the actions they will take during an incident. The engagement is scoped around your environment and needs.',
     deliverables: ['Review of response roles and escalation paths', 'Recommendations for response playbooks', 'Priorities for containment and recovery planning'],
   },

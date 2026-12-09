@@ -45,3 +45,29 @@ test('on a compact screen both hero actions fit and skip navigation focuses the 
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
 });
+
+test('the compact navigation stays in the viewport and supports keyboard dismissal', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/services/');
+
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  const contact = await nav.getByRole('link', { name: 'Contact' }).boundingBox();
+  expect(contact && contact.x + contact.width).toBeLessThanOrEqual(320);
+  const disclosure = nav.locator('summary');
+  await disclosure.focus();
+  await page.keyboard.press('Enter');
+  await expect(nav.getByRole('link', { name: 'Guides' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(nav.getByRole('link', { name: 'Guides' })).toBeHidden();
+  await expect(disclosure).toBeFocused();
+});
+
+test('the opening animation plays once per browser tab', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#home-splash')).toBeVisible();
+  await page.goto('/services/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#home-splash')).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Request a scoped quote' })).toBeVisible();
+});

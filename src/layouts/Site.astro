@@ -16,6 +16,11 @@ const brand = 'Zero Knowledge Security';
 const path = Astro.url.pathname;
 const home = path === '/';
 const services = path.startsWith('/services/') || path.startsWith('/engagements/');
+const servicesCurrent = path === '/services/' ? 'page' : services ? 'true' : undefined;
+const secondaryNav: { title: string; href: string; current?: 'page' | 'true' }[] = [
+  { title: 'Guides', href: '/resources/', current: path === '/resources/' ? 'page' : path.startsWith('/resources/') ? 'true' : undefined },
+  { title: 'About', href: '/about/', current: path === '/about/' ? 'page' : undefined },
+];
 const pageTitle = `${title} | ${brand}`;
 ---
 <!doctype html>
@@ -50,9 +55,19 @@ const pageTitle = `${title} | ${brand}`;
       <div class="wrap header-inner">
         <a class="brand" href="/" aria-label={brand}><img src="/favicon.svg" alt="" width="34" height="34" /><span class="brand-name">{brand}</span></a>
         <nav aria-label="Main navigation">
-          <a href="/services/" aria-current={services ? (path === "/services/" ? "page" : "true") : undefined}>Services</a>
-          <a href="/resources/" aria-current={path.startsWith("/resources/") ? (path === "/resources/" ? "page" : "true") : undefined}>Guides</a>
-          <a href="/about/" aria-current={path === "/about/" ? "page" : undefined}>About</a>
+          <a class="direct-services" href="/services/" aria-current={servicesCurrent}>Services</a>
+          {secondaryNav.map(({ title, href, current }) => (
+            <a class="secondary-nav-link" href={href} aria-current={current}>{title}</a>
+          ))}
+          <details class="compact-nav">
+            <summary>More <span aria-hidden="true">⌄</span></summary>
+            <div class="compact-nav-links">
+              <a class="compact-services" href="/services/" aria-current={servicesCurrent}>Services</a>
+              {secondaryNav.map(({ title, href, current }) => (
+                <a href={href} aria-current={current}>{title}</a>
+              ))}
+            </div>
+          </details>
           <a class="button" href={contactHref} aria-current={path === "/contact/" ? "page" : undefined}><span class="desktop-cta">Discuss your project</span><span class="mobile-cta">Contact</span></a>
         </nav>
       </div>
@@ -88,3 +103,21 @@ const pageTitle = `${title} | ${brand}`;
     </footer>
   </body>
 </html>
+
+
+<script>
+  const compactNav = document.querySelector<HTMLDetailsElement>('.compact-nav');
+  if (compactNav) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && compactNav.open) {
+        compactNav.open = false;
+        compactNav.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (compactNav.open && event.target instanceof Node && !compactNav.contains(event.target)) {
+        compactNav.open = false;
+      }
+    });
+  }
+</script>

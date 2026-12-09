@@ -7,7 +7,7 @@ export default defineConfig({
   testMatch: '**/*.e2e.ts',
   use: { ...devices['Pixel 7'], baseURL },
   webServer: {
-    command: 'npm run build -- --outDir .playwright-dist && exec python3 -m http.server 4397 --bind 127.0.0.1 --directory .playwright-dist',
+    command: 'npm run build -- --outDir .playwright-dist && exec python3 scripts/serve-preview.py .playwright-dist --port 4397',
     url: baseURL,
     env: {
       VITE_EMAILJS_PUBLIC_KEY: 'test_public_key',

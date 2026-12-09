@@ -1,6 +1,6 @@
 <button type="button" id="analytics-toggle" hidden>Enable analytics</button>
 <script>
-  const measurementId = 'G-N19FJ6FCL1';
+  import { GA_DISABLE_KEY, GA_MEASUREMENT_ID } from '../lib/analytics';
   const storageKey = 'zk-analytics';
   const toggle = document.querySelector<HTMLButtonElement>('#analytics-toggle');
   const analyticsWindow = window as Window & {
@@ -22,20 +22,18 @@
       dataLayer.push(arguments);
     };
     analyticsWindow.gtag('js', new Date());
-    analyticsWindow.gtag('config', measurementId);
+    analyticsWindow.gtag('config', GA_MEASUREMENT_ID);
     const script = document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
     document.head.append(script);
   }
 
   if (toggle) {
-    const disableKey = 'ga-disable-G-N19FJ6FCL1';
-    const preferences = analyticsWindow as typeof analyticsWindow & { [disableKey]?: boolean };
     let enabled = consentStored();
     let loaded = false;
     const applyPreference = () => {
-      preferences[disableKey] = !enabled;
+      Reflect.set(analyticsWindow, GA_DISABLE_KEY, !enabled);
       toggle.textContent = enabled ? 'Disable analytics' : 'Enable analytics';
       if (enabled && !loaded) {
         enableAnalytics();

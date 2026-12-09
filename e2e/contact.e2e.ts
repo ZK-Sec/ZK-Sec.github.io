@@ -71,3 +71,16 @@ test('the email alternative tracks the selected engagement without copying form 
   expect(url.searchParams.get('body')).toContain('Target date (if known):');
   expect(url.searchParams.get('body')).not.toContain('Contact draft kept out of the email URL');
 });
+
+test('the monitoring offer carries coverage into the inquiry', async ({ page }) => {
+  await page.goto('/engagements/external-attack-surface-management/');
+  await page.getByRole('link', { name: 'Discuss managed monitoring' }).click();
+  await expect(page.getByLabel('Engagement')).toHaveValue('external-attack-surface-management');
+  await expect(page.getByLabel('Exposure coverage')).toHaveValue('monitoring');
+  const href = await page.getByRole('link', { name: 'Open a project email draft' }).getAttribute('href');
+  expect(new URL(href!).searchParams.get('subject')).toContain('Baseline plus managed monitoring');
+  await page.getByLabel('Engagement').selectOption('ai-security-review');
+  await expect(page.getByLabel('Exposure coverage')).toBeHidden();
+  const updated = await page.getByRole('link', { name: 'Open a project email draft' }).getAttribute('href');
+  expect(new URL(updated!).searchParams.get('subject')).toBe('Project inquiry: AI Application Security Review');
+});

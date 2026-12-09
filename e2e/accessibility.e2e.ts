@@ -29,3 +29,23 @@ test('changing analytics preference keeps the current inquiry draft', async ({ p
   await expect(message).toHaveValue('A pre-release AI application review.');
   expect(await page.evaluate(() => Reflect.get(window, 'ga-disable-G-N19FJ6FCL1'))).toBe(true);
 });
+
+test('inquiry analytics requires opt-in and excludes contact form content', async ({ page }) => {
+  await page.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
+  await page.route('https://api.emailjs.com/api/v1.0/email/send', (route) => route.fulfill({ body: 'OK' }));
+  await page.goto('/contact/?engagement=ai-security-review');
+  await page.getByLabel('Name or company').fill('Example Organization');
+  expect(await page.evaluate(() => Reflect.get(window, 'dataLayer'))).toBeUndefined();
+
+  await page.getByRole('button', { name: 'Enable analytics' }).click();
+  await page.getByLabel('Work email').fill('security@example.com');
+  await page.getByLabel('How can we help?').fill('Fictional launch engagement.');
+  await page.getByRole('button', { name: 'Send project inquiry' }).click();
+  await expect(page.getByRole('status')).toHaveText('Your project inquiry was sent.');
+
+  const events = await page.evaluate(() => {
+    const layer: ArrayLike<unknown>[] = Reflect.get(window, 'dataLayer');
+    return layer.map((entry) => Array.from(entry)).filter(([command]) => command === 'event');
+  });
+  expect(events).toEqual([['event', 'generate_lead', { engagement: 'ai-security-review' }]]);
+});

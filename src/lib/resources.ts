@@ -4,6 +4,15 @@ export const guides = [
     engagement: 'external-attack-surface-management',
     title: 'What to prepare for an external attack surface review',
     description: 'Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.',
+    example: {
+      title: 'What an exposure-register entry can show',
+      terms: [
+        { label: 'Asset', detail: 'Customer status portal (illustrative)' },
+        { label: 'Change', detail: 'The service moved to a new platform during a migration.' },
+        { label: 'Owner and next step', detail: 'Platform operations confirms who owns the new endpoint and whether the previous endpoint should remain public.' },
+        { label: 'Verification', detail: 'Record which owner confirmed the decision and when the agreed change was reviewed.' },
+      ],
+    },
     brief: ['Business units or owned domains in scope', 'Change prompting the review, such as an acquisition or migration', 'Baseline or recurring monitoring and the desired review cadence', 'Who should confirm asset ownership and receive priority findings'],
     sections: [
       { title: 'Start with known ownership', text: 'List company domains, business units, and public-facing services that you know about. Record who can confirm ownership and flag acquisitions or migrations where ownership is still being transferred.' },
@@ -16,6 +25,15 @@ export const guides = [
     engagement: 'ai-security-review',
     title: 'AI application security checklist before launch',
     description: 'Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.',
+    example: {
+      title: 'Example release decision for an AI workflow',
+      terms: [
+        { label: 'Feature', detail: 'A knowledge assistant searches internal support documentation (illustrative).' },
+        { label: 'Control question', detail: 'Can users access only the documents that their organizational role already permits?' },
+        { label: 'Verification', detail: 'The release owner agrees on representative roles and records how the permissions are verified.' },
+        { label: 'Ownership', detail: 'Assign someone to review exceptions and decide if the launch should remain limited.' },
+      ],
+    },
     brief: ['The application or workflow and the release decision it supports', 'User roles, data categories and connected tools', 'Production target date and review owner', 'Controls that must be verified before release'],
     references: [{ title: 'NIST Generative Artificial Intelligence Profile', href: 'https://doi.org/10.6028/NIST.AI.600-1' }],
     sections: [
@@ -56,4 +74,5 @@ export const sampleReport = {
   description: 'See how a fictional SaaS release review communicates scope, remediation priorities, and verification to leadership.',
 };
 
-export const resources = [webGuide, ...guides, sampleReport];
+export const scopingGuides = [webGuide, ...guides];
+export const resources = [...scopingGuides, sampleReport];

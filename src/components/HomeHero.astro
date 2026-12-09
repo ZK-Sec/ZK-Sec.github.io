@@ -5,8 +5,19 @@
   </div>
 </div>
 <script is:inline>
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    try {
+      if (sessionStorage.getItem('zk-home-intro') === 'seen') return;
+      sessionStorage.setItem('zk-home-intro', 'seen');
+    } catch {
+      // The intro can still play when browser storage is unavailable.
+    }
+
     const splash = document.getElementById('home-splash');
+    if (!splash) return;
+
     splash.hidden = false;
     const dismiss = () => {
       splash.remove();
@@ -17,7 +28,7 @@
     const timer = window.setTimeout(dismiss, 1200);
     document.addEventListener('focusin', dismiss);
     document.addEventListener('pointerdown', dismiss);
-  }
+  })();
 </script>
 
 <section class="home-hero" id="about">
