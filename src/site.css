@@ -167,6 +167,12 @@ body:not(.home) main { padding-top: max(106px, calc(var(--anchor-offset, 106px) 
 .home-scene { z-index: -3; }
 .home-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
 .home-scene.scene-ready canvas[data-ready="true"] { visibility: visible; }
+@media (min-width: 1000px) {
+  .home-scene {
+    inset-inline-start: min(24vw, 360px);
+    mask-image: linear-gradient(90deg, transparent, #000 24%);
+  }
+}
 .home-hero::before {
   z-index: -2;
   content: '';
@@ -650,6 +656,10 @@ a.card {
   .header-inner nav > .direct-services, .compact-nav-more { display: none; }
   .compact-nav-menu { display: inline; }
   .compact-nav-links .compact-services { display: flex; }
+  .compact-nav summary { padding-inline: 0; }
+  .compact-nav summary [aria-hidden] { display: none; }
+  .header-inner nav { gap: min(.4rem, 8px); }
+  .header-inner nav > .button { padding-inline: min(.65rem, 3cqi); }
 }
 
 .guide-brief-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .55rem; }
@@ -667,10 +677,6 @@ a.card {
 }
 .contact-action[data-configured='yes'] .email-inquiry { display: none; }
 @media (scripting: none) {
-  .compact-nav summary { padding-inline: 0; }
-  .compact-nav summary [aria-hidden] { display: none; }
-  .header-inner nav { gap: min(.4rem, 8px); }
-  .header-inner nav > .button { padding-inline: min(.65rem, 3cqi); }
   .contact-action[data-configured='yes'] .email-inquiry { display: flex; }
   .contact-action[data-configured='yes'] .form { display: none; }
 }
