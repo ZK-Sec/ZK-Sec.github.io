@@ -59,6 +59,18 @@ export const guides = [
       { title: 'Decide what the handoff should contain', text: 'Ask for priorities tied to the workloads affected, recommended owners, and a way to verify changes. Consider a separate leadership summary when multiple teams share remediation work.' },
     ],
   },
+  {
+    slug: 'secure-development-workshop-scoping',
+    engagement: 'secure-development-workshop',
+    title: 'How to scope a secure development workshop',
+    description: 'Choose the audience, practical learning goals, and follow-up checks for a private secure development workshop.',
+    brief: ['Attendee roles, approximate headcount, and experience level', 'Decisions or recurring issues the workshop should address', 'Technology stack and preferred delivery format', 'Who will own follow-up actions and how progress will be reviewed'],
+    sections: [
+      { title: 'Choose the people who make the decision', text: 'Start with the engineers, reviewers, or product owners who can change the relevant workflow. If groups have different responsibilities or experience, decide whether to run separate sessions.' },
+      { title: 'Turn repeated issues into a learning goal', text: 'Share sanitized themes from reviews or incidents, without client data or credentials. Agree on the concrete decision participants should be able to make after the session, such as which checks to include before a release.' },
+      { title: 'Plan for practice and follow-up', text: 'Use examples in an agreed training environment. Assign one owner to keep the workshop checklist current and agree when the team will review whether it helped.' },
+    ],
+  },
 ] as const;
 
 export const webGuide = {

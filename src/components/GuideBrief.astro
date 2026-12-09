@@ -8,6 +8,28 @@ const { items, href } = Astro.props;
 ---
 <aside class="card guide-brief" id="project-brief" aria-labelledby="brief-heading">
   <h2 id="brief-heading">Prepare a short brief</h2>
-  <ul>{items.map((item) => <li>{item}</li>)}</ul>
-  <a class="button" href={href}>Request a scoped quote</a>
+  <ul id="brief-prompts">{items.map((item) => <li>{item}</li>)}</ul>
+  <div class="guide-brief-actions">
+    <a class="button" href={href}>Request a scoped quote</a>
+    <button class="button button-outline" id="brief-copy" type="button" hidden>Copy brief template</button>
+  </div>
+  <p class="brief-status" id="brief-status" role="status"></p>
 </aside>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('#brief-copy');
+  const status = document.getElementById('brief-status');
+  const prompts = document.querySelectorAll('#brief-prompts li');
+
+  if (copy && status && navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      const template = Array.from(prompts, (item) => `- ${item.textContent?.trim()}: `).join('\n');
+      try {
+        await navigator.clipboard.writeText(`Security engagement brief\n\n${template}`);
+        status.textContent = 'Brief template copied.';
+      } catch {
+        status.textContent = 'Could not copy. You can select and copy the brief above.';
+      }
+    });
+  }
+</script>

@@ -22,3 +22,27 @@ test('the 3D control recovers when its bundle is unavailable', async ({ page }) 
   await expect(page.getByRole('button', { name: 'Play 3D scene' })).toBeVisible();
   await expect(page.locator('.hero-static-art')).toBeVisible();
 });
+
+test('the configured form reserves its layout while its script loads', async ({ page }) => {
+  let resume = () => {};
+  const waitForForm = new Promise<void>((ready) => { resume = ready; });
+  await page.route('**/_astro/contact.astro*.js', async (route) => {
+    await waitForForm;
+    await route.continue();
+  });
+  const send = page.getByRole('button', { name: 'Send project inquiry' });
+  const next = page.getByRole('heading', { name: 'What happens next' });
+  await page.goto('/contact/?engagement=ai-security-review', { waitUntil: 'commit' });
+  let before: number | undefined;
+  try {
+    await expect(send).toBeVisible();
+    await expect(send).toBeDisabled();
+    await expect(page.getByRole('link', { name: 'Open a project email draft' })).toBeVisible();
+    before = (await next.boundingBox())?.y;
+  } finally {
+    resume();
+  }
+
+  await expect(send).toBeEnabled();
+  expect((await next.boundingBox())?.y).toBe(before);
+});

@@ -138,7 +138,7 @@ a.card:hover { border-color: var(--accent); }
   color: transparent;
 }
 
-.header-inner .brand { font-weight: 850; }
+.header-inner .brand { min-height: 44px; font-weight: 850; }
 .header-inner .button { border-radius: 999px; }
 body:not(.home) main { padding-top: 106px; }
 .skip { z-index: 50; }
@@ -638,6 +638,7 @@ a.card {
 .compact-nav-links .compact-services { display: none; }
 @container (max-width: 42rem) {
   .header-inner .brand-name, .desktop-cta { display: none; }
+  .header-inner nav { gap: .6rem; }
   .mobile-cta { display: inline; }
 }
 @container (max-width: 19.5rem) {
@@ -647,4 +648,23 @@ a.card {
 @container (max-width: 15rem) {
   .header-inner nav > .direct-services { display: none; }
   .compact-nav-links .compact-services { display: flex; }
+}
+
+.guide-brief-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .55rem; }
+.guide-brief-actions .button { font-size: .92rem; }
+.brief-status { margin-block: .6rem 0; font-size: .875rem; }
+.brief-status:empty { margin: 0; }
+
+.contact-fields {
+  display: grid;
+  gap: .65rem;
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.contact-action[data-configured='yes'] .email-inquiry { display: none; }
+@media (scripting: none) {
+  .contact-action[data-configured='yes'] .email-inquiry { display: flex; }
+  .contact-action[data-configured='yes'] .form { display: none; }
 }

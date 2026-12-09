@@ -71,3 +71,16 @@ test('the opening animation plays once per browser tab', async ({ page }) => {
   await expect(page.locator('#home-splash')).toBeHidden();
   await expect(page.getByRole('link', { name: 'Request a scoped quote' })).toBeVisible();
 });
+
+test('the header keeps service content visible when text is doubled', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto('/services/');
+  await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
+  const result = await page.evaluate(() => {
+    const header = document.querySelector('.header-inner')?.getBoundingClientRect();
+    const heading = document.querySelector('h1')?.getBoundingClientRect();
+    const nav = document.querySelector('.header-inner nav')?.getBoundingClientRect();
+    return !!header && !!heading && !!nav && header.bottom <= heading.top && nav.right <= innerWidth;
+  });
+  expect(result).toBe(true);
+});

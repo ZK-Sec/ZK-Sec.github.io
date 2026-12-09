@@ -22,7 +22,12 @@ const schema = {
   provider: { '@id': new URL('/#organization', Astro.site).href },
 };
 ---
-<Site title={offer.title} description={offer.description} contactHref={inquiry}>
+<Site
+  title={offer.title}
+  description={offer.description}
+  contactHref={inquiry}
+  socialImage={{ src: `/social/${offer.slug}.jpg`, alt: `${offer.title} by Zero Knowledge Security` }}
+>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
   <section class="section page-intro">
     <div class="wrap">

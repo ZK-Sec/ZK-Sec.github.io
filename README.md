@@ -11,6 +11,8 @@ npm ci
 npm run dev
 ```
 
+When offer titles or results change, run `npm run assets:social` with Playwright Chromium installed. The command rebuilds the four offer sharing images from the shared offer data.
+
 Without EmailJS values the contact page offers an email draft. For local form testing, copy `.env.example` to `.env` and use test identifiers. Browser tests intercept EmailJS and avoid sending actual inquiries.
 
 ## Release verification

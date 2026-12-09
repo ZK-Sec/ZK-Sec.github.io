@@ -32,6 +32,8 @@ class Page(HTMLParser):
             self.in_title = True
         if tag == "meta" and attributes.get("name") == "description":
             self.description = attributes.get("content", "")
+        if tag == "meta" and attributes.get("property") == "og:image" and attributes.get("content"):
+            self.links.append(attributes["content"])
         if tag == "link" and attributes.get("rel") == "canonical":
             self.canonical = attributes.get("href")
         if tag in {"a", "link", "script", "img"}:

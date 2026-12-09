@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "test": "vitest run",
     "typecheck": "astro check",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "assets:social": "node scripts/generate-social-cards.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.3.3",

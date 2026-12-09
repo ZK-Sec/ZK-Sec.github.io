@@ -2,7 +2,9 @@
 import Site from '../layouts/Site.astro';
 import { exposureScopes, offers } from '../lib/offers';
 import { services } from '../lib/services';
-import { CONTACT_RECIPIENT } from '../lib/contact';
+import { CONTACT_RECIPIENT, getEmailJSConfig } from '../lib/contact';
+
+const formConfigured = getEmailJSConfig() !== null;
 ---
 <Site title="Discuss Your Project" description="Contact Zero Knowledge Security to discuss your cybersecurity consulting needs and project scope.">
   <section class="section wrap contact-layout">
@@ -14,14 +16,15 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
         <a class="text-link" id="contact-context-link" href="/services/"></a>
       </p>
     </div>
-    <div class="contact-action">
+    <div class="contact-action" data-configured={formConfigured ? "yes" : "no"}>
       <aside class="card email-inquiry" id="email-inquiry" aria-labelledby="email-inquiry-title">
         <h2 id="email-inquiry-title">Email your project brief</h2>
         <p id="email-inquiry-note">Include your company, what needs reviewing, and any target date.</p>
         <a class="button" data-inquiry-email href={`mailto:${CONTACT_RECIPIENT}?subject=Project%20inquiry`}>Open email draft</a>
         <p class="email-address"><a href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</a></p>
       </aside>
-      <form class="card form" id="lead-form" method="post" hidden>
+      <form class="card form" id="lead-form" method="post" hidden={!formConfigured}>
+        <fieldset class="contact-fields" disabled aria-label="Project inquiry details">
         <label for="company">Name or company</label>
         <input id="company" name="company" autocomplete="organization" required maxlength="200" />
         <label for="email">Work email</label>
@@ -48,6 +51,7 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
         <div hidden><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
         <p id="form-note">For your brief, include your goal and target date if known. Please keep credentials and sensitive incident details out of this form. See our <a href="/privacy/">privacy notice</a>.</p>
         <button class="button" type="submit">Send project inquiry</button>
+        </fieldset>
         <p id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
         <p class="email-address">Prefer email? <a data-inquiry-email href={`mailto:${CONTACT_RECIPIENT}`}>Open a project email draft</a></p>
       </form>
@@ -66,6 +70,7 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
   const form = document.querySelector<HTMLFormElement>('#lead-form');
   const status = document.querySelector<HTMLElement>('#form-status');
   const button = form?.querySelector<HTMLButtonElement>('button');
+  const fieldset = form?.querySelector<HTMLFieldSetElement>('fieldset');
   const config = getEmailJSConfig();
   const engagement = form?.querySelector<HTMLSelectElement>('#engagement');
   const params = new URLSearchParams(location.search);
@@ -135,12 +140,13 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
     link.addEventListener('click', () => trackInquiry('inquiry_email_open', engagementCategory()));
   }
 
-  if (form && status && button && config) {
+  if (form && status && button && fieldset && config) {
     const setStatus = (message: string, state: 'idle' | 'pending' | 'success' | 'error') => {
       status.dataset.state = state;
       status.textContent = message;
     };
     form.hidden = false;
+    fieldset.disabled = false;
     if (fallback) fallback.hidden = true;
     form.addEventListener('input', () => trackInquiry('inquiry_form_start', engagementCategory()), { once: true });
     form.addEventListener('submit', async (event) => {
