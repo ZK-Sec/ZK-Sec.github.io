@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { brand, founder, positioning } from '../lib/identity';
 import { offers } from '../lib/offers';
 import { resources } from '../lib/resources';
-import { services } from '../lib/services';
+import { services, threatServices } from '../lib/services';
 
 export const GET: APIRoute = ({ site }) => {
   const link = (title: string, path: string, description: string) =>
@@ -23,8 +23,11 @@ export const GET: APIRoute = ({ site }) => {
     offers.map(({ slug, title, description }) => link(title, `/engagements/${slug}/`, description)).join('\n'),
     '## Buyer guides and sample report',
     resources.map(({ slug, title, description }) => link(title, `/resources/${slug}/`, description)).join('\n'),
+    '## Threat intelligence and monitoring',
+    threatServices.map(({ slug, title, description }) => link(title, `/services/${slug}/`, description)).join('\n'),
     '## Other consulting services',
-    services.map(({ slug, title, description }) => link(title, `/services/${slug}/`, description)).join('\n'),
+    services.filter((service) => !threatServices.includes(service))
+      .map(({ slug, title, description }) => link(title, `/services/${slug}/`, description)).join('\n'),
   ].join('\n\n');
 
   return new Response(`${content}\n`, {

@@ -36,6 +36,7 @@ const consulting = services.filter((service) => service !== recruitment && !thre
   <section class="section band" id="threat-intelligence">
     <div class="wrap">
       <h2>Threat intelligence and monitoring</h2>
+      <p class="lede">Choose based on what you need to decide. Threat intelligence helps prioritize defensive work. Digital risk monitoring identifies public signals tied to your brand. A detection readiness review assesses how your team collects, triages, and escalates alerts.</p>
       <ul class="consulting-list">
         {threatServices.map(({ slug, title, description }) => (
           <li>
@@ -44,6 +45,7 @@ const consulting = services.filter((service) => service !== recruitment && !thre
           </li>
         ))}
       </ul>
+      <p>To inventory your internet-facing assets and confirm ownership, see <a href="/engagements/external-attack-surface-management/">External Attack Surface Management</a>.</p>
     </div>
   </section>
   <section class="section" id="consulting-services">
