@@ -7,20 +7,26 @@ const experience = [
   { title: 'Application security at Invicti', detail: 'Mithat held security research, application security engineering, and engineering leadership roles.' },
 ];
 
-const profile = {
+const organization = { '@id': new URL('/#organization', Astro.site).href };
+const about = {
   '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  mainEntity: {
+  '@type': 'AboutPage',
+  '@id': new URL('/about/#webpage', Astro.site).href,
+  url: new URL('/about/', Astro.site).href,
+  name: `About ${brand}`,
+  isPartOf: { '@id': new URL('/#website', Astro.site).href },
+  mainEntity: organization,
+  mentions: {
     '@type': 'Person',
     '@id': new URL('/about/#founder', Astro.site).href,
     name: founder.name,
     sameAs: [founder.profile, founder.disclosureCredit],
-    worksFor: { '@type': 'Organization', '@id': new URL('/#organization', Astro.site).href, name: brand },
+    worksFor: organization,
   },
 };
 ---
 <Site title="About Our Security Practice" description="Meet the founder of Zero Knowledge Security and learn how we scope independent security reviews, prioritize fixes, and communicate results.">
-  <script type="application/ld+json" set:html={JSON.stringify(profile)} />
+  <script type="application/ld+json" set:html={JSON.stringify(about)} />
   <section class="section page-intro">
     <div class="wrap about-intro">
       <div>
