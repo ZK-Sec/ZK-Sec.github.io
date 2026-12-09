@@ -38,6 +38,7 @@ test('inquiry analytics requires opt-in and excludes contact form content', asyn
   expect(await page.evaluate(() => Reflect.get(window, 'dataLayer'))).toBeUndefined();
 
   await page.getByRole('button', { name: 'Enable analytics' }).click();
+  expect(await page.evaluate(() => JSON.stringify(Reflect.get(window, 'dataLayer')))).not.toContain('inquiry_form_start');
   await page.getByLabel('Work email').fill('security@example.com');
   await page.getByLabel('How can we help?').fill('Fictional launch engagement.');
   await page.getByRole('button', { name: 'Send project inquiry' }).click();
@@ -47,5 +48,8 @@ test('inquiry analytics requires opt-in and excludes contact form content', asyn
     const layer: ArrayLike<unknown>[] = Reflect.get(window, 'dataLayer');
     return layer.map((entry) => Array.from(entry)).filter(([command]) => command === 'event');
   });
-  expect(events).toEqual([['event', 'generate_lead', { engagement: 'ai-security-review' }]]);
+  expect(events).toEqual([
+    ['event', 'inquiry_form_start', { engagement: 'ai-security-review' }],
+    ['event', 'generate_lead', { engagement: 'ai-security-review' }],
+  ]);
 });

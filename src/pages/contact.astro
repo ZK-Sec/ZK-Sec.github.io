@@ -148,7 +148,10 @@ const formConfigured = getEmailJSConfig() !== null;
     form.hidden = false;
     fieldset.disabled = false;
     if (fallback) fallback.hidden = true;
-    form.addEventListener('input', () => trackInquiry('inquiry_form_start', engagementCategory()), { once: true });
+    const trackStart = () => {
+      if (trackInquiry('inquiry_form_start', engagementCategory())) form.removeEventListener('input', trackStart);
+    };
+    form.addEventListener('input', trackStart);
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (button.disabled) return;
