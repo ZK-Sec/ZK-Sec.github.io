@@ -1,6 +1,7 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import GuideBrief from '../../../components/GuideBrief.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
 import { aiGuideLanguageAlternates, aiGuideReferences, turkishResourcePublications } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
@@ -11,6 +12,12 @@ const engagement = 'ai-security-review';
 const contact = `/tr/iletisim/?engagement=${engagement}`;
 const service = turkishOfferPath(turkishOffers[engagement]);
 const { publishedOn } = turkishResourcePublications.aiGuide;
+const brief = [
+  'İncelenecek AI özelliği ve hedef kullanıcılar',
+  'Veri türleri, RAG kaynakları ve bağlı araçlar',
+  'İnsan onayı gerektiren işlemler',
+  'Pilot veya yayın tarihi ve doğrulanacak kontroller',
+];
 ---
 <Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn={publishedOn} articleReferences={aiGuideReferences} contactHref={contact} languageAlternates={aiGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
@@ -19,6 +26,7 @@ const { publishedOn } = turkishResourcePublications.aiGuide;
       <h1>{title}</h1>
       <p class="lede">Müşteriye açılan bir yapay zekâ özelliği için incelemeye, kullanıcının hangi bilgiyi görebileceğini ve sistemin hangi işlemleri yapabileceğini yazarak başlayın. Bu iki sınır, bağımsız değerlendirmenin hangi kararı destekleyeceğini somutlaştırır.</p>
       <GuideAttribution lang="tr" {publishedOn} />
+      <a class="text-link guide-jump" href="#project-brief">Proje özeti şablonuna geçin <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
       <section>
@@ -47,7 +55,7 @@ const { publishedOn } = turkishResourcePublications.aiGuide;
         <ul>{aiGuideReferences.map(({ title, href }) => <li><a {href} lang="en">{title}</a></li>)}</ul>
       </section>
       <p>Teslimatları ve teklif koşullarını <a href={service} lang="en">AI Application Security Review</a> hizmet sayfasında inceleyin.</p>
-      <p><a class="button" href={contact}>Yapay zekâ incelemesi için talep gönderin</a></p>
     </div>
+    <GuideBrief items={brief} href={contact} lang="tr" />
   </article>
 </Site>

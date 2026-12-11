@@ -1,6 +1,7 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import GuideBrief from '../../../components/GuideBrief.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
 import { turkishResourcePublications, webGuide, webGuideLanguageAlternates } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
@@ -11,6 +12,12 @@ const engagement = 'application-security-review';
 const contact = `/tr/iletisim/?engagement=${engagement}`;
 const service = turkishOfferPath(turkishOffers[engagement]);
 const { publishedOn } = turkishResourcePublications.webGuide;
+const brief = [
+  'İncelenecek web uygulaması veya API ve önemli iş akışları',
+  'İlgili kullanıcı rolleri, çalışma alanları ve test ortamı',
+  'İncelemenin destekleyeceği karar ve hedef tarih',
+  'Beklenen rapor biçimi ve yeniden test ihtiyacı',
+];
 ---
 <Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn={publishedOn} articleReferences={webGuide.references} contactHref={contact} languageAlternates={webGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
@@ -19,6 +26,7 @@ const { publishedOn } = turkishResourcePublications.webGuide;
       <h1>{title}</h1>
       <p class="lede">Ürün yayınına veya kurumsal müşteri incelemesine hazırlanan SaaS ekipleri, aynı iş için birbirinden çok farklı teklifler alabilir. Teklifleri karşılaştırabilmek için incelemenin destekleyeceği kararı ve beklediğiniz teslimatı baştan yazın.</p>
       <GuideAttribution lang="tr" {publishedOn} />
+      <a class="text-link guide-jump" href="#project-brief">Proje özeti şablonuna geçin <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
       <section>
@@ -52,7 +60,7 @@ const { publishedOn } = turkishResourcePublications.webGuide;
         <p>“Haftaya kurumsal müşterimize kapsamı göstermek, sonraki ay ürünü sınırlı kullanıma açmak istiyoruz. İnceleme müşteri portalını, kullanıcı ve yönetici rollerini ve portal API’sini kapsasın. Teknik bulguları mühendislik ekibimiz, yönetici özetini ürün ekibimiz kullanacak. Yayını etkileyen bulgular için yeniden doğrulama seçeneğini ayrıca belirtin.”</p>
       </section>
       <p>Teslimatları ve teklif koşullarını <a href={service} lang="en">Web &amp; API Security Review</a> hizmet sayfasında inceleyin.</p>
-      <p><a class="button" href={contact}>Web ve API incelemesi için talep gönderin</a></p>
     </div>
+    <GuideBrief items={brief} href={contact} lang="tr" />
   </article>
 </Site>
