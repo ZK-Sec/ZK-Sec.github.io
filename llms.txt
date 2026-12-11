@@ -1,6 +1,6 @@
 # Zero Knowledge Security
 
-> Independent web, API, and AI application security reviews for SaaS teams worldwide preparing for a release or enterprise customer review.
+> Zero Knowledge Security provides independent web, API, and AI application security reviews for SaaS teams worldwide.
 
 Zero Knowledge Security was founded by Mithat Gögebakan. Teams agree on scope, deliverables, access, and evidence handling before work begins.
 
