@@ -6,6 +6,7 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
 <Site title="Website Privacy Notice" description="What Zero Knowledge Security collects through project inquiries, how website services are used, and where to send privacy requests.">
   <article class="section wrap prose">
     <h1>Website privacy notice</h1>
+    <p><a href="#tr" lang="tr">Türkçe gizlilik bildirimi</a></p>
     <p>This notice explains how this website handles project inquiries, optional analytics, and the 3D scene.</p>
 
     <h2>Project inquiries</h2>
@@ -13,7 +14,7 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
     <p>Please keep credentials, confidential files, and sensitive incident details out of the initial inquiry. We can discuss an appropriate way to share those details during scoping.</p>
 
     <h2>Optional website analytics</h2>
-    <p>If you enable analytics from the footer, Google Analytics measures page use, form starts, email draft link clicks, and successful form submissions. The site removes query parameters from the page and referrer URLs it supplies to analytics. Analytics can identify a visit from a tagged ChatGPT link. Inquiry events include the selected service category. They exclude your name, email address, and message. The website stores your analytics choice in your browser. You can change it from the footer.</p>
+    <p>If you enable analytics from the footer, Google Analytics measures page use, form starts, email draft link clicks, and successful form submissions. The site removes query parameters from the page and referrer URLs it supplies to analytics. Analytics can identify a visit from a tagged ChatGPT link or the tagged LinkedIn campaign for the Turkish consulting page. Inquiry events include the selected service category. They exclude your name, email address, and message. The website stores your analytics choice in your browser. You can change it from the footer.</p>
 
     <h2>Hosting and 3D artwork</h2>
     <p>GitHub Pages hosts the website. When you select Play 3D scene, your browser loads the artwork and its supporting files from this website.</p>
@@ -21,4 +22,21 @@ import { CONTACT_RECIPIENT } from '../lib/contact';
     <h2>Contact</h2>
     <p>For questions about information you have submitted, email <EmailLink href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</EmailLink>.</p>
   </article>
+  <section class="section wrap prose" id="tr" lang="tr" aria-labelledby="turkish-notice">
+    <h2 id="turkish-notice">Web sitesi gizlilik bildirimi</h2>
+    <p>Bu bildirim, web sitesinin proje taleplerini, isteğe bağlı analitiği ve üç boyutlu görseli nasıl işlediğini açıklar.</p>
+
+    <h3>Proje talepleri</h3>
+    <p>Bizimle iletişime geçtiğinizde paylaşmayı seçtiğiniz ad veya şirket, e-posta adresi, hizmet ve kapsam seçimleri ile mesajı alırız. Bu bilgileri yanıt vermek ve talep ettiğiniz çalışmayı görüşmek için kullanırız. Form üzerinden iletilen talepler <a href="https://www.emailjs.com/legal/privacy-policy/">EmailJS</a> aracılığıyla gönderilir. Doğrudan e-posta gönderirseniz kendi e-posta hizmetinizi kullanırsınız.</p>
+    <p>İlk talepte kimlik bilgileri, gizli dosyalar veya hassas olay ayrıntıları paylaşmayın. Kapsam görüşmesinde bu ayrıntıların nasıl güvenli biçimde paylaşılacağını kararlaştırabiliriz.</p>
+
+    <h3>İsteğe bağlı analitik</h3>
+    <p>Sayfanın altından analitiği etkinleştirirseniz Google Analytics sayfa kullanımını, form doldurmaya başlamayı, e-posta taslağı bağlantısı tıklamalarını ve başarıyla gönderilen formları ölçer. Site, Analytics’e ilettiği sayfa ve yönlendiren adreslerinden sorgu parametrelerini kaldırır. Etiketli bir ChatGPT bağlantısı veya Türkçe danışmanlık sayfasına yönlendiren etiketli LinkedIn kampanyası tanınabilir. Talep etkinlikleri seçilen hizmet kategorisini içerir. Adınız, e-posta adresiniz ve mesajınız bu etkinliklere dahil edilmez. Analitik tercihiniz tarayıcınızda saklanır ve sayfanın altından değiştirilebilir.</p>
+
+    <h3>Barındırma ve üç boyutlu görsel</h3>
+    <p>Site GitHub Pages üzerinde barındırılır. Üç boyutlu sahneyi oynatmayı seçtiğinizde tarayıcınız görseli ve ilgili dosyaları bu siteden yükler.</p>
+
+    <h3>İletişim</h3>
+    <p>Gönderdiğiniz bilgilerle ilgili sorular için <EmailLink href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</EmailLink> adresine yazabilirsiniz.</p>
+  </section>
 </Site>

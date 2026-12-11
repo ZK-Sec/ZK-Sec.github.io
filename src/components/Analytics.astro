@@ -1,4 +1,11 @@
-<button type="button" id="analytics-toggle" hidden>Enable analytics</button>
+---
+interface Props {
+  lang?: 'en' | 'tr';
+}
+
+const { lang = 'en' } = Astro.props;
+---
+<button type="button" id="analytics-toggle" {lang} hidden>{lang === 'tr' ? 'Analitiği etkinleştir' : 'Enable analytics'}</button>
 <script>
   import { GA_DISABLE_KEY, GA_MEASUREMENT_ID } from '../lib/analytics';
   const storageKey = 'zk-analytics';
@@ -53,11 +60,15 @@
   }
 
   if (toggle) {
+    const turkish = toggle.lang === 'tr';
+    const labels = turkish
+      ? { enable: 'Analitiği etkinleştir', disable: 'Analitiği kapat', unavailable: 'Analitik tercihi kaydedilemedi' }
+      : { enable: 'Enable analytics', disable: 'Disable analytics', unavailable: 'Analytics preference unavailable' };
     let enabled = consentStored();
     let loaded = false;
     const applyPreference = () => {
       Reflect.set(analyticsWindow, GA_DISABLE_KEY, !enabled);
-      toggle.textContent = enabled ? 'Disable analytics' : 'Enable analytics';
+      toggle.textContent = enabled ? labels.disable : labels.enable;
       if (enabled && !loaded) {
         enableAnalytics();
         loaded = true;
@@ -86,7 +97,7 @@
         enabled = !enabled;
         applyPreference();
       } catch {
-        toggle.textContent = 'Analytics preference unavailable';
+        toggle.textContent = labels.unavailable;
         toggle.disabled = true;
       }
     });

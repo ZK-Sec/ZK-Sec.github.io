@@ -72,7 +72,7 @@ if (Astro.csp) {
           <label for="message">{turkish ? 'Nasıl yardımcı olabiliriz?' : 'How can we help?'}</label>
           <textarea id="message" name="message" rows="5" required maxlength="5000" aria-describedby="form-note"></textarea>
           <div hidden><label for="website">{turkish ? 'Web sitesi' : 'Website'}</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-          <p id="form-note">{turkish ? 'Amacınızı ve varsa hedef tarihi belirtin. Kimlik bilgilerini, iç kanıtları ve hassas olay ayrıntılarını yalnızca üzerinde anlaştığımız güvenli kanaldan paylaşın. ' : 'For your brief, include your goal and target date if known. Share credentials, internal evidence, and sensitive incident details through an agreed secure channel. See our '}<a href="/privacy/" lang="en">{turkish ? 'Privacy notice' : 'privacy notice'}</a>.</p>
+          <p id="form-note">{turkish ? 'Amacınızı ve varsa hedef tarihi belirtin. Kimlik bilgilerini, iç kanıtları ve hassas olay ayrıntılarını yalnızca üzerinde anlaştığımız güvenli kanaldan paylaşın. ' : 'For your brief, include your goal and target date if known. Share credentials, internal evidence, and sensitive incident details through an agreed secure channel. See our '}<a href={turkish ? '/privacy/#tr' : '/privacy/'}>{turkish ? 'Gizlilik bildirimini okuyun' : 'privacy notice'}</a>.</p>
           <button class="button" type="submit">{turkish ? 'Proje talebini gönder' : 'Send project inquiry'}</button>
         </fieldset>
         <p id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>

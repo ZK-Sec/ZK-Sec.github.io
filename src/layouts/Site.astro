@@ -154,8 +154,8 @@ const article = articleHeadline && {
         </div>
       </div>
       <div class="wrap footer-legal">
-        <a href="/privacy/">Privacy</a>
-        <Analytics />
+        <a href={lang === 'tr' ? '/privacy/#tr' : '/privacy/'} lang={lang}>{lang === 'tr' ? 'Gizlilik' : 'Privacy'}</a>
+        <Analytics {lang} />
       </div>
     </footer>
   </body>

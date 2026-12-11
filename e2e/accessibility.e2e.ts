@@ -97,7 +97,8 @@ test('consented analytics recognizes the Turkish LinkedIn campaign without sendi
   await page.goto('/tr/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=turkish_consulting&note=private');
   expect(await page.evaluate(() => Reflect.get(window, 'dataLayer'))).toBeUndefined();
 
-  await page.getByRole('button', { name: 'Enable analytics' }).click();
+  await page.getByRole('button', { name: 'Analitiği etkinleştir' }).click();
+  await expect(page.getByRole('button', { name: 'Analitiği kapat' })).toBeVisible();
   const options = await page.evaluate(() => {
     const layer: ArrayLike<unknown>[] = Reflect.get(window, 'dataLayer');
     return layer.map((entry) => Array.from(entry)).find(([command]) => command === 'config')?.[2];
