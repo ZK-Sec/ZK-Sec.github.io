@@ -6,7 +6,7 @@ import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
-    '/', '/tr/', '/tr/iletisim/', '/services/', '/about/', '/contact/', '/privacy/', '/resources/', '/engagement-process/',
+    '/', '/tr/', '/tr/hakkimizda/', '/tr/iletisim/', '/services/', '/about/', '/contact/', '/privacy/', '/resources/', '/engagement-process/',
     ...services.map(({ slug }) => `/services/${slug}/`),
     ...offers.map(({ slug }) => `/engagements/${slug}/`),
     ...Object.values(turkishOffers).map(turkishOfferPath),
