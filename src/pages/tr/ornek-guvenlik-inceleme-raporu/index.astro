@@ -1,13 +1,14 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
+import { turkishResourcePublications } from '../../../lib/resources';
 
 const title = 'Örnek güvenlik incelemesi yönetici özeti';
 const description = 'Temsili bir SaaS yayını için örnek güvenlik raporu. Kapsamı, düzeltme sorumlularını, teknik bulguyu ve yeniden test durumunu inceleyin.';
-const publishedOn = '2026-12-11';
+const { path, publishedOn } = turkishResourcePublications.sampleReport;
 const languageAlternates = {
   en: '/resources/sample-security-review-summary/',
-  tr: '/tr/ornek-guvenlik-inceleme-raporu/',
+  tr: path,
 };
 const contact = '/tr/iletisim/?engagement=application-security-review';
 ---

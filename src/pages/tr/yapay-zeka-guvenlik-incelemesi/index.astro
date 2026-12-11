@@ -1,7 +1,7 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
-import { aiGuideLanguageAlternates, aiGuideReferences } from '../../../lib/resources';
+import { aiGuideLanguageAlternates, aiGuideReferences, turkishResourcePublications } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
 const title = 'SaaS Yapay Zekâ Güvenliği İncelemesinde Neler Kapsanmalı?';
@@ -9,14 +9,15 @@ const description = 'Müşterilere açılacak RAG uygulamaları ve yapay zekâ a
 const engagement = 'ai-security-review';
 const contact = `/tr/iletisim/?engagement=${engagement}`;
 const service = turkishOfferPath(turkishOffers[engagement]);
+const { publishedOn } = turkishResourcePublications.aiGuide;
 ---
-<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn="2026-12-11" articleReferences={aiGuideReferences} contactHref={contact} languageAlternates={aiGuideLanguageAlternates}>
+<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn={publishedOn} articleReferences={aiGuideReferences} contactHref={contact} languageAlternates={aiGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <a class="text-link" href="/tr/">Türkçe danışmanlık sayfasına dönün</a>
       <h1>{title}</h1>
       <p class="lede">Müşteriye açılan bir yapay zekâ özelliği için incelemeye, kullanıcının hangi bilgiyi görebileceğini ve sistemin hangi işlemleri yapabileceğini yazarak başlayın. Bu iki sınır, bağımsız değerlendirmenin hangi kararı destekleyeceğini somutlaştırır.</p>
-      <GuideAttribution lang="tr" publishedOn="2026-12-11" />
+      <GuideAttribution lang="tr" {publishedOn} />
     </div>
     <div class="prose">
       <section>

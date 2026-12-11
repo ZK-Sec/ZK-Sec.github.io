@@ -1,7 +1,7 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
-import { webGuide, webGuideLanguageAlternates } from '../../../lib/resources';
+import { turkishResourcePublications, webGuide, webGuideLanguageAlternates } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
 const title = 'Web ve API Güvenlik İncelemesi Nasıl Kapsamlandırılır?';
@@ -9,14 +9,15 @@ const description = 'SaaS ekipleri için Türkçe satın alma rehberi. Web ve AP
 const engagement = 'application-security-review';
 const contact = `/tr/iletisim/?engagement=${engagement}`;
 const service = turkishOfferPath(turkishOffers[engagement]);
+const { publishedOn } = turkishResourcePublications.webGuide;
 ---
-<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn="2026-12-11" articleReferences={webGuide.references} contactHref={contact} languageAlternates={webGuideLanguageAlternates}>
+<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn={publishedOn} articleReferences={webGuide.references} contactHref={contact} languageAlternates={webGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <a class="text-link" href="/tr/">Türkçe danışmanlık sayfasına dönün</a>
       <h1>{title}</h1>
       <p class="lede">Ürün yayınına veya kurumsal müşteri incelemesine hazırlanan SaaS ekipleri, aynı iş için birbirinden çok farklı teklifler alabilir. Teklifleri karşılaştırabilmek için incelemenin destekleyeceği kararı ve beklediğiniz teslimatı baştan yazın.</p>
-      <GuideAttribution lang="tr" publishedOn="2026-12-11" />
+      <GuideAttribution lang="tr" {publishedOn} />
     </div>
     <div class="prose">
       <section>

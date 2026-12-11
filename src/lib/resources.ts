@@ -10,6 +10,12 @@ export const aiGuideLanguageAlternates = {
   tr: '/tr/yapay-zeka-guvenlik-incelemesi/',
 };
 
+export const turkishResourcePublications = {
+  webGuide: { path: webGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:50:27Z' },
+  aiGuide: { path: aiGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:57:53Z' },
+  sampleReport: { path: '/tr/ornek-guvenlik-inceleme-raporu/', publishedOn: '2026-12-11T14:32:52Z' },
+} as const;
+
 export const aiGuideReferences = [
   { title: 'NIST Generative Artificial Intelligence Profile', href: 'https://doi.org/10.6028/NIST.AI.600-1' },
   { title: 'OWASP Top 10 for LLM and Generative AI Applications', href: 'https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/' },
