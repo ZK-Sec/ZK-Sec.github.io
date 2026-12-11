@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { brand, founder, positioning } from '../lib/identity';
+import { brand, founder, legalName, positioning } from '../lib/identity';
 import { offers } from '../lib/offers';
 import { resources } from '../lib/resources';
 import { services, threatServices } from '../lib/services';
@@ -13,6 +13,7 @@ export const GET: APIRoute = ({ site }) => {
     `# ${brand}`,
     `> ${positioning.description}`,
     `${brand} was founded by ${founder.name}. Teams agree on scope, deliverables, access, and evidence handling before work begins.`,
+    `${brand} operates as ${legalName}, a company registered in Istanbul, Türkiye, serving clients worldwide.`,
     '## About and procurement',
     [
       link('About Zero Knowledge Security', '/about/', 'Founder background and public disclosure acknowledgments.'),

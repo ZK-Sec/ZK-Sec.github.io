@@ -1,4 +1,5 @@
 export const brand = 'Zero Knowledge Security';
+export const legalName = 'Zero Knowledge Teknoloji Anonim Şirketi';
 
 export const homeLanguageAlternates = { en: '/', tr: '/tr/', 'x-default': '/' };
 
