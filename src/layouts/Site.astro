@@ -35,6 +35,9 @@ const path = Astro.url.pathname;
 const home = path === '/';
 const services = path.startsWith('/services/') || path.startsWith('/engagements/');
 const servicesCurrent = path === '/services/' ? 'page' : services ? 'true' : undefined;
+const languageLink = lang === 'tr'
+  ? { href: path === '/tr/iletisim/' ? '/contact/' : '/', label: 'English', lang: 'en' }
+  : { href: path === '/contact/' ? '/tr/iletisim/' : '/tr/', label: 'Türkçe', lang: 'tr' };
 const secondaryNav: { title: string; href: string; current?: 'page' | 'true' }[] = [
   { title: 'Process', href: '/engagement-process/', current: path === '/engagement-process/' ? 'page' : undefined },
   { title: 'Guides', href: '/resources/', current: path === '/resources/' ? 'page' : path.startsWith('/resources/') ? 'true' : undefined },
@@ -116,6 +119,7 @@ const article = articleHeadline && {
               {secondaryNav.map(({ title, href, current }) => (
                 <a href={href} aria-current={current}>{title}</a>
               ))}
+              <a href={languageLink.href} lang={languageLink.lang} hreflang={languageLink.lang}>{languageLink.label}</a>
             </div>
           </details>
           <a class="button" href={contactHref} lang={lang} aria-current={path === contactHref ? "page" : undefined}><span class="desktop-cta">{lang === 'tr' ? 'Projenizi konuşalım' : 'Discuss your project'}</span><span class="mobile-cta">{lang === 'tr' ? 'İletişim' : 'Contact'}</span></a>
@@ -141,6 +145,7 @@ const article = articleHeadline && {
           <a href="/about/">About</a>
           <a href="/resources/">Buyer guides</a>
           <a href="/engagement-process/">Engagement process</a>
+          <a href={languageLink.href} lang={languageLink.lang} hreflang={languageLink.lang}>{languageLink.label}</a>
         </nav>
         <div class="footer-links">
           <h2>Contact</h2>

@@ -118,7 +118,12 @@ test('the compact navigation stays in the viewport and supports keyboard dismiss
   await page.keyboard.press('Enter');
   await expect(nav.getByRole('link', { name: 'Services' })).toBeVisible();
   await nav.getByRole('link', { name: 'About' }).focus();
-  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  const tabKey = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+  await page.keyboard.press(tabKey);
+  const turkishLink = nav.getByRole('link', { name: 'Türkçe' });
+  await expect(turkishLink).toBeFocused();
+  await expect(turkishLink).toHaveAttribute('href', '/tr/');
+  await page.keyboard.press(tabKey);
   await expect(nav.getByRole('link', { name: 'Contact' })).toBeFocused();
   await expect(nav.getByRole('link', { name: 'Services' })).toBeHidden();
 });
