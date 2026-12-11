@@ -1,6 +1,15 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import GuideBrief from '../../../components/GuideBrief.astro';
+import { offers } from '../../../lib/offers';
+import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
+
+const serviceDecisions = {
+  'application-security-review': 'Kritik web ve API iş akışlarını bir müşteri değerlendirmesi veya ürün yayını öncesinde doğrulamak.',
+  'ai-security-review': 'Belgelere erişen veya bağlı araçlarla işlem yapan bir AI özelliğinin yayın koşullarını belirlemek.',
+  'external-attack-surface-management': 'Altyapı taşıması veya şirket satın alması sonrasında internete açık varlıkların envanterini ve sahipliğini netleştirmek.',
+  'secure-development-workshop': 'Tekrarlayan uygulama güvenliği bulgularını ekibin kod inceleme ve yayın kontrollerine dönüştürmek.',
+} satisfies Record<keyof typeof turkishOffers, string>;
 
 const stages = [
   { title: 'Kapsam ve teklif', detail: 'İncelemenin destekleyeceği kararı, incelenecek sistemleri, kapsam dışı alanları, teslimatları ve hedef tarihleri yazılı olarak belirleriz.' },
@@ -33,6 +42,20 @@ const brief = [
         <a class="text-link" href="#project-brief">Proje özeti hazırlayın <span aria-hidden="true">↓</span></a>
       </div>
     </div>
+  </section>
+  <section class="section wrap proposal-section">
+    <div>
+      <h2>Hangi hizmetle başlamalıyız?</h2>
+      <p class="lede">Önünüzdeki karara göre hizmet kapsamını ve teslimatlarını inceleyin.</p>
+    </div>
+    <dl class="proposal-checklist">
+      {offers.map(({ slug, title }) => (
+        <div>
+          <dt><a class="text-link" href={turkishOfferPath(turkishOffers[slug])} lang="en">{title}</a></dt>
+          <dd>{serviceDecisions[slug]}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
   <section class="section band">
     <div class="wrap">
