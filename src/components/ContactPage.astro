@@ -49,6 +49,7 @@ if (Astro.csp) {
         <p class="email-address"><EmailLink href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</EmailLink></p>
       </aside>
       <form class="card form" id="lead-form" method="post" hidden={!formConfigured}>
+        <p class="email-address">{turkish ? 'E-postayı mı tercih edersiniz?' : 'Prefer email?'} <EmailLink data-inquiry-email href={emailDraft}>{turkish ? 'Proje e-postası taslağını aç' : 'Open a project email draft'}</EmailLink></p>
         <fieldset class="contact-fields" disabled aria-label={turkish ? 'Proje talebi bilgileri' : 'Project inquiry details'}>
           <label for="company">{turkish ? 'Adınız veya şirketiniz' : 'Name or company'}</label>
           <input id="company" name="company" autocomplete="organization" required maxlength="200" />
@@ -87,7 +88,6 @@ if (Astro.csp) {
         </fieldset>
         <p id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
         <button class="button button-outline" id="copy-inquiry" type="button" hidden>{turkish ? 'Talep bilgilerini kopyala' : 'Copy inquiry details'}</button>
-        <p class="email-address">{turkish ? 'E-postayı mı tercih edersiniz?' : 'Prefer email?'} <EmailLink data-inquiry-email href={emailDraft}>{turkish ? 'Proje e-postası taslağını aç' : 'Open a project email draft'}</EmailLink></p>
       </form>
     </div>
     <div class="contact-next">
