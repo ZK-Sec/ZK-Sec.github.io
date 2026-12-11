@@ -3,7 +3,7 @@ import Site from '../layouts/Site.astro';
 import HomeHero from '../components/HomeHero.astro';
 import EngagementCards from '../components/EngagementCards.astro';
 import { CONTACT_RECIPIENT } from '../lib/contact';
-import { brand, founder, homeLanguageAlternates, legalName, positioning } from '../lib/identity';
+import { brand, founder, homeLanguageAlternates, legalName, positioning, salesPhone } from '../lib/identity';
 import { offers } from '../lib/offers';
 import { services } from '../lib/services';
 import { customerEvidenceGuide, sampleReport } from '../lib/resources';
@@ -41,6 +41,7 @@ const organization = {
     '@type': 'ContactPoint',
     contactType: 'sales',
     email: CONTACT_RECIPIENT,
+    telephone: salesPhone.international,
     url: new URL('/contact/', Astro.site).href,
     availableLanguage: ['English', 'Turkish'],
   },

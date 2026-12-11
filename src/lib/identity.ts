@@ -1,5 +1,6 @@
 export const brand = 'Zero Knowledge Security';
 export const legalName = 'Zero Knowledge Teknoloji Anonim Şirketi';
+export const salesPhone = { display: '+1 (564) 544-8505', international: '+15645448505' };
 
 export const homeLanguageAlternates = { en: '/', tr: '/tr/', 'x-default': '/' };
 
