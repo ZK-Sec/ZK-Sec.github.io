@@ -15,7 +15,11 @@ const inquiry = `mailto:${CONTACT_RECIPIENT}?subject=${encodeURIComponent('Siber
     <div class="wrap prose">
       <h1>Türkiye ve Avrupa’daki SaaS ekipleri için siber güvenlik danışmanlığı</h1>
       <p class="lede">Zero Knowledge Security, ürün yayınına veya kurumsal müşteri incelemesine hazırlanan ekipler için bağımsız web, API ve yapay zekâ uygulama güvenliği değerlendirmeleri sunar.</p>
-      <EmailLink class="button" href={inquiry} data-turkish-inquiry>Projenizi e-postayla anlatın</EmailLink>
+      <div class="actions">
+        <a class="button" href="/contact/#contact-action">Proje talebi gönderin <span aria-hidden="true">→</span></a>
+        <EmailLink class="text-link" href={inquiry} data-turkish-inquiry>E-posta ile iletişime geçin</EmailLink>
+      </div>
+      <p>Formun arayüzü İngilizcedir. Proje özetinizi Türkçe yazabilirsiniz.</p>
     </div>
   </section>
   <section class="section wrap prose">
