@@ -1,7 +1,15 @@
 ---
 import Site from '../layouts/Site.astro';
 import GuideBrief from '../components/GuideBrief.astro';
+import { offers } from '../lib/offers';
 import { customerEvidenceGuide, sampleReport, verificationGuide } from '../lib/resources';
+
+const serviceDecisions = {
+  'application-security-review': 'Validate critical web and API workflows before a release or enterprise customer assessment.',
+  'ai-security-review': 'Set release criteria for an AI feature that uses private documents or acts through connected tools.',
+  'external-attack-surface-management': 'Confirm which internet-facing assets you own after an acquisition or infrastructure migration.',
+  'secure-development-workshop': 'Turn recurring security findings into code review and release checks for your engineering team.',
+} satisfies Record<(typeof offers)[number]['slug'], string>;
 
 const stages = [
   { title: 'Scope and proposal', detail: 'Define the business decision, systems in scope, exclusions, reporting needs, and review window. Use the written proposal to align the teams that will approve the work.' },
@@ -37,6 +45,20 @@ const proposal = [
         <a class="text-link" href="#project-brief">Prepare a brief <span aria-hidden="true">↓</span></a>
       </div>
     </div>
+  </section>
+  <section class="section wrap proposal-section">
+    <div>
+      <h2>Which engagement fits your decision?</h2>
+      <p class="lede">Compare the scope and deliverables for the work you need to plan.</p>
+    </div>
+    <dl class="proposal-checklist">
+      {offers.map(({ slug, title }) => (
+        <div>
+          <dt><a class="text-link" href={`/engagements/${slug}/`}>{title}</a></dt>
+          <dd>{serviceDecisions[slug]}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
   <section class="section band">
     <div class="wrap">
