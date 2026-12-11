@@ -162,7 +162,10 @@ for file, page in pages.items():
     schemas = [loads(raw_schema) for raw_schema in page.schemas]
     parts = file.relative_to(ROOT).parts
     articles = [schema for schema in schemas if schema.get("@type") == "Article"]
-    is_turkish_guide = parts == ("tr", "web-api-guvenlik-incelemesi", "index.html")
+    is_turkish_guide = parts in {
+        ("tr", "web-api-guvenlik-incelemesi", "index.html"),
+        ("tr", "yapay-zeka-guvenlik-incelemesi", "index.html"),
+    }
     is_resource_article = (len(parts) == 3 and parts[0] == "resources") or is_turkish_guide
     assert len(articles) == int(is_resource_article), f"{file}: unexpected article markup"
     assert page.meta.get("og:type") == ("article" if is_resource_article else "website"), f"{file}: incorrect social page type"
