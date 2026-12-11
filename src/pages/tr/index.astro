@@ -2,15 +2,26 @@
 import Site from '../../layouts/Site.astro';
 import EmailLink from '../../components/EmailLink.astro';
 import { CONTACT_RECIPIENT } from '../../lib/contact';
+import { brand } from '../../lib/identity';
 
 const brief = ['Şirket:', 'Kapsam veya amaç:', 'Hedef tarih:', 'Raporlama veya tedarik gereksinimleri:', ''].join('\r\n');
 const inquiry = `mailto:${CONTACT_RECIPIENT}?subject=${encodeURIComponent('Siber güvenlik danışmanlığı talebi')}&body=${encodeURIComponent(brief)}`;
+const title = 'Türkiye ve Avrupa İçin Siber Güvenlik Danışmanlığı';
+const description = 'Türkiye ve Avrupa’daki SaaS ekipleri için bağımsız web, API ve yapay zekâ uygulama güvenliği değerlendirmeleri. Kapsam, raporlama ve doğrulama seçeneklerini inceleyin.';
+const page = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': new URL('/tr/#webpage', Astro.site).href,
+  url: new URL('/tr/', Astro.site).href,
+  name: `${title} | ${brand}`,
+  description,
+  inLanguage: 'tr',
+  isPartOf: { '@id': new URL('/#website', Astro.site).href },
+  about: { '@id': new URL('/#organization', Astro.site).href },
+};
 ---
-<Site
-  lang="tr"
-  title="Türkiye ve Avrupa İçin Siber Güvenlik Danışmanlığı"
-  description="Türkiye ve Avrupa’daki SaaS ekipleri için bağımsız web, API ve yapay zekâ uygulama güvenliği değerlendirmeleri. Kapsam, raporlama ve doğrulama seçeneklerini inceleyin."
->
+<Site lang="tr" {title} {description}>
+  <script type="application/ld+json" set:html={JSON.stringify(page)} />
   <section class="section page-intro">
     <div class="wrap prose">
       <h1>Türkiye ve Avrupa’daki SaaS ekipleri için siber güvenlik danışmanlığı</h1>
@@ -40,6 +51,8 @@ const inquiry = `mailto:${CONTACT_RECIPIENT}?subject=${encodeURIComponent('Siber
     </dl>
     <h2>İlk görüşmede neyi netleştiriyoruz?</h2>
     <p>İncelemenin hangi kararı destekleyeceğini, kapsama girecek sistemleri, hedef tarihi ve raporu kimin kullanacağını konuşuyoruz. Avrupa’daki bir müşterinin tedarikçi incelemesine hazırlanıyorsanız, hangi kanıtların paylaşılabileceğini ve düzeltme doğrulamasının takvime sığıp sığmadığını da ele alıyoruz.</p>
+    <h2>Kurumsal müşteriniz güvenlik kanıtı istediğinde</h2>
+    <p>Müşterinizden hangi ürün sürümü ve ortamı için, hangi tarihe kadar kanıt istediğini öğrenin. Bir yönetici özeti, inceleme kapsamını doğrulayan bir belge veya ayrıntılı teknik rapor talep edebilir. İlk görüşmede kimin hangi belgeyi alacağını ve bekleyen düzeltmelerin nasıl bildirileceğini belirleyebiliriz.</p>
     <p>Teslimatın içeriğini görmek için <a href="/resources/sample-security-review-summary/">temsili yönetici özetine</a> bakabilirsiniz. Hizmet detayları ve örnek rapor İngilizcedir.</p>
     <p>Kurucunun deneyimi ve kamuya açık güvenlik araştırması kayıtları için <a href="/about/">ekip hakkında bilgi alın</a>.</p>
     <p><a href="/contact/">İngilizce teklif formunu açın</a> veya <EmailLink href={inquiry} data-turkish-inquiry>Türkçe bir proje özeti gönderin</EmailLink>.</p>

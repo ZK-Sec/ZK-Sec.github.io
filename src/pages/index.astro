@@ -21,6 +21,10 @@ const organization = {
   '@id': new URL('/#organization', Astro.site).href,
   url: new URL('/', Astro.site).href,
   description: positioning.description,
+  areaServed: [
+    { '@type': 'Country', name: 'Türkiye' },
+    { '@type': 'Place', name: 'Europe' },
+  ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Cybersecurity services',
@@ -49,7 +53,7 @@ const website = {
   '@id': new URL('/#website', Astro.site).href,
   name: brand,
   url: new URL('/', Astro.site).href,
-  inLanguage: 'en',
+  inLanguage: ['en', 'tr'],
   publisher: { '@id': organization['@id'] },
 };
 ---
