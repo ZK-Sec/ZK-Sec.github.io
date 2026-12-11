@@ -12,7 +12,7 @@ function result(status, code) {
 async function parseBody(request) {
   const reader = request.body?.getReader();
   if (!reader) throw new Error('Empty request');
-  const decoder = new TextDecoder('utf-8', { fatal: true });
+  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: false });
   let bytes = 0;
   let json = '';
 
@@ -39,7 +39,8 @@ function validField(value, maxLength) {
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== PATH) return result(404, 'not_found');
+    const url = new URL(request.url);
+    if (url.origin !== ORIGIN || url.pathname !== PATH) return result(404, 'not_found');
     if (request.method !== 'POST') return result(405, 'method_not_allowed');
     if (request.headers.get('Origin') !== ORIGIN) return result(403, 'forbidden');
     if (request.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json') {
@@ -47,8 +48,12 @@ export default {
     }
     if (Number(request.headers.get('Content-Length')) > MAX_BODY_BYTES) return result(413, 'too_large');
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-    const { success } = await env.INQUIRY_RATE.limit({ key: ip });
-    if (!success) return result(429, 'rate_limited');
+    if (env.INQUIRY_RATE) {
+      const { success } = await env.INQUIRY_RATE.limit({ key: ip });
+      if (!success) return result(429, 'rate_limited');
+    } else if (env.EDGE_RATE_LIMIT !== 'enabled') {
+      return result(503, 'unavailable');
+    }
 
     let data;
     try {
