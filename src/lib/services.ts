@@ -49,7 +49,7 @@ export const services: Service[] = [
   {
     slug: 'cybersecurity-recruitment',
     title: 'Cybersecurity Recruitment Support',
-    description: 'Hire cybersecurity talent with support from Zero Knowledge Security. We match your open role against our existing candidate pool and introduce suitable candidates when available.',
+    description: 'Hire cybersecurity talent with Zero Knowledge Security. We match your open role to our existing candidate pool and introduce suitable candidates when available.',
     timing: 'When you have an open cybersecurity role and want help finding candidates with relevant technical experience.',
     scope: 'We start with the role requirements and look for potential matches in our candidate pool. You lead interviews and make the hiring decision.',
     deliverables: ['An agreed role brief with technical priorities', 'A shortlist when suitable candidates are available', 'Introductions to available candidates who are interested in the role'],

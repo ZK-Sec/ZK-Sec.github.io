@@ -57,7 +57,7 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
   'external-attack-surface-management': {
     slug: 'dis-saldiri-yuzeyi-yonetimi',
     searchContext: 'SaaS',
-    description: 'İnternete açık alan adları ve servisler için varlık envanteri oluşturun. Sahipliği doğrulayın, riskleri önceliklendirin ve gerektiğinde düzenli izleme planlayın.',
+    description: 'İnternete açık alan adları ve servisler için varlık envanteri oluşturun. Sahipliği doğrulayın, riskleri önceliklendirin ve düzenli izleme planlayın.',
     fit: 'Altyapı taşıması, şirket satın alması veya ekip değişimi sonrasında internete açık varlıklarının sahipliğini netleştirmek isteyen kuruluşlar için.',
     brief: 'İlk talepte kapsama girecek iş birimlerini, bilinen alan adlarını, son değişiklikleri ve tek seferlik inceleme mi düzenli izleme mi istediğinizi özetleyin.',
     quoteFactors: 'Varlık sayısı, sahiplik doğrulama ihtiyacı ve tekrar inceleme sıklığı süreyi ve teklifi belirler.',
