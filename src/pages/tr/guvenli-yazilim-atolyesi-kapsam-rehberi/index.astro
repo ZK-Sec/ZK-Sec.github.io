@@ -1,0 +1,52 @@
+---
+import Site from '../../../layouts/Site.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import GuideAttribution from '../../../components/GuideAttribution.astro';
+import GuideBrief from '../../../components/GuideBrief.astro';
+import { turkishResourcePublications, workshopGuideLanguageAlternates } from '../../../lib/resources';
+import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
+
+const title = 'Güvenli Yazılım Geliştirme Atölyesi Nasıl Planlanır?';
+const description = 'Mühendislik ekibi için Secure Development Workshop kapsamını belirleyin. Katılımcıları, uygulamalı hedefleri ve atölye sonrası kontrolleri planlayın.';
+const engagement = 'secure-development-workshop';
+const { publishedOn } = turkishResourcePublications.workshopGuide;
+const serviceHref = turkishOfferPath(turkishOffers[engagement]);
+const contactHref = `/tr/iletisim/?engagement=${engagement}`;
+const brief = [
+  'Katılımcı rolleri, yaklaşık ekip büyüklüğü ve deneyim düzeyi',
+  'Tekrarlayan sorunlar veya atölyede ele alınacak teknik kararlar',
+  'Teknoloji yığını, tercih edilen dil ve oturum biçimi',
+  'Atölye çıktılarını uygulayacak ekip ve takip tarihi',
+];
+---
+<Site lang="tr" title="Güvenli Yazılım Atölyesi Kapsam Rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} {contactHref} languageAlternates={workshopGuideLanguageAlternates}>
+  <article class="section wrap guide-layout">
+    <div class="guide-heading">
+      <Breadcrumbs lang="tr" current={title} />
+      <h1>{title}</h1>
+      <p class="lede">Tekrarlayan bir güvenlik bulgusunu seçin. Atölye sonunda ekibin o bulguyla ilgili hangi kararı verebileceğini ve kararın ilk nerede uygulanacağını belirleyin.</p>
+      <GuideAttribution lang="tr" {publishedOn} />
+      <a class="text-link guide-jump" href="#project-brief">Proje özeti şablonuna geçin <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="prose">
+      <section>
+        <h2>İş akışını değiştirebilecek rolleri davet edin</h2>
+        <p>Kontrolü uygulayacak geliştiricileri, kodu inceleyecek ekip üyelerini ve ürün kararını verecek sorumluyu belirleyin. Deneyim düzeyleri veya sorumluluklar belirgin biçimde ayrılıyorsa ortak oturum ve role özel çalışma sürelerini ayrı planlayın.</p>
+      </section>
+      <section>
+        <h2>Tekrarlayan bulguyu bir öğrenme hedefine dönüştürün</h2>
+        <p>Ekip bir API özelliğini yayımlarken rol izinlerini farklı yorumluyorsa, atölye hedefi örnek bir özellik için kabul ölçütlerini birlikte yazmak olabilir. Eğitim ortamında kullanılacak senaryoyu müşteri verisinden, özel erişim bilgilerinden ve iç kanıtlardan arındırın.</p>
+      </section>
+      <section>
+        <h2>Teklifte teslimat ve takip adımını belirtin</h2>
+        <dl class="proposal-checklist">
+          <div><dt>Oturum planı</dt><dd>Katılımcı rolleri, dil, süre ve uygulama ortamını kaydedin.</dd></div>
+          <div><dt>Ekibin kontrol listesi</dt><dd>Kontrolün tasarım incelemesinde, pull request’te veya yayın onayında nerede uygulanacağını belirleyin.</dd></div>
+          <div><dt>Takip tarihi</dt><dd>Takip sorumlusunu ve kontrol listesinin ilk hangi özellikte değerlendirileceğini netleştirin.</dd></div>
+        </dl>
+      </section>
+      <p>İçerik ve teslimat seçeneklerini <a href={serviceHref} lang="en">Secure Development Workshop</a> hizmet sayfasında inceleyin.</p>
+    </div>
+    <GuideBrief items={brief} href={contactHref} lang="tr" />
+  </article>
+</Site>

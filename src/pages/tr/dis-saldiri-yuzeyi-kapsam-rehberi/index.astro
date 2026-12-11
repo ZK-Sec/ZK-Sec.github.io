@@ -1,0 +1,55 @@
+---
+import Site from '../../../layouts/Site.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import GuideAttribution from '../../../components/GuideAttribution.astro';
+import GuideBrief from '../../../components/GuideBrief.astro';
+import { EASM_SLUG } from '../../../lib/offers';
+import { exposureGuideLanguageAlternates, turkishResourcePublications } from '../../../lib/resources';
+import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
+
+const title = 'Dış Saldırı Yüzeyi İncelemesi Nasıl Kapsamlandırılır?';
+const description = 'İnternete açık varlıkları, sahiplik boşluklarını ve takip sorumlularını belirleyin. Başlangıç envanteri ile düzenli izleme tekliflerini karşılaştırın.';
+const { publishedOn } = turkishResourcePublications.exposureGuide;
+const serviceHref = turkishOfferPath(turkishOffers[EASM_SLUG]);
+const contactHref = `/tr/iletisim/?engagement=${EASM_SLUG}`;
+const brief = [
+  'Kapsama alınacak iş birimleri ve sahipliği bilinen alan adları',
+  'İncelemeyi gerektiren değişiklik ve karar tarihi',
+  'Başlangıç envanteri veya düzenli izleme ihtiyacı',
+  'Sahipliği doğrulayacak ve öncelikli bulguları alacak ekipler',
+];
+---
+<Site lang="tr" title="Dış Saldırı Yüzeyi Kapsam Rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} {contactHref} languageAlternates={exposureGuideLanguageAlternates}>
+  <article class="section wrap guide-layout">
+    <div class="guide-heading">
+      <Breadcrumbs lang="tr" current={title} />
+      <h1>{title}</h1>
+      <p class="lede">Altyapı taşıması, şirket satın alması veya ekip değişikliği sonrasında hangi servislerin hâlâ internete açık olduğunu ve bunlardan kimin sorumlu olduğunu belirleyin.</p>
+      <GuideAttribution lang="tr" {publishedOn} />
+      <a class="text-link guide-jump" href="#project-brief">Proje özeti şablonuna geçin <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="prose">
+      <section>
+        <h2>İncelenecek varlıkları ve sahiplerini belirleyin</h2>
+        <p>Bilinen şirket alan adlarını, iş birimlerini ve internete açık servisleri listeleyin. Her kaydı doğrulayabilecek ekibi yazın. Tedarikçi tarafından yönetilen servisler ile sahipliği henüz doğrulanmamış kayıtları ayrı gösterin. Çalışmaya başlamadan önce incelenmesine izin verilen varlıkları ve kapsam dışı alanları yazılı olarak onaylayın.</p>
+      </section>
+      <section>
+        <h2>İncelemeyi gerektiren değişiklikleri tanımlayın</h2>
+        <p>Hangi yeni servislerin, sahiplik değişikliklerinin veya açık kalan eski uç noktaların bildirim gerektirdiğini belirleyin. Beklenen bir altyapı değişikliğini, ayrıca değerlendirilmesi gereken bir bulgudan ayırabilmesi için ilgili servis sahibine ulaşacak kişiyi atayın.</p>
+      </section>
+      <section>
+        <h2>Başlangıç envanteri ile düzenli izlemeyi ayrı fiyatlandırın</h2>
+        <dl class="proposal-checklist">
+          <div><dt>Başlangıç envanteri</dt><dd>Kapsamdaki varlıkları, doğrulanmış sahipleri, öncelikli bulguları ve karara bağlanması gereken kayıtları içermeli.</dd></div>
+          <div><dt>Düzenli izleme</dt><dd>Teklifte kontrol sıklığı, önemli değişikliklerin nasıl bildirileceği, bildirim alıcıları ve çözümlerin nasıl takip edileceği belirtilmeli.</dd></div>
+        </dl>
+      </section>
+      <section class="card guide-example" aria-labelledby="sample-entry">
+        <h2 id="sample-entry">Temsili sahiplik kaydı</h2>
+        <p>Bir müşteri durum sayfası yeni platforma taşındığında eski servis için kapatma kararı açık kalabilir. Kayda iki servisi, yeni trafiği doğrulayacak platform ekibini ve eski servisin ne zaman kapatılacağına karar verecek sorumluyu yazın. Bir sonraki kontrolde alınan kararı ve doğrulama tarihini kaydedin.</p>
+      </section>
+      <p>Teslimatları ve teklif seçeneklerini <a href={serviceHref} lang="en">External Attack Surface Management</a> hizmet sayfasında inceleyin.</p>
+    </div>
+    <GuideBrief items={brief} href={contactHref} lang="tr" />
+  </article>
+</Site>

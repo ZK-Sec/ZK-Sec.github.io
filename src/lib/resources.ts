@@ -10,9 +10,21 @@ export const aiGuideLanguageAlternates = {
   tr: '/tr/yapay-zeka-guvenlik-incelemesi/',
 };
 
+export const exposureGuideLanguageAlternates = {
+  en: '/resources/external-attack-surface-management-checklist/',
+  tr: '/tr/dis-saldiri-yuzeyi-kapsam-rehberi/',
+};
+
+export const workshopGuideLanguageAlternates = {
+  en: '/resources/secure-development-workshop-scoping/',
+  tr: '/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/',
+};
+
 export const turkishResourcePublications = {
   webGuide: { path: webGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:50:27Z' },
   aiGuide: { path: aiGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:57:53Z' },
+  exposureGuide: { path: exposureGuideLanguageAlternates.tr, publishedOn: '2026-12-11T18:00:00Z' },
+  workshopGuide: { path: workshopGuideLanguageAlternates.tr, publishedOn: '2026-12-11T18:01:00Z' },
   sampleReport: { path: '/tr/ornek-guvenlik-inceleme-raporu/', publishedOn: '2026-12-11T14:32:52Z' },
 } as const;
 

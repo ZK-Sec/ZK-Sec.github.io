@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { brand, founder, legalName, positioning } from '../lib/identity';
 import { offers } from '../lib/offers';
-import { resources } from '../lib/resources';
+import { exposureGuideLanguageAlternates, resources, workshopGuideLanguageAlternates } from '../lib/resources';
 import { services, threatServices } from '../lib/services';
 import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 
@@ -36,6 +36,8 @@ export const GET: APIRoute = ({ site }) => {
     [
       link('Web ve API güvenlik incelemesi kapsam rehberi', '/tr/web-api-guvenlik-incelemesi/', 'Turkish buyer guide to scope, reporting, and verification for web and API reviews.'),
       link('Yapay zekâ güvenliği inceleme rehberi', '/tr/yapay-zeka-guvenlik-incelemesi/', 'Turkish guide to scoping RAG, agent permissions, approvals, and SaaS release evidence.'),
+      link('Dış saldırı yüzeyi kapsam rehberi', exposureGuideLanguageAlternates.tr, 'Turkish guide to asset ownership, exposure baselines, and monitoring scope.'),
+      link('Secure Development Workshop kapsam rehberi', workshopGuideLanguageAlternates.tr, 'Turkish guide to workshop goals, participants, and follow-up checks.'),
       link('Örnek güvenlik incelemesi yönetici özeti', '/tr/ornek-guvenlik-inceleme-raporu/', 'Illustrative SaaS release security review report in Turkish.'),
       ...resources.map(({ slug, title, description }) => link(title, `/resources/${slug}/`, description)),
     ].join('\n'),

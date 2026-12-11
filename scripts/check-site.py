@@ -165,6 +165,8 @@ for file, page in pages.items():
     is_turkish_guide = parts in {
         ("tr", "web-api-guvenlik-incelemesi", "index.html"),
         ("tr", "yapay-zeka-guvenlik-incelemesi", "index.html"),
+        ("tr", "dis-saldiri-yuzeyi-kapsam-rehberi", "index.html"),
+        ("tr", "guvenli-yazilim-atolyesi-kapsam-rehberi", "index.html"),
         ("tr", "ornek-guvenlik-inceleme-raporu", "index.html"),
     }
     is_resource_article = (len(parts) == 3 and parts[0] == "resources") or is_turkish_guide

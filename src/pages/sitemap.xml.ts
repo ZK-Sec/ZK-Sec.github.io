@@ -11,6 +11,7 @@ const contentUpdates: Record<string, string> = {
   '/contact/': '2026-12-11',
   '/engagement-process/': '2026-12-11',
   '/privacy/': '2026-12-11',
+  '/tr/': '2026-12-11',
   '/tr/calisma-sureci/': '2026-12-11',
   '/tr/hakkimizda/': '2026-12-11',
   '/tr/iletisim/': '2026-12-11',

@@ -3,7 +3,7 @@ import Site from '../../layouts/Site.astro';
 import GuideAttribution from '../../components/GuideAttribution.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import GuideBrief from '../../components/GuideBrief.astro';
-import { aiGuideLanguageAlternates, customerEvidenceGuide, guides, resourceSocialImage, sampleReport, verificationGuide } from '../../lib/resources';
+import { aiGuideLanguageAlternates, customerEvidenceGuide, exposureGuideLanguageAlternates, guides, resourceSocialImage, sampleReport, verificationGuide, workshopGuideLanguageAlternates } from '../../lib/resources';
 import { offers } from '../../lib/offers';
 import { services } from '../../lib/services';
 
@@ -20,7 +20,8 @@ export function getStaticPaths() {
 }
 
 const { guide, engagement, serviceHref, contactHref } = Astro.props;
-const languageAlternates = Astro.url.pathname === aiGuideLanguageAlternates.en ? aiGuideLanguageAlternates : undefined;
+const languageAlternates = [aiGuideLanguageAlternates, exposureGuideLanguageAlternates, workshopGuideLanguageAlternates]
+  .find(({ en }) => Astro.url.pathname === en);
 ---
 <Site title={guide.seoTitle} description={guide.description} articleHeadline={guide.title} articlePublishedOn={guide.publishedOn} articleReferences={'references' in guide ? guide.references : undefined} socialImage={resourceSocialImage(guide)} contactHref={contactHref} {languageAlternates}>
   <article class="section wrap guide-layout">

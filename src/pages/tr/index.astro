@@ -5,6 +5,7 @@ import { CONTACT_RECIPIENT } from '../../lib/contact';
 import { turkishInquiryEmail } from '../../lib/contact-language';
 import { brand, founder, homeLanguageAlternates } from '../../lib/identity';
 import { offers } from '../../lib/offers';
+import { exposureGuideLanguageAlternates, workshopGuideLanguageAlternates } from '../../lib/resources';
 import { turkishOffers, turkishOfferPath } from '../../lib/turkish-offers';
 
 const inquiry = turkishInquiryEmail(CONTACT_RECIPIENT);
@@ -76,6 +77,8 @@ const page = {
         <ul>
           <li><a href="/tr/web-api-guvenlik-incelemesi/">Web ve API güvenlik incelemesi kapsam rehberi</a></li>
           <li><a href="/tr/yapay-zeka-guvenlik-incelemesi/">Yapay zekâ güvenliği inceleme rehberi</a></li>
+          <li><a href={exposureGuideLanguageAlternates.tr}>Dış saldırı yüzeyi kapsam rehberi</a></li>
+          <li><a href={workshopGuideLanguageAlternates.tr}><span lang="en">Secure Development Workshop</span> kapsam rehberi</a></li>
         </ul>
       </div>
       <div>
