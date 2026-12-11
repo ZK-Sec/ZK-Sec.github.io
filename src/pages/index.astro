@@ -39,13 +39,23 @@ const organization = {
   },
   logo: new URL('/favicon.png', Astro.site).href,
   email: CONTACT_RECIPIENT,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: CONTACT_RECIPIENT,
+    url: new URL('/contact/', Astro.site).href,
+    availableLanguage: ['English', 'Turkish'],
+  },
   founder: {
     '@type': 'Person',
     '@id': new URL('/about/#founder', Astro.site).href,
     name: founder.name,
     sameAs: [founder.profile],
   },
-  sameAs: ['https://cz.linkedin.com/company/zero-knowledge-security'],
+  sameAs: [
+    'https://www.linkedin.com/company/zero-knowledge-security/',
+    'https://github.com/ZK-Sec',
+  ],
 };
 const website = {
   '@context': 'https://schema.org',
