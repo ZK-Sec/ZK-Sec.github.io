@@ -168,6 +168,7 @@ for file, page in pages.items():
     assert page.meta.get("og:type") == ("article" if is_resource_article else "website"), f"{file}: incorrect social page type"
     if articles:
         article = articles[0]
+        assert article.get("inLanguage") == ("tr" if is_turkish_guide else "en"), f"{file}: incorrect article language"
         assert article.get("headline") == " ".join(page.heading.split()), f"{file}: article headline differs from h1"
         assert article.get("mainEntityOfPage") == page.canonical, f"{file}: article URL differs from canonical"
         assert article.get("image") == page.meta.get("og:image"), f"{file}: article image differs from social image"

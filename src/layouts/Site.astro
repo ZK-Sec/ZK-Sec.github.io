@@ -52,7 +52,7 @@ const article = articleHeadline && {
   citation: articleReferences?.map(({ href }) => href),
   description,
   mainEntityOfPage: canonical.href,
-  inLanguage: 'en',
+  inLanguage: lang,
   author: {
     '@type': 'Organization',
     '@id': new URL('/#organization', Astro.site).href,
