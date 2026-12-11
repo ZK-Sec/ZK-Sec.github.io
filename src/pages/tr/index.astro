@@ -1,0 +1,40 @@
+---
+import Site from '../../layouts/Site.astro';
+import { CONTACT_RECIPIENT } from '../../lib/contact';
+
+const inquiry = `mailto:${CONTACT_RECIPIENT}?subject=${encodeURIComponent('Siber güvenlik danışmanlığı talebi')}`;
+---
+<Site
+  lang="tr"
+  title="Türkiye ve Avrupa İçin Siber Güvenlik Danışmanlığı"
+  description="Türkiye ve Avrupa’daki SaaS ekipleri için bağımsız web, API ve yapay zekâ uygulama güvenliği değerlendirmeleri. Kapsam, raporlama ve doğrulama seçeneklerini inceleyin."
+>
+  <section class="section page-intro">
+    <div class="wrap prose">
+      <h1>Türkiye ve Avrupa’daki SaaS ekipleri için siber güvenlik danışmanlığı</h1>
+      <p class="lede">Zero Knowledge Security, ürün yayınına veya kurumsal müşteri incelemesine hazırlanan ekipler için bağımsız web, API ve yapay zekâ uygulama güvenliği değerlendirmeleri sunar.</p>
+      <a class="button" href={inquiry}>Projenizi e-postayla anlatın</a>
+    </div>
+  </section>
+  <section class="section wrap prose">
+    <h2>İhtiyacınıza uygun değerlendirmeyi seçin</h2>
+    <dl class="report-outline">
+      <div>
+        <dt><a href="/engagements/application-security-review/">Web uygulaması ve API güvenliği</a></dt>
+        <dd>Yayından önce kritik iş akışlarını, kullanıcı rollerini ve erişim sınırlarını değerlendirin. Rapor kapsamını ve düzeltme önceliklerini baştan belirleyin.</dd>
+      </div>
+      <div>
+        <dt><a href="/engagements/ai-security-review/">Yapay zekâ uygulama güvenliği</a></dt>
+        <dd>RAG iş akışlarında ve yapay zekâ ajanlarında veri erişimini, araç izinlerini ve insan onayının gerektiği işlemleri inceleyin.</dd>
+      </div>
+      <div>
+        <dt><a href="/engagements/external-attack-surface-management/">Dış saldırı yüzeyi yönetimi</a></dt>
+        <dd>İnternete açık varlıkların sahipliğini netleştirin. Taşınma veya satın alma sonrasında başlangıç envanteri oluşturup düzenli izleme ihtiyacını değerlendirin.</dd>
+      </div>
+    </dl>
+    <h2>İlk görüşmede neyi netleştiriyoruz?</h2>
+    <p>İncelemenin hangi kararı destekleyeceğini, kapsama girecek sistemleri, hedef tarihi ve raporu kimin kullanacağını konuşuyoruz. Avrupa’daki bir müşterinin tedarikçi incelemesine hazırlanıyorsanız, hangi kanıtların paylaşılabileceğini ve düzeltme doğrulamasının takvime sığıp sığmadığını da ele alıyoruz.</p>
+    <p>Teslimatın içeriğini görmek için <a href="/resources/sample-security-review-summary/">temsili yönetici özetine</a> bakabilirsiniz. Hizmet detayları ve örnek rapor İngilizcedir.</p>
+    <p><a href="/contact/">İngilizce teklif formunu açın</a> veya <a href={inquiry}>Türkçe bir proje özeti gönderin</a>.</p>
+  </section>
+</Site>

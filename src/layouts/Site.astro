@@ -9,6 +9,7 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  lang?: 'en' | 'tr';
   articleHeadline?: string;
   articlePublishedOn?: string;
   articleReferences?: readonly { href: string }[];
@@ -20,6 +21,7 @@ const {
   title,
   description,
   noindex = false,
+  lang = 'en',
   articleHeadline,
   articlePublishedOn,
   articleReferences,
@@ -38,7 +40,7 @@ const secondaryNav: { title: string; href: string; current?: 'page' | 'true' }[]
   { title: 'Guides', href: '/resources/', current: path === '/resources/' ? 'page' : path.startsWith('/resources/') ? 'true' : undefined },
   { title: 'About', href: '/about/', current: path === '/about/' ? 'page' : undefined },
 ];
-const pageTitle = `${title} | ${brand}`;
+const pageTitle = home ? `${brand} | ${title}` : `${title} | ${brand}`;
 const article = articleHeadline && {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -61,7 +63,7 @@ const article = articleHeadline && {
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     {home && <meta name="msvalidate.01" content="05EB4500567815E472CE55FE092E981B" />}
     <meta charset="UTF-8" />
@@ -93,8 +95,8 @@ const article = articleHeadline && {
     {article && <script type="application/ld+json" set:html={JSON.stringify(article).replaceAll('<', '\\u003c')} />}
   </head>
   <body class:list={{ home }}>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
+    <a class="skip" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
+    <header class="site-header" lang="en">
       <div class="wrap header-inner">
         <a class="brand" href="/" aria-label={brand}><img src="/brand-mark.svg" alt="" width="34" height="34" /><span class="brand-name">{brand}</span></a>
         <nav aria-label="Main navigation">
@@ -120,7 +122,7 @@ const article = articleHeadline && {
       </div>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
-    <footer class="footer">
+    <footer class="footer" lang="en">
       <div class="wrap footer-directory">
         <div class="footer-brand">
           <a class="brand" href="/"><img src="/brand-mark.svg" alt="" width="36" height="36" />{brand}</a>

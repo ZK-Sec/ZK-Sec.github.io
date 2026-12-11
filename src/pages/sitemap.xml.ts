@@ -5,7 +5,7 @@ import { services } from '../lib/services';
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
-    '/', '/services/', '/about/', '/contact/', '/privacy/', '/resources/', '/engagement-process/',
+    '/', '/tr/', '/services/', '/about/', '/contact/', '/privacy/', '/resources/', '/engagement-process/',
     ...services.map(({ slug }) => `/services/${slug}/`),
     ...offers.map(({ slug }) => `/engagements/${slug}/`),
   ];

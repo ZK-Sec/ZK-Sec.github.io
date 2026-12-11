@@ -16,6 +16,7 @@ export const GET: APIRoute = ({ site }) => {
     [
       link('About Zero Knowledge Security', '/about/', 'Founder background and public disclosure acknowledgments.'),
       link('Service catalog', '/services/', 'Overview of defined engagements and consulting services.'),
+      link('Türkçe siber güvenlik danışmanlığı', '/tr/', 'Independent web, API, and AI security reviews for SaaS teams in Türkiye and Europe.'),
       link('Engagement process', '/engagement-process/', 'Scoping, access, evidence handling, delivery, and follow-up.'),
       link('Contact', '/contact/', 'Share the systems in scope and your target date.'),
     ].join('\n'),
