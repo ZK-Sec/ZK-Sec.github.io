@@ -20,6 +20,13 @@ Zero Knowledge Security was founded by Mithat Gögebakan. Teams agree on scope, 
 - [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/): Independent security reviews for SaaS AI applications, including RAG and AI agents. Assess document access, tool permissions, and release criteria.
 - [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/): Give engineering teams practical ways to prevent recurring web and API security issues through a private, role-based workshop.
 
+## Türkçe hizmet kapsamı
+
+- [Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/): SaaS ürününüz için bağımsız web ve API güvenlik testi. Kritik iş akışları, yetki sınırları, teknik bulgular ve düzeltme öncelikleri tek kapsamda.
+- [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/): İnternete açık alan adları ve servisler için varlık envanteri oluşturun. Sahipliği doğrulayın, riskleri önceliklendirin ve gerektiğinde düzenli izleme planlayın.
+- [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/): SaaS ürününüzdeki LLM, RAG ve AI agent iş akışları için yapay zekâ güvenlik testi. Belge erişimi, araç izinleri ve yayın öncesi doğrulanacak kontroller.
+- [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/): Mühendislik ekipleri için özel uygulama güvenliği atölyesi. Tekrarlayan web ve API güvenlik bulgularını tasarım, kod inceleme ve yayın kontrollerine dönüştürün.
+
 ## Buyer guides and sample report
 
 - [Web ve API güvenlik incelemesi kapsam rehberi](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/): Turkish buyer guide to scope, reporting, and verification for web and API reviews.
