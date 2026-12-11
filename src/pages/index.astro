@@ -3,7 +3,7 @@ import Site from '../layouts/Site.astro';
 import HomeHero from '../components/HomeHero.astro';
 import EngagementCards from '../components/EngagementCards.astro';
 import { CONTACT_RECIPIENT } from '../lib/contact';
-import { brand, founder, homeLanguageAlternates, legalName, positioning, salesPhone } from '../lib/identity';
+import { brand, companyProfiles, founder, homeLanguageAlternates, legalName, positioning, salesPhone } from '../lib/identity';
 import { offers } from '../lib/offers';
 import { services } from '../lib/services';
 import { customerEvidenceGuide, sampleReport } from '../lib/resources';
@@ -52,8 +52,8 @@ const organization = {
     sameAs: [founder.profile],
   },
   sameAs: [
-    'https://www.linkedin.com/company/zero-knowledge-security/',
-    'https://clutch.co/profile/zero-knowledge-security',
+    companyProfiles.linkedIn,
+    companyProfiles.clutch,
     'https://github.com/ZK-Sec',
   ],
 };

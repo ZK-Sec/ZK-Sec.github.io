@@ -1,4 +1,6 @@
 ---
+import { brand } from '../lib/identity';
+
 // The optional local scene uses a Draco WebAssembly decoder in a blob worker.
 Astro.csp?.insertDirective("worker-src 'self' blob:");
 Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
@@ -13,7 +15,7 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
     <div class="home-hero-copy">
       <p class="eyebrow">Cybersecurity consulting</p>
       <h1>Product security <span>for SaaS teams</span></h1>
-      <p class="lede">Independent web, API, and AI application reviews with a clear remediation plan for releases and enterprise customer reviews.</p>
+      <p class="lede">{brand} provides independent web, API, and AI application reviews for product releases and enterprise customer reviews.</p>
       <div class="actions">
         <a class="button" href="/contact/">Request a scoped quote <span aria-hidden="true">→</span></a>
         <a class="button button-outline" href="#services">View services</a>
