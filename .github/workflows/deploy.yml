@@ -48,16 +48,9 @@ jobs:
       - name: Run browser checks
         run: npm run test:e2e
 
+      # Use the direct email path while website form delivery is being verified.
       - name: Build project
-        env:
-          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
-          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
-          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
-        run: |
-          for v in VITE_EMAILJS_PUBLIC_KEY VITE_EMAILJS_SERVICE_ID VITE_EMAILJS_TEMPLATE_ID; do
-            if [ -z "${!v}" ]; then echo "::error::Missing GitHub Actions secret $v"; exit 1; fi
-          done
-          npm run build
+        run: npm run build
 
       - name: Publish IndexNow ownership file
         env:
@@ -73,7 +66,7 @@ jobs:
           printf '%s' "$INDEXNOW_KEY" > "dist/$INDEXNOW_KEY.txt"
 
       - name: Validate published files
-        run: python3 scripts/check-site.py --require-contact-form
+        run: python3 scripts/check-site.py
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
