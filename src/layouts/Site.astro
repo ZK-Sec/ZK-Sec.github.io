@@ -13,6 +13,7 @@ interface Props {
   articleHeadline?: string;
   articlePublishedOn?: string;
   articleReferences?: readonly { href: string }[];
+  languageAlternates?: Partial<Record<'en' | 'tr', string>>;
   contactHref?: string;
   socialImage?: { src: string; alt: string };
 }
@@ -25,6 +26,7 @@ const {
   articleHeadline,
   articlePublishedOn,
   articleReferences,
+  languageAlternates,
   contactHref = lang === 'tr' ? '/tr/iletisim/' : '/contact/',
   socialImage = { src: '/og-image.jpg', alt: `${brand} cybersecurity consulting` },
 } = Astro.props;
@@ -77,6 +79,9 @@ const article = articleHeadline && {
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{pageTitle}</title>
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && languageAlternates && Object.entries(languageAlternates).map(([locale, pathname]) => (
+      <link rel="alternate" hreflang={locale} href={new URL(pathname, Astro.site)} />
+    ))}
     <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
