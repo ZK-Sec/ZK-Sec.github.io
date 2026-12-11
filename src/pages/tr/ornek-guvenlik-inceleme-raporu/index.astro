@@ -1,22 +1,22 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
-import { sampleReport } from '../../../lib/resources';
 
 const title = 'Örnek güvenlik incelemesi yönetici özeti';
 const description = 'Temsili bir SaaS yayını için örnek güvenlik raporu. Kapsamı, düzeltme sorumlularını, teknik bulguyu ve yeniden test durumunu inceleyin.';
+const publishedOn = '2026-12-11';
 const languageAlternates = {
   en: '/resources/sample-security-review-summary/',
   tr: '/tr/ornek-guvenlik-inceleme-raporu/',
 };
 const contact = '/tr/iletisim/?engagement=application-security-review';
 ---
-<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn={sampleReport.publishedOn} {languageAlternates} contactHref={contact}>
+<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn={publishedOn} {languageAlternates} contactHref={contact}>
   <article class="section wrap prose sample-report">
     <a class="text-link sample-screen-link" href="/tr/#rehberler">Teklif öncesi rehberlere dönün</a>
     <h1>{title}</h1>
     <p class="lede">Kurgusal bir SaaS yayını için hazırlanmış örnek yönetici özeti ve teknik bulgu. Rapor, inceleme kapsamının, düzeltme sorumlusunun ve yeniden test durumunun yayın kararına nasıl yansıdığını gösterir.</p>
-    <GuideAttribution publishedOn={sampleReport.publishedOn} lang="tr" />
+    <GuideAttribution {publishedOn} lang="tr" />
 
     <button class="button button-outline sample-print" type="button" hidden>Örneği yazdır</button>
     <header class="card sample-report-header">

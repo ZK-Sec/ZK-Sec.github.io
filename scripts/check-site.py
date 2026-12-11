@@ -165,6 +165,7 @@ for file, page in pages.items():
     is_turkish_guide = parts in {
         ("tr", "web-api-guvenlik-incelemesi", "index.html"),
         ("tr", "yapay-zeka-guvenlik-incelemesi", "index.html"),
+        ("tr", "ornek-guvenlik-inceleme-raporu", "index.html"),
     }
     is_resource_article = (len(parts) == 3 and parts[0] == "resources") or is_turkish_guide
     assert len(articles) == int(is_resource_article), f"{file}: unexpected article markup"
