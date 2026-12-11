@@ -71,6 +71,32 @@ test('direct email intent records the selected offer only after opt-in', async (
   expect(events).toEqual([['event', 'inquiry_email_open', { engagement: 'ai-security-review' }]]);
 });
 
+test('phone links measure intent only after opt-in', async ({ page }) => {
+  await page.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
+  await page.goto('/contact/?engagement=ai-security-review');
+  const phone = page.locator('[data-inquiry-phone]');
+  const footerPhone = page.locator('.footer-phone');
+  for (const link of [phone, footerPhone]) {
+    await expect(link).toHaveAttribute('href', 'tel:+15645448505');
+    await link.evaluate((element) => element.addEventListener('click', (event) => event.preventDefault()));
+  }
+  await phone.click();
+  await footerPhone.click();
+  expect(await page.evaluate(() => Reflect.get(window, 'dataLayer'))).toBeUndefined();
+
+  await page.getByRole('button', { name: 'Enable analytics' }).click();
+  await phone.click();
+  await footerPhone.click();
+  const events = await page.evaluate(() => {
+    const layer: ArrayLike<unknown>[] = Reflect.get(window, 'dataLayer');
+    return layer.map((entry) => Array.from(entry)).filter(([command]) => command === 'event');
+  });
+  expect(events).toEqual([
+    ['event', 'inquiry_phone_click', { engagement: 'ai-security-review' }],
+    ['event', 'inquiry_phone_click', { engagement: 'general' }],
+  ]);
+});
+
 test('consented analytics recognizes a tagged ChatGPT visit without sending the URL query', async ({ page }) => {
   await page.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
   await page.goto('/?utm_source=chatgpt.com&utm_content=example&note=private');

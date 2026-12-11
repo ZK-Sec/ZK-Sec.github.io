@@ -1,7 +1,7 @@
 export const GA_MEASUREMENT_ID = 'G-N19FJ6FCL1';
 export const GA_DISABLE_KEY = `ga-disable-${GA_MEASUREMENT_ID}`;
 
-type InquiryEvent = 'inquiry_form_start' | 'inquiry_email_open' | 'generate_lead';
+type InquiryEvent = 'inquiry_form_start' | 'inquiry_email_open' | 'inquiry_phone_click' | 'generate_lead';
 
 export function trackInquiry(event: InquiryEvent, engagement: string): boolean {
   if (Reflect.get(window, GA_DISABLE_KEY) !== false) return false;

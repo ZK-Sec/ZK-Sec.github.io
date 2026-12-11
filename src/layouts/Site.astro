@@ -34,7 +34,7 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(socialImage.src, Astro.site);
-const emailCategory = new URL(contactHref, canonical).searchParams.get('engagement') || 'general';
+const inquiryCategory = new URL(contactHref, canonical).searchParams.get('engagement') || 'general';
 const path = Astro.url.pathname;
 const home = path === '/';
 const turkish = lang === 'tr';
@@ -171,8 +171,8 @@ const article = articleHeadline && {
         <div class="footer-links">
           <h2>{turkish ? 'İletişim' : 'Contact'}</h2>
           <a class="button button-outline" href={contactHref} lang={lang}>{lang === 'tr' ? 'Projenizi konuşalım' : 'Discuss your project'}</a>
-          <EmailLink class="footer-email" href={`mailto:${CONTACT_RECIPIENT}`} data-engagement={emailCategory}>{CONTACT_RECIPIENT}</EmailLink>
-          <a class="footer-phone" href={`tel:${salesPhone.international}`}>{salesPhone.display}</a>
+          <EmailLink class="footer-email" href={`mailto:${CONTACT_RECIPIENT}`} data-engagement={inquiryCategory}>{CONTACT_RECIPIENT}</EmailLink>
+          <a class="footer-phone" href={`tel:${salesPhone.international}`} data-engagement={inquiryCategory}>{salesPhone.display}</a>
         </div>
       </div>
       <div class="wrap footer-legal">
@@ -193,6 +193,10 @@ const article = articleHeadline && {
       trackInquiry('inquiry_email_open', footerEmail.dataset.engagement || 'general');
     });
   }
+  const footerPhone = document.querySelector<HTMLAnchorElement>('.footer-phone');
+  footerPhone?.addEventListener('click', () => {
+    trackInquiry('inquiry_phone_click', footerPhone.dataset.engagement || 'general');
+  });
 
   const header = document.querySelector<HTMLElement>('.header-inner');
   if (header && typeof ResizeObserver === 'function') {
