@@ -23,6 +23,7 @@ Zero Knowledge Security was founded by Mithat Gögebakan. Teams agree on scope, 
 ## Buyer guides and sample report
 
 - [Web ve API güvenlik incelemesi kapsam rehberi](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/): Turkish buyer guide to scope, reporting, and verification for web and API reviews.
+- [Yapay zekâ güvenliği inceleme rehberi](https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/): Turkish guide to scoping RAG, agent permissions, approvals, and SaaS release evidence.
 - [How to scope a web application and API security review](https://www.zeroknowledges.com/resources/web-api-security-review-scope/): What to prepare for a web application or API security review, from application scope and test access to reporting and fix verification.
 - [What to prepare for an external attack surface review](https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/): Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.
 - [AI application security checklist before launch](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/): Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.
