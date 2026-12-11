@@ -1,11 +1,14 @@
 ---
 interface Props {
-  trail: { title: string; path: string }[];
+  trail?: { title: string; path: string }[];
   current: string;
+  lang?: 'en' | 'tr';
+  currentLang?: 'en' | 'tr';
 }
 
-const { trail, current } = Astro.props;
-const items = [{ title: 'Home', path: '/' }, ...trail];
+const { trail = [], current, lang = 'en', currentLang = lang } = Astro.props;
+const home = lang === 'tr' ? { title: 'Ana sayfa', path: '/tr/' } : { title: 'Home', path: '/' };
+const items = [home, ...trail];
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -17,10 +20,10 @@ const structuredData = {
   })),
 };
 ---
-<nav class="breadcrumbs" aria-label="Breadcrumb">
+<nav class="breadcrumbs" aria-label={lang === 'tr' ? 'Sayfa konumu' : 'Breadcrumb'}>
   <ol>
     {items.map(({ title, path }) => <li><a href={path}>{title}</a></li>)}
-    <li aria-current="page">{current}</li>
+    <li aria-current="page" lang={currentLang}>{current}</li>
   </ol>
 </nav>
 <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />

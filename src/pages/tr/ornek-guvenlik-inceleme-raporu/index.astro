@@ -1,5 +1,6 @@
 ---
 import Site from '../../../layouts/Site.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
 import { turkishResourcePublications } from '../../../lib/resources';
 
@@ -14,7 +15,7 @@ const contact = '/tr/iletisim/?engagement=application-security-review';
 ---
 <Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn={publishedOn} {languageAlternates} contactHref={contact}>
   <article class="section wrap prose sample-report">
-    <a class="text-link sample-screen-link" href="/tr/#rehberler">Teklif öncesi rehberlere dönün</a>
+    <Breadcrumbs lang="tr" current={title} />
     <h1>{title}</h1>
     <p class="lede">Kurgusal bir SaaS yayını için hazırlanmış örnek yönetici özeti ve teknik bulgu. Rapor, inceleme kapsamının, düzeltme sorumlusunun ve yeniden test durumunun yayın kararına nasıl yansıdığını gösterir.</p>
     <GuideAttribution {publishedOn} lang="tr" />

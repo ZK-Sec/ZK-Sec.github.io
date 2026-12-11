@@ -839,7 +839,6 @@ a.card {
   body:has(.sample-report) .footer,
   body:has(.sample-report) .skip,
   .sample-report .breadcrumbs,
-  .sample-report .sample-screen-link,
   .sample-report .sample-print,
   .sample-report .sample-next { display: none; }
   body:has(.sample-report) main { padding: 0; }

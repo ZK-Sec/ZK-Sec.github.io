@@ -1,5 +1,6 @@
 ---
 import Site from '../../../layouts/Site.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ServiceSchema from '../../../components/ServiceSchema.astro';
 import { turkishOffers, turkishOfferPath } from '../../../lib/turkish-offers';
 import { EASM_SLUG, offers } from '../../../lib/offers';
@@ -25,7 +26,7 @@ const english = `/engagements/${id}/`;
   <ServiceSchema {title} description={offer.description} />
   <section class="section page-intro">
     <div class="wrap">
-      <a class="text-link" href="/tr/#hizmetler">Türkçe hizmetler</a>
+      <Breadcrumbs lang="tr" current={title} currentLang="en" />
       <div class="engagement-intro">
         <div>
           <h1 lang="en">{title}</h1>
