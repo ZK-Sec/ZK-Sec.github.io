@@ -11,6 +11,7 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
   articlePublishedOn={sampleReport.publishedOn}
   socialImage={resourceSocialImage(sampleReport)}
   contactHref="/contact/?engagement=application-security-review"
+  languageAlternates={{ en: '/resources/sample-security-review-summary/', tr: '/tr/ornek-guvenlik-inceleme-raporu/' }}
 >
   <article class="section wrap prose sample-report">
     <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current="Sample review summary" />
@@ -81,30 +82,3 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
     printButton.addEventListener('click', () => window.print());
   }
 </script>
-
-<style is:global>
-  @media print {
-    @page {
-      margin: 16mm;
-      @bottom-left { content: "Zero Knowledge Security · Illustrative report"; font-size: 8pt; color: #475569; }
-      @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; color: #475569; }
-    }
-    html:has(.sample-report) { background: white; color-scheme: light; }
-    body:has(.sample-report) { display: block; min-height: auto; background: #fff; color: #141a29; }
-    body:has(.sample-report) .site-header,
-    body:has(.sample-report) .footer,
-    body:has(.sample-report) .skip,
-    .sample-report .breadcrumbs,
-    .sample-report .sample-print,
-    .sample-report .sample-next { display: none; }
-    body:has(.sample-report) main { padding: 0; }
-    .sample-report { width: auto; padding: 0; color-scheme: light; }
-    .sample-report h1 { font-size: 24pt; letter-spacing: normal; }
-    .sample-report h2 { font-size: 15pt; letter-spacing: normal; break-after: avoid; }
-    .sample-report .lede { font-size: 11pt; }
-    .sample-report p, .sample-report dd, .sample-report .eyebrow { color: #20283a; }
-    .sample-report .card { background: #fff; border-color: #475569; break-inside: avoid; }
-    .sample-report .engineering-example { break-before: page; margin-top: 0; }
-    .sample-finding .proposal-checklist div { padding-block: .35rem; }
-  }
-</style>

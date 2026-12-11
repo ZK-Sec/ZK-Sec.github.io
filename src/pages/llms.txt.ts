@@ -34,6 +34,7 @@ export const GET: APIRoute = ({ site }) => {
     [
       link('Web ve API güvenlik incelemesi kapsam rehberi', '/tr/web-api-guvenlik-incelemesi/', 'Turkish buyer guide to scope, reporting, and verification for web and API reviews.'),
       link('Yapay zekâ güvenliği inceleme rehberi', '/tr/yapay-zeka-guvenlik-incelemesi/', 'Turkish guide to scoping RAG, agent permissions, approvals, and SaaS release evidence.'),
+      link('Örnek güvenlik incelemesi yönetici özeti', '/tr/ornek-guvenlik-inceleme-raporu/', 'Illustrative SaaS release security review report in Turkish.'),
       ...resources.map(({ slug, title, description }) => link(title, `/resources/${slug}/`, description)),
     ].join('\n'),
     '## Threat intelligence and monitoring',

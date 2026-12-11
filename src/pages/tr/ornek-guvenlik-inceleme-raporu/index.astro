@@ -1,0 +1,76 @@
+---
+import Site from '../../../layouts/Site.astro';
+import GuideAttribution from '../../../components/GuideAttribution.astro';
+import { sampleReport } from '../../../lib/resources';
+
+const title = 'Örnek güvenlik incelemesi yönetici özeti';
+const description = 'Temsili bir SaaS yayını için örnek güvenlik raporu. Kapsamı, düzeltme sorumlularını, teknik bulguyu ve yeniden test durumunu inceleyin.';
+const languageAlternates = {
+  en: '/resources/sample-security-review-summary/',
+  tr: '/tr/ornek-guvenlik-inceleme-raporu/',
+};
+const contact = '/tr/iletisim/?engagement=application-security-review';
+---
+<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn={sampleReport.publishedOn} {languageAlternates} contactHref={contact}>
+  <article class="section wrap prose sample-report">
+    <a class="text-link sample-screen-link" href="/tr/#rehberler">Teklif öncesi rehberlere dönün</a>
+    <h1>{title}</h1>
+    <p class="lede">Kurgusal bir SaaS yayını için hazırlanmış örnek yönetici özeti ve teknik bulgu. Rapor, inceleme kapsamının, düzeltme sorumlusunun ve yeniden test durumunun yayın kararına nasıl yansıdığını gösterir.</p>
+    <GuideAttribution publishedOn={sampleReport.publishedOn} lang="tr" />
+
+    <button class="button button-outline sample-print" type="button" hidden>Örneği yazdır</button>
+    <header class="card sample-report-header">
+      <p class="eyebrow">Temsili inceleme</p>
+      <h2>Müşteri çalışma alanının yayını</h2>
+      <dl>
+        <div><dt>Karar</dt><dd>Ürünün sınırlı sayıda müşteriye açılıp açılmayacağı</dd></div>
+        <div><dt>İncelenen kapsam</dt><dd>Onaylı test ortamındaki çalışma alanı uygulaması ve ilgili API</dd></div>
+        <div><dt>Kapsam dışı</dt><dd>Üretim altyapısı, ödeme sistemleri ve üçüncü taraf servisler</dd></div>
+      </dl>
+    </header>
+
+    <section>
+      <h2>Yöneticilerin vereceği karar</h2>
+      <p>Yayından önce erişim kontrolü ve izlemeyle ilgili açık işlerin sorumlularını belirleyin. Yayın sorumlusu her işin kapanması için gereken kanıtı doğrulasın ve kabul edilen istisnaları kaydetsin.</p>
+    </section>
+    <section>
+      <h2>Düzeltme öncelikleri</h2>
+      <dl class="report-outline">
+        <dt>Sınırlı yayından önce · Erişim sınırları</dt>
+        <dd>Onaylı çalışma alanı rollerini belirleyin. İlgili uygulama ve API işlemlerinin bu rollere uygun çalıştığını doğrulayın. Bu örnekte yeniden testin takibi ürün mühendisliği ekibinde.</dd>
+        <dt>Genel kullanıma açmadan önce · Operasyonel izleme</dt>
+        <dd>Hangi yönetici işlemlerinin izleneceğini ve olayların kime bildirileceğini belirleyin. Bu örnekte düzeltmeden platform operasyonları ekibi sorumlu.</dd>
+      </dl>
+    </section>
+    <section class="engineering-example">
+      <h2>Örnek teknik bulgu</h2>
+      <div class="card sample-finding">
+        <h3>APP-01 · Çalışma alanı erişim sınırları</h3>
+        <dl class="proposal-checklist">
+          <div><dt>İş etkisi</dt><dd>Bir çalışma alanı rolüne onaylanan görevlerinin dışında erişim verilebilir.</dd></div>
+          <div><dt>Öncelik ve sorumlu</dt><dd>Sınırlı yayından önce · Ürün mühendisliği</dd></div>
+          <div><dt>Önerilen düzeltme</dt><dd>Onaylı rol politikasını uygulamada ve API’de tutarlı biçimde uygulayın.</dd></div>
+          <div><dt>Kapatma ölçütü</dt><dd>Etkilenen her rolün beklenen erişimini onaylı test hesaplarıyla staging ortamında doğrulayın. Kontrol edilen rolleri ve iş akışlarını kaydedin.</dd></div>
+          <div><dt>Yeniden test durumu</dt><dd>Düzeltme staging ortamında hazır. Bağımsız doğrulama bekleniyor.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section>
+      <h2>Yeniden test kaydı</h2>
+      <p>Kayıtta incelenen değişiklikler, doğrulama ortamı, kapatılan bulgular ve bekleyen doğrulamalar yer alır. Bu örnekte yayın sorumlusu, erişim sınırlarının bağımsız olarak doğrulanmasını sınırlı yayın koşulu olarak tutuyor. Platform operasyonları ekibi izleme işini genel kullanıma açılmadan önce ayrıca takip ediyor.</p>
+    </section>
+    <section class="sample-next">
+      <h2>Kendi incelemenizi kapsamlandırın</h2>
+      <p>Raporun kime sunulacağını ve hangi kararı destekleyeceğini belirlemek için <a href="/tr/web-api-guvenlik-incelemesi/">Web ve API kapsam rehberini</a> kullanın.</p>
+      <a class="button" href={contact}>Teklif talebi gönderin <span aria-hidden="true">→</span></a>
+    </section>
+  </article>
+</Site>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>('.sample-print');
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  }
+</script>

@@ -10,7 +10,7 @@ const { publishedOn, lang = 'en' } = Astro.props;
 const publicationDate = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(publishedOn));
 ---
 <p class="guide-attribution">
-  <a href="/about/" rel="author">{brand}</a>
+  <a href={lang === 'tr' ? '/tr/hakkimizda/' : '/about/'} rel="author">{brand}</a>
   <span aria-hidden="true">·</span>
   <time datetime={publishedOn}>{publicationDate}</time>
 </p>
