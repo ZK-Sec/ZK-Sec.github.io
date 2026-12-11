@@ -47,7 +47,7 @@ const languageLink = turkish
   ? { href: languageAlternates?.en ?? '/', label: 'English', lang: 'en' }
   : { href: languageAlternates?.tr ?? '/tr/', label: 'Türkçe', lang: 'tr' };
 const secondaryNav: { title: string; href: string; current?: 'page' | 'true' }[] = turkish ? [
-  { title: 'Süreç', href: '/tr/#surec' },
+  { title: 'Süreç', href: '/tr/calisma-sureci/', current: path === '/tr/calisma-sureci/' ? 'page' : undefined },
   { title: 'Rehberler', href: '/tr/#rehberler' },
   { title: 'Hakkımızda', href: '/tr/hakkimizda/', current: path === '/tr/hakkimizda/' ? 'page' : undefined },
 ] : [
@@ -165,7 +165,7 @@ const article = articleHeadline && {
           <h2>{turkish ? 'Şirket ve kaynaklar' : 'Company and resources'}</h2>
           <a href={turkish ? '/tr/hakkimizda/' : '/about/'}>{turkish ? 'Hakkımızda' : 'About'}</a>
           <a href={turkish ? '/tr/#rehberler' : '/resources/'}>{turkish ? 'Teklif öncesi rehberler' : 'Buyer guides'}</a>
-          <a href={turkish ? '/tr/#surec' : '/engagement-process/'}>{turkish ? 'Çalışma süreci' : 'Engagement process'}</a>
+          <a href={turkish ? '/tr/calisma-sureci/' : '/engagement-process/'}>{turkish ? 'Çalışma süreci' : 'Engagement process'}</a>
           <a href={languageLink.href} lang={languageLink.lang} hreflang={languageLink.lang}>{languageLink.label}</a>
         </nav>
         <div class="footer-links">

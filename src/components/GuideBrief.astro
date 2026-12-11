@@ -2,16 +2,18 @@
 interface Props {
   items: readonly string[];
   href: string;
+  lang?: 'en' | 'tr';
 }
 
-const { items, href } = Astro.props;
+const { items, href, lang = 'en' } = Astro.props;
+const turkish = lang === 'tr';
 ---
-<aside class="card guide-brief" id="project-brief" aria-labelledby="brief-heading">
-  <h2 id="brief-heading">Prepare a short brief</h2>
+<aside class="card guide-brief" id="project-brief" aria-labelledby="brief-heading" {lang}>
+  <h2 id="brief-heading">{turkish ? 'Kısa bir proje özeti hazırlayın' : 'Prepare a short brief'}</h2>
   <ul id="brief-prompts">{items.map((item) => <li>{item}</li>)}</ul>
   <div class="guide-brief-actions">
-    <a class="button" href={href}>Request a scoped quote</a>
-    <button class="button button-outline" id="brief-copy" type="button" hidden>Copy brief template</button>
+    <a class="button" href={href}>{turkish ? 'Teklif talebi gönderin' : 'Request a scoped quote'}</a>
+    <button class="button button-outline" id="brief-copy" type="button" hidden>{turkish ? 'Özet şablonunu kopyala' : 'Copy brief template'}</button>
   </div>
   <p class="brief-status" id="brief-status" role="status"></p>
   <slot />
@@ -20,16 +22,20 @@ const { items, href } = Astro.props;
   const copy = document.querySelector<HTMLButtonElement>('#brief-copy');
   const status = document.getElementById('brief-status');
   const prompts = document.querySelectorAll('#brief-prompts li');
+  const turkish = document.getElementById('project-brief')?.lang === 'tr';
 
   if (copy && status && navigator.clipboard?.writeText) {
     copy.hidden = false;
     copy.addEventListener('click', async () => {
       const template = Array.from(prompts, (item) => `- ${item.textContent?.trim()}: `).join('\n');
       try {
-        await navigator.clipboard.writeText(`Security engagement brief\n\n${template}`);
-        status.textContent = 'Brief template copied.';
+        const title = turkish ? 'Güvenlik incelemesi proje özeti' : 'Security engagement brief';
+        await navigator.clipboard.writeText(`${title}\n\n${template}`);
+        status.textContent = turkish ? 'Özet şablonu kopyalandı.' : 'Brief template copied.';
       } catch {
-        status.textContent = 'Could not copy. You can select and copy the brief above.';
+        status.textContent = turkish
+          ? 'Şablon kopyalanamadı. Yukarıdaki metni seçerek kopyalayabilirsiniz.'
+          : 'Could not copy. You can select and copy the brief above.';
       }
     });
   }

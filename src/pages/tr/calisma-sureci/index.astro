@@ -1,0 +1,82 @@
+---
+import Site from '../../../layouts/Site.astro';
+import GuideBrief from '../../../components/GuideBrief.astro';
+
+const stages = [
+  { title: 'Kapsam ve teklif', detail: 'İncelemenin destekleyeceği kararı, incelenecek sistemleri, kapsam dışı alanları, teslimatları ve hedef tarihleri yazılı olarak belirleriz.' },
+  { title: 'Başlangıç ve erişim', detail: 'Onaylı ortamları ve çalışma sınırlarını teyit ederiz. Geçici erişimi kimin sağlayacağını ve acil bulguların kime iletileceğini belirleriz.' },
+  { title: 'Bulgular ve teslim', detail: 'Bulguları ilgili ekiplerle paylaşır, düzeltme önceliklerini ve sorumluları netleştiririz. Müşteriye sunulabilecek bilgileri ayrıca kararlaştırırız.' },
+  { title: 'Yeniden test ve kapanış', detail: 'Yeniden test kapsamdaysa doğrulanan düzeltmeleri ve açık kalan işleri kaydederiz. Geçici erişimin kaldırılmasını ve kanıtların nasıl saklanacağını teyit ederiz.' },
+];
+const proposal = [
+  { title: 'Karar ve teslim tarihi', detail: 'İncelemenin destekleyeceği ürün yayını, müşteri değerlendirmesi veya satın alma kararı.' },
+  { title: 'Kapsam ve istisnalar', detail: 'Onaylı uygulamalar, API’ler, ortamlar, kullanıcı rolleri, önemli iş akışları ve kapsam dışı alanlar.' },
+  { title: 'Erişim ve bildirim', detail: 'Erişim ve kapsam değişikliklerini onaylayan kişi, acil bulgular için iletişim kanalı ve iletişim sorumlusu.' },
+  { title: 'Teslimatlar ve kabul', detail: 'Rapor biçimi, teslim alacak kişiler, ara tarihler ve yeniden test için beklenen kanıt.' },
+  { title: 'Tedarik ve kapanış', detail: 'Teklif varsayımları, varsa NDA veya tedarikçi anketi, kanıt saklama ve silme koşulları, geçici erişimi kaldıracak ekip.' },
+];
+const brief = [
+  'İncelemenin destekleyeceği karar ve hedef tarih',
+  'İncelenecek ürün, ortam ve iş akışları',
+  'Raporu kullanacak ekipler ve beklenen belge',
+  'Tedarik, gizlilik ve kanıt işleme gereksinimleri',
+];
+---
+<Site lang="tr" title="Çalışma Süreci ve Tedarik" description="Güvenlik incelemesini planlayın. Yazılı kapsam, erişim onayı, teslimatlar, gizlilik, kanıt yönetimi ve yeniden test adımlarını Türkçe inceleyin." languageAlternates={{ en: '/engagement-process/', tr: '/tr/calisma-sureci/' }}>
+  <section class="section page-intro">
+    <div class="wrap">
+      <h1>Güvenlik incelemesini planlayın</h1>
+      <p class="lede">Ürün, güvenlik ve tedarik ekiplerinin inceleme kapsamı, raporu kullanacak kişiler ve teslim koşulları üzerinde anlaşması için gereken adımlar.</p>
+      <div class="actions">
+        <a class="button" href="/tr/iletisim/">Projenizi konuşalım</a>
+        <a class="text-link" href="#teklif">Teklif kontrol listesi <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#project-brief">Proje özeti hazırlayın <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="section band">
+    <div class="wrap">
+      <h2>Kapsamdan kapanışa</h2>
+      <ol class="approach-list engagement-stages" role="list">
+        {stages.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+      </ol>
+    </div>
+  </section>
+  <section class="section wrap proposal-section" id="teklif">
+    <div>
+      <h2>Yazılı teklifte neler bulunmalı?</h2>
+      <p class="lede">İç onay gereksinimlerinizi ve teslim tarihlerini teklif tamamlanmadan paylaşın.</p>
+    </div>
+    <dl class="proposal-checklist">
+      {proposal.map(({ title, detail }) => <div><dt>{title}</dt><dd>{detail}</dd></div>)}
+    </dl>
+  </section>
+  <section class="section band">
+    <div class="wrap proposal-section">
+      <div>
+        <h2>Başlangıç görüşmesine kimler katılmalı?</h2>
+        <p class="lede">Bir kişi birden fazla rol üstlenebilir. Kimin neyi onaylayabildiğini baştan netleştirin.</p>
+      </div>
+      <dl class="proposal-checklist">
+        <div><dt>Güvenlik sorumlusu</dt><dd>İnceleme sınırlarını onaylar ve acil bulguların iletileceği kişiyi belirler.</dd></div>
+        <div><dt>Uygulama veya platform ekibi</dt><dd>Onaylı ortamı teyit eder, geçici erişimi sağlar ve düzeltmeleri koordine eder.</dd></div>
+        <div><dt>Ürün veya yayın sorumlusu</dt><dd>İncelemenin destekleyeceği kararı ve açık kalan bulguların takvime etkisini kaydeder.</dd></div>
+        <div><dt>Tedarik veya gizlilik sorumlusu</dt><dd>Sözleşme, kanıt yönetimi ve müşteriyle paylaşılacak belgelerin onay koşullarını belirtir.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap buyer-details">
+      <div>
+        <h2>Tedarik ve gizlilik soruları</h2>
+        <details><summary>NDA veya tedarikçi anketini ne zaman paylaşmalıyız?</summary><p>İlk özette bu koşulların bulunduğunu belirtin. Erişim bilgilerini veya hassas kanıtları aktarmadan önce güvenli paylaşım kanalını, yetkili alıcıları ve saklama koşullarını belirleyin.</p></details>
+        <details><summary>Teslimatı müşteri veya yayın tarihine göre planlayabilir miyiz?</summary><p>Hedef tarihi ve karar için gereken belgeyi bildirin. Erişimin ne zaman hazır olması gerektiğini, raporu kimin gözden geçireceğini ve yeniden test için ayrılabilecek süreyi görüşelim.</p></details>
+        <details><summary>Çalışma başladıktan sonra kapsam değişirse ne olur?</summary><p>Değişikliği yetkili kişiye iletin. Yeni iş eklenmeden önce erişim onayını, takvimi, teslimatları ve fiyatı tekrar değerlendirin.</p></details>
+        <details><summary>Teknik raporu müşteriye iletebilir miyiz?</summary><p>Raporun kime gönderileceğini, hangi ayrıntıların paylaşılabileceğini ve onayı kimin vereceğini teklifte belirleyin. Müşteri için ayrı bir yönetici özeti veya kapsam belgesi gerekebilir.</p></details>
+      </div>
+      <GuideBrief items={brief} href="/tr/iletisim/" lang="tr">
+        <a class="text-link" href="/tr/ornek-guvenlik-inceleme-raporu/">Temsili yönetici özetini inceleyin <span aria-hidden="true">→</span></a>
+      </GuideBrief>
+    </div>
+  </section>
+</Site>

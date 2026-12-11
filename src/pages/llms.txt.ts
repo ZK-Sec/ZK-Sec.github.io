@@ -21,6 +21,7 @@ export const GET: APIRoute = ({ site }) => {
       link('Türkçe siber güvenlik danışmanlığı', '/tr/', 'Turkish-language overview of independent web, API, and AI security reviews for SaaS teams worldwide.'),
       link('Türkçe iletişim', '/tr/iletisim/', 'Submit a Turkish-language project inquiry.'),
       link('Engagement process', '/engagement-process/', 'Scoping, access, evidence handling, delivery, and follow-up.'),
+      link('Türkçe çalışma süreci', '/tr/calisma-sureci/', 'Scoping, procurement, access, deliverables, and verification in Turkish.'),
       link('Contact', '/contact/', 'Share the systems in scope and your target date.'),
     ].join('\n'),
     '## Defined engagements',
