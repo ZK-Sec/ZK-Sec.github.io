@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 test('a Turkish buyer can submit a localized project inquiry', async ({ page }) => {
-  await page.route('https://api.emailjs.com/api/v1.0/email/send', async (route) => {
-    const { template_params: params } = route.request().postDataJSON();
-    expect(params.reply_to).toBe('security@example.com');
+  await page.route('**/api/project-inquiry', async (route) => {
+    const params = route.request().postDataJSON();
+    expect(params.email).toBe('security@example.com');
     expect(params.message).toContain('Hizmet: AI Application Security Review');
     expect(params.message).toContain('Yayına hazırlanan bir ürünümüz var.');
-    await route.fulfill({ status: 200, body: 'OK' });
+    await route.fulfill({ status: 200, json: { code: 'sent' } });
   });
 
   await page.goto('/tr/');
@@ -25,11 +25,11 @@ test('a Turkish buyer can submit a localized project inquiry', async ({ page }) 
 });
 
 test('visitor can read a service and send a project inquiry', async ({ page }) => {
-  await page.route('https://api.emailjs.com/api/v1.0/email/send', async (route) => {
+  await page.route('**/api/project-inquiry', async (route) => {
     const payload = route.request().postDataJSON();
-    expect(payload.template_params.reply_to).toBe('security@example.com');
-    expect(payload.template_params.message).toContain('Engagement: Web & API Security Review');
-    await route.fulfill({ status: 200, body: 'OK' });
+    expect(payload.email).toBe('security@example.com');
+    expect(payload.message).toContain('Engagement: Web & API Security Review');
+    await route.fulfill({ status: 200, json: { code: 'sent' } });
   });
 
   await page.goto('/');
@@ -55,7 +55,7 @@ test('visitor can retry or copy their inquiry after a provider failure', async (
   let release = () => {};
   const providerDelay = new Promise<void>((ready) => { release = ready; });
   let requests = 0;
-  await page.route('https://api.emailjs.com/api/v1.0/email/send', async (route) => {
+  await page.route('**/api/project-inquiry', async (route) => {
     requests++;
     await providerDelay;
     await route.fulfill({ status: 500, body: 'Unavailable' });

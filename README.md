@@ -21,7 +21,7 @@ npm run dev
 
 When offer titles, offer results, guide titles, descriptions, or branding change, run `npm run assets:social` with Playwright Chromium installed. The command rebuilds the homepage, offer, and resource sharing images and the PNG favicon from the site content and brand assets.
 
-The contact page offers an email draft when EmailJS is unconfigured or the browser is outside a secure context. For local form testing, copy `.env.example` to `.env` and use test identifiers. Browser tests intercept EmailJS and avoid sending actual inquiries.
+The contact page provides an email draft when JavaScript is unavailable or the browser is outside a secure context. Browser tests intercept the same-origin `/api/project-inquiry` endpoint and avoid sending actual inquiries.
 
 ## Release verification
 
@@ -43,12 +43,12 @@ The build check verifies the Content Security Policy, canonical URLs, sitemap co
 
 1. Confirm Pages serves the root of `gh-pages` and lists `www.zeroknowledges.com` as its custom domain. Verify the origin certificate covers the custom domain before enabling origin HTTPS enforcement. If Cloudflare proxies the domain, check that its origin mode supports HTTPS redirects. Verify both HTTP hosts and the HTTPS apex redirect to the HTTPS canonical URL without a downgrade.
    In Cloudflare, **Canonical HTML paths** runs before **Canonical HTTPS website**. These rules send directory and `index.html` aliases to their canonical HTTPS URL and preserve the query string. **Website HTTPS to origin** applies Full TLS to HTTPS requests for `www.zeroknowledges.com`. Full (strict) requires a GitHub Pages origin certificate that covers that name.
-2. Confirm `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, and `VITE_EMAILJS_TEMPLATE_ID` are set in GitHub Actions. Verify the EmailJS allowlist permits the canonical HTTPS origin. Confirm that the template uses a fixed receiving address and uses the visitor email only for replies. The service, template, and public-key identifiers are embedded in the contact page bundle.
-3. Merge the reviewed release branch into `main`. The deployment workflow tests the candidate before building it with the GitHub identifiers and publishing.
+2. Deploy the contact Worker with `npx wrangler deploy --config workers/contact/wrangler.jsonc` from an authorized Cloudflare account. The same-origin `/api/project-inquiry` route uses the verified `forms.zeroknowledges.com` sending identity, the fixed company mailbox, and a per-client rate limit. Configure Cloudflare Email Sending for the sending subdomain and verify the destination before exposing the form.
+3. Merge the reviewed release branch into `main`. The deployment workflow tests the candidate before building and publishing it.
 4. Run `python3 scripts/check-live.py` against the built release to verify secure domain redirects, live robots and sitemap rules, page titles and descriptions, and the 404. Send an authorized test inquiry and confirm receipt and reply routing. Check analytics only after opting in. Verify the CDN preserves the scripts and styles hashed by the Content Security Policy. The inquiry funnel sends `inquiry_form_start`, `inquiry_email_open`, and `generate_lead` with the selected service category. An email draft click indicates intent and does not confirm delivery.
 5. Submit the production sitemap in Search Console. Review indexing and keep a baseline for search traffic and qualified inquiries.
 
-If a release breaks the live site, revert its merge on `main` and verify the resulting deployment. Keep the Pages domain and EmailJS settings associated with the production site.
+If a release breaks the live site, revert its merge on `main` and verify the resulting deployment. Keep the Cloudflare contact Worker route attached to the canonical Pages domain.
 
 ## Brand positioning
 

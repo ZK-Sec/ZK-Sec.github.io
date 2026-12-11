@@ -32,7 +32,7 @@ test('changing analytics preference keeps the current inquiry draft', async ({ p
 
 test('inquiry analytics requires opt-in and excludes contact form content', async ({ page }) => {
   await page.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
-  await page.route('https://api.emailjs.com/api/v1.0/email/send', (route) => route.fulfill({ body: 'OK' }));
+  await page.route('**/api/project-inquiry', (route) => route.fulfill({ json: { code: 'sent' } }));
   await page.goto('/contact/?engagement=ai-security-review');
   await page.getByLabel('Name or company').fill('Example Organization');
   expect(await page.evaluate(() => Reflect.get(window, 'dataLayer'))).toBeUndefined();

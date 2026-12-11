@@ -1,0 +1,16 @@
+{
+  "name": "zero-knowledge-contact",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "www.zeroknowledges.com/api/project-inquiry", "zone_name": "zeroknowledges.com" }
+  ],
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "contact@zeroknowledges.com" }
+  ],
+  "ratelimits": [
+    { "name": "INQUIRY_RATE", "namespace_id": "748105", "simple": { "limit": 5, "period": 60 } }
+  ]
+}

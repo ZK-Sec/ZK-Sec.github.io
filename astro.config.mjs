@@ -32,7 +32,7 @@ export default defineConfig({
         "base-uri 'none'",
         "form-action 'self'",
         "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
-        "connect-src 'self' blob: https://api.emailjs.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
+        "connect-src 'self' blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
       ],
       scriptDirective: {
         // Analytics loads only after opt-in.
@@ -41,7 +41,6 @@ export default defineConfig({
     },
   },
   vite: {
-    envPrefix: 'VITE_EMAILJS_',
     optimizeDeps: { exclude: ['@splinetool/runtime'] },
     plugins: [localSplineRuntime],
   },

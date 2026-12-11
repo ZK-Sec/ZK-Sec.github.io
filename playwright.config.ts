@@ -9,10 +9,5 @@ export default defineConfig({
   webServer: {
     command: 'npm run build -- --outDir .playwright-dist && exec python3 scripts/serve-preview.py .playwright-dist --port 4397',
     url: baseURL,
-    env: {
-      VITE_EMAILJS_PUBLIC_KEY: 'test_public_key',
-      VITE_EMAILJS_SERVICE_ID: 'test_service',
-      VITE_EMAILJS_TEMPLATE_ID: 'test_template',
-    },
   },
 });

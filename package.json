@@ -15,7 +15,6 @@
     "assets:social": "node scripts/generate-social-cards.mjs"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.3.3",
     "@splinetool/runtime": "1.9.79",
     "astro": "^7.4.14"
   },

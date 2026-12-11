@@ -4,7 +4,7 @@ import EmailLink from './EmailLink.astro';
 import inquiryContext from '../lib/inquiry-context.js?raw';
 import { EASM_SLUG, exposureScopes, offers } from '../lib/offers';
 import { services } from '../lib/services';
-import { CONTACT_RECIPIENT, getEmailJSConfig, PROJECT_INQUIRY_EMAIL } from '../lib/contact';
+import { CONTACT_RECIPIENT, PROJECT_INQUIRY_EMAIL } from '../lib/contact';
 
 import { turkishInquiryEmail, turkishInquiryTitle, turkishScopeLabels } from '../lib/contact-language';
 import { salesPhone } from '../lib/identity';
@@ -17,7 +17,6 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const turkish = lang === 'tr';
 const emailDraft = turkish ? turkishInquiryEmail(CONTACT_RECIPIENT) : PROJECT_INQUIRY_EMAIL;
-const formConfigured = getEmailJSConfig() !== null;
 // This script prepares the email option even while the form module is still loading.
 if (Astro.csp) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(inquiryContext));
@@ -43,14 +42,14 @@ if (Astro.csp) {
         <a class="text-link" id="contact-context-link" href="/services/" lang="en"></a>
       </p>
     </div>
-    <div id="contact-action" class="contact-action" data-configured={formConfigured ? "yes" : "no"} data-language={lang} data-email-subject={turkish ? turkishInquiryTitle : "Project inquiry"}>
+    <div id="contact-action" class="contact-action" data-configured="yes" data-language={lang} data-email-subject={turkish ? turkishInquiryTitle : "Project inquiry"}>
       <aside class="card email-inquiry" id="email-inquiry" aria-labelledby="email-inquiry-title">
         <h2 id="email-inquiry-title">{turkish ? 'Proje özetinizi e-postayla gönderin' : 'Email your project brief'}</h2>
         <p id="email-inquiry-note">{turkish ? 'Şirketinizi, inceleme kapsamını ve varsa hedef tarihi belirtin. Kimlik bilgilerini ve iç kanıtları yalnızca üzerinde anlaştığımız güvenli kanaldan paylaşın.' : 'Include your company, what needs reviewing, and any target date. Keep credentials and internal evidence for an agreed secure channel.'}</p>
         <EmailLink class="button" data-inquiry-email href={emailDraft}>{turkish ? 'E-posta taslağını aç' : 'Open email draft'}</EmailLink>
         <p class="email-address"><EmailLink href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</EmailLink></p>
       </aside>
-      <form class="card form" id="lead-form" method="post" hidden={!formConfigured}>
+      <form class="card form" id="lead-form" method="post">
         <p class="email-address">{turkish ? 'E-postayı mı tercih edersiniz?' : 'Prefer email?'} <EmailLink data-inquiry-email href={emailDraft}>{turkish ? 'Proje e-postası taslağını aç' : 'Open a project email draft'}</EmailLink></p>
         <fieldset class="contact-fields" disabled aria-label={turkish ? 'Proje talebi bilgileri' : 'Project inquiry details'}>
           <label for="company">{turkish ? 'Adınız veya şirketiniz' : 'Name or company'}</label>
@@ -103,14 +102,13 @@ if (Astro.csp) {
 <script is:inline set:html={inquiryContext} />
 <script>
   import { trackInquiry } from '../lib/analytics';
-  import { ContactSendError, getEmailJSConfig, sendContactMessage, validateContactForm } from '../lib/contact';
+  import { ContactSendError, sendContactMessage, validateContactForm } from '../lib/contact';
 
   const form = document.querySelector<HTMLFormElement>('#lead-form');
   const status = document.querySelector<HTMLElement>('#form-status');
   const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const copy = document.querySelector<HTMLButtonElement>('#copy-inquiry');
   const fieldset = form?.querySelector<HTMLFieldSetElement>('fieldset');
-  const config = getEmailJSConfig();
   const engagement = form?.querySelector<HTMLSelectElement>('#engagement');
   const exposureScope = form?.querySelector<HTMLSelectElement>('#exposure-scope');
   const initialEngagement = engagement?.value ?? '';
@@ -123,7 +121,7 @@ if (Astro.csp) {
     link.addEventListener('click', () => trackInquiry('inquiry_email_open', engagementCategory()));
   }
 
-  if (form && status && button && fieldset && config && window.isSecureContext) {
+  if (form && status && button && fieldset && window.isSecureContext) {
     const setStatus = (message: string, state: 'idle' | 'pending' | 'success' | 'error') => {
       status.dataset.state = state;
       status.textContent = message;
@@ -200,7 +198,7 @@ if (Astro.csp) {
       setStatus(turkish ? 'Gönderiliyor…' : 'Sending…', 'pending');
       const category = engagementCategory();
       try {
-        await sendContactMessage({ ...data, message: withEngagement(data.message) }, config);
+        await sendContactMessage({ ...data, message: withEngagement(data.message) });
         form.reset();
         if (engagement) engagement.value = initialEngagement;
         if (exposureScope) exposureScope.value = initialScope;
