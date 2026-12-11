@@ -3,10 +3,11 @@ import { brand } from '../lib/identity';
 
 interface Props {
   publishedOn: string;
+  lang?: 'en' | 'tr';
 }
 
-const { publishedOn } = Astro.props;
-const publicationDate = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(publishedOn));
+const { publishedOn, lang = 'en' } = Astro.props;
+const publicationDate = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(publishedOn));
 ---
 <p class="guide-attribution">
   <a href="/about/" rel="author">{brand}</a>

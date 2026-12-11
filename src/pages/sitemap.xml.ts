@@ -11,6 +11,7 @@ export const GET: APIRoute = ({ site }) => {
   ];
   const urls = [
     ...paths.map((path) => `<url><loc>${new URL(path, site)}</loc></url>`),
+    `<url><loc>${new URL('/tr/web-api-guvenlik-incelemesi/', site)}</loc><lastmod>2026-12-11</lastmod></url>`,
     ...resources.map(({ slug, publishedOn }) => {
       const location = new URL(`/resources/${slug}/`, site);
       return `<url><loc>${location}</loc><lastmod>${publishedOn.slice(0, 10)}</lastmod></url>`;

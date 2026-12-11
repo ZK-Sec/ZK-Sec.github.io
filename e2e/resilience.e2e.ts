@@ -45,7 +45,7 @@ test('the 3D control recovers when its bundle is unavailable', async ({ page }) 
 test('the configured form reserves its layout while its script loads', async ({ page }) => {
   let resume = () => {};
   const waitForForm = new Promise<void>((ready) => { resume = ready; });
-  await page.route('**/_astro/contact.astro*.js', async (route) => {
+  await page.route('**/_astro/ContactPage.astro*.js', async (route) => {
     await waitForForm;
     await route.continue();
   });

@@ -24,7 +24,10 @@ export const GET: APIRoute = ({ site }) => {
     '## Defined engagements',
     offers.map(({ slug, title, description }) => link(title, `/engagements/${slug}/`, description)).join('\n'),
     '## Buyer guides and sample report',
-    resources.map(({ slug, title, description }) => link(title, `/resources/${slug}/`, description)).join('\n'),
+    [
+      link('Web ve API güvenlik incelemesi kapsam rehberi', '/tr/web-api-guvenlik-incelemesi/', 'Turkish buyer guide to scope, reporting, and verification for web and API reviews.'),
+      ...resources.map(({ slug, title, description }) => link(title, `/resources/${slug}/`, description)),
+    ].join('\n'),
     '## Threat intelligence and monitoring',
     threatServices.map(({ slug, title, description }) => link(title, `/services/${slug}/`, description)).join('\n'),
     '## Other consulting services',

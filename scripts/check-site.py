@@ -162,7 +162,8 @@ for file, page in pages.items():
     schemas = [loads(raw_schema) for raw_schema in page.schemas]
     parts = file.relative_to(ROOT).parts
     articles = [schema for schema in schemas if schema.get("@type") == "Article"]
-    is_resource_article = len(parts) == 3 and parts[0] == "resources"
+    is_turkish_guide = parts == ("tr", "web-api-guvenlik-incelemesi", "index.html")
+    is_resource_article = (len(parts) == 3 and parts[0] == "resources") or is_turkish_guide
     assert len(articles) == int(is_resource_article), f"{file}: unexpected article markup"
     assert page.meta.get("og:type") == ("article" if is_resource_article else "website"), f"{file}: incorrect social page type"
     if articles:
@@ -181,7 +182,8 @@ for file, page in pages.items():
         )
         assert article.get("author", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect article author"
         assert article.get("publisher", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect article publisher"
-        assert page.meta["og:image"] == f"{ORIGIN}/social/{parts[1]}.jpg", f"{file}: incorrect article sharing image"
+        expected_image = "/og-image.jpg" if is_turkish_guide else f"/social/{parts[1]}.jpg"
+        assert page.meta["og:image"] == f"{ORIGIN}{expected_image}", f"{file}: incorrect article sharing image"
     if file == ROOT / "index.html":
         organizations = [schema for schema in schemas if schema.get("@type") == "Organization"]
         assert len(organizations) == 1, "The homepage must declare one Organization entity"

@@ -1,0 +1,46 @@
+---
+import Site from '../../../layouts/Site.astro';
+import GuideAttribution from '../../../components/GuideAttribution.astro';
+
+const title = 'Web ve API Güvenlik İncelemesi Nasıl Kapsamlandırılır?';
+const description = 'SaaS ekipleri için Türkçe satın alma rehberi. Web ve API güvenlik incelemesine başlamadan önce kapsamı, teklif kalemlerini, raporu ve düzeltme doğrulamasını belirleyin.';
+const contact = '/tr/iletisim/?engagement=application-security-review';
+---
+<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn="2026-12-11" contactHref={contact}>
+  <article class="section wrap guide-layout">
+    <div class="guide-heading">
+      <a class="text-link" href="/tr/">Türkçe danışmanlık sayfasına dönün</a>
+      <h1>{title}</h1>
+      <p class="lede">Ürün yayınına veya kurumsal müşteri incelemesine hazırlanan SaaS ekipleri, aynı iş için birbirinden çok farklı teklifler alabilir. Teklifleri karşılaştırabilmek için incelemenin destekleyeceği kararı ve beklediğiniz teslimatı baştan yazın.</p>
+      <GuideAttribution lang="tr" publishedOn="2026-12-11" />
+    </div>
+    <div class="prose">
+      <section>
+        <h2>İncelemenin hangi kararı destekleyeceğini belirleyin</h2>
+        <p>Bir ürün yayını için kritik soru, hangi bulguların yayını geciktireceğidir. Bir müşteri incelemesinde ise müşterinin hangi ürünü, ortamı ve inceleme tarihini kapsayan belge beklediğini öğrenin. Ticari son tarihi ve teknik düzeltmelere ayrılabilecek süreyi ayrı ayrı belirtin.</p>
+      </section>
+      <section>
+        <h2>Uygulamayı, rolleri ve ortamı tarif edin</h2>
+        <ul>
+          <li>İncelenecek web uygulamasını, API sürümünü ve önemli kullanıcı iş akışlarını yazın.</li>
+          <li>Müşteri, yönetici ve destek rollerinden hangilerinin kapsamda olduğunu belirtin. Müşteri çalışma alanları arasındaki veri sınırlarına dikkat çekin.</li>
+          <li>Onaylanan ortamı ve kullanılabilecek test hesaplarını belirleyin. Test erişimini ve hassas bilgilerin paylaşılacağı güvenli kanalı işe başlamadan önce kararlaştırın.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Teklifte teslimatları ayrı kalemler olarak isteyin</h2>
+        <dl class="proposal-checklist">
+          <div><dt>Yönetici özeti</dt><dd>Kapsamı, inceleme tarihini, önemli riskleri ve karar için açık kalan konuları göstermeli.</dd></div>
+          <div><dt>Teknik bulgular</dt><dd>Etkilenen ürün bileşenini, iş etkisini ve önerilen düzeltmeyi tarif etmeli. Mühendislik ekibi hangi bulguyu önce ele alacağını anlayabilmeli.</dd></div>
+          <div><dt>Düzeltme doğrulaması</dt><dd>Hangi bulguların yeniden inceleneceğini, ne zaman doğrulanacağını ve açık kalan işlerin nasıl kaydedileceğini belirtmeli.</dd></div>
+        </dl>
+        <p>Müşteriyle paylaşılacak belgeyi ve paylaşım onayını baştan belirleyin. Rapor biçimini görmek için <a href="/resources/sample-security-review-summary/" hreflang="en">İngilizce temsili yönetici özetini</a> inceleyebilirsiniz.</p>
+      </section>
+      <section class="card guide-example" aria-labelledby="sample-brief">
+        <h2 id="sample-brief">Örnek teklif özeti</h2>
+        <p>“Haftaya kurumsal müşterimize kapsamı göstermek, sonraki ay ürünü sınırlı kullanıma açmak istiyoruz. İnceleme müşteri portalını, kullanıcı ve yönetici rollerini ve portal API’sini kapsasın. Teknik bulguları mühendislik ekibimiz, yönetici özetini ürün ekibimiz kullanacak. Yayını etkileyen bulgular için yeniden doğrulama seçeneğini ayrıca belirtin.”</p>
+      </section>
+      <p><a class="button" href={contact}>Web ve API incelemesi için talep gönderin</a></p>
+    </div>
+  </article>
+</Site>
