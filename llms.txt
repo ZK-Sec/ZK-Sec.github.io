@@ -4,6 +4,8 @@
 
 Zero Knowledge Security was founded by Mithat Gögebakan. Teams agree on scope, deliverables, access, and evidence handling before work begins.
 
+Zero Knowledge Security operates as Zero Knowledge Teknoloji Anonim Şirketi, a company registered in Istanbul, Türkiye, serving clients worldwide.
+
 ## About and procurement
 
 - [About Zero Knowledge Security](https://www.zeroknowledges.com/about/): Founder background and public disclosure acknowledgments.
