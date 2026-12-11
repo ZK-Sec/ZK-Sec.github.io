@@ -4,6 +4,7 @@ type OfferId = (typeof offers)[number]['slug'];
 
 interface TurkishOffer {
   slug: string;
+  searchContext: string;
   description: string;
   fit: string;
   brief: string;
@@ -17,6 +18,7 @@ interface TurkishOffer {
 export const turkishOffers: Record<OfferId, TurkishOffer> = {
   'application-security-review': {
     slug: 'web-api-guvenlik-testi',
+    searchContext: 'SaaS Güvenlik Testi',
     description: 'SaaS ürününüz için bağımsız web ve API güvenlik testi. Kritik iş akışları, yetki sınırları, teknik bulgular ve düzeltme öncelikleri tek kapsamda.',
     fit: 'Yeni bir ürün sürümü çıkaran, kurumsal müşteri incelemesine hazırlanan veya önemli erişim değişikliklerini doğrulamak isteyen SaaS ekipleri için.',
     brief: 'İlk talepte uygulamayı veya API’yi, kritik iş akışlarını, yaklaşık rol sayısını ve varsa hedef tarihi belirtin.',
@@ -35,6 +37,7 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
   },
   'ai-security-review': {
     slug: 'yapay-zeka-guvenlik-testi',
+    searchContext: 'LLM ve RAG Güvenliği',
     description: 'SaaS ürününüzdeki LLM, RAG ve AI agent iş akışları için yapay zekâ güvenlik testi. Belge erişimi, araç izinleri ve yayın öncesi doğrulanacak kontroller.',
     fit: 'Müşteri verisi kullanan bir AI özelliğini devreye alan, belgeden yanıt üreten bir asistan geliştiren veya ajanı iş sistemlerine bağlayan ürün ekipleri için.',
     brief: 'İlk talepte iş akışını, hedef kullanıcıları, veri türlerini, bağlı araçları ve yayın tarihinizi özetleyin.',
@@ -53,6 +56,7 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
   },
   'external-attack-surface-management': {
     slug: 'dis-saldiri-yuzeyi-yonetimi',
+    searchContext: 'Varlık Envanteri',
     description: 'İnternete açık alan adları ve servisler için varlık envanteri oluşturun. Sahipliği doğrulayın, riskleri önceliklendirin ve gerektiğinde düzenli izleme planlayın.',
     fit: 'Altyapı taşıması, şirket satın alması veya ekip değişimi sonrasında internete açık varlıklarının sahipliğini netleştirmek isteyen kuruluşlar için.',
     brief: 'İlk talepte kapsama girecek iş birimlerini, bilinen alan adlarını, son değişiklikleri ve tek seferlik inceleme mi düzenli izleme mi istediğinizi özetleyin.',
@@ -70,6 +74,7 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
   },
   'secure-development-workshop': {
     slug: 'guvenli-yazilim-gelistirme-atolyesi',
+    searchContext: 'Güvenli Yazılım',
     description: 'Mühendislik ekipleri için özel uygulama güvenliği atölyesi. Tekrarlayan web ve API güvenlik bulgularını tasarım, kod inceleme ve yayın kontrollerine dönüştürün.',
     fit: 'Yayın öncesi güvenlik kontrollerini tutarlı hâle getirmek veya benzer web ve API sorunlarının tekrarını azaltmak isteyen mühendislik ekipleri için.',
     brief: 'İlk talepte ekip büyüklüğünü, katılımcı rollerini, istenen formatı ve üzerinde durmak istediğiniz güvenlik konularını paylaşın.',

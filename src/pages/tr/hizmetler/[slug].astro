@@ -18,7 +18,7 @@ const english = `/engagements/${id}/`;
 ---
 <Site
   lang="tr"
-  title={`${title} (Türkçe)`}
+  title={`${title} — ${offer.searchContext}`}
   description={offer.description}
   contactHref={inquiry}
   languageAlternates={{ en: english, tr: turkishOfferPath(offer) }}
