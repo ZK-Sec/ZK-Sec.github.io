@@ -3,6 +3,7 @@ import { brand, founder, positioning } from '../lib/identity';
 import { offers } from '../lib/offers';
 import { resources } from '../lib/resources';
 import { services, threatServices } from '../lib/services';
+import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 
 export const GET: APIRoute = ({ site }) => {
   const link = (title: string, path: string, description: string) =>
@@ -23,6 +24,11 @@ export const GET: APIRoute = ({ site }) => {
     ].join('\n'),
     '## Defined engagements',
     offers.map(({ slug, title, description }) => link(title, `/engagements/${slug}/`, description)).join('\n'),
+    '## Türkçe hizmet kapsamı',
+    offers.map(({ slug, title }) => {
+      const offer = turkishOffers[slug];
+      return link(title, turkishOfferPath(offer), offer.description);
+    }).join('\n'),
     '## Buyer guides and sample report',
     [
       link('Web ve API güvenlik incelemesi kapsam rehberi', '/tr/web-api-guvenlik-incelemesi/', 'Turkish buyer guide to scope, reporting, and verification for web and API reviews.'),

@@ -217,11 +217,13 @@ for file, page in pages.items():
             crumbs = schema["itemListElement"]
             assert crumbs and crumbs[-1].get("item") == page.canonical, f"{file}: breadcrumb destination differs from canonical"
 
-    if len(parts) == 3 and parts[0] in {"engagements", "services"}:
+    is_turkish_service = len(parts) == 4 and parts[:2] == ("tr", "hizmetler")
+    if (len(parts) == 3 and parts[0] in {"engagements", "services"}) or is_turkish_service:
         service_schemas = [schema for schema in schemas if schema.get("@type") == "Service"]
         assert len(service_schemas) == 1, f"{file}: expected one structured service"
         service = service_schemas[0]
-        assert service.get("name") == page.title.partition(" | ")[0], f"{file}: structured service name differs from title"
+        expected_service_name = " ".join(page.heading.split()) if is_turkish_service else page.title.partition(" | ")[0]
+        assert service.get("name") == expected_service_name, f"{file}: inconsistent structured service name"
         assert service.get("description") == page.description, f"{file}: structured service description differs from metadata"
         assert service.get("provider", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect service provider"
 

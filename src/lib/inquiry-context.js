@@ -16,6 +16,7 @@
   const defaultEmailNote = emailNote.textContent;
   const contactContext = document.getElementById('contact-context');
   const contextLink = document.getElementById('contact-context-link');
+  const inquiryBrief = document.getElementById('inquiry-brief');
 
   const params = new URLSearchParams(location.search);
   const requested = params.get('engagement');
@@ -36,6 +37,10 @@
     const option = engagement.value ? engagement.selectedOptions[0] : undefined;
     const title = option?.text ?? '';
     const serviceHref = option?.dataset.serviceHref;
+    if (inquiryBrief) {
+      inquiryBrief.textContent = option?.dataset.inquiryBrief ?? '';
+      inquiryBrief.hidden = !inquiryBrief.textContent;
+    }
     contactContext.hidden = !serviceHref;
     if (serviceHref) {
       contextLink.href = serviceHref;

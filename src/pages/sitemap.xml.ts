@@ -2,12 +2,14 @@ import type { APIRoute } from 'astro';
 import { offers } from '../lib/offers';
 import { resources } from '../lib/resources';
 import { services } from '../lib/services';
+import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
     '/', '/tr/', '/tr/iletisim/', '/services/', '/about/', '/contact/', '/privacy/', '/resources/', '/engagement-process/',
     ...services.map(({ slug }) => `/services/${slug}/`),
     ...offers.map(({ slug }) => `/engagements/${slug}/`),
+    ...Object.values(turkishOffers).map(turkishOfferPath),
   ];
   const urls = [
     ...paths.map((path) => `<url><loc>${new URL(path, site)}</loc></url>`),

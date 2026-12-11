@@ -1,0 +1,86 @@
+---
+import Site from '../../../layouts/Site.astro';
+import ServiceSchema from '../../../components/ServiceSchema.astro';
+import { turkishOffers, turkishOfferPath } from '../../../lib/turkish-offers';
+import { EASM_SLUG, offers } from '../../../lib/offers';
+
+export function getStaticPaths() {
+  return offers.map(({ slug: id, title }) => {
+    const offer = turkishOffers[id];
+    return { params: { slug: offer.slug }, props: { id, title, offer } };
+  });
+}
+
+const { id, title, offer } = Astro.props;
+const inquiry = `/tr/iletisim/?engagement=${id}`;
+const english = `/engagements/${id}/`;
+---
+<Site
+  lang="tr"
+  title={`${title} (Türkçe)`}
+  description={offer.description}
+  contactHref={inquiry}
+  languageAlternates={{ en: english, tr: turkishOfferPath(offer) }}
+>
+  <ServiceSchema {title} description={offer.description} />
+  <section class="section page-intro">
+    <div class="wrap">
+      <a class="text-link" href="/tr/#hizmetler">Türkçe hizmetler</a>
+      <div class="engagement-intro">
+        <div>
+          <h1 lang="en">{title}</h1>
+          <p class="lede">{offer.description}</p>
+          <a class="button" href={inquiry}>Kapsam görüşmesi isteyin</a>
+          <p>Talebinizi aldıktan sonra hedefinizi, teslimatları ve takvimi e-postayla görüşürüz.</p>
+        </div>
+        <aside class="card deliverable-panel" aria-labelledby="teslimatlar">
+          <h2 id="teslimatlar">Neler teslim edilir?</h2>
+          <ul>{offer.deliverables.map((item) => <li>{item}</li>)}</ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="section band">
+    <div class="wrap split">
+      <div><h2>Kimler için uygun?</h2><p>{offer.fit}</p></div>
+      <div><h2>Teklif için ne paylaşmalısınız?</h2><p>{offer.brief}</p></div>
+    </div>
+  </section>
+  <section class="section wrap">
+    <h2>İnceleme kapsamı</h2>
+    <ul class="approach-list" role="list">
+      {offer.scope.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+    </ul>
+    {id === EASM_SLUG && (
+      <div class="actions">
+        <a class="text-link" href={`${inquiry}&scope=baseline`}>Başlangıç envanteri için teklif isteyin</a>
+        <a class="text-link" href={`${inquiry}&scope=monitoring`}>Düzenli izlemeyi görüşün</a>
+      </div>
+    )}
+  </section>
+  <section class="section wrap buyer-details">
+    <div>
+      <h2>Sık sorulan kapsam soruları</h2>
+      <details>
+        <summary>Süre ve fiyat nasıl belirlenir?</summary>
+        <p>{offer.quoteFactors}</p>
+      </details>
+      {offer.questions.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+    <aside class="card guide-panel">
+      <h2>Tekliften önce inceleyin</h2>
+      {offer.guide && <p><a class="text-link" href={offer.guide.path}>{offer.guide.label}</a></p>}
+      <p><a class="text-link" href="/resources/sample-security-review-summary/" hreflang="en">Temsili yönetici özeti (İngilizce)</a></p>
+      <p><a class="text-link" href={english} hreflang="en">İngilizce hizmet sayfası</a></p>
+    </aside>
+  </section>
+  <section class="section wrap engagement-cta">
+    <div class="project-panel">
+      <div>
+        <h2>Bir yayın veya müşteri teslim tarihi var mı?</h2>
+        <p>Hedef tarihi ve incelenecek ürünü paylaşın. İlk görüşmede takvimi ve beklenen çıktıları netleştirelim.</p>
+      </div>
+      <a class="button" href={inquiry}>Teklif talebi gönderin</a>
+    </div>
+  </section>
+</Site>

@@ -4,6 +4,8 @@ import Analytics from '../components/Analytics.astro';
 import EmailLink from '../components/EmailLink.astro';
 import { CONTACT_RECIPIENT } from '../lib/contact';
 import { brand, positioning } from '../lib/identity';
+import { offers } from '../lib/offers';
+import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 
 interface Props {
   title: string;
@@ -35,12 +37,20 @@ const image = new URL(socialImage.src, Astro.site);
 const emailCategory = new URL(contactHref, canonical).searchParams.get('engagement') || 'general';
 const path = Astro.url.pathname;
 const home = path === '/';
-const services = path.startsWith('/services/') || path.startsWith('/engagements/');
+const turkish = lang === 'tr';
+const siteHome = turkish ? '/tr/' : '/';
+const servicesHref = turkish ? '/tr/#hizmetler' : '/services/';
+const servicesLabel = turkish ? 'Hizmetler' : 'Services';
+const services = path.startsWith('/services/') || path.startsWith('/engagements/') || path.startsWith('/tr/hizmetler/');
 const servicesCurrent = path === '/services/' ? 'page' : services ? 'true' : undefined;
-const languageLink = lang === 'tr'
-  ? { href: path === '/tr/iletisim/' ? '/contact/' : '/', label: 'English', lang: 'en' }
-  : { href: path === '/contact/' ? '/tr/iletisim/' : '/tr/', label: 'Türkçe', lang: 'tr' };
-const secondaryNav: { title: string; href: string; current?: 'page' | 'true' }[] = [
+const languageLink = turkish
+  ? { href: languageAlternates?.en ?? '/', label: 'English', lang: 'en' }
+  : { href: languageAlternates?.tr ?? '/tr/', label: 'Türkçe', lang: 'tr' };
+const secondaryNav: { title: string; href: string; current?: 'page' | 'true' }[] = turkish ? [
+  { title: 'Süreç', href: '/tr/#surec' },
+  { title: 'Rehberler', href: '/tr/#rehberler' },
+  { title: 'Hakkımızda', href: '/tr/#hakkimizda' },
+] : [
   { title: 'Process', href: '/engagement-process/', current: path === '/engagement-process/' ? 'page' : undefined },
   { title: 'Guides', href: '/resources/', current: path === '/resources/' ? 'page' : path.startsWith('/resources/') ? 'true' : undefined },
   { title: 'About', href: '/about/', current: path === '/about/' ? 'page' : undefined },
@@ -105,22 +115,22 @@ const article = articleHeadline && {
   </head>
   <body class:list={{ home }}>
     <a class="skip" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
-    <header class="site-header" lang="en">
+    <header class="site-header" {lang}>
       <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label={brand}><img src="/brand-mark.svg" alt="" width="34" height="34" /><span class="brand-name">{brand}</span></a>
-        <nav aria-label="Main navigation">
-          <a class="direct-services" href="/services/" aria-current={servicesCurrent}>Services</a>
+        <a class="brand" href={siteHome} aria-label={brand}><img src="/brand-mark.svg" alt="" width="34" height="34" /><span class="brand-name">{brand}</span></a>
+        <nav aria-label={turkish ? 'Ana menü' : 'Main navigation'}>
+          <a class="direct-services" href={servicesHref} aria-current={servicesCurrent}>{servicesLabel}</a>
           {secondaryNav.map(({ title, href, current }) => (
             <a class="secondary-nav-link" href={href} aria-current={current}>{title}</a>
           ))}
           <details class="compact-nav">
             <summary>
-              <span class="compact-nav-more">More</span>
-              <span class="compact-nav-menu">Menu</span>
+              <span class="compact-nav-more">{turkish ? 'Diğer' : 'More'}</span>
+              <span class="compact-nav-menu">{turkish ? 'Menü' : 'Menu'}</span>
               <span aria-hidden="true">⌄</span>
             </summary>
             <div class="compact-nav-links">
-              <a class="compact-services" href="/services/" aria-current={servicesCurrent}>Services</a>
+              <a class="compact-services" href={servicesHref} aria-current={servicesCurrent}>{servicesLabel}</a>
               {secondaryNav.map(({ title, href, current }) => (
                 <a href={href} aria-current={current}>{title}</a>
               ))}
@@ -132,28 +142,34 @@ const article = articleHeadline && {
       </div>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
-    <footer class="footer" lang="en">
+    <footer class="footer" {lang}>
       <div class="wrap footer-directory">
         <div class="footer-brand">
-          <a class="brand" href="/"><img src="/brand-mark.svg" alt="" width="36" height="36" />{brand}</a>
-          <p>{positioning.summary}</p>
+          <a class="brand" href={siteHome}><img src="/brand-mark.svg" alt="" width="36" height="36" />{brand}</a>
+          <p>{turkish ? 'SaaS ekipleri için bağımsız ürün güvenliği danışmanlığı.' : positioning.summary}</p>
         </div>
-        <nav class="footer-links" aria-label="Security services">
-          <h2>Security services</h2>
-          <a href="/engagements/application-security-review/">Web &amp; API Security</a>
-          <a href="/engagements/external-attack-surface-management/">External Attack Surface</a>
-          <a href="/engagements/ai-security-review/">AI Application Security</a>
-          <a href="/engagements/secure-development-workshop/">Secure Development Workshop</a>
+        <nav class="footer-links" aria-label={turkish ? 'Güvenlik hizmetleri' : 'Security services'}>
+          <h2>{turkish ? 'Güvenlik hizmetleri' : 'Security services'}</h2>
+          {turkish ? offers.map(({ slug, title: serviceTitle }) => (
+            <a href={turkishOfferPath(turkishOffers[slug])} lang="en">{serviceTitle}</a>
+          )) : (
+            <>
+              <a href="/engagements/application-security-review/">Web &amp; API Security</a>
+              <a href="/engagements/external-attack-surface-management/">External Attack Surface</a>
+              <a href="/engagements/ai-security-review/">AI Application Security</a>
+              <a href="/engagements/secure-development-workshop/">Secure Development Workshop</a>
+            </>
+          )}
         </nav>
-        <nav class="footer-links" aria-label="Company and resources">
-          <h2>Company and resources</h2>
-          <a href="/about/">About</a>
-          <a href="/resources/">Buyer guides</a>
-          <a href="/engagement-process/">Engagement process</a>
+        <nav class="footer-links" aria-label={turkish ? 'Şirket ve kaynaklar' : 'Company and resources'}>
+          <h2>{turkish ? 'Şirket ve kaynaklar' : 'Company and resources'}</h2>
+          <a href={turkish ? '/tr/#hakkimizda' : '/about/'}>{turkish ? 'Hakkımızda' : 'About'}</a>
+          <a href={turkish ? '/tr/#rehberler' : '/resources/'}>{turkish ? 'Teklif öncesi rehberler' : 'Buyer guides'}</a>
+          <a href={turkish ? '/tr/#surec' : '/engagement-process/'}>{turkish ? 'Çalışma süreci' : 'Engagement process'}</a>
           <a href={languageLink.href} lang={languageLink.lang} hreflang={languageLink.lang}>{languageLink.label}</a>
         </nav>
         <div class="footer-links">
-          <h2>Contact</h2>
+          <h2>{turkish ? 'İletişim' : 'Contact'}</h2>
           <a class="button button-outline" href={contactHref} lang={lang}>{lang === 'tr' ? 'Projenizi konuşalım' : 'Discuss your project'}</a>
           <EmailLink class="footer-email" href={`mailto:${CONTACT_RECIPIENT}`} data-engagement={emailCategory}>{CONTACT_RECIPIENT}</EmailLink>
         </div>

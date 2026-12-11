@@ -10,11 +10,14 @@ test('a Turkish buyer can submit a localized project inquiry', async ({ page }) 
   });
 
   await page.goto('/tr/');
-  await page.getByRole('link', { name: 'Proje talebi gönderin' }).click();
-  await expect(page).toHaveURL(/\/tr\/iletisim\/$/);
+  await page.getByRole('main').getByRole('link', { name: 'AI Application Security Review', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'AI Application Security Review', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Kapsam görüşmesi isteyin' }).click();
+  await expect(page).toHaveURL(/\/tr\/iletisim\/\?engagement=ai-security-review$/);
+  await expect(page.getByLabel('Hizmet', { exact: true })).toHaveValue('ai-security-review');
+  await expect(page.locator('#inquiry-brief')).toContainText('bağlı araçları');
   await page.getByLabel('Adınız veya şirketiniz').fill('Örnek Şirket');
   await page.getByLabel('İş e-posta adresiniz').fill('security@example.com');
-  await page.getByLabel('Hizmet', { exact: true }).selectOption('ai-security-review');
   await page.getByLabel('Nasıl yardımcı olabiliriz?').fill('Yayına hazırlanan bir ürünümüz var.');
   await page.getByRole('button', { name: 'Proje talebini gönder' }).click();
   await expect(page.getByRole('status')).toHaveText('Proje talebiniz gönderildi.');
