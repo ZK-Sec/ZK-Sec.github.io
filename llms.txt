@@ -27,7 +27,7 @@ Zero Knowledge Security operates as Zero Knowledge Teknoloji Anonim Şirketi, a 
 ## Türkçe hizmet kapsamı
 
 - [Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/): SaaS ürününüz için bağımsız web ve API güvenlik testi. Kritik iş akışları, yetki sınırları, teknik bulgular ve düzeltme öncelikleri tek kapsamda.
-- [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/): İnternete açık alan adları ve servisler için varlık envanteri oluşturun. Sahipliği doğrulayın, riskleri önceliklendirin ve gerektiğinde düzenli izleme planlayın.
+- [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/): İnternete açık alan adları ve servisler için varlık envanteri oluşturun. Sahipliği doğrulayın, riskleri önceliklendirin ve düzenli izleme planlayın.
 - [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/): SaaS ürününüzdeki LLM, RAG ve AI agent iş akışları için yapay zekâ güvenlik testi. Belge erişimi, araç izinleri ve yayın öncesi doğrulanacak kontroller.
 - [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/): Mühendislik ekipleri için özel uygulama güvenliği atölyesi. Tekrarlayan web ve API güvenlik bulgularını tasarım, kod inceleme ve yayın kontrollerine dönüştürün.
 
@@ -53,7 +53,7 @@ Zero Knowledge Security operates as Zero Knowledge Teknoloji Anonim Şirketi, a 
 
 ## Other consulting services
 
-- [Cybersecurity Recruitment Support](https://www.zeroknowledges.com/services/cybersecurity-recruitment/): Hire cybersecurity talent with support from Zero Knowledge Security. We match your open role against our existing candidate pool and introduce suitable candidates when available.
+- [Cybersecurity Recruitment Support](https://www.zeroknowledges.com/services/cybersecurity-recruitment/): Hire cybersecurity talent with Zero Knowledge Security. We match your open role to our existing candidate pool and introduce suitable candidates when available.
 - [Security Risk Assessment](https://www.zeroknowledges.com/services/security-assessment/): Assess agreed security controls across your applications, infrastructure, or program and prioritize remediation by business impact.
 - [Cloud Security Review](https://www.zeroknowledges.com/services/cloud-security/): Review cloud identity, configuration, network boundaries, and logging. Get prioritized hardening guidance for the workloads in scope.
 - [Compliance & Audit Readiness](https://www.zeroknowledges.com/services/compliance-audit/): Prepare for a customer review or audit with a control gap assessment, an evidence checklist, and remediation priorities tied to your deadline.
