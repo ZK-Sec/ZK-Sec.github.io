@@ -1,5 +1,20 @@
 const firstPublication = '2026-12-09T09:38:04Z';
 
+export const webGuideLanguageAlternates = {
+  en: '/resources/web-api-security-review-scope/',
+  tr: '/tr/web-api-guvenlik-incelemesi/',
+};
+
+export const aiGuideLanguageAlternates = {
+  en: '/resources/ai-application-security-review-checklist/',
+  tr: '/tr/yapay-zeka-guvenlik-incelemesi/',
+};
+
+export const aiGuideReferences = [
+  { title: 'NIST Generative Artificial Intelligence Profile', href: 'https://doi.org/10.6028/NIST.AI.600-1' },
+  { title: 'OWASP Top 10 for LLM and Generative AI Applications', href: 'https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/' },
+] as const;
+
 export const guides = [
   {
     slug: 'external-attack-surface-management-checklist',
@@ -42,10 +57,7 @@ export const guides = [
       ],
     },
     brief: ['The application or workflow and the release decision it supports', 'User roles, data categories and connected tools', 'Production target date and review owner', 'Controls that must be verified before release'],
-    references: [
-      { title: 'NIST Generative Artificial Intelligence Profile', href: 'https://doi.org/10.6028/NIST.AI.600-1' },
-      { title: 'OWASP Top 10 for LLM and Generative AI Applications', href: 'https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/' },
-    ],
+    references: aiGuideReferences,
     sections: [
       { title: 'Draw the boundaries of one feature', text: 'Identify the users, model provider, data stores, and connected tools for the feature you plan to release. Mark where customer or employee data moves between systems.' },
       { title: 'Document what the application may access and do', text: 'List which data each user role may retrieve and which actions the application can take. Identify consequential actions that require explicit human approval and who can grant it.' },

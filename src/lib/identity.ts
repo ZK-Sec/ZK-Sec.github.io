@@ -1,5 +1,7 @@
 export const brand = 'Zero Knowledge Security';
 
+export const homeLanguageAlternates = { en: '/', tr: '/tr/', 'x-default': '/' };
+
 export const positioning = {
   title: 'Product Security Consulting for SaaS Teams',
   description: 'Independent web, API, and AI application security reviews for SaaS teams worldwide preparing for a release or enterprise customer review.',

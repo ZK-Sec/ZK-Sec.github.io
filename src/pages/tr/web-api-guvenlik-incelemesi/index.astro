@@ -1,6 +1,7 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
+import { webGuide, webGuideLanguageAlternates } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
 const title = 'Web ve API Güvenlik İncelemesi Nasıl Kapsamlandırılır?';
@@ -9,7 +10,7 @@ const engagement = 'application-security-review';
 const contact = `/tr/iletisim/?engagement=${engagement}`;
 const service = turkishOfferPath(turkishOffers[engagement]);
 ---
-<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn="2026-12-11" contactHref={contact}>
+<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn="2026-12-11" articleReferences={webGuide.references} contactHref={contact} languageAlternates={webGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <a class="text-link" href="/tr/">Türkçe danışmanlık sayfasına dönün</a>
@@ -42,6 +43,7 @@ const service = turkishOfferPath(turkishOffers[engagement]);
       <section>
         <h2>Müşteri sızma testi raporu istiyorsa</h2>
         <p>Önce müşterinizden hangi ürün sürümü, ortam, tarih aralığı ve test kapsamı için rapor istediğini öğrenin. Bir yönetici özeti, kapsamı doğrulayan bir yazı veya tam teknik rapor bekliyor olabilir. Teklifte istenen test kapsamını ve paylaşılacak belgeyi ayrı ayrı doğrulayın. Müşteri bir standart belirtiyorsa hangi sürümün ve gereksinimlerin geçerli olduğunu da kaydedin.</p>
+        <p>Web uygulaması için doğrulanacak güvenlik gereksinimlerini belirlerken <a href={webGuide.references[0].href} lang="en">{webGuide.references[0].title}</a> kullanılabilir.</p>
       </section>
       <section class="card guide-example" aria-labelledby="sample-brief">
         <h2 id="sample-brief">Örnek teklif özeti</h2>

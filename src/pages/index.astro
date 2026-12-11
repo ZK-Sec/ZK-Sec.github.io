@@ -3,7 +3,7 @@ import Site from '../layouts/Site.astro';
 import HomeHero from '../components/HomeHero.astro';
 import EngagementCards from '../components/EngagementCards.astro';
 import { CONTACT_RECIPIENT } from '../lib/contact';
-import { brand, founder, positioning } from '../lib/identity';
+import { brand, founder, homeLanguageAlternates, positioning } from '../lib/identity';
 import { offers } from '../lib/offers';
 import { services } from '../lib/services';
 import { customerEvidenceGuide, sampleReport } from '../lib/resources';
@@ -64,7 +64,7 @@ const website = {
   publisher: { '@id': organization['@id'] },
 };
 ---
-<Site title={positioning.title} description={positioning.description}>
+<Site title={positioning.title} description={positioning.description} languageAlternates={homeLanguageAlternates}>
   <script type="application/ld+json" set:html={JSON.stringify(organization)} />
   <script type="application/ld+json" set:html={JSON.stringify(website)} />
   <HomeHero />

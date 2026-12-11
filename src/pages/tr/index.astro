@@ -3,7 +3,7 @@ import Site from '../../layouts/Site.astro';
 import EmailLink from '../../components/EmailLink.astro';
 import { CONTACT_RECIPIENT } from '../../lib/contact';
 import { turkishInquiryEmail } from '../../lib/contact-language';
-import { brand, founder } from '../../lib/identity';
+import { brand, founder, homeLanguageAlternates } from '../../lib/identity';
 import { offers } from '../../lib/offers';
 import { turkishOffers, turkishOfferPath } from '../../lib/turkish-offers';
 
@@ -22,7 +22,7 @@ const page = {
   about: { '@id': new URL('/#organization', Astro.site).href },
 };
 ---
-<Site lang="tr" {title} {description}>
+<Site lang="tr" {title} {description} languageAlternates={homeLanguageAlternates}>
   <script type="application/ld+json" set:html={JSON.stringify(page)} />
   <section class="section page-intro">
     <div class="wrap engagement-intro">

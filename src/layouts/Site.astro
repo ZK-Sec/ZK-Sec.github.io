@@ -15,7 +15,7 @@ interface Props {
   articleHeadline?: string;
   articlePublishedOn?: string;
   articleReferences?: readonly { href: string }[];
-  languageAlternates?: Partial<Record<'en' | 'tr', string>>;
+  languageAlternates?: Partial<Record<'en' | 'tr' | 'x-default', string>>;
   contactHref?: string;
   socialImage?: { src: string; alt: string };
 }

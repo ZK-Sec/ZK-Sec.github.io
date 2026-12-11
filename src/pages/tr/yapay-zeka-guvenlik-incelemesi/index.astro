@@ -1,6 +1,7 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
+import { aiGuideLanguageAlternates, aiGuideReferences } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
 const title = 'SaaS Yapay Zekâ Güvenliği İncelemesinde Neler Kapsanmalı?';
@@ -9,7 +10,7 @@ const engagement = 'ai-security-review';
 const contact = `/tr/iletisim/?engagement=${engagement}`;
 const service = turkishOfferPath(turkishOffers[engagement]);
 ---
-<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn="2026-12-11" contactHref={contact}>
+<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn="2026-12-11" articleReferences={aiGuideReferences} contactHref={contact} languageAlternates={aiGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <a class="text-link" href="/tr/">Türkçe danışmanlık sayfasına dönün</a>
@@ -37,6 +38,11 @@ const service = turkishOfferPath(turkishOffers[engagement]);
       <section class="card" aria-labelledby="sample-brief">
         <h2 id="sample-brief">Örnek teklif özeti</h2>
         <p>“SaaS destek asistanımız her müşterinin kendi yardım belgelerini kullanacak ve destek bileti taslağı oluşturacak. İnceleme, çalışma alanları arasındaki belge sınırlarını ve bilet oluşturmak için gereken insan onayını kapsasın. Pilot öncesi doğrulanacak kontrolleri ve kalan istisnaları bir yayın kontrol listesinde görmek istiyoruz.”</p>
+      </section>
+      <section>
+        <h2>Kapsamı belirlerken başvurulacak kaynaklar</h2>
+        <p>NIST yayını risk yönetimi ve yayın kararlarını belgelemek için bir çerçeve sunar. OWASP listesi, LLM ve AI agent uygulamalarında incelemeye alınabilecek risk başlıklarını belirlemeye yardımcı olur.</p>
+        <ul>{aiGuideReferences.map(({ title, href }) => <li><a {href} lang="en">{title}</a></li>)}</ul>
       </section>
       <p>Teslimatları ve teklif koşullarını <a href={service} lang="en">AI Application Security Review</a> hizmet sayfasında inceleyin.</p>
       <p><a class="button" href={contact}>Yapay zekâ incelemesi için talep gönderin</a></p>

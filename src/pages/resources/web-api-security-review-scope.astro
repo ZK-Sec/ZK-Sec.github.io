@@ -3,7 +3,7 @@ import Site from '../../layouts/Site.astro';
 import GuideAttribution from '../../components/GuideAttribution.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import GuideBrief from '../../components/GuideBrief.astro';
-import { resourceSocialImage, verificationGuide, webGuide } from '../../lib/resources';
+import { resourceSocialImage, verificationGuide, webGuide, webGuideLanguageAlternates } from '../../lib/resources';
 
 const brief = [
   'Application or API name and approximate scope',
@@ -12,14 +12,14 @@ const brief = [
   'Reporting audience and follow-up expectations',
 ];
 ---
-<Site title={webGuide.seoTitle} description={webGuide.description} articleHeadline={webGuide.title} articlePublishedOn={webGuide.publishedOn} articleReferences={webGuide.references} socialImage={resourceSocialImage(webGuide)} contactHref="/contact/?engagement=application-security-review">
+<Site title={webGuide.seoTitle} description={webGuide.description} articleHeadline={webGuide.title} articlePublishedOn={webGuide.publishedOn} articleReferences={webGuide.references} socialImage={resourceSocialImage(webGuide)} contactHref="/contact/?engagement=application-security-review" languageAlternates={webGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
     <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current={webGuide.title} />
     <h1>{webGuide.title}</h1>
     <p class="lede">Use this checklist before requesting a quote for a release, a customer security review, or an enterprise deal.</p>
     <GuideAttribution publishedOn={webGuide.publishedOn} />
-    <p><a class="text-link" href="/tr/web-api-guvenlik-incelemesi/" hreflang="tr" lang="tr">Türkçe kapsam rehberini okuyun</a></p>
+    <p><a class="text-link" href={webGuideLanguageAlternates.tr} hreflang="tr" lang="tr">Türkçe kapsam rehberini okuyun</a></p>
     <a class="text-link guide-jump" href="#project-brief">Jump to the project brief <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
