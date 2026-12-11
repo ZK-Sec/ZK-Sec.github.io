@@ -9,6 +9,7 @@ Zero Knowledge Security was founded by Mithat Gögebakan. Teams agree on scope, 
 - [About Zero Knowledge Security](https://www.zeroknowledges.com/about/): Founder background and public disclosure acknowledgments.
 - [Service catalog](https://www.zeroknowledges.com/services/): Overview of defined engagements and consulting services.
 - [Türkçe siber güvenlik danışmanlığı](https://www.zeroknowledges.com/tr/): Independent web, API, and AI security reviews for SaaS teams in Türkiye and Europe.
+- [Türkçe iletişim](https://www.zeroknowledges.com/tr/iletisim/): Submit a Turkish-language project inquiry.
 - [Engagement process](https://www.zeroknowledges.com/engagement-process/): Scoping, access, evidence handling, delivery, and follow-up.
 - [Contact](https://www.zeroknowledges.com/contact/): Share the systems in scope and your target date.
 
