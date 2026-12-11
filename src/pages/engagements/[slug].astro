@@ -22,7 +22,7 @@ const guide = scopingGuides.find(({ engagement: slug }) => slug === offer.slug);
   languageAlternates={{ en: `/engagements/${offer.slug}/`, tr: turkish }}
   socialImage={{ src: `/social/${offer.slug}.jpg`, alt: `${offer.title} by Zero Knowledge Security` }}
 >
-  <ServiceSchema title={offer.title} description={offer.description} />
+  <ServiceSchema title={offer.title} description={offer.description} engagement={{ serviceType: offer.serviceType, inquiry }} />
   <section class="section page-intro">
     <div class="wrap">
       <Breadcrumbs trail={[{ title: 'Services', path: '/services/' }]} current={offer.title} />

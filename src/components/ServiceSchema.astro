@@ -2,9 +2,10 @@
 interface Props {
   title: string;
   description: string;
+  engagement?: { serviceType: string; inquiry: string };
 }
 
-const { title, description } = Astro.props;
+const { title, description, engagement } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const schema = {
   '@context': 'https://schema.org',
@@ -14,6 +15,15 @@ const schema = {
   name: title,
   description,
   provider: { '@id': new URL('/#organization', Astro.site).href },
+  ...(engagement && {
+    serviceType: engagement.serviceType,
+    areaServed: 'Worldwide',
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: new URL(engagement.inquiry, Astro.site).href,
+      availableLanguage: ['English', 'Turkish'],
+    },
+  }),
 };
 ---
 <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />

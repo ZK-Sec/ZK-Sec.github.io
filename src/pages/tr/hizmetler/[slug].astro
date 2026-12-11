@@ -6,13 +6,13 @@ import { turkishOffers, turkishOfferPath } from '../../../lib/turkish-offers';
 import { EASM_SLUG, offers } from '../../../lib/offers';
 
 export function getStaticPaths() {
-  return offers.map(({ slug: id, title }) => {
+  return offers.map(({ slug: id, title, serviceType }) => {
     const offer = turkishOffers[id];
-    return { params: { slug: offer.slug }, props: { id, title, offer } };
+    return { params: { slug: offer.slug }, props: { id, title, serviceType, offer } };
   });
 }
 
-const { id, title, offer } = Astro.props;
+const { id, title, serviceType, offer } = Astro.props;
 const inquiry = `/tr/iletisim/?engagement=${id}`;
 const english = `/engagements/${id}/`;
 ---
@@ -23,7 +23,7 @@ const english = `/engagements/${id}/`;
   contactHref={inquiry}
   languageAlternates={{ en: english, tr: turkishOfferPath(offer) }}
 >
-  <ServiceSchema {title} description={offer.description} />
+  <ServiceSchema {title} description={offer.description} engagement={{ serviceType, inquiry }} />
   <section class="section page-intro">
     <div class="wrap">
       <Breadcrumbs lang="tr" current={title} currentLang="en" />

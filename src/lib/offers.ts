@@ -3,6 +3,7 @@ export const EASM_SLUG = 'external-attack-surface-management';
 export const offers = [
   {
     slug: 'application-security-review',
+    serviceType: 'Web application and API security testing',
     question: 'Can you verify fixes after the review?',
     answer: 'Include the fixes and environments that need follow-up in the proposal. Verification records the agreed changes reviewed and any issue that remains open.',
     trigger: 'Before a release or enterprise deal',
@@ -26,6 +27,7 @@ export const offers = [
   },
   {
     slug: EASM_SLUG,
+    serviceType: 'Internet-facing asset inventory and exposure monitoring',
     question: 'How do you handle assets without a confirmed owner?',
     answer: 'Record the ownership gap and have the agreed customer contact confirm ownership or route it to the correct team. The baseline distinguishes confirmed assets from items still being checked.',
     trigger: 'After a migration or acquisition',
@@ -45,6 +47,7 @@ export const offers = [
   },
   {
     slug: 'ai-security-review',
+    serviceType: 'Security assessment for RAG applications and AI agents',
     question: 'Does the review cover permission to take actions?',
     answer: 'For agents or tool-enabled workflows, the scope can cover which actions each role may initiate, approval for consequential actions, and the records needed to review those decisions.',
     trigger: 'Before an AI feature goes live',
@@ -68,6 +71,7 @@ export const offers = [
   },
   {
     slug: 'secure-development-workshop',
+    serviceType: 'Secure software development training for engineering teams',
     question: 'Can we use findings from our own product?',
     answer: 'Share sanitized themes or examples during scoping. We can use them to tailor the discussion and checklist, with practical exercises in an agreed training environment.',
     trigger: 'When findings keep recurring',
