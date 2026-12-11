@@ -1,6 +1,8 @@
 (() => {
   // Prepare the email alternative before the form bundle loads.
   const contactAction = document.getElementById('contact-action');
+  const turkish = contactAction.dataset.language === 'tr';
+  const baseSubject = contactAction.dataset.emailSubject;
   if (!window.isSecureContext) {
     contactAction.dataset.configured = 'no';
     document.getElementById('lead-form').hidden = true;
@@ -42,13 +44,13 @@
 
     const scope = exposureSelected && exposureScope.value ? exposureScope.selectedOptions[0].text : '';
     const label = [title, scope].filter(Boolean).join(' — ');
-    const subject = label ? `Project inquiry: ${label}` : 'Project inquiry';
+    const subject = label ? `${baseSubject}: ${label}` : baseSubject;
     for (const link of emailLinks) {
       const url = new URL(link.href);
       url.searchParams.set('subject', subject);
       link.href = url.href.replaceAll('+', '%20');
     }
-    emailNote.textContent = label
+    emailNote.textContent = label && !turkish
       ? `For ${label}, include your company, what needs reviewing, and any target date. Keep credentials and internal evidence for an agreed secure channel.`
       : defaultEmailNote;
   };

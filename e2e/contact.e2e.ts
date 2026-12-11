@@ -1,5 +1,25 @@
 import { expect, test } from '@playwright/test';
 
+test('a Turkish buyer can submit a localized project inquiry', async ({ page }) => {
+  await page.route('https://api.emailjs.com/api/v1.0/email/send', async (route) => {
+    const { template_params: params } = route.request().postDataJSON();
+    expect(params.reply_to).toBe('security@example.com');
+    expect(params.message).toContain('Hizmet: Yapay zekâ uygulama güvenliği');
+    expect(params.message).toContain('Yayına hazırlanan bir ürünümüz var.');
+    await route.fulfill({ status: 200, body: 'OK' });
+  });
+
+  await page.goto('/tr/');
+  await page.getByRole('link', { name: 'Proje talebi gönderin' }).click();
+  await expect(page).toHaveURL(/\/tr\/iletisim\/$/);
+  await page.getByLabel('Adınız veya şirketiniz').fill('Örnek Şirket');
+  await page.getByLabel('İş e-posta adresiniz').fill('security@example.com');
+  await page.getByLabel('Hizmet', { exact: true }).selectOption('ai-security-review');
+  await page.getByLabel('Nasıl yardımcı olabiliriz?').fill('Yayına hazırlanan bir ürünümüz var.');
+  await page.getByRole('button', { name: 'Proje talebini gönder' }).click();
+  await expect(page.getByRole('status')).toHaveText('Proje talebiniz gönderildi.');
+});
+
 test('visitor can read a service and send a project inquiry', async ({ page }) => {
   await page.route('https://api.emailjs.com/api/v1.0/email/send', async (route) => {
     const payload = route.request().postDataJSON();

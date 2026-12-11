@@ -2,10 +2,10 @@
 import Site from '../../layouts/Site.astro';
 import EmailLink from '../../components/EmailLink.astro';
 import { CONTACT_RECIPIENT } from '../../lib/contact';
+import { turkishInquiryEmail } from '../../lib/contact-language';
 import { brand } from '../../lib/identity';
 
-const brief = ['Şirket:', 'Kapsam veya amaç:', 'Hedef tarih:', 'Raporlama veya tedarik gereksinimleri:', ''].join('\r\n');
-const inquiry = `mailto:${CONTACT_RECIPIENT}?subject=${encodeURIComponent('Siber güvenlik danışmanlığı talebi')}&body=${encodeURIComponent(brief)}`;
+const inquiry = turkishInquiryEmail(CONTACT_RECIPIENT);
 const title = 'Türkiye ve Avrupa İçin Siber Güvenlik Danışmanlığı';
 const description = 'Türkiye ve Avrupa’daki SaaS ekipleri için bağımsız web, API ve yapay zekâ uygulama güvenliği değerlendirmeleri. Kapsam, raporlama ve doğrulama seçeneklerini inceleyin.';
 const page = {
@@ -27,10 +27,9 @@ const page = {
       <h1>Türkiye ve Avrupa’daki SaaS ekipleri için siber güvenlik danışmanlığı</h1>
       <p class="lede">Zero Knowledge Security, ürün yayınına veya kurumsal müşteri incelemesine hazırlanan ekipler için bağımsız web, API ve yapay zekâ uygulama güvenliği değerlendirmeleri sunar.</p>
       <div class="actions">
-        <a class="button" href="/contact/#contact-action">Proje talebi gönderin <span aria-hidden="true">→</span></a>
+        <a class="button" href="/tr/iletisim/">Proje talebi gönderin <span aria-hidden="true">→</span></a>
         <EmailLink class="text-link" href={inquiry} data-turkish-inquiry>E-posta ile iletişime geçin</EmailLink>
       </div>
-      <p>Formun arayüzü İngilizcedir. Proje özetinizi Türkçe yazabilirsiniz.</p>
     </div>
   </section>
   <section class="section wrap prose">
@@ -55,7 +54,7 @@ const page = {
     <p>Müşterinizden hangi ürün sürümü ve ortamı için, hangi tarihe kadar kanıt istediğini öğrenin. Bir yönetici özeti, inceleme kapsamını doğrulayan bir belge veya ayrıntılı teknik rapor talep edebilir. İlk görüşmede kimin hangi belgeyi alacağını ve bekleyen düzeltmelerin nasıl bildirileceğini belirleyebiliriz.</p>
     <p>Teslimatın içeriğini görmek için <a href="/resources/sample-security-review-summary/">temsili yönetici özetine</a> bakabilirsiniz. Hizmet detayları ve örnek rapor İngilizcedir.</p>
     <p>Kurucunun deneyimi ve kamuya açık güvenlik araştırması kayıtları için <a href="/about/">ekip hakkında bilgi alın</a>.</p>
-    <p><a href="/contact/">İngilizce teklif formunu açın</a> veya <EmailLink href={inquiry} data-turkish-inquiry>Türkçe bir proje özeti gönderin</EmailLink>.</p>
+    <p><a href="/tr/iletisim/">Türkçe teklif formunu açın</a> veya <EmailLink href={inquiry} data-turkish-inquiry>Türkçe bir proje özeti gönderin</EmailLink>.</p>
   </section>
 </Site>
 
