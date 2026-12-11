@@ -4,7 +4,7 @@ test('a Turkish buyer can submit a localized project inquiry', async ({ page }) 
   await page.route('https://api.emailjs.com/api/v1.0/email/send', async (route) => {
     const { template_params: params } = route.request().postDataJSON();
     expect(params.reply_to).toBe('security@example.com');
-    expect(params.message).toContain('Hizmet: Yapay zekâ uygulama güvenliği');
+    expect(params.message).toContain('Hizmet: AI Application Security Review');
     expect(params.message).toContain('Yayına hazırlanan bir ürünümüz var.');
     await route.fulfill({ status: 200, body: 'OK' });
   });
@@ -15,6 +15,7 @@ test('a Turkish buyer can submit a localized project inquiry', async ({ page }) 
   await page.getByRole('link', { name: 'Kapsam görüşmesi isteyin' }).click();
   await expect(page).toHaveURL(/\/tr\/iletisim\/\?engagement=ai-security-review$/);
   await expect(page.getByLabel('Hizmet', { exact: true })).toHaveValue('ai-security-review');
+  await expect(page.locator('#contact-context-link')).toHaveText('AI Application Security Review');
   await expect(page.locator('#inquiry-brief')).toContainText('bağlı araçları');
   await page.getByLabel('Adınız veya şirketiniz').fill('Örnek Şirket');
   await page.getByLabel('İş e-posta adresiniz').fill('security@example.com');

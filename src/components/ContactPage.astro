@@ -6,7 +6,7 @@ import { EASM_SLUG, exposureScopes, offers } from '../lib/offers';
 import { services } from '../lib/services';
 import { CONTACT_RECIPIENT, getEmailJSConfig, PROJECT_INQUIRY_EMAIL } from '../lib/contact';
 
-import { turkishInquiryEmail, turkishInquiryTitle, turkishOfferTitles, turkishScopeLabels } from '../lib/contact-language';
+import { turkishInquiryEmail, turkishInquiryTitle, turkishScopeLabels } from '../lib/contact-language';
 import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 
 interface Props {
@@ -38,7 +38,7 @@ if (Astro.csp) {
       <p class="lede">{turkish ? 'Hangi karara hazırlandığınızı, nelerin incelenmesi gerektiğini ve varsa hedef tarihinizi paylaşın.' : 'Tell us which decision you’re preparing for, what needs reviewing, and any target date.'}</p>
       <p id="contact-context" class="contact-context" hidden>
         <span>{turkish ? 'Seçilen hizmet' : 'Selected engagement'}</span>
-        <a class="text-link" id="contact-context-link" href="/services/"></a>
+        <a class="text-link" id="contact-context-link" href="/services/" lang="en"></a>
       </p>
     </div>
     <div id="contact-action" class="contact-action" data-configured={formConfigured ? "yes" : "no"} data-language={lang} data-email-subject={turkish ? turkishInquiryTitle : "Project inquiry"}>
@@ -61,9 +61,10 @@ if (Astro.csp) {
               {offers.map(({ slug, title }) => (
                 <option
                   value={slug}
+                  lang="en"
                   data-service-href={turkish ? turkishOfferPath(turkishOffers[slug]) : `/engagements/${slug}/`}
                   data-inquiry-brief={turkish ? turkishOffers[slug].brief : undefined}
-                >{turkish ? turkishOfferTitles[slug] ?? title : title}</option>
+                >{title}</option>
               ))}
             </optgroup>
             {!turkish && <optgroup label="Consulting and hiring support">
