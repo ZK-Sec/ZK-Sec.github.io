@@ -1,10 +1,13 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
+import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
 const title = 'Web ve API Güvenlik İncelemesi Nasıl Kapsamlandırılır?';
 const description = 'SaaS ekipleri için Türkçe satın alma rehberi. Web ve API güvenlik incelemesine başlamadan önce kapsamı, teklif kalemlerini, raporu ve düzeltme doğrulamasını belirleyin.';
-const contact = '/tr/iletisim/?engagement=application-security-review';
+const engagement = 'application-security-review';
+const contact = `/tr/iletisim/?engagement=${engagement}`;
+const service = turkishOfferPath(turkishOffers[engagement]);
 ---
 <Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn="2026-12-11" contactHref={contact}>
   <article class="section wrap guide-layout">
@@ -44,6 +47,7 @@ const contact = '/tr/iletisim/?engagement=application-security-review';
         <h2 id="sample-brief">Örnek teklif özeti</h2>
         <p>“Haftaya kurumsal müşterimize kapsamı göstermek, sonraki ay ürünü sınırlı kullanıma açmak istiyoruz. İnceleme müşteri portalını, kullanıcı ve yönetici rollerini ve portal API’sini kapsasın. Teknik bulguları mühendislik ekibimiz, yönetici özetini ürün ekibimiz kullanacak. Yayını etkileyen bulgular için yeniden doğrulama seçeneğini ayrıca belirtin.”</p>
       </section>
+      <p>Teslimatları ve teklif koşullarını <a href={service} lang="en">Web &amp; API Security Review</a> hizmet sayfasında inceleyin.</p>
       <p><a class="button" href={contact}>Web ve API incelemesi için talep gönderin</a></p>
     </div>
   </article>

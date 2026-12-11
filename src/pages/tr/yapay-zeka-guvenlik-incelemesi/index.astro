@@ -1,10 +1,13 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
+import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
 const title = 'SaaS Yapay Zekâ Güvenliği İncelemesinde Neler Kapsanmalı?';
 const description = 'Müşterilere açılacak RAG uygulamaları ve yapay zekâ ajanları için veri erişimi, araç yetkileri, insan onayı ve yayına çıkış kanıtını kapsamlandırın.';
-const contact = '/tr/iletisim/?engagement=ai-security-review';
+const engagement = 'ai-security-review';
+const contact = `/tr/iletisim/?engagement=${engagement}`;
+const service = turkishOfferPath(turkishOffers[engagement]);
 ---
 <Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn="2026-12-11" contactHref={contact}>
   <article class="section wrap guide-layout">
@@ -35,7 +38,7 @@ const contact = '/tr/iletisim/?engagement=ai-security-review';
         <h2 id="sample-brief">Örnek teklif özeti</h2>
         <p>“SaaS destek asistanımız her müşterinin kendi yardım belgelerini kullanacak ve destek bileti taslağı oluşturacak. İnceleme, çalışma alanları arasındaki belge sınırlarını ve bilet oluşturmak için gereken insan onayını kapsasın. Pilot öncesi doğrulanacak kontrolleri ve kalan istisnaları bir yayın kontrol listesinde görmek istiyoruz.”</p>
       </section>
-      <p>Formda yapay zekâ incelemesini seçili olarak açabilir veya <a href="/engagements/ai-security-review/" hreflang="en">İngilizce hizmet kapsamını</a> inceleyebilirsiniz.</p>
+      <p>Teslimatları ve teklif koşullarını <a href={service} lang="en">AI Application Security Review</a> hizmet sayfasında inceleyin.</p>
       <p><a class="button" href={contact}>Yapay zekâ incelemesi için talep gönderin</a></p>
     </div>
   </article>
