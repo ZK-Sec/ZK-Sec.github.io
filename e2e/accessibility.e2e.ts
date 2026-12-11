@@ -92,6 +92,27 @@ test('consented analytics recognizes a tagged ChatGPT visit without sending the 
   });
 });
 
+test('consented analytics recognizes the Turkish LinkedIn campaign without sending the URL query', async ({ page }) => {
+  await page.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
+  await page.goto('/tr/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=turkish_consulting&note=private');
+  expect(await page.evaluate(() => Reflect.get(window, 'dataLayer'))).toBeUndefined();
+
+  await page.getByRole('button', { name: 'Enable analytics' }).click();
+  const options = await page.evaluate(() => {
+    const layer: ArrayLike<unknown>[] = Reflect.get(window, 'dataLayer');
+    return layer.map((entry) => Array.from(entry)).find(([command]) => command === 'config')?.[2];
+  });
+  expect(options).toEqual({
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: new URL('/tr/', page.url()).href,
+    page_referrer: '',
+    campaign_source: 'linkedin',
+    campaign_medium: 'organic_social',
+    campaign_name: 'turkish_consulting',
+  });
+});
+
 test('analytics strips query details and respects a preference changed in another tab', async ({ context, page }) => {
   await context.route('https://www.googletagmanager.com/**', (route) => route.fulfill({ body: '' }));
   await page.goto('/contact/?engagement=ai-security-review');

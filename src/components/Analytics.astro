@@ -24,7 +24,12 @@
     analyticsWindow.gtag('js', new Date());
     const pageLocation = new URL(location.pathname, location.origin);
     const referrer = document.referrer ? new URL(document.referrer) : null;
-    const fromChatGPT = new URLSearchParams(location.search).get('utm_source') === 'chatgpt.com';
+    const query = new URLSearchParams(location.search);
+    const fromChatGPT = query.get('utm_source') === 'chatgpt.com';
+    const fromTurkishLinkedInPost = location.pathname === '/tr/' &&
+      query.get('utm_source') === 'linkedin' &&
+      query.get('utm_medium') === 'organic_social' &&
+      query.get('utm_campaign') === 'turkish_consulting';
     analyticsWindow.gtag('config', GA_MEASUREMENT_ID, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
@@ -34,6 +39,11 @@
         campaign_source: 'chatgpt.com',
         campaign_medium: 'ai-assistant',
         campaign_name: '(ai-assistant)',
+      }),
+      ...(fromTurkishLinkedInPost && {
+        campaign_source: 'linkedin',
+        campaign_medium: 'organic_social',
+        campaign_name: 'turkish_consulting',
       }),
     });
     const script = document.createElement('script');
