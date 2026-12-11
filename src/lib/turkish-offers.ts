@@ -12,6 +12,7 @@ interface TurkishOffer {
   scope: { title: string; detail: string }[];
   deliverables: string[];
   questions: { question: string; answer: string }[];
+  example?: { title: string; context: string; outcome: string };
   guide?: { path: string; label: string };
 }
 
@@ -67,6 +68,11 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
       { title: 'Düzenli izleme seçeneği', detail: 'Gerekiyorsa hangi değişikliklerin inceleneceği, bildirim kişileri ve takip sıklığı başlangıç incelemesinden sonra kararlaştırılır.' },
     ],
     deliverables: ['Kapsamdaki varlıklar ve bilinen sahipleri', 'Önceliklendirilmiş risk kaydı ve iyileştirme önerileri', 'Başlangıç raporu ve ekiple değerlendirme görüşmesi'],
+    example: {
+      title: 'Altyapı taşıması sonrası örnek envanter kaydı',
+      context: 'Bir müşteri durum sayfası yeni platforma taşındı. Eski servis hâlâ internete açık ve hangi ekibin kapatma kararı vereceği belirsiz.',
+      outcome: 'Envanterde eski ve yeni servis ayrı tutulur. Platform ekibi yeni servisin trafiğini doğrular. Eski servisin sahibi, iş gerekçesini ve kapatma tarihini kayda geçirir. Sahiplik belirlenemediyse açık karar için bir sorumlu ve takip tarihi atanır.',
+    },
     questions: [
       { question: 'Bir varlığın sahibini bilmiyorsak ne olur?', answer: 'Sahipliği doğrulanmamış varlıkları ayrı kaydederiz. Kurumunuzda doğrulamayı yapabilecek kişiyi ve takip adımını birlikte belirleriz.' },
       { question: 'Düzenli izlemeyi daha sonra ekleyebilir miyiz?', answer: 'Evet. Başlangıç envanteri sonrasında izleme ihtiyacını ve değişikliklerin nasıl raporlanacağını ayrıca görüşebiliriz.' },
@@ -85,6 +91,11 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
       { title: 'Projeye aktarım', detail: 'Katılımcılar için yayın öncesinde ve kod incelemesinde uygulanabilecek kontroller oluştururuz.' },
     ],
     deliverables: ['Katılımcı rollerine göre planlanmış atölye', 'Ekip için uygulanabilir güvenlik kontrol listesi', 'Takip çalışmaları için öneriler'],
+    example: {
+      title: 'Örnek atölye çıktısı: API yetki kontrolleri',
+      context: 'Geliştirme ekibi yeni API özelliklerinde rol izinlerini farklı yöntemlerle değerlendiriyor. Atölyede ürün ekibi ve geliştiriciler erişim kurallarını ortak bir rol tablosunda ifade eder.',
+      outcome: 'Ekip, pull request incelemesine rol tablosunun güncellenmesini ve beklenen izinlerin testlerle belgelenmesini ekler. Yayın sorumlusu hangi kanıtların inceleneceğini ve istisnaları kimin onaylayacağını belirler.',
+    },
     questions: [
       { question: 'Kendi ürünümüzden örnek kullanabilir miyiz?', answer: 'Kapsam görüşmesinde hassas bilgi içermeyen tema veya örnekleri paylaşabilirsiniz. Atölye içeriğini bu örneklerden yararlanarak planlayabiliriz.' },
       { question: 'Atölye dili ve formatı nasıl belirlenir?', answer: 'Katılımcıların dil ve format tercihlerini ilk görüşmede alırız. İçerik ve teslimat biçimi teklif aşamasında netleşir.' },

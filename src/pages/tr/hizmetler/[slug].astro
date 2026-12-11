@@ -59,6 +59,17 @@ const english = `/engagements/${id}/`;
       </div>
     )}
   </section>
+  {offer.example && (
+    <section class="section band">
+      <div class="wrap proposal-section">
+        <h2>{offer.example.title}</h2>
+        <dl class="proposal-checklist">
+          <div><dt>Durum</dt><dd>{offer.example.context}</dd></div>
+          <div><dt>Beklenen çıktı</dt><dd>{offer.example.outcome}</dd></div>
+        </dl>
+      </div>
+    </section>
+  )}
   <section class="section wrap buyer-details">
     <div>
       <h2>Sık sorulan kapsam soruları</h2>
