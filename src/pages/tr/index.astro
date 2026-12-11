@@ -1,8 +1,10 @@
 ---
 import Site from '../../layouts/Site.astro';
+import EmailLink from '../../components/EmailLink.astro';
 import { CONTACT_RECIPIENT } from '../../lib/contact';
 
-const inquiry = `mailto:${CONTACT_RECIPIENT}?subject=${encodeURIComponent('Siber güvenlik danışmanlığı talebi')}`;
+const brief = ['Şirket:', 'Kapsam veya amaç:', 'Hedef tarih:', 'Raporlama veya tedarik gereksinimleri:', ''].join('\r\n');
+const inquiry = `mailto:${CONTACT_RECIPIENT}?subject=${encodeURIComponent('Siber güvenlik danışmanlığı talebi')}&body=${encodeURIComponent(brief)}`;
 ---
 <Site
   lang="tr"
@@ -13,7 +15,7 @@ const inquiry = `mailto:${CONTACT_RECIPIENT}?subject=${encodeURIComponent('Siber
     <div class="wrap prose">
       <h1>Türkiye ve Avrupa’daki SaaS ekipleri için siber güvenlik danışmanlığı</h1>
       <p class="lede">Zero Knowledge Security, ürün yayınına veya kurumsal müşteri incelemesine hazırlanan ekipler için bağımsız web, API ve yapay zekâ uygulama güvenliği değerlendirmeleri sunar.</p>
-      <a class="button" href={inquiry}>Projenizi e-postayla anlatın</a>
+      <EmailLink class="button" href={inquiry} data-turkish-inquiry>Projenizi e-postayla anlatın</EmailLink>
     </div>
   </section>
   <section class="section wrap prose">
@@ -35,6 +37,15 @@ const inquiry = `mailto:${CONTACT_RECIPIENT}?subject=${encodeURIComponent('Siber
     <h2>İlk görüşmede neyi netleştiriyoruz?</h2>
     <p>İncelemenin hangi kararı destekleyeceğini, kapsama girecek sistemleri, hedef tarihi ve raporu kimin kullanacağını konuşuyoruz. Avrupa’daki bir müşterinin tedarikçi incelemesine hazırlanıyorsanız, hangi kanıtların paylaşılabileceğini ve düzeltme doğrulamasının takvime sığıp sığmadığını da ele alıyoruz.</p>
     <p>Teslimatın içeriğini görmek için <a href="/resources/sample-security-review-summary/">temsili yönetici özetine</a> bakabilirsiniz. Hizmet detayları ve örnek rapor İngilizcedir.</p>
-    <p><a href="/contact/">İngilizce teklif formunu açın</a> veya <a href={inquiry}>Türkçe bir proje özeti gönderin</a>.</p>
+    <p>Kurucunun deneyimi ve kamuya açık güvenlik araştırması kayıtları için <a href="/about/">ekip hakkında bilgi alın</a>.</p>
+    <p><a href="/contact/">İngilizce teklif formunu açın</a> veya <EmailLink href={inquiry} data-turkish-inquiry>Türkçe bir proje özeti gönderin</EmailLink>.</p>
   </section>
 </Site>
+
+<script>
+  import { trackInquiry } from '../../lib/analytics';
+
+  for (const link of document.querySelectorAll('[data-turkish-inquiry]')) {
+    link.addEventListener('click', () => trackInquiry('inquiry_email_open', 'general'));
+  }
+</script>
