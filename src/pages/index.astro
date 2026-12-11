@@ -21,10 +21,7 @@ const organization = {
   '@id': new URL('/#organization', Astro.site).href,
   url: new URL('/', Astro.site).href,
   description: positioning.description,
-  areaServed: [
-    { '@type': 'Country', name: 'Türkiye' },
-    { '@type': 'Place', name: 'Europe' },
-  ],
+  areaServed: 'Worldwide',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Cybersecurity services',
@@ -115,7 +112,7 @@ const website = {
     <div class="project-panel">
       <div>
         <h2>Scope your next security review</h2>
-        <p>For SaaS teams in Europe and Türkiye. Share what needs reviewing and your target date, and we’ll reply by email to discuss scope, deliverables, and availability.</p>
+        <p>We work remotely with SaaS teams worldwide. Share what needs reviewing and your target date, and we’ll reply by email to discuss scope, deliverables, and availability.</p>
       </div>
       <a class="button" href="/contact/">Discuss your project <span aria-hidden="true">→</span></a>
     </div>

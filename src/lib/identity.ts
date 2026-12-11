@@ -2,7 +2,7 @@ export const brand = 'Zero Knowledge Security';
 
 export const positioning = {
   title: 'Product Security Consulting for SaaS Teams',
-  description: 'Independent web, API, and AI application security reviews for SaaS teams in Europe and Türkiye preparing for a release or enterprise customer review.',
+  description: 'Independent web, API, and AI application security reviews for SaaS teams worldwide preparing for a release or enterprise customer review.',
   summary: 'Independent product security consulting for SaaS teams.',
 } as const;
 
