@@ -58,12 +58,12 @@ if (Astro.csp) {
           <select id="engagement" name="engagement" data-exposure-engagement={EASM_SLUG}>
             <option value="">{turkish ? 'Kapsamı birlikte belirleyelim' : 'Help me scope a project'}</option>
             <optgroup label={turkish ? 'Tanımlı hizmetler' : 'Defined engagements'}>
-              {offers.map(({ slug, title }) => (
+              {offers.map(({ slug, title, brief }) => (
                 <option
                   value={slug}
                   lang="en"
                   data-service-href={turkish ? turkishOfferPath(turkishOffers[slug]) : `/engagements/${slug}/`}
-                  data-inquiry-brief={turkish ? turkishOffers[slug].brief : undefined}
+                  data-inquiry-brief={turkish ? turkishOffers[slug].brief : brief}
                 >{title}</option>
               ))}
             </optgroup>
@@ -79,8 +79,8 @@ if (Astro.csp) {
             </select>
           </div>
           <label for="message">{turkish ? 'Nasıl yardımcı olabiliriz?' : 'How can we help?'}</label>
-          {turkish && <p id="inquiry-brief" hidden></p>}
-          <textarea id="message" name="message" rows="5" required maxlength="5000" aria-describedby={turkish ? 'inquiry-brief form-note' : 'form-note'}></textarea>
+          <p id="inquiry-brief" hidden></p>
+          <textarea id="message" name="message" rows="5" required maxlength="5000" aria-describedby="inquiry-brief form-note"></textarea>
           <div hidden><label for="website">{turkish ? 'Web sitesi' : 'Website'}</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
           <p id="form-note">{turkish ? 'Amacınızı ve varsa hedef tarihi belirtin. Kimlik bilgilerini, iç kanıtları ve hassas olay ayrıntılarını yalnızca üzerinde anlaştığımız güvenli kanaldan paylaşın. ' : 'For your brief, include your goal and target date if known. Share credentials, internal evidence, and sensitive incident details through an agreed secure channel. See our '}<a href={turkish ? '/privacy/#tr' : '/privacy/'}>{turkish ? 'Gizlilik bildirimini okuyun' : 'privacy notice'}</a>.</p>
           <button class="button" type="submit">{turkish ? 'Proje talebini gönder' : 'Send project inquiry'}</button>

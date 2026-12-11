@@ -122,6 +122,7 @@ test('a recruitment inquiry preserves the hiring context', async ({ page }) => {
 test('the email alternative tracks the selected engagement without copying form data', async ({ page }) => {
   await page.goto('/contact/');
   await page.getByLabel('Engagement').selectOption('ai-security-review');
+  await expect(page.locator('#inquiry-brief')).toContainText('kinds of data it handles');
   await page.getByLabel('How can we help?').fill('Contact draft kept out of the email URL');
 
   const draft = await page.getByRole('link', { name: 'Open a project email draft' }).getAttribute('href');
