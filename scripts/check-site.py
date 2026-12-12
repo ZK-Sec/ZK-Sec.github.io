@@ -30,6 +30,8 @@ class Page(PolicyMetadata):
         self.descriptions = []
         self.visible_dates = []
         self.canonicals = []
+        self.language = None
+        self.alternates = {}
         self.meta = {}
         self.robots_rules = set()
         self.links = []
@@ -51,6 +53,13 @@ class Page(PolicyMetadata):
     def handle_starttag(self, tag, attrs):
         super().handle_starttag(tag, attrs)
         attributes = dict(attrs)
+        if tag == "html":
+            self.language = attributes.get("lang")
+        if tag == "link" and attributes.get("rel") == "alternate" and "hreflang" in attributes:
+            assert self.in_head, "Language alternates must be in the document head"
+            locale = attributes["hreflang"]
+            assert locale not in self.alternates, f"Duplicate language alternate: {locale}"
+            self.alternates[locale] = attributes.get("href")
         if attributes.get("id"):
             self.ids.append(attributes["id"])
         if attributes.get("data-configured") == "yes":
@@ -262,6 +271,24 @@ for file, page in pages.items():
             assert unquote(url.fragment) in pages[destination].ids, f"{file}: missing anchor in {target}"
 
 assert canonicals == set(entries), "Sitemap and canonical pages differ"
+canonical_pages = {page.canonical: page for page in pages.values() if page.canonical}
+for canonical, page in canonical_pages.items():
+    expected_language = "tr" if urlsplit(canonical).path.startswith("/tr/") else "en"
+    assert page.language == expected_language, f"{canonical}: incorrect document language"
+    if not page.alternates:
+        assert expected_language == "en", f"{canonical}: missing language alternates"
+        continue
+    assert {"en", "tr"} <= page.alternates.keys() <= {"en", "tr", "x-default"}, (
+        f"{canonical}: unexpected language alternate set"
+    )
+    assert page.alternates[expected_language] == canonical, f"{canonical}: missing self-reference"
+    for locale, alternate in page.alternates.items():
+        alternate_page = canonical_pages.get(alternate)
+        assert alternate_page is not None, f"{canonical}: alternate is not a canonical sitemap URL: {alternate}"
+        assert alternate_page.alternates == page.alternates, f"{canonical}: alternate set differs on {alternate}"
+        if locale != "x-default":
+            assert alternate_page.language == locale, f"{canonical}: wrong alternate language for {alternate}"
+
 llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
 brand = pages[ROOT / "index.html"].meta["og:site_name"]
 assert llms.startswith(f"# {brand}\n\n> "), "llms.txt must lead with the brand and summary"
@@ -290,4 +317,4 @@ while pending:
 
 orphans = set(site_links) - reachable
 assert not orphans, f"Pages unreachable from homepage navigation: {sorted(orphans)}"
-print(f"Verified {len(entries)} sitemap URLs, HTML metadata, local links, navigation, crawler access, llms.txt, and CNAME.")
+print(f"Verified {len(entries)} sitemap URLs, HTML metadata, reciprocal language alternates, local links, navigation, crawler access, llms.txt, and CNAME.")
