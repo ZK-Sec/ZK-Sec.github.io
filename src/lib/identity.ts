@@ -16,6 +16,7 @@ export const positioning = {
 
 export const founder = {
   name: 'Mithat Gögebakan',
+  languageAlternates: { en: '/mithat-gogebakan/', tr: '/tr/mithat-gogebakan/' },
   profile: 'https://cz.linkedin.com/in/mgogebakan/en',
   disclosureCredit: 'https://bounty.github.com/researchers/mithatgogebakan.html',
   fogBugzAcknowledgment: 'https://support.fogbugz.com/en-us/article/53596-reporting-security-issues-on-fogbugz',

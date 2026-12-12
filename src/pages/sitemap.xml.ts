@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { founder } from '../lib/identity';
 import { offers } from '../lib/offers';
 import { resources, turkishResourcePublications } from '../lib/resources';
 import { services } from '../lib/services';
@@ -7,13 +8,15 @@ import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 // Record significant published changes to these pages, independently of build dates.
 const contentUpdates: Record<string, string> = {
   '/': '2026-12-11',
-  '/about/': '2026-12-11',
+  '/about/': '2026-12-12',
+  [founder.languageAlternates.en]: '2026-12-12',
+  [founder.languageAlternates.tr]: '2026-12-12',
   '/contact/': '2026-12-11',
   '/engagement-process/': '2026-12-11',
   '/privacy/': '2026-12-11',
   '/tr/': '2026-12-11',
   '/tr/calisma-sureci/': '2026-12-11',
-  '/tr/hakkimizda/': '2026-12-11',
+  '/tr/hakkimizda/': '2026-12-12',
   '/tr/iletisim/': '2026-12-11',
   [turkishOfferPath(turkishOffers['external-attack-surface-management'])]: '2026-12-11',
   [turkishOfferPath(turkishOffers['secure-development-workshop'])]: '2026-12-11',
@@ -22,6 +25,7 @@ const contentUpdates: Record<string, string> = {
 export const GET: APIRoute = ({ site }) => {
   const paths = [
     '/', '/tr/', '/tr/hakkimizda/', '/tr/iletisim/', '/tr/calisma-sureci/', '/services/', '/about/', '/contact/', '/privacy/', '/resources/', '/engagement-process/',
+    ...Object.values(founder.languageAlternates),
     ...services.map(({ slug }) => `/services/${slug}/`),
     ...offers.map(({ slug }) => `/engagements/${slug}/`),
     ...Object.values(turkishOffers).map(turkishOfferPath),

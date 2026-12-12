@@ -1,0 +1,96 @@
+---
+import Site from '../layouts/Site.astro';
+import { brand, founder } from '../lib/identity';
+
+const { lang } = Astro.props as { lang: 'en' | 'tr' };
+const turkish = lang === 'tr';
+const description = turkish
+  ? 'Zero Knowledge Security kurucusu Mithat Gögebakan’ın uygulama güvenliği araştırmaları, sorumlu bildirimleri ve akademik atıfları.'
+  : 'Meet Mithat Gögebakan, founder of Zero Knowledge Security, and explore his application security research, responsible disclosures, and academic citations.';
+const research = [
+  {
+    title: 'CMS Made Simple',
+    detail: turkish
+      ? 'Gögebakan’ın 2017 tarihli güvenlik bildirimi, Diogo Miguel Reis Silva’nın Instituto Superior Técnico’da hazırladığı 2018 tarihli ZAP-ESUP yüksek lisans tezinde gerçek bir vaka olarak ele alındı.'
+      : 'Diogo Miguel Reis Silva’s 2018 ZAP-ESUP master’s thesis at Instituto Superior Técnico discusses Gögebakan’s 2017 security disclosure as a case study.',
+    href: 'https://scholar.tecnico.ulisboa.pt/records/6KDd7OoSYCJxmBJph2-oSJWeXFDf1VilkGdQ?lang=en',
+    label: turkish ? 'Üniversitenin tez kaydı' : 'University thesis record',
+  },
+  {
+    title: 'GitHub Bug Bounty',
+    detail: turkish
+      ? 'GitHub, 2016’da Gögebakan’ın bir web güvenliği sorununu bildirdiğini ve ardından düzeltme uyguladığını kayıt altına aldı.'
+      : 'GitHub records a web security issue Gögebakan reported in 2016 and the fix that followed.',
+    href: founder.disclosureCredit,
+    label: turkish ? 'GitHub araştırmacı kaydı' : 'GitHub researcher record',
+  },
+  {
+    title: 'BigTree CMS',
+    detail: turkish
+      ? 'BigTree CMS, 4.2.24 sürüm notlarında bir güvenlik açığı bildirimi için Gögebakan’a teşekkür etti.'
+      : 'BigTree CMS credits Gögebakan for a vulnerability report in its 4.2.24 release notes.',
+    href: 'https://github.com/bigtreecms/BigTree-CMS#4224',
+    label: turkish ? 'BigTree CMS sürüm notları' : 'BigTree CMS release notes',
+  },
+  {
+    title: 'FogBugz',
+    detail: turkish
+      ? 'FogBugz, sorumlu bildirim kayıtlarında Gögebakan ve Daniel Bishtawi’ye birlikte teşekkür ediyor.'
+      : 'FogBugz credits Gögebakan and Daniel Bishtawi in its responsible disclosure acknowledgments.',
+    href: founder.fogBugzAcknowledgment,
+    label: turkish ? 'FogBugz bildirim kayıtları' : 'FogBugz disclosure acknowledgments',
+  },
+];
+const profileUrl = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${profileUrl}#webpage`,
+  url: profileUrl,
+  inLanguage: lang,
+  name: founder.name,
+  description,
+  isPartOf: { '@id': new URL('/#website', Astro.site).href },
+  mainEntity: {
+    '@type': 'Person',
+    '@id': new URL('/about/#founder', Astro.site).href,
+    name: founder.name,
+    jobTitle: turkish ? 'Kurucu' : 'Founder',
+    worksFor: { '@id': new URL('/#organization', Astro.site).href },
+    sameAs: [founder.profile, founder.disclosureCredit],
+  },
+  citation: research.map(({ href }) => href),
+};
+---
+<Site {lang} title={founder.name} {description} languageAlternates={founder.languageAlternates}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="section page-intro">
+    <div class="wrap">
+      <p class="eyebrow">{turkish ? `${brand} kurucusu` : `Founder of ${brand}`}</p>
+      <h1>{founder.name}</h1>
+      <p class="lede">{turkish
+        ? 'Mithat Gögebakan, uygulama güvenliği araştırmacısı ve Zero Knowledge Security’nin kurucusu. Netsparker’da (bugünkü Invicti) web uygulamalarının güvenliği üzerine araştırmalar yayımladı.'
+        : 'Mithat Gögebakan is an application security researcher and the founder of Zero Knowledge Security. At Netsparker, now Invicti, he published research on web application security.'}</p>
+      <div class="actions">
+        <a class="text-link" href={founder.profile}>LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={turkish ? '/tr/hakkimizda/' : '/about/'}>{turkish ? 'Şirket hakkında' : 'About the company'} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="section band">
+    <div class="wrap">
+      <h2>{turkish ? 'Kamuya açık araştırma kayıtları' : 'Public research records'}</h2>
+      <ul class="approach-list" role="list">
+        {research.map(({ title, detail, href, label }) => (
+          <li><h3>{title}</h3><p>{detail}</p><a href={href}>{label}</a></li>
+        ))}
+      </ul>
+      <h2>{turkish ? 'Teknik yazılar' : 'Technical writing'}</h2>
+      <p>{turkish
+        ? 'Arka Kapı Dergi, 2019’da 7. sayısında Gögebakan’ın web uygulamalarında istemci taraflı statik analiz üzerine yazısını yayımladı.'
+        : 'In 2019, Arka Kapı Dergi published Gögebakan’s article on client-side static analysis for web applications in its seventh issue.'}
+        {' '}<a href="https://arkakapidergi.com/?p=694">{turkish ? 'Dergi arşivi' : 'Magazine archive'}</a>
+      </p>
+    </div>
+  </section>
+</Site>
