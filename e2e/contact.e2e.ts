@@ -152,3 +152,20 @@ test('the exposure baseline has its own quote path', async ({ page }) => {
   await expect(page.getByLabel('Engagement')).toHaveValue('external-attack-surface-management');
   await expect(page.getByLabel('Exposure coverage')).toHaveValue('baseline');
 });
+
+test('switching contact language keeps the selected offer and monitoring scope', async ({ page }) => {
+  await page.goto('/contact/');
+  await page.locator('#engagement').selectOption('external-attack-surface-management');
+  await page.locator('#exposure-scope').selectOption('monitoring');
+  const turkish = page.locator('[data-contact-language][lang="tr"]').filter({ visible: true }).last();
+  await turkish.click();
+  await expect(page).toHaveURL(/\/tr\/iletisim\/\?engagement=external-attack-surface-management&scope=monitoring$/);
+  await expect(page.locator('#engagement')).toHaveValue('external-attack-surface-management');
+  await expect(page.locator('#exposure-scope')).toHaveValue('monitoring');
+
+  await page.locator('#engagement').selectOption('ai-security-review');
+  const english = page.locator('[data-contact-language][lang="en"]').filter({ visible: true }).last();
+  await english.click();
+  await expect(page).toHaveURL(/\/contact\/\?engagement=ai-security-review$/);
+  await expect(page.locator('#engagement')).toHaveValue('ai-security-review');
+});

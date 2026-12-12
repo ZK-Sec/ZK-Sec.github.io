@@ -12,6 +12,7 @@
   const scopeChoice = document.getElementById('exposure-scope-choice');
   const exposureScope = document.getElementById('exposure-scope');
   const emailLinks = document.querySelectorAll('[data-inquiry-email]');
+  const languageLinks = document.querySelectorAll('[data-contact-language]');
   const emailNote = document.getElementById('email-inquiry-note');
   const defaultEmailNote = emailNote.textContent;
   const contactContext = document.getElementById('contact-context');
@@ -45,6 +46,17 @@
     if (serviceHref) {
       contextLink.href = serviceHref;
       contextLink.textContent = title;
+    }
+
+    // The four shared offers exist in both contact forms. English-only services do not.
+    const sharedOffer = serviceHref?.startsWith('/engagements/') || serviceHref?.startsWith('/tr/hizmetler/');
+    for (const link of languageLinks) {
+      const url = new URL(link.href);
+      if (sharedOffer) url.searchParams.set('engagement', option.value);
+      else url.searchParams.delete('engagement');
+      if (exposureSelected && exposureScope.value) url.searchParams.set('scope', exposureScope.value);
+      else url.searchParams.delete('scope');
+      link.href = url.href;
     }
 
     const scope = exposureSelected && exposureScope.value ? exposureScope.selectedOptions[0].text : '';
