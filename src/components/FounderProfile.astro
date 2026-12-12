@@ -7,6 +7,7 @@ const turkish = lang === 'tr';
 const description = turkish
   ? 'Zero Knowledge Security kurucusu Mithat Gögebakan’ın uygulama güvenliği araştırmaları, sorumlu bildirimleri ve akademik atıfları.'
   : 'Meet Mithat Gögebakan, founder of Zero Knowledge Security, and explore his application security research, responsible disclosures, and academic citations.';
+const title = turkish ? `${founder.name} – Kurucu profili` : `${founder.name} – Founder Profile`;
 const research = [
   {
     title: 'CMS Made Simple',
@@ -62,7 +63,7 @@ const schema = {
   citation: research.map(({ href }) => href),
 };
 ---
-<Site {lang} title={founder.name} {description} languageAlternates={founder.languageAlternates}>
+<Site {lang} {title} {description} languageAlternates={founder.languageAlternates}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <section class="section page-intro">
     <div class="wrap">

@@ -18,6 +18,8 @@ export const GET: APIRoute = ({ site }) => {
     [
       link('About Zero Knowledge Security', '/about/', 'Founder background and public disclosure acknowledgments.'),
       link('Zero Knowledge Security hakkında', '/tr/hakkimizda/', 'Founder background and public disclosure acknowledgments in Turkish.'),
+      link(founder.name + ' – Founder Profile', founder.languageAlternates.en, 'Application security research and academic citations.'),
+      link(founder.name + ' – Kurucu profili', founder.languageAlternates.tr, 'Uygulama güvenliği araştırmaları ve akademik atıflar.'),
       link('Service catalog', '/services/', 'Overview of defined engagements and consulting services.'),
       link('Türkçe siber güvenlik danışmanlığı', '/tr/', 'Turkish-language overview of independent web, API, and AI security reviews for SaaS teams worldwide.'),
       link('Türkçe iletişim', '/tr/iletisim/', 'Submit a Turkish-language project inquiry.'),
