@@ -2,6 +2,7 @@
 import Site from '../../../layouts/Site.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ServiceSchema from '../../../components/ServiceSchema.astro';
+import ReviewFit from '../../../components/ReviewFit.astro';
 import { turkishOffers, turkishOfferPath } from '../../../lib/turkish-offers';
 import { EASM_SLUG, offers } from '../../../lib/offers';
 
@@ -41,6 +42,9 @@ const english = `/engagements/${id}/`;
       </div>
     </div>
   </section>
+  {(id === 'application-security-review' || id === 'ai-security-review') && (
+    <ReviewFit review={id} lang="tr" />
+  )}
   <section class="section band">
     <div class="wrap split">
       <div><h2>Kimler için uygun?</h2><p>{offer.fit}</p></div>

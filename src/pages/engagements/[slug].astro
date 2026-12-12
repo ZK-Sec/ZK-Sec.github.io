@@ -2,6 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ServiceSchema from '../../components/ServiceSchema.astro';
+import ReviewFit from '../../components/ReviewFit.astro';
 import { offers } from '../../lib/offers';
 import { customerEvidenceGuide, sampleReport, scopingGuides } from '../../lib/resources';
 import { turkishOffers, turkishOfferPath } from '../../lib/turkish-offers';
@@ -41,6 +42,9 @@ const guide = scopingGuides.find(({ engagement: slug }) => slug === offer.slug);
       </div>
     </div>
   </section>
+  {(offer.slug === 'application-security-review' || offer.slug === 'ai-security-review') && (
+    <ReviewFit review={offer.slug} />
+  )}
   <section class="section band">
     <div class="wrap split">
       <div><h2>Who it’s for</h2><p>{offer.fit}</p></div>
