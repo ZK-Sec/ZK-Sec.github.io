@@ -38,6 +38,7 @@ const inquiryCategory = new URL(contactHref, canonical).searchParams.get('engage
 const path = Astro.url.pathname;
 const home = path === '/';
 const turkish = lang === 'tr';
+const socialLocale = { en: 'en_US', tr: 'tr_TR' };
 const siteHome = turkish ? '/tr/' : '/';
 const servicesHref = turkish ? '/tr/#hizmetler' : '/services/';
 const servicesLabel = turkish ? 'Hizmetler' : 'Services';
@@ -98,6 +99,8 @@ const article = articleHeadline && {
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     {articlePublishedOn && <meta property="article:published_time" content={articlePublishedOn} />}
+    <meta property="og:locale" content={socialLocale[lang]} />
+    {languageAlternates?.[languageLink.lang] && <meta property="og:locale:alternate" content={socialLocale[languageLink.lang]} />}
     <meta property="og:site_name" content={brand} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
