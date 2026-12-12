@@ -35,6 +35,7 @@ class Page(PolicyMetadata):
         self.meta = {}
         self.robots_rules = set()
         self.links = []
+        self.images_without_alt = []
         self.navigation = []
         self.entry_assets = set()
         self.ids = []
@@ -88,6 +89,8 @@ class Page(PolicyMetadata):
         if tag == "link" and attributes.get("rel") == "canonical":
             assert self.in_head, "The canonical must be in the document head"
             self.canonicals.append(attributes.get("href"))
+        if tag == "img" and attributes.get("alt") is None:
+            self.images_without_alt.append(attributes.get("src", "(no source)"))
         if tag in {"a", "link", "script", "img"}:
             target = attributes.get("href") or attributes.get("src")
             if target:
@@ -156,6 +159,7 @@ for file, page in pages.items():
     policy_error = page.policy_error()
     assert policy_error is None, f"{file}: {policy_error}"
 
+    assert not page.images_without_alt, f"{file}: images missing alt: {page.images_without_alt}"
     assert page.headings == 1, f"{file}: expected one h1"
     assert page.title_count == 1 and page.title.strip() and page.title not in titles, f"{file}: missing or duplicate title"
     assert len(page.descriptions) == 1 and page.description and page.description not in descriptions, (
