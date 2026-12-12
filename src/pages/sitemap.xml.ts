@@ -1,12 +1,14 @@
 import type { APIRoute } from 'astro';
 import { founder } from '../lib/identity';
 import { offers } from '../lib/offers';
-import { resources, turkishResourcePublications } from '../lib/resources';
+import { aiGuideLanguageAlternates, aiGuideUpdatedOn, resources, turkishResourcePublications } from '../lib/resources';
 import { services } from '../lib/services';
 import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 
 // Record significant published changes to these pages, independently of build dates.
 const contentUpdates: Record<string, string> = {
+  [aiGuideLanguageAlternates.en]: aiGuideUpdatedOn.slice(0, 10),
+  [aiGuideLanguageAlternates.tr]: aiGuideUpdatedOn.slice(0, 10),
   '/': '2026-12-11',
   '/about/': '2026-12-12',
   [founder.languageAlternates.en]: '2026-12-12',
@@ -37,11 +39,12 @@ export const GET: APIRoute = ({ site }) => {
       return `<url><loc>${location}</loc>${updatedOn ? `<lastmod>${updatedOn}</lastmod>` : ''}</url>`;
     }),
     ...Object.values(turkishResourcePublications).map(({ path, publishedOn }) =>
-      `<url><loc>${new URL(path, site)}</loc><lastmod>${publishedOn.slice(0, 10)}</lastmod></url>`,
+      `<url><loc>${new URL(path, site)}</loc><lastmod>${contentUpdates[path] ?? publishedOn.slice(0, 10)}</lastmod></url>`,
     ),
     ...resources.map(({ slug, publishedOn }) => {
-      const location = new URL(`/resources/${slug}/`, site);
-      return `<url><loc>${location}</loc><lastmod>${publishedOn.slice(0, 10)}</lastmod></url>`;
+      const path = `/resources/${slug}/`;
+      const location = new URL(path, site);
+      return `<url><loc>${location}</loc><lastmod>${contentUpdates[path] ?? publishedOn.slice(0, 10)}</lastmod></url>`;
     }),
   ].join('');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`, {

@@ -3,16 +3,21 @@ import { brand } from '../lib/identity';
 
 interface Props {
   publishedOn: string;
+  updatedOn?: string;
   lang?: 'en' | 'tr';
 }
 
-const { publishedOn, lang = 'en' } = Astro.props;
-const publicationDate = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(publishedOn));
+const { publishedOn, updatedOn, lang = 'en' } = Astro.props;
+const formatDate = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' });
 ---
 <p class="guide-attribution">
   <a href={lang === 'tr' ? '/tr/hakkimizda/' : '/about/'} rel="author">{brand}</a>
   <span aria-hidden="true">·</span>
-  <time datetime={publishedOn}>{publicationDate}</time>
+  <time datetime={publishedOn}>{formatDate.format(new Date(publishedOn))}</time>
+  {updatedOn && <>
+    <span aria-hidden="true">·</span>
+    {lang === 'tr' ? 'Güncellendi' : 'Updated'} <time datetime={updatedOn}>{formatDate.format(new Date(updatedOn))}</time>
+  </>}
 </p>
 
 <style>

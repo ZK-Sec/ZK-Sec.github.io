@@ -1,0 +1,33 @@
+---
+interface Props {
+  lang?: 'en' | 'tr';
+}
+
+const { lang = 'en' } = Astro.props;
+const copy = lang === 'tr' ? {
+  title: 'Örnek AI güvenlik incelemesi teslimatı',
+  intro: 'Temsili senaryo. Bir SaaS destek asistanı, müşteri çalışma alanındaki belgelerden yanıt üretir ve destek bileti taslağı hazırlar. Aşağıdaki kayıt, gerçek bir müşteri incelemesinin sonucu değildir.',
+  rows: [
+    ['Yayın kararı', 'Müşterilere açılacak pilotu bekletin. Ürün sorumlusu, belge erişimi ve bilet gönderimi kontrollerinin doğrulandığını gösteren iki kaydı onayladıktan sonra kararı yeniden değerlendirsin.'],
+    ['Belge erişimi · doğrulama bekliyor', 'Kabul ölçütü: Her kullanıcı rolü yalnızca kendi çalışma alanında yetkili olduğu belgeleri yanıt, alıntı ve önizlemede görebilir. Beklenen kanıt: Rol ve çalışma alanı bazında beklenen ve gözlenen sonuçların kaydı. Sorumlu: Uygulama ekibi.'],
+    ['Bilet gönderimi · doğrulama bekliyor', 'Kabul ölçütü: Asistan taslak oluşturabilir. Gönderim, yetkili bir kişinin ilgili taslağa verdiği onayla gerçekleşir. Beklenen kanıt: Onay ve gönderim olaylarını birbirine bağlayan denetim kaydı. Sorumlu: Entegrasyon ekibi.'],
+    ['Yeniden inceleme', 'Yeni belge kaynağı, rol veya yazma yetkisi eklendiğinde etkilenen kabul ölçütlerini tekrar değerlendirin. Karar kaydına inceleme tarihini, sorumluyu ve açık istisnaları ekleyin.'],
+  ],
+} : {
+  title: 'Sample AI security review deliverable',
+  intro: 'Illustrative scenario. A SaaS support assistant answers from customer workspace documents and drafts support tickets. This record shows the format of a review outcome and uses no real client findings.',
+  rows: [
+    ['Release decision', 'Hold the customer pilot. The product owner revisits the decision after approving evidence for document access and ticket submission controls.'],
+    ['Document access · verification pending', 'Acceptance criterion: Each role can see only authorized documents from its own workspace in answers, citations, and previews. Expected evidence: a record of expected and observed outcomes by role and workspace. Owner: application team.'],
+    ['Ticket submission · verification pending', 'Acceptance criterion: The assistant can draft a ticket. Submission requires an authorized person to approve that draft. Expected evidence: an audit record linking approval and submission. Owner: integration team.'],
+    ['Review triggers', 'Reassess the affected acceptance criteria when adding a document source, role, or write permission. Record the review date, owner, and remaining exceptions.'],
+  ],
+};
+---
+<section class="card guide-example" aria-labelledby="sample-ai-review">
+  <h2 id="sample-ai-review">{copy.title}</h2>
+  <p>{copy.intro}</p>
+  <dl class="proposal-checklist">
+    {copy.rows.map(([label, detail]) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}
+  </dl>
+</section>

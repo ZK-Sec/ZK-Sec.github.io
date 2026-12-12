@@ -197,7 +197,12 @@ for file, page in pages.items():
         assert published and page.meta.get("article:published_time") == published and published in page.visible_dates, (
             f"{file}: guide publication date must agree in the page, social metadata, and Article schema"
         )
-        assert sitemap_dates.get(page.canonical) == (article.get("dateModified") or published)[:10], (
+        modified = article.get("dateModified")
+        if modified:
+            assert modified in page.visible_dates and page.meta.get("article:modified_time") == modified, (
+                f"{file}: guide update date must agree in the page, social metadata, and Article schema"
+            )
+        assert sitemap_dates.get(page.canonical) == (modified or published)[:10], (
             f"{file}: sitemap lastmod must reflect the latest dated content"
         )
         assert article.get("author", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect article author"

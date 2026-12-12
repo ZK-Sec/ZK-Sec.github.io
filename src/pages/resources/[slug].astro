@@ -3,7 +3,8 @@ import Site from '../../layouts/Site.astro';
 import GuideAttribution from '../../components/GuideAttribution.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import GuideBrief from '../../components/GuideBrief.astro';
-import { aiGuideLanguageAlternates, customerEvidenceGuide, exposureGuideLanguageAlternates, guides, resourceSocialImage, sampleReport, verificationGuide, workshopGuideLanguageAlternates } from '../../lib/resources';
+import AiReleaseExample from '../../components/AiReleaseExample.astro';
+import { aiGuideLanguageAlternates, aiGuideUpdatedOn, customerEvidenceGuide, exposureGuideLanguageAlternates, guides, resourceSocialImage, sampleReport, verificationGuide, workshopGuideLanguageAlternates } from '../../lib/resources';
 import { offers } from '../../lib/offers';
 import { services } from '../../lib/services';
 
@@ -20,20 +21,23 @@ export function getStaticPaths() {
 }
 
 const { guide, engagement, serviceHref, contactHref } = Astro.props;
+const isAiGuide = Astro.url.pathname === aiGuideLanguageAlternates.en;
+const updatedOn = isAiGuide ? aiGuideUpdatedOn : undefined;
 const languageAlternates = [aiGuideLanguageAlternates, exposureGuideLanguageAlternates, workshopGuideLanguageAlternates]
   .find(({ en }) => Astro.url.pathname === en);
 ---
-<Site title={guide.seoTitle} description={guide.description} articleHeadline={guide.title} articlePublishedOn={guide.publishedOn} articleReferences={'references' in guide ? guide.references : undefined} socialImage={resourceSocialImage(guide)} contactHref={contactHref} {languageAlternates}>
+<Site title={guide.seoTitle} description={guide.description} articleHeadline={guide.title} articlePublishedOn={guide.publishedOn} articleUpdatedOn={updatedOn} articleReferences={'references' in guide ? guide.references : undefined} socialImage={resourceSocialImage(guide)} contactHref={contactHref} {languageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current={guide.title} />
       <h1>{guide.title}</h1>
       <p class="lede">{guide.description}</p>
-      <GuideAttribution publishedOn={guide.publishedOn} />
+      <GuideAttribution publishedOn={guide.publishedOn} {updatedOn} />
       <a class="text-link guide-jump" href="#project-brief">Jump to the project brief <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
       {guide.sections.map(({ title, text }) => <section><h2>{title}</h2><p>{text}</p></section>)}
+      {isAiGuide && <AiReleaseExample />}
       {'example' in guide && (
         <section class="card guide-example" aria-labelledby="example-title">
           <h2 id="example-title">{guide.example.title}</h2>

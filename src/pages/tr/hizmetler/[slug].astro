@@ -82,6 +82,9 @@ const english = `/engagements/${id}/`;
     <aside class="card guide-panel">
       <h2>Tekliften önce inceleyin</h2>
       {offer.guide && <p><a class="text-link" href={offer.guide.path}>{offer.guide.label}</a></p>}
+      {offer.guide && id === 'ai-security-review' && (
+        <p><a class="text-link" href={`${offer.guide.path}#sample-ai-review`}>Örnek AI güvenlik incelemesi teslimatı</a></p>
+      )}
       <p><a class="text-link" href="/tr/ornek-guvenlik-inceleme-raporu/">Temsili yönetici özeti</a></p>
       <p><a class="text-link" href="/tr/calisma-sureci/">Teklif ve çalışma süreci</a></p>
       <p><a class="text-link" href="/tr/calisma-sureci/#teklifleri-karsilastirin">Güvenlik incelemesi tekliflerini karşılaştırın</a></p>

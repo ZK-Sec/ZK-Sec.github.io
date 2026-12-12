@@ -28,6 +28,8 @@ export const turkishResourcePublications = {
   sampleReport: { path: '/tr/ornek-guvenlik-inceleme-raporu/', publishedOn: '2026-12-11T14:32:52Z' },
 } as const;
 
+export const aiGuideUpdatedOn = '2026-12-12T09:09:00Z';
+
 export const aiGuideReferences = [
   { title: 'NIST Generative Artificial Intelligence Profile', href: 'https://doi.org/10.6028/NIST.AI.600-1' },
   { title: 'OWASP Top 10 for LLM and Generative AI Applications', href: 'https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/' },
@@ -65,15 +67,6 @@ export const guides = [
     engagement: 'ai-security-review',
     title: 'AI application security checklist before launch',
     description: 'Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.',
-    example: {
-      title: 'Example release decision for an AI workflow',
-      terms: [
-        { label: 'Feature', detail: 'A knowledge assistant searches internal support documentation (illustrative).' },
-        { label: 'Control question', detail: 'Can users access only the documents that their organizational role already permits?' },
-        { label: 'Verification', detail: 'The release owner agrees on representative roles and records how the permissions are verified.' },
-        { label: 'Ownership', detail: 'Assign someone to review exceptions and decide if the launch should remain limited.' },
-      ],
-    },
     brief: ['The application or workflow and the release decision it supports', 'User roles, data categories and connected tools', 'Production target date and review owner', 'Controls that must be verified before release'],
     references: aiGuideReferences,
     sections: [

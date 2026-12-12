@@ -3,7 +3,8 @@ import Site from '../../../layouts/Site.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import GuideBrief from '../../../components/GuideBrief.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
-import { aiGuideLanguageAlternates, aiGuideReferences, turkishResourcePublications } from '../../../lib/resources';
+import AiReleaseExample from '../../../components/AiReleaseExample.astro';
+import { aiGuideLanguageAlternates, aiGuideReferences, aiGuideUpdatedOn, turkishResourcePublications } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
 const title = 'SaaS Yapay Zekâ Güvenliği İncelemesinde Neler Kapsanmalı?';
@@ -19,13 +20,13 @@ const brief = [
   'Pilot veya yayın tarihi ve doğrulanacak kontroller',
 ];
 ---
-<Site lang="tr" title="SaaS Yapay Zekâ Güvenliği Kapsam Rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleReferences={aiGuideReferences} contactHref={contact} languageAlternates={aiGuideLanguageAlternates}>
+<Site lang="tr" title="SaaS Yapay Zekâ Güvenliği Kapsam Rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={aiGuideUpdatedOn} articleReferences={aiGuideReferences} contactHref={contact} languageAlternates={aiGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <Breadcrumbs lang="tr" current={title} />
       <h1>{title}</h1>
       <p class="lede">Müşteriye açılan bir yapay zekâ özelliği için incelemeye, kullanıcının hangi bilgiyi görebileceğini ve sistemin hangi işlemleri yapabileceğini yazarak başlayın. Bu iki sınır, bağımsız değerlendirmenin hangi kararı destekleyeceğini somutlaştırır.</p>
-      <GuideAttribution lang="tr" {publishedOn} />
+      <GuideAttribution lang="tr" {publishedOn} updatedOn={aiGuideUpdatedOn} />
       <a class="text-link guide-jump" href="#project-brief">Proje özeti şablonuna geçin <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
@@ -45,6 +46,7 @@ const brief = [
           <div><dt>Yayına çıkış koşulları</dt><dd>Doğrulanacak kontroller, açık kalan istisnalar ve karar sahibi. Yeni veri kaynağı veya araç eklendiğinde incelemenin ne zaman yenileneceğini de kaydedin.</dd></div>
         </dl>
       </section>
+      <AiReleaseExample lang="tr" />
       <section class="card" aria-labelledby="sample-brief">
         <h2 id="sample-brief">Örnek teklif özeti</h2>
         <p>“SaaS destek asistanımız her müşterinin kendi yardım belgelerini kullanacak ve destek bileti taslağı oluşturacak. İnceleme, çalışma alanları arasındaki belge sınırlarını ve bilet oluşturmak için gereken insan onayını kapsasın. Pilot öncesi doğrulanacak kontrolleri ve kalan istisnaları bir yayın kontrol listesinde görmek istiyoruz.”</p>
