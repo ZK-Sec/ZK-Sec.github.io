@@ -10,6 +10,8 @@ Zero Knowledge Security operates as Zero Knowledge Teknoloji Anonim Şirketi, a 
 
 - [About Zero Knowledge Security](https://www.zeroknowledges.com/about/): Founder background and public disclosure acknowledgments.
 - [Zero Knowledge Security hakkında](https://www.zeroknowledges.com/tr/hakkimizda/): Founder background and public disclosure acknowledgments in Turkish.
+- [Mithat Gögebakan – Founder Profile](https://www.zeroknowledges.com/mithat-gogebakan/): Application security research and academic citations.
+- [Mithat Gögebakan – Kurucu profili](https://www.zeroknowledges.com/tr/mithat-gogebakan/): Uygulama güvenliği araştırmaları ve akademik atıflar.
 - [Service catalog](https://www.zeroknowledges.com/services/): Overview of defined engagements and consulting services.
 - [Türkçe siber güvenlik danışmanlığı](https://www.zeroknowledges.com/tr/): Turkish-language overview of independent web, API, and AI security reviews for SaaS teams worldwide.
 - [Türkçe iletişim](https://www.zeroknowledges.com/tr/iletisim/): Submit a Turkish-language project inquiry.
