@@ -10,8 +10,8 @@ import { customerEvidenceGuide, sampleReport } from '../lib/resources';
 
 const buyerPaths = [
   { title: 'Review a product release', detail: 'Assess critical workflows and access boundaries before rollout.', href: '/engagements/application-security-review/' },
-  { title: 'Prepare for a customer review', detail: 'Agree on the evidence your customer needs and what can be shared.', href: `/resources/${customerEvidenceGuide.slug}/` },
-  { title: 'Approve a security supplier', detail: 'Align on scope, access, evidence handling, and handoff before kickoff.', href: '/engagement-process/' },
+  { title: 'Prepare for a customer review', detail: 'Identify which records your customer needs and who can share them.', href: `/resources/${customerEvidenceGuide.slug}/` },
+  { title: 'Approve a security supplier', detail: 'Check access requirements, confidentiality and reporting terms.', href: '/engagement-process/' },
 ];
 
 const organization = {
@@ -85,37 +85,46 @@ const website = {
       <EngagementCards />
       <div class="actions">
         <a class="text-link" href="/services/">View all cybersecurity services <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="/services/#threat-intelligence">Threat intelligence and monitoring <span aria-hidden="true">→</span></a>
         <a class="text-link" href="/resources/">Read the buyer guides <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="/tr/" lang="tr">Türkçe danışmanlık sayfası <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
   <section class="section wrap home-evidence" id="about">
     <div>
-      <h2>Evidence for the people making the decision</h2>
-      <p class="lede">Leadership needs to know what could delay a release. Engineering needs to know what to fix and how to verify it. Agree on both deliverables when you scope the review.</p>
+      <h2>What a security report tells you</h2>
+      <p class="lede">The executive summary explains which risks could delay your release. Each technical finding gives engineers a recommended fix and a way to verify it.</p>
       <div class="actions">
         <a class="text-link" href="/engagement-process/">See how engagements work <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="/about/">Meet the practice <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/about/">About the company <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <aside class="card evidence-preview" aria-labelledby="sample-preview">
-      <p class="eyebrow">Illustrative deliverable</p>
+      <p class="eyebrow">Sample executive summary</p>
       <h3 id="sample-preview">Customer workspace release</h3>
       <dl>
-        <div><dt>Decision</dt><dd>Proceed with a limited rollout?</dd></div>
-        <div><dt>Release condition</dt><dd>Verify workspace access boundaries.</dd></div>
-        <div><dt>Verification</dt><dd>Independent follow-up pending.</dd></div>
+        <div><dt>Decision</dt><dd>Hold the limited rollout.</dd></div>
+        <div><dt>Release condition</dt><dd>Verify that the application and API enforce the same role permissions.</dd></div>
+        <div><dt>Verification</dt><dd>The fix is in staging. Independent verification is pending.</dd></div>
       </dl>
       <a class="text-link" href={`/resources/${sampleReport.slug}/`}>Read the sample report <span aria-hidden="true">→</span></a>
     </aside>
+  </section>
+  <section class="wrap practice-overview">
+    <div>
+      <p class="eyebrow">About {brand}</p>
+      <h2>Independent reviews for SaaS teams worldwide</h2>
+    </div>
+    <div>
+      <p>Our founder, {founder.name}, managed third-party security assessments at Tricentis and held research and engineering leadership roles at Invicti.</p>
+      <p>We work remotely and discuss scope in English or Turkish. Before work starts, we agree in writing on the systems in scope and how your team will share sensitive information.</p>
+      <a class="text-link" href={founder.languageAlternates.en}>Explore the founder’s research <span aria-hidden="true">→</span></a>
+    </div>
   </section>
   <section class="section wrap home-cta" id="contact">
     <div class="project-panel">
       <div>
         <h2>Scope your next security review</h2>
-        <p>We work remotely with SaaS teams worldwide. Share what needs reviewing and your target date, and we’ll reply by email to discuss scope, deliverables, and availability.</p>
+        <p>Tell us what you need reviewed and when. We’ll reply by email to discuss scope, reporting and availability.</p>
       </div>
       <a class="button" href="/contact/">Discuss your project <span aria-hidden="true">→</span></a>
     </div>

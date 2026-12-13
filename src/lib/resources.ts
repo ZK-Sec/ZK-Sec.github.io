@@ -20,12 +20,14 @@ export const workshopGuideLanguageAlternates = {
   tr: '/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/',
 };
 
+const editorialUpdate = '2026-12-13T15:38:22Z';
+
 export const turkishResourcePublications = {
-  webGuide: { path: webGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:50:27Z' },
-  aiGuide: { path: aiGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:57:53Z' },
-  exposureGuide: { path: exposureGuideLanguageAlternates.tr, publishedOn: '2026-12-11T18:00:00Z' },
-  workshopGuide: { path: workshopGuideLanguageAlternates.tr, publishedOn: '2026-12-11T18:01:00Z' },
-  sampleReport: { path: '/tr/ornek-guvenlik-inceleme-raporu/', publishedOn: '2026-12-11T14:32:52Z' },
+  webGuide: { path: webGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:50:27Z', updatedOn: editorialUpdate },
+  aiGuide: { path: aiGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:57:53Z', updatedOn: editorialUpdate },
+  exposureGuide: { path: exposureGuideLanguageAlternates.tr, publishedOn: '2026-12-11T18:00:00Z', updatedOn: editorialUpdate },
+  workshopGuide: { path: workshopGuideLanguageAlternates.tr, publishedOn: '2026-12-11T18:01:00Z', updatedOn: editorialUpdate },
+  sampleReport: { path: '/tr/ornek-guvenlik-inceleme-raporu/', publishedOn: '2026-12-11T14:32:52Z', updatedOn: editorialUpdate },
 } as const;
 
 export const aiGuideUpdatedOn = '2026-12-12T09:09:00Z';
@@ -189,6 +191,7 @@ export const verificationGuide = {
 
 export const sampleReport = {
   slug: 'sample-security-review-summary',
+  updatedOn: editorialUpdate,
   publishedOn: firstPublication,
   seoTitle: 'Sample Security Review Executive Summary',
   title: 'Sample security review executive summary',

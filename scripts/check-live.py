@@ -1,7 +1,8 @@
 """Read-only check of the built release against the public GitHub Pages site."""
 
+from argparse import ArgumentParser
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.robotparser import RobotFileParser
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -12,7 +13,11 @@ from csp_policy import PolicyMetadata
 ORIGIN = "https://www.zeroknowledges.com"
 SITEMAP = f"{ORIGIN}/sitemap.xml"
 TIMEOUT = 15
-DIST = Path("dist")
+parser = ArgumentParser(description=__doc__)
+parser.add_argument("--directory", default=Path("dist"), type=Path, help="directory containing the built candidate")
+DIST = parser.parse_args().directory
+if not (DIST / "index.html").is_file() or not (DIST / "sitemap.xml").is_file():
+    parser.error(f"{DIST} is not a built site directory")
 CRAWLER_AGENTS = (
     "Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "OAI-SearchBot", "ChatGPT-User",
     "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
@@ -78,13 +83,40 @@ def read_metadata(response):
     return metadata
 
 
+def open_url(client, request):
+    try:
+        return client.open(request, timeout=TIMEOUT)
+    except (TimeoutError, URLError) as error:
+        if not isinstance(getattr(error, "reason", error), TimeoutError):
+            raise
+        return client.open(request, timeout=TIMEOUT)
+
+
+def verify_edge_headers(response, label, errors):
+    policies = response.headers.get_all("Content-Security-Policy", [])
+    directives = {directive.strip() for policy in policies for directive in policy.split(";")}
+    if "frame-ancestors 'none'" not in directives:
+        errors.append(f"{label}: missing HTTP frame-ancestors protection")
+    if response.headers.get("X-Content-Type-Options", "").strip().lower() != "nosniff":
+        errors.append(f"{label}: missing X-Content-Type-Options: nosniff")
+    hsts = response.headers.get("Strict-Transport-Security", "")
+    attributes = [item.strip().partition("=") for item in hsts.split(";")]
+    max_age = next((value.strip() for name, _, value in attributes if name.strip().lower() == "max-age"), "")
+    if not max_age.isdecimal() or int(max_age) <= 0:
+        errors.append(f"{label}: missing a positive HSTS max-age")
+
+
+def sitemap_pages(tree):
+    return [(entry.findtext("{*}loc"), entry.findtext("{*}lastmod")) for entry in tree.findall(".//{*}url")]
+
+
 opener = build_opener(SecureRedirects())
 opener.addheaders = [("User-Agent", "ZK release verification/1.0")]
 errors = []
 
 for origin in ("http://zeroknowledges.com", "https://zeroknowledges.com", "http://www.zeroknowledges.com", ORIGIN):
     try:
-        with opener.open(f"{origin}/", timeout=TIMEOUT) as response:
+        with open_url(opener, f"{origin}/") as response:
             if response.geturl() != f"{ORIGIN}/":
                 errors.append(f"{origin} ends at {response.geturl()}")
     except (OSError, ValueError) as error:
@@ -102,7 +134,7 @@ alias_targets = {
 for origin in (ORIGIN, "http://zeroknowledges.com", "https://zeroknowledges.com", "http://www.zeroknowledges.com"):
     for alias, target in alias_targets.items():
         try:
-            with direct.open(f"{origin}{alias}", timeout=TIMEOUT) as response:
+            with open_url(direct, f"{origin}{alias}") as response:
                 errors.append(f"{origin}{alias}: returned {response.status} instead of a canonical redirect")
         except HTTPError as error:
             with error:
@@ -111,9 +143,10 @@ for origin in (ORIGIN, "http://zeroknowledges.com", "https://zeroknowledges.com"
         except OSError as error:
             errors.append(f"{origin}{alias}: {error}")
 
-expected = {entry.text for entry in ElementTree.parse(DIST / "sitemap.xml").findall(".//{*}loc")}
+expected_dates = dict(sitemap_pages(ElementTree.parse(DIST / "sitemap.xml")))
+expected = set(expected_dates)
 try:
-    with opener.open(f"{ORIGIN}/robots.txt", timeout=TIMEOUT) as response:
+    with open_url(opener, f"{ORIGIN}/robots.txt") as response:
         robots = response.read().decode("utf-8").splitlines()
         if f"Sitemap: {SITEMAP}" not in robots:
             errors.append("Live robots.txt does not advertise the canonical sitemap.")
@@ -127,7 +160,7 @@ except (OSError, ValueError) as error:
     errors.append(f"Live robots.txt unavailable: {error}")
 
 try:
-    with opener.open(f"{ORIGIN}/llms.txt", timeout=TIMEOUT) as response:
+    with open_url(opener, f"{ORIGIN}/llms.txt") as response:
         if response.geturl() != f"{ORIGIN}/llms.txt" or response.headers.get_content_type() != "text/plain":
             errors.append("Live llms.txt must be a plain-text response at its canonical URL.")
         if response.read() != (DIST / "llms.txt").read_bytes():
@@ -140,7 +173,7 @@ candidate_home.feed((DIST / "index.html").read_text(encoding="utf-8"))
 for bot in CRAWLER_AGENTS:
     request = Request(f"{ORIGIN}/", headers={"User-Agent": bot})
     try:
-        with opener.open(request, timeout=TIMEOUT) as response:
+        with open_url(opener, request) as response:
             metadata = read_metadata(response)
             if (response.geturl() != f"{ORIGIN}/" or response.headers.get("CF-Mitigated")
                     or metadata.canonicals != [f"{ORIGIN}/"] or metadata.title != candidate_home.title):
@@ -149,9 +182,10 @@ for bot in CRAWLER_AGENTS:
         errors.append(f"{bot}: homepage retrieval failed: {error}")
 
 try:
-    with opener.open(SITEMAP, timeout=TIMEOUT) as response:
-        entries = [entry.text for entry in ElementTree.parse(response).findall(".//{*}loc")]
-        live = set(entries)
+    with open_url(opener, SITEMAP) as response:
+        entries = sitemap_pages(ElementTree.parse(response))
+        live_dates = dict(entries)
+        live = set(live_dates)
         if len(entries) != len(live):
             errors.append("Live sitemap contains duplicate URLs.")
 except (OSError, ValueError, ElementTree.ParseError) as error:
@@ -162,10 +196,13 @@ else:
     if extra := live - expected:
         errors.append(f"Live sitemap includes {len(extra)} URLs outside the candidate.")
     for url in sorted(live & expected):
+        if live_dates[url] != expected_dates[url]:
+            errors.append(f"{url}: live sitemap lastmod differs from the built release")
         try:
-            with opener.open(url, timeout=TIMEOUT) as response:
+            with open_url(opener, url) as response:
                 if response.geturl() != url:
                     errors.append(f"{url} unexpectedly redirected to {response.geturl()}")
+                verify_edge_headers(response, url, errors)
                 metadata = read_metadata(response)
                 if metadata.canonicals != [url]:
                     errors.append(f"{url}: unexpected canonical {metadata.canonicals}")
@@ -194,13 +231,14 @@ else:
             errors.append(f"{url}: {error}")
 
 try:
-    with opener.open(f"{ORIGIN}/__missing-page-release-check__/", timeout=TIMEOUT) as response:
+    with open_url(opener, f"{ORIGIN}/__missing-page-release-check__/") as response:
         errors.append(f"Missing URL returned HTTP {response.status} instead of 404.")
 except HTTPError as error:
     with error as response:
         if error.code != 404:
             errors.append(f"Missing URL returned HTTP {error.code} instead of 404.")
         else:
+            verify_edge_headers(response, "Live 404", errors)
             metadata = read_metadata(response)
             if not metadata.robots_rules & {"noindex", "none"}:
                 errors.append("The live 404 does not include a noindex directive.")
@@ -212,4 +250,4 @@ except (OSError, ValueError) as error:
 if errors:
     raise SystemExit("\n".join(errors))
 
-print(f"Verified canonical redirects, live robots and sitemap, contact email fallback, metadata and CSP for {len(expected)} URLs, and the 404.")
+print(f"Verified canonical redirects, live robots and sitemap, contact email fallback, metadata, CSP, and edge security headers for {len(expected)} URLs, and the 404.")

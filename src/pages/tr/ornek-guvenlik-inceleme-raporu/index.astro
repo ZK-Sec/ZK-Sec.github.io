@@ -4,67 +4,67 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
 import { turkishResourcePublications } from '../../../lib/resources';
 
-const title = 'Örnek güvenlik incelemesi yönetici özeti';
-const description = 'Temsili bir SaaS yayını için örnek güvenlik raporu. Kapsamı, düzeltme sorumlularını, teknik bulguyu ve yeniden test durumunu inceleyin.';
-const { path, publishedOn } = turkishResourcePublications.sampleReport;
+const title = 'Örnek güvenlik raporu ve yönetici özeti';
+const description = 'Bir SaaS ürününün yeni sürümü için örnek güvenlik raporu. Kapsamı, düzeltme sorumlularını, teknik bulguyu ve retest durumunu inceleyin.';
+const { path, publishedOn, updatedOn } = turkishResourcePublications.sampleReport;
 const languageAlternates = {
   en: '/resources/sample-security-review-summary/',
   tr: path,
 };
 const contact = '/tr/iletisim/?engagement=application-security-review';
 ---
-<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn={publishedOn} {languageAlternates} contactHref={contact}>
+<Site lang="tr" {title} {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} {languageAlternates} contactHref={contact}>
   <article class="section wrap prose sample-report">
     <Breadcrumbs lang="tr" current={title} />
     <h1>{title}</h1>
-    <p class="lede">Kurgusal bir SaaS yayını için hazırlanmış örnek yönetici özeti ve teknik bulgu. Rapor, inceleme kapsamının, düzeltme sorumlusunun ve yeniden test durumunun yayın kararına nasıl yansıdığını gösterir.</p>
-    <GuideAttribution {publishedOn} lang="tr" />
+    <p class="lede">Bu kurgusal rapor, bir SaaS ürününün sınırlı sayıda müşteriye açılması için gereken kontrolleri gösterir. Yönetici özetinde yayın önerisini, teknik bulguda ise düzeltmenin nasıl doğrulanacağını görebilirsiniz.</p>
+    <GuideAttribution {updatedOn} {publishedOn} lang="tr" />
 
     <button class="button button-outline sample-print" type="button" hidden>Örneği yazdır</button>
     <header class="card sample-report-header">
       <p class="eyebrow">Temsili inceleme</p>
-      <h2>Müşteri çalışma alanının yayını</h2>
+      <h2>Yeni workspace özelliği</h2>
       <dl>
         <div><dt>Karar</dt><dd>Ürünün sınırlı sayıda müşteriye açılıp açılmayacağı</dd></div>
-        <div><dt>İncelenen kapsam</dt><dd>Onaylı test ortamındaki çalışma alanı uygulaması ve ilgili API</dd></div>
-        <div><dt>Kapsam dışı</dt><dd>Üretim altyapısı, ödeme sistemleri ve üçüncü taraf servisler</dd></div>
+        <div><dt>İncelenen sistemler</dt><dd>Staging ortamındaki workspace uygulaması ve ilgili API</dd></div>
+        <div><dt>Kapsam dışı</dt><dd>Production altyapısı, ödeme sistemleri ve üçüncü taraf servisler</dd></div>
       </dl>
     </header>
 
     <section>
-      <h2>Yöneticilerin vereceği karar</h2>
-      <p>Yayından önce erişim kontrolü ve izlemeyle ilgili açık işlerin sorumlularını belirleyin. Yayın sorumlusu her işin kapanması için gereken kanıtı doğrulasın ve kabul edilen istisnaları kaydetsin.</p>
+      <h2>Yönetici özeti</h2>
+      <p>APP-01 bulgusuna yönelik düzeltme bağımsız olarak doğrulanana kadar sınırlı yayını ertelemenizi öneriyoruz. Genel kullanıma geçmeden önce yönetici işlemlerinin nasıl izleneceği de belirlenmeli.</p>
     </section>
     <section>
       <h2>Düzeltme öncelikleri</h2>
       <dl class="report-outline">
         <dt>Sınırlı yayından önce · Erişim sınırları</dt>
-        <dd>Onaylı çalışma alanı rollerini belirleyin. İlgili uygulama ve API işlemlerinin bu rollere uygun çalıştığını doğrulayın. Bu örnekte yeniden testin takibi ürün mühendisliği ekibinde.</dd>
+        <dd>Ürün mühendisliği ekibi her rolün izinlerini belgelemeli ve uygulama ile API’nin aynı kuralları uyguladığını doğrulamak için retest sürecini takip etmeli.</dd>
         <dt>Genel kullanıma açmadan önce · Operasyonel izleme</dt>
-        <dd>Hangi yönetici işlemlerinin izleneceğini ve olayların kime bildirileceğini belirleyin. Bu örnekte düzeltmeden platform operasyonları ekibi sorumlu.</dd>
+        <dd>Platform operasyonları ekibi hangi yönetici işlemlerinin izleneceğini ve olayların kime bildirileceğini belirlemeli.</dd>
       </dl>
     </section>
     <section class="engineering-example">
       <h2>Örnek teknik bulgu</h2>
       <div class="card sample-finding">
-        <h3>APP-01 · Çalışma alanı erişim sınırları</h3>
+        <h3>APP-01 · Workspace erişim izinleri</h3>
         <dl class="proposal-checklist">
-          <div><dt>İş etkisi</dt><dd>Bir çalışma alanı rolüne onaylanan görevlerinin dışında erişim verilebilir.</dd></div>
+          <div><dt>İş etkisi</dt><dd>Kullanıcılar kendi rollerine tanımlanmamış işlemleri yapabilir.</dd></div>
           <div><dt>Öncelik ve sorumlu</dt><dd>Sınırlı yayından önce · Ürün mühendisliği</dd></div>
-          <div><dt>Önerilen düzeltme</dt><dd>Onaylı rol politikasını uygulamada ve API’de tutarlı biçimde uygulayın.</dd></div>
-          <div><dt>Kapatma ölçütü</dt><dd>Etkilenen her rolün beklenen erişimini onaylı test hesaplarıyla staging ortamında doğrulayın. Kontrol edilen rolleri ve iş akışlarını kaydedin.</dd></div>
-          <div><dt>Yeniden test durumu</dt><dd>Düzeltme staging ortamında hazır. Bağımsız doğrulama bekleniyor.</dd></div>
+          <div><dt>Önerilen düzeltme</dt><dd>Uygulamada ve API’de her rol için aynı onaylı izinleri kullanın.</dd></div>
+          <div><dt>Kapatma ölçütü</dt><dd>Staging ortamında onaylı test hesaplarını kullanarak her rolün yalnızca izin verilen işlemleri yapabildiğini doğrulayın. Kontrol edilen rolleri ve iş akışlarını kaydedin.</dd></div>
+          <div><dt>Retest durumu</dt><dd>Düzeltme staging ortamında hazır. Bağımsız doğrulama bekleniyor.</dd></div>
         </dl>
       </div>
     </section>
     <section>
-      <h2>Yeniden test kaydı</h2>
-      <p>Kayıtta incelenen değişiklikler, doğrulama ortamı, kapatılan bulgular ve bekleyen doğrulamalar yer alır. Bu örnekte yayın sorumlusu, erişim sınırlarının bağımsız olarak doğrulanmasını sınırlı yayın koşulu olarak tutuyor. Platform operasyonları ekibi izleme işini genel kullanıma açılmadan önce ayrıca takip ediyor.</p>
+      <h2>Retest kaydı</h2>
+      <p>APP-01 hâlâ açık. Bağımsız inceleme tamamlandığında yayın sorumlusu, staging ortamında hangi rollerin ve işlemlerin kontrol edildiğini gözden geçirecek. Sonucu ve varsa kabul edilen istisnaları yayın kararına ekleyecek.</p>
     </section>
     <section class="sample-next">
-      <h2>Kendi incelemenizi kapsamlandırın</h2>
-      <p>Raporun kime sunulacağını ve hangi kararı destekleyeceğini belirlemek için <a href="/tr/web-api-guvenlik-incelemesi/">Web ve API kapsam rehberini</a> kullanın.</p>
-      <a class="button" href={contact}>Teklif talebi gönderin <span aria-hidden="true">→</span></a>
+      <h2>İncelemenizin kapsamını belirleyin</h2>
+      <p>Raporun kime sunulacağını ve hangi kararı destekleyeceğini belirlemek için <a href="/tr/web-api-guvenlik-incelemesi/">Web &amp; API Security Review rehberini</a> kullanın.</p>
+      <a class="button" href={contact}>Teklif isteyin <span aria-hidden="true">→</span></a>
     </section>
   </article>
 </Site>

@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { brand } from '../src/lib/identity.ts';
 import { offers } from '../src/lib/offers.ts';
-import { resources, sampleReport } from '../src/lib/resources.ts';
+import { turkishOffers } from '../src/lib/turkish-offers.ts';
+import { resources, sampleReport, turkishResourcePublications } from '../src/lib/resources.ts';
 
 const directory = new URL('../public/social/', import.meta.url);
 const logo = await readFile(new URL('../public/brand-mark.svg', import.meta.url), 'base64');
@@ -97,6 +98,30 @@ try {
       result: 'Web, API, and AI application security reviews',
       siteCard: true,
     },
+    {
+      file: new URL('tr.jpg', directory),
+      title: 'SaaS ekipleri için ürün güvenliği',
+      trigger: 'BAĞIMSIZ GÜVENLİK DANIŞMANLIĞI',
+      result: 'Web, API ve AI uygulamaları için güvenlik incelemeleri',
+      siteCard: true,
+    },
+    {
+      file: new URL(`${turkishResourcePublications.sampleReport.path.split('/')[2]}.jpg`, directory),
+      title: 'Örnek güvenlik raporu ve yönetici özeti',
+      trigger: 'ÖRNEK RAPOR',
+      result: 'Bir SaaS sürümü için teknik bulgu, düzeltme önceliği ve retest durumu',
+      siteCard: false,
+    },
+    ...offers.flatMap(({ slug, title }) => {
+      const offer = turkishOffers[slug];
+      return [
+        { file: new URL(`${offer.slug}.jpg`, directory), title, trigger: offer.trigger, result: offer.result, siteCard: false },
+        {
+          file: new URL(`${offer.guide.path.split('/')[2]}.jpg`, directory),
+          title, trigger: 'KAPSAM REHBERİ', result: offer.brief, siteCard: false,
+        },
+      ];
+    }),
     ...offers.map(({ slug, title, trigger, result }) => ({
       file: new URL(`${slug}.jpg`, directory), title, trigger, result, siteCard: false,
     })),

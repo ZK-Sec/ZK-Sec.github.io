@@ -1,0 +1,24 @@
+---
+import { companyProfiles, legalName } from '../lib/identity';
+
+interface Props { lang: 'en' | 'tr' }
+const tr = Astro.props.lang === 'tr';
+---
+<section class="section wrap proposal-section company-details">
+  <div>
+    <h2>{tr ? 'Şirket bilgileri' : 'Company details'}</h2>
+    <p>{tr
+      ? 'Tedarikçi kaydı için ticari unvanımızı kullanabilirsiniz. Gizlilik sözleşmesi veya tedarikçi anketi gerekiyorsa ilk görüşmede bize bildirin.'
+      : 'Use our registered name for vendor onboarding. Let us know about any NDA or supplier questionnaire when you request a proposal.'}</p>
+    <div class="actions">
+      <a class="text-link" href={companyProfiles.linkedIn}>{tr ? 'LinkedIn şirket profili' : 'Company profile on LinkedIn'} <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href={companyProfiles.clutch}>{tr ? 'Clutch şirket profili' : 'Company profile on Clutch'} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <dl class="proposal-checklist">
+    <div><dt>{tr ? 'Ticari unvan' : 'Registered name'}</dt><dd lang="tr">{legalName}</dd></div>
+    <div><dt>{tr ? 'Kayıt yeri' : 'Registered in'}</dt><dd>{tr ? 'İstanbul, Türkiye' : 'Istanbul, Türkiye'}</dd></div>
+    <div><dt>{tr ? 'Çalışma biçimi' : 'Delivery'}</dt><dd>{tr ? 'Dünya genelinde uzaktan' : 'Remote, worldwide'}</dd></div>
+    <div><dt>{tr ? 'Kapsam görüşmeleri' : 'Scoping languages'}</dt><dd>{tr ? 'Türkçe ve İngilizce' : 'English and Turkish'}</dd></div>
+  </dl>
+</section>

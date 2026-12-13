@@ -8,6 +8,7 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
   title={sampleReport.seoTitle}
   description={sampleReport.description}
   articleHeadline={sampleReport.title}
+  articleUpdatedOn={sampleReport.updatedOn}
   articlePublishedOn={sampleReport.publishedOn}
   socialImage={resourceSocialImage(sampleReport)}
   contactHref="/contact/?engagement=application-security-review"
@@ -18,7 +19,7 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
     <h1>{sampleReport.title}</h1>
     <p class="lede">A fictional SaaS release review with an executive summary and an engineering finding. See how the scope, remediation owner, and verification status inform a rollout decision.</p>
 
-    <GuideAttribution publishedOn={sampleReport.publishedOn} />
+    <GuideAttribution updatedOn={sampleReport.updatedOn} publishedOn={sampleReport.publishedOn} />
 
     <button class="button button-outline sample-print" type="button" hidden>Print sample</button>
     <header class="card sample-report-header">
@@ -33,7 +34,7 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
 
     <section>
       <h2>What leadership needs to decide</h2>
-      <p>Before rollout, assign owners to the open access-control and monitoring work. Ask the release owner to confirm the evidence required to close each item and record any accepted exceptions.</p>
+      <p>We recommend holding the limited rollout until an independent review confirms the fix for APP-01. Before a wider release, the platform operations team should agree on which administrative events to monitor and who will respond.</p>
     </section>
     <section>
       <h2>Illustrative remediation priorities</h2>

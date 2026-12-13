@@ -169,6 +169,10 @@ for file, page in pages.items():
     assert page.meta.get("og:description") == page.meta.get("twitter:description") == page.description, f"{file}: inconsistent social descriptions"
     assert page.meta.get("og:image") and page.meta["og:image"] == page.meta.get("twitter:image"), f"{file}: inconsistent social images"
     assert page.meta.get("og:image:alt") and page.meta["og:image:alt"] == page.meta.get("twitter:image:alt"), f"{file}: inconsistent social image descriptions"
+    image_path = urlsplit(page.meta["og:image"]).path
+    assert (ROOT / image_path.lstrip("/")).is_file(), f"{file}: missing sharing image"
+    if page.language == "tr":
+        assert image_path.startswith("/social/"), f"{file}: missing localized image"
     descriptions.add(page.description)
     titles.add(page.title)
 
@@ -207,7 +211,7 @@ for file, page in pages.items():
         )
         assert article.get("author", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect article author"
         assert article.get("publisher", {}).get("@id") == f"{ORIGIN}/#organization", f"{file}: incorrect article publisher"
-        expected_image = "/og-image.jpg" if is_turkish_guide else f"/social/{parts[1]}.jpg"
+        expected_image = f"/social/{parts[1]}.jpg"
         assert page.meta["og:image"] == f"{ORIGIN}{expected_image}", f"{file}: incorrect article sharing image"
     if file == ROOT / "index.html":
         organizations = [schema for schema in schemas if schema.get("@type") == "Organization"]

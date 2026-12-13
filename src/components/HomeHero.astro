@@ -1,5 +1,7 @@
 ---
 import { brand } from '../lib/identity';
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'tr' };
+const turkish = lang === 'tr';
 
 // The optional local scene uses a Draco WebAssembly decoder in a blob worker.
 Astro.csp?.insertDirective("worker-src 'self' blob:");
@@ -13,15 +15,15 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
   <div class="hero-field" aria-hidden="true"></div>
   <div class="wrap home-hero-inner">
     <div class="home-hero-copy">
-      <p class="eyebrow">Cybersecurity consulting</p>
-      <h1>Product security <span>for SaaS teams</span></h1>
-      <p class="lede">{brand} reviews web, API, and AI applications for SaaS teams worldwide.</p>
+      <p class="eyebrow"><span class="hero-brand">{brand}</span><span class="hero-category">{turkish ? 'Bağımsız güvenlik danışmanlığı' : 'Independent security consulting'}</span></p>
+      {turkish ? <h1>SaaS ekipleri için <span>ürün güvenliği</span></h1> : <h1>Product security <span>for SaaS teams</span></h1>}
+      <p class="lede">{turkish ? 'Web, API ve AI uygulamalarınızı inceliyor, yayından önce hangi riskleri gidermeniz gerektiğini raporluyoruz.' : 'We review web, API and AI applications so you know what to fix before a release or a customer review.'}</p>
       <div class="actions">
-        <a class="button" href="/contact/">Request a scoped quote <span aria-hidden="true">→</span></a>
-        <a class="button button-outline" href="#services">View services</a>
+        <a class="button" href={turkish ? '/tr/iletisim/' : '/contact/'}>{turkish ? 'Teklif isteyin' : 'Request a scoped quote'} <span aria-hidden="true">→</span></a>
+        <a class="button button-outline" href={turkish ? '#hizmetler' : '#services'}>{turkish ? 'Hizmetleri inceleyin' : 'View services'}</a>
       </div>
       <div class="scene-tools">
-        <button class="scene-control" id="scene-control" type="button" hidden>Play 3D scene</button>
+        <button class="scene-control" id="scene-control" type="button" hidden>{turkish ? '3D sahneyi oynat' : 'Play 3D scene'}</button>
         <span class="scene-status" id="scene-status" role="status"></span>
       </div>
     </div>
@@ -30,6 +32,7 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
 <script>
   import type { Application } from '@splinetool/runtime';
 
+  const tr = document.documentElement.lang === 'tr';
   const sceneURL = '/scenes/home.splinecode';
   const scene = document.getElementById('home-scene');
   const control = document.querySelector<HTMLButtonElement>('#scene-control');
@@ -83,7 +86,7 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
       if (current?.ready) dispose(current);
       else current?.canvas?.remove();
       scene.classList.remove('scene-ready');
-      control.textContent = 'Play 3D scene';
+      control.textContent = tr ? '3D sahneyi oynat' : 'Play 3D scene';
       status.textContent = '';
     };
 
@@ -92,12 +95,12 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
 
       const current: SceneAttempt = { abort: new AbortController(), ready: false };
       active = current;
-      control.textContent = 'Stop 3D scene';
-      status.textContent = 'Loading 3D scene.';
+      control.textContent = tr ? '3D sahneyi durdur' : 'Stop 3D scene';
+      status.textContent = tr ? '3D sahne yükleniyor.' : 'Loading 3D scene.';
       current.timer = window.setTimeout(() => {
         if (active !== current) return;
         stop();
-        status.textContent = 'The 3D scene could not load.';
+        status.textContent = tr ? '3D sahne yüklenemedi.' : 'The 3D scene could not load.';
       }, 20000);
 
       try {
@@ -123,7 +126,7 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
         dispose(current);
         if (active === current) {
           stop();
-          status.textContent = 'The 3D scene could not load.';
+          status.textContent = tr ? '3D sahne yüklenemedi.' : 'The 3D scene could not load.';
         }
       }
     };

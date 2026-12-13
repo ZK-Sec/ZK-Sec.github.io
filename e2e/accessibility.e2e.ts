@@ -4,7 +4,9 @@ import { expect, test } from '@playwright/test';
 test('key buyer pages pass automated WCAG AA checks', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 
-  for (const path of ['/', '/services/', '/engagements/ai-security-review/', '/engagement-process/', '/about/', '/resources/sample-security-review-summary/', '/contact/']) {
+  for (const path of ['/', '/services/', '/engagements/ai-security-review/', '/engagement-process/', '/about/', '/resources/sample-security-review-summary/', '/contact/',
+    '/tr/', '/tr/hakkimizda/', '/tr/hizmetler/yapay-zeka-guvenlik-testi/', '/tr/calisma-sureci/',
+    '/tr/ornek-guvenlik-inceleme-raporu/', '/tr/iletisim/']) {
     await page.goto(path);
     if (path === '/contact/') {
       await expect(page.getByRole('button', { name: 'Send project inquiry' })).toBeVisible();

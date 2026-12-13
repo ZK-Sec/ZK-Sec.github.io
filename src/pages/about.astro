@@ -1,6 +1,7 @@
 ---
+import CompanyDetails from '../components/CompanyDetails.astro';
 import Site from '../layouts/Site.astro';
-import { brand, companyProfiles, founder, legalName } from '../lib/identity';
+import { brand, founder } from '../lib/identity';
 
 const experience = [
   { title: 'Product security at Tricentis', detail: 'As Staff Product Security Engineer, Mithat managed third-party assessments and led planning for internal security testing programs.' },
@@ -32,11 +33,9 @@ const about = {
       <div>
         <h1>About Zero Knowledge Security</h1>
         <p class="lede">Zero Knowledge Security is an independent product security consulting practice founded by Mithat Gögebakan. We help SaaS teams assess web, API, and AI applications before a release or enterprise customer review.</p>
-        <p>We operate as <span lang="tr">{legalName}</span>, a company registered in Istanbul, Türkiye, serving clients worldwide.</p>
         <div class="actions">
           <a class="text-link" href="/services/">Explore our services <span aria-hidden="true">→</span></a>
           <a class="text-link" href="/engagement-process/">See how engagements work <span aria-hidden="true">→</span></a>
-          <a class="text-link" href={companyProfiles.clutch}>Company profile on Clutch <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <aside class="card founder-card" aria-labelledby="founder">
@@ -48,10 +47,11 @@ const about = {
       </aside>
     </div>
   </section>
+  <CompanyDetails lang="en" />
   <section class="section band">
     <div class="wrap">
-      <h2>Experience behind the practice</h2>
-      <ul class="approach-list" role="list">
+      <h2>Founder experience</h2>
+      <ul class="approach-list profile-grid" role="list">
         {experience.map(({ title, detail }) => (
           <li><h3>{title}</h3><p>{detail}</p></li>
         ))}

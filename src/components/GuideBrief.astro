@@ -12,7 +12,7 @@ const turkish = lang === 'tr';
   <h2 id="brief-heading">{turkish ? 'Kısa bir proje özeti hazırlayın' : 'Prepare a short brief'}</h2>
   <ul id="brief-prompts">{items.map((item) => <li>{item}</li>)}</ul>
   <div class="guide-brief-actions">
-    <a class="button" href={href}>{turkish ? 'Teklif talebi gönderin' : 'Request a scoped quote'}</a>
+    <a class="button" href={href}>{turkish ? 'Teklif isteyin' : 'Request a scoped quote'}</a>
     <button class="button button-outline" id="brief-copy" type="button" hidden>{turkish ? 'Özet şablonunu kopyala' : 'Copy brief template'}</button>
   </div>
   <p class="brief-status" id="brief-status" role="status"></p>

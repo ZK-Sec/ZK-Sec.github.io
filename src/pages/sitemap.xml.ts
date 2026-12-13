@@ -1,31 +1,33 @@
 import type { APIRoute } from 'astro';
 import { founder } from '../lib/identity';
 import { offers } from '../lib/offers';
-import { aiGuideLanguageAlternates, aiGuideUpdatedOn, resources, turkishResourcePublications } from '../lib/resources';
+import { aiGuideLanguageAlternates, aiGuideUpdatedOn, resources, sampleReport, turkishResourcePublications } from '../lib/resources';
 import { services } from '../lib/services';
 import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 
 // Record significant published changes to these pages, independently of build dates.
 const contentUpdates: Record<string, string> = {
   [aiGuideLanguageAlternates.en]: aiGuideUpdatedOn.slice(0, 10),
-  [aiGuideLanguageAlternates.tr]: aiGuideUpdatedOn.slice(0, 10),
-  '/': '2026-12-11',
-  '/about/': '2026-12-12',
-  [founder.languageAlternates.en]: '2026-12-12',
-  [founder.languageAlternates.tr]: '2026-12-12',
-  '/contact/': '2026-12-11',
-  '/engagements/application-security-review/': '2026-12-12',
-  '/engagements/ai-security-review/': '2026-12-12',
-  [turkishOfferPath(turkishOffers['application-security-review'])]: '2026-12-12',
-  [turkishOfferPath(turkishOffers['ai-security-review'])]: '2026-12-12',
-  '/engagement-process/': '2026-12-12',
-  '/privacy/': '2026-12-11',
-  '/tr/': '2026-12-11',
-  '/tr/calisma-sureci/': '2026-12-12',
-  '/tr/hakkimizda/': '2026-12-12',
-  '/tr/iletisim/': '2026-12-11',
-  [turkishOfferPath(turkishOffers['external-attack-surface-management'])]: '2026-12-11',
-  [turkishOfferPath(turkishOffers['secure-development-workshop'])]: '2026-12-11',
+  [`/resources/${sampleReport.slug}/`]: sampleReport.updatedOn.slice(0, 10),
+  '/services/': '2026-12-13',
+  '/resources/': '2026-12-13',
+  '/': '2026-12-13',
+  '/about/': '2026-12-13',
+  [founder.languageAlternates.en]: '2026-12-13',
+  [founder.languageAlternates.tr]: '2026-12-13',
+  '/contact/': '2026-12-13',
+  '/engagements/application-security-review/': '2026-12-13',
+  '/engagements/ai-security-review/': '2026-12-13',
+  [turkishOfferPath(turkishOffers['application-security-review'])]: '2026-12-13',
+  [turkishOfferPath(turkishOffers['ai-security-review'])]: '2026-12-13',
+  '/engagement-process/': '2026-12-13',
+  '/privacy/': '2026-12-13',
+  '/tr/': '2026-12-13',
+  '/tr/calisma-sureci/': '2026-12-13',
+  '/tr/hakkimizda/': '2026-12-13',
+  '/tr/iletisim/': '2026-12-13',
+  [turkishOfferPath(turkishOffers['external-attack-surface-management'])]: '2026-12-13',
+  [turkishOfferPath(turkishOffers['secure-development-workshop'])]: '2026-12-13',
 };
 
 export const GET: APIRoute = ({ site }) => {
@@ -42,8 +44,8 @@ export const GET: APIRoute = ({ site }) => {
       const updatedOn = contentUpdates[path];
       return `<url><loc>${location}</loc>${updatedOn ? `<lastmod>${updatedOn}</lastmod>` : ''}</url>`;
     }),
-    ...Object.values(turkishResourcePublications).map(({ path, publishedOn }) =>
-      `<url><loc>${new URL(path, site)}</loc><lastmod>${contentUpdates[path] ?? publishedOn.slice(0, 10)}</lastmod></url>`,
+    ...Object.values(turkishResourcePublications).map(({ path, updatedOn }) =>
+      `<url><loc>${new URL(path, site)}</loc><lastmod>${updatedOn.slice(0, 10)}</lastmod></url>`,
     ),
     ...resources.map(({ slug, publishedOn }) => {
       const path = `/resources/${slug}/`;

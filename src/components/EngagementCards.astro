@@ -1,11 +1,20 @@
 ---
 import { offers } from '../lib/offers';
+import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
+
+const { lang = 'en' } = Astro.props as { lang?: 'tr' | 'en' };
+const cards = offers.map(({ slug, title, trigger, summary, result }) => {
+  const tr = turkishOffers[slug];
+  return lang === 'tr'
+    ? { title, trigger: tr.trigger, summary: tr.description, result: tr.result, href: turkishOfferPath(tr) }
+    : { title, trigger, summary, result, href: `/engagements/${slug}/` };
+});
 ---
 <div class="cards offer-cards">
-  {offers.map(({ slug, title, trigger, summary, result }) => (
+  {cards.map(({ href, title, trigger, summary, result }) => (
     <article class="card linked-card engagement-card">
       <p class="engagement-trigger">{trigger}</p>
-      <h3><a href={`/engagements/${slug}/`}>{title}</a></h3>
+      <h3><a lang="en" {href}>{title}</a></h3>
       <p class="engagement-summary">{summary}</p>
       <p class="engagement-result">{result}<span aria-hidden="true">→</span></p>
     </article>

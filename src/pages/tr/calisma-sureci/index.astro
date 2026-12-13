@@ -7,21 +7,21 @@ import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 const serviceDecisions = {
   'application-security-review': 'Kritik web ve API iş akışlarını bir müşteri değerlendirmesi veya ürün yayını öncesinde doğrulamak.',
   'ai-security-review': 'Belgelere erişen veya bağlı araçlarla işlem yapan bir AI özelliğinin yayın koşullarını belirlemek.',
-  'external-attack-surface-management': 'Altyapı taşıması veya şirket satın alması sonrasında internete açık varlıkların envanterini ve sahipliğini netleştirmek.',
-  'secure-development-workshop': 'Tekrarlayan uygulama güvenliği bulgularını ekibin kod inceleme ve yayın kontrollerine dönüştürmek.',
+  'external-attack-surface-management': 'Altyapı değişikliğinden veya bir şirket satın aldıktan sonra internete açık servisleri ve sorumlu ekipleri belirlemek.',
+  'secure-development-workshop': 'Aynı güvenlik sorunlarının tekrarlanmasını önlemek için code review ve sürüm onayı sırasında uygulanacak kontrolleri belirlemek.',
 } satisfies Record<keyof typeof turkishOffers, string>;
 
 const stages = [
   { title: 'Kapsam ve teklif', detail: 'İncelemenin destekleyeceği kararı, incelenecek sistemleri, kapsam dışı alanları, teslimatları ve hedef tarihleri yazılı olarak belirleriz.' },
   { title: 'Başlangıç ve erişim', detail: 'Onaylı ortamları ve çalışma sınırlarını teyit ederiz. Geçici erişimi kimin sağlayacağını ve acil bulguların kime iletileceğini belirleriz.' },
   { title: 'Bulgular ve teslim', detail: 'Bulguları ilgili ekiplerle paylaşır, düzeltme önceliklerini ve sorumluları netleştiririz. Müşteriye sunulabilecek bilgileri ayrıca kararlaştırırız.' },
-  { title: 'Yeniden test ve kapanış', detail: 'Yeniden test kapsamdaysa doğrulanan düzeltmeleri ve açık kalan işleri kaydederiz. Geçici erişimin kaldırılmasını ve kanıtların nasıl saklanacağını teyit ederiz.' },
+  { title: 'Retest ve kapanış', detail: 'Retest kapsamdaysa doğrulanan düzeltmeleri ve açık kalan işleri kaydederiz. Geçici erişimin kaldırılmasını ve kanıtların nasıl saklanacağını teyit ederiz.' },
 ];
 const proposal = [
-  { title: 'Karar ve teslim tarihi', detail: 'İncelemenin destekleyeceği ürün yayını, müşteri değerlendirmesi veya satın alma kararı.' },
+  { title: 'Karar ve teslim tarihi', detail: 'Raporun hangi karar için kullanılacağı ve ne zaman teslim edileceği.' },
   { title: 'Kapsam ve istisnalar', detail: 'Onaylı uygulamalar, API’ler, ortamlar, kullanıcı rolleri, önemli iş akışları ve kapsam dışı alanlar.' },
   { title: 'Erişim ve bildirim', detail: 'Erişim ve kapsam değişikliklerini onaylayan kişi, acil bulgular için iletişim kanalı ve iletişim sorumlusu.' },
-  { title: 'Teslimatlar ve kabul', detail: 'Rapor biçimi, teslim alacak kişiler, ara tarihler ve yeniden test için beklenen kanıt.' },
+  { title: 'Teslimatlar ve kabul', detail: 'Rapor biçimi, teslim alacak kişiler, ara tarihler ve retest için beklenen kanıt.' },
   { title: 'Tedarik ve kapanış', detail: 'Teklif varsayımları, varsa NDA veya tedarikçi anketi, kanıt saklama ve silme koşulları, geçici erişimi kaldıracak ekip.' },
 ];
 const brief = [
@@ -31,11 +31,11 @@ const brief = [
   'Tedarik, gizlilik ve kanıt işleme gereksinimleri',
 ];
 ---
-<Site lang="tr" title="Güvenlik İncelemesi: Teklif ve Tedarik" description="SaaS güvenlik incelemesi tekliflerini karşılaştırın. Kapsamı, teslimatları, erişim koşullarını ve yeniden test seçeneklerini netleştirin." languageAlternates={{ en: '/engagement-process/', tr: '/tr/calisma-sureci/' }}>
+<Site lang="tr" title="Güvenlik İncelemesi: Teklif ve Tedarik" description="SaaS güvenlik incelemesi tekliflerini karşılaştırın. Kapsamı, teslimatları, erişim koşullarını ve retest seçeneklerini netleştirin." languageAlternates={{ en: '/engagement-process/', tr: '/tr/calisma-sureci/' }}>
   <section class="section page-intro">
     <div class="wrap">
       <h1>Güvenlik incelemesini planlayın</h1>
-      <p class="lede">Ürün, güvenlik ve tedarik ekiplerinin inceleme kapsamı, raporu kullanacak kişiler ve teslim koşulları üzerinde anlaşması için gereken adımlar.</p>
+      <p class="lede">Teklif istemeden önce ürün, güvenlik ve satın alma ekiplerinizle hangi sistemlerin inceleneceğini belirleyin. Raporu kimin kullanacağını ve hangi tarihe kadar hazır olması gerektiğini yazın.</p>
       <div class="actions">
         <a class="button" href="/tr/iletisim/">Projenizi konuşalım</a>
         <a class="text-link" href="#teklif">Teklif kontrol listesi <span aria-hidden="true">↓</span></a>
@@ -47,7 +47,7 @@ const brief = [
   <section class="section wrap proposal-section">
     <div>
       <h2>Hangi hizmetle başlamalıyız?</h2>
-      <p class="lede">Önünüzdeki karara göre hizmet kapsamını ve teslimatlarını inceleyin.</p>
+      <p class="lede">Amacınıza en uygun hizmeti seçip kapsamını inceleyin.</p>
     </div>
     <dl class="proposal-checklist">
       {offers.map(({ slug, title }) => (
@@ -60,7 +60,7 @@ const brief = [
   </section>
   <section class="section band">
     <div class="wrap">
-      <h2>Kapsamdan kapanışa</h2>
+      <h2>İnceleme nasıl ilerler?</h2>
       <ol class="approach-list engagement-stages" role="list">
         {stages.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
       </ol>
@@ -82,7 +82,7 @@ const brief = [
     </div>
     <dl class="proposal-checklist">
       <div><dt>Kapsama giren iş akışları</dt><dd>Uygulamaları, API sürümlerini, kullanıcı rollerini ve kritik işlemleri karşılaştırın. Örneğin müşteri portalı incelemesi, yönetim arayüzünü dışarıda bırakabilir veya yalnızca tek bir müşteri rolünü kapsayabilir.</dd></div>
-      <div><dt>Yeniden test</dt><dd>Yeniden testin dahil olup olmadığını, hangi düzeltmeleri kapsadığını ve ekibinize ne kadar süre tanındığını kontrol edin. Doğrulamanın hangi belgede yer alacağını ve açık bulguların nasıl gösterileceğini sorun.</dd></div>
+      <div><dt>Retest</dt><dd>Retest için ek ücret alınıp alınmadığını sorun. Hangi düzeltmelerin kontrol edileceğini ve ekibinize ne kadar süre tanındığını öğrenin. Doğrulamanın hangi belgede yer alacağını ve açık bulguların nasıl gösterileceğini sorun.</dd></div>
       <div><dt>Takvim ve fiyat varsayımları</dt><dd>Erişimin ne zaman sağlanacağını, bulguların kimlerle gözden geçirileceğini ve kapsam değişirse izlenecek yolu belirleyin. Hangi varsayımların fiyatı veya teslim tarihini etkilediğini yazılı isteyin.</dd></div>
     </dl>
   </section>
@@ -104,9 +104,9 @@ const brief = [
     <div class="wrap buyer-details">
       <div>
         <h2>Tedarik ve gizlilik soruları</h2>
-        <details><summary>NDA veya tedarikçi anketini ne zaman paylaşmalıyız?</summary><p>İlk özette bu koşulların bulunduğunu belirtin. Erişim bilgilerini veya hassas kanıtları aktarmadan önce güvenli paylaşım kanalını, yetkili alıcıları ve saklama koşullarını belirleyin.</p></details>
-        <details><summary>Teslimatı müşteri veya yayın tarihine göre planlayabilir miyiz?</summary><p>Hedef tarihi ve karar için gereken belgeyi bildirin. Erişimin ne zaman hazır olması gerektiğini, raporu kimin gözden geçireceğini ve yeniden test için ayrılabilecek süreyi görüşelim.</p></details>
-        <details><summary>Çalışma başladıktan sonra kapsam değişirse ne olur?</summary><p>Değişikliği yetkili kişiye iletin. Yeni iş eklenmeden önce erişim onayını, takvimi, teslimatları ve fiyatı tekrar değerlendirin.</p></details>
+        <details><summary>Gizlilik sözleşmesini (NDA) veya tedarikçi anketini ne zaman paylaşmalıyız?</summary><p>İlk mesajınızda bu belgelerin gerekli olduğunu belirtin. Erişim bilgilerini veya hassas kanıtları aktarmadan önce güvenli paylaşım kanalını, yetkili alıcıları ve saklama koşullarını belirleyin.</p></details>
+        <details><summary>Raporu müşterimizin belirlediği tarihe veya sürüm takvimine göre planlayabilir miyiz?</summary><p>Hedef tarihi ve karar için gereken belgeyi bildirin. Erişimin ne zaman hazır olması gerektiğini, raporu kimin gözden geçireceğini ve retest için ayrılabilecek süreyi görüşelim.</p></details>
+        <details><summary>Çalışma başladıktan sonra kapsam değişirse ne olur?</summary><p>Değişikliği yetkili kişiye iletin. Yeni işi kapsama almadan önce erişim izinlerini, takvimi, beklenen çıktıları ve fiyatı birlikte gözden geçiririz.</p></details>
         <details><summary>Teknik raporu müşteriye iletebilir miyiz?</summary><p>Raporun kime gönderileceğini, hangi ayrıntıların paylaşılabileceğini ve onayı kimin vereceğini teklifte belirleyin. Müşteri için ayrı bir yönetici özeti veya kapsam belgesi gerekebilir.</p></details>
       </div>
       <GuideBrief items={brief} href="/tr/iletisim/" lang="tr">

@@ -20,7 +20,7 @@ const research = [
   {
     title: 'GitHub Bug Bounty',
     detail: turkish
-      ? 'GitHub, 2016’da Gögebakan’ın bir web güvenliği sorununu bildirdiğini ve ardından düzeltme uyguladığını kayıt altına aldı.'
+      ? 'GitHub kayıtlarında Gögebakan’ın 2016’da bildirdiği web güvenliği sorunu ve ardından yapılan düzeltme yer alıyor.'
       : 'GitHub records a web security issue Gögebakan reported in 2016 and the fix that followed.',
     href: founder.disclosureCredit,
     label: turkish ? 'GitHub araştırmacı kaydı' : 'GitHub researcher record',
@@ -81,14 +81,14 @@ const schema = {
   <section class="section band">
     <div class="wrap">
       <h2>{turkish ? 'Kamuya açık araştırma kayıtları' : 'Public research records'}</h2>
-      <ul class="approach-list" role="list">
+      <ul class="approach-list profile-grid" role="list">
         {research.map(({ title, detail, href, label }) => (
           <li><h3>{title}</h3><p>{detail}</p><a href={href}>{label}</a></li>
         ))}
       </ul>
       <h2>{turkish ? 'Teknik yazılar' : 'Technical writing'}</h2>
       <p>{turkish
-        ? 'Arka Kapı Dergi, 2019’da 7. sayısında Gögebakan’ın web uygulamalarında istemci taraflı statik analiz üzerine yazısını yayımladı.'
+        ? 'Gögebakan’ın web uygulamalarında client-side static analysis konulu yazısı 2019’da Arka Kapı Dergi’nin 7. sayısında yayımlandı.'
         : 'In 2019, Arka Kapı Dergi published Gögebakan’s article on client-side static analysis for web applications in its seventh issue.'}
         {' '}<a href="https://arkakapidergi.com/?p=694">{turkish ? 'Dergi arşivi' : 'Magazine archive'}</a>
       </p>

@@ -5,12 +5,12 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 const copy = lang === 'tr' ? {
-  title: 'Örnek AI güvenlik incelemesi teslimatı',
-  intro: 'Temsili senaryo. Bir SaaS destek asistanı, müşteri çalışma alanındaki belgelerden yanıt üretir ve destek bileti taslağı hazırlar. Aşağıdaki kayıt, gerçek bir müşteri incelemesinin sonucu değildir.',
+  title: 'Örnek rapor · AI Application Security Review',
+  intro: 'Bu kurgusal örnekte bir SaaS destek asistanı, müşterinin belgelerinden yanıtlar üretir ve ticket taslağı hazırlar.',
   rows: [
-    ['Yayın kararı', 'Müşterilere açılacak pilotu bekletin. Ürün sorumlusu, belge erişimi ve bilet gönderimi kontrollerinin doğrulandığını gösteren iki kaydı onayladıktan sonra kararı yeniden değerlendirsin.'],
-    ['Belge erişimi · doğrulama bekliyor', 'Kabul ölçütü: Her kullanıcı rolü yalnızca kendi çalışma alanında yetkili olduğu belgeleri yanıt, alıntı ve önizlemede görebilir. Beklenen kanıt: Rol ve çalışma alanı bazında beklenen ve gözlenen sonuçların kaydı. Sorumlu: Uygulama ekibi.'],
-    ['Bilet gönderimi · doğrulama bekliyor', 'Kabul ölçütü: Asistan taslak oluşturabilir. Gönderim, yetkili bir kişinin ilgili taslağa verdiği onayla gerçekleşir. Beklenen kanıt: Onay ve gönderim olaylarını birbirine bağlayan denetim kaydı. Sorumlu: Entegrasyon ekibi.'],
+    ['Yayın kararı', 'Pilotu erteleyin. Ürün sorumlusu aşağıdaki iki kontrolün sonuçlarını inceleyip onayladıktan sonra pilotun başlayıp başlayamayacağına karar verebilir.'],
+    ['Belge erişimi · doğrulama bekliyor', 'Kullanıcılar yanıtlarda, alıntılarda ve önizlemelerde yalnızca kendi workspace’lerinde erişim iznine sahip oldukları belgeleri görebilmeli. Uygulama ekibi her rol ve workspace için beklenen sonuçlarla test sonuçlarını karşılaştırıp kaydetmeli.'],
+    ['Ticket gönderimi · doğrulama bekliyor', 'Asistan taslak hazırlayabilir. Ticket ancak yetkili bir kişi o taslağı onayladıktan sonra gönderilebilmeli. Entegrasyon ekibi, audit log üzerinden her gönderimi ilgili onayla eşleştirebilmeli.'],
     ['Yeniden inceleme', 'Yeni belge kaynağı, rol veya yazma yetkisi eklendiğinde etkilenen kabul ölçütlerini tekrar değerlendirin. Karar kaydına inceleme tarihini, sorumluyu ve açık istisnaları ekleyin.'],
   ],
 } : {

@@ -4,15 +4,15 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import GuideBrief from '../../../components/GuideBrief.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
 import AiReleaseExample from '../../../components/AiReleaseExample.astro';
-import { aiGuideLanguageAlternates, aiGuideReferences, aiGuideUpdatedOn, turkishResourcePublications } from '../../../lib/resources';
+import { aiGuideLanguageAlternates, aiGuideReferences, turkishResourcePublications } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
-const title = 'SaaS Yapay Zekâ Güvenliği İncelemesinde Neler Kapsanmalı?';
-const description = 'Müşterilere açılacak RAG uygulamaları ve yapay zekâ ajanları için veri erişimi, araç yetkileri, insan onayı ve yayına çıkış kanıtını kapsamlandırın.';
+const title = 'AI Application Security Review neleri kapsamalı?';
+const description = 'RAG uygulamalarında belge erişimini ve AI agent izinlerini tanımlayın. Pilot öncesinde hangi kontrollerin doğrulanacağını örnek bir raporla inceleyin.';
 const engagement = 'ai-security-review';
 const contact = `/tr/iletisim/?engagement=${engagement}`;
 const service = turkishOfferPath(turkishOffers[engagement]);
-const { publishedOn } = turkishResourcePublications.aiGuide;
+const { publishedOn, updatedOn } = turkishResourcePublications.aiGuide;
 const brief = [
   'İncelenecek AI özelliği ve hedef kullanıcılar',
   'Veri türleri, RAG kaynakları ve bağlı araçlar',
@@ -20,36 +20,36 @@ const brief = [
   'Pilot veya yayın tarihi ve doğrulanacak kontroller',
 ];
 ---
-<Site lang="tr" title="SaaS Yapay Zekâ Güvenliği Kapsam Rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={aiGuideUpdatedOn} articleReferences={aiGuideReferences} contactHref={contact} languageAlternates={aiGuideLanguageAlternates}>
+<Site lang="tr" title="AI Application Security Review kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} articleReferences={aiGuideReferences} contactHref={contact} languageAlternates={aiGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <Breadcrumbs lang="tr" current={title} />
       <h1>{title}</h1>
-      <p class="lede">Müşteriye açılan bir yapay zekâ özelliği için incelemeye, kullanıcının hangi bilgiyi görebileceğini ve sistemin hangi işlemleri yapabileceğini yazarak başlayın. Bu iki sınır, bağımsız değerlendirmenin hangi kararı destekleyeceğini somutlaştırır.</p>
-      <GuideAttribution lang="tr" {publishedOn} updatedOn={aiGuideUpdatedOn} />
+      <p class="lede">Kullanıcı hangi belgeleri görebilir? AI agent kullanıcı adına hangi işlemleri yapabilir? İnceleme kapsamını belirlerken her rol için bu iki soruyu yanıtlayın.</p>
+      <GuideAttribution {updatedOn} lang="tr" {publishedOn} />
       <a class="text-link guide-jump" href="#project-brief">Proje özeti şablonuna geçin <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
       <section>
         <h2>RAG için belge erişimini kullanıcı rolüyle eşleştirin</h2>
-        <p>RAG, modelin yanıt üretirken bir belge koleksiyonundan bilgi almasını sağlar. İnceleme kapsamına belge kaynaklarını, kullanıcı rollerini ve müşteri çalışma alanlarını ekleyin. Bir belgenin yanıt metninde, alıntıda ve önizlemede görünmesine kimin yetkili olduğunu ayrı ayrı belirtin.</p>
+        <p>Retrieval-augmented generation (RAG) kullanan bir asistan, yanıtlarını hazırlarken ilgili belgelerden yararlanır. Her müşteri için ilgili workspace, belge kaynakları ve kullanıcı rollerini listeleyin. Her rolün hangi belgelerin içeriğini görebileceğini yanıtlar, alıntılar ve önizlemeler için ayrı ayrı belirtin.</p>
       </section>
       <section>
-        <h2>Ajanın araç izinlerini ve onay adımlarını kaydedin</h2>
-        <p>Ajanın hangi sistemlere bağlandığını ve bu sistemlerde hangi işlemleri başlatabildiğini yazın. Bir taslak oluşturmakla müşteriye bildirim göndermek farklı izinler gerektirebilir. Etkisi yüksek işlemler için kimin onay verdiğini ve onayın nasıl kaydedildiğini teklif kapsamına alın.</p>
+        <h2>AI agent’ın araç izinlerini ve onay adımlarını kaydedin</h2>
+        <p>AI agent’ın hangi sistemlere bağlandığını ve bu sistemlerde hangi işlemleri başlatabildiğini yazın. Bir taslak oluşturmakla müşteriye bildirim göndermek farklı izinler gerektirebilir. Kritik işlemleri kimin onaylayacağını ve sistemin bu onayı nasıl kaydedeceğini belirtin.</p>
       </section>
       <section>
         <h2>Yayın kararının hangi kanıtlara dayanacağını belirleyin</h2>
         <dl class="proposal-checklist">
           <div><dt>Kapsam kaydı</dt><dd>Özellik sürümü, model sağlayıcısı, izin verilen veri kaynakları, araçlar ve test ortamı.</dd></div>
-          <div><dt>Öncelikli bulgular</dt><dd>Hangi rol veya iş akışının etkilendiği, ürün etkisi ve düzeltme sorumlusu.</dd></div>
-          <div><dt>Yayına çıkış koşulları</dt><dd>Doğrulanacak kontroller, açık kalan istisnalar ve karar sahibi. Yeni veri kaynağı veya araç eklendiğinde incelemenin ne zaman yenileneceğini de kaydedin.</dd></div>
+          <div><dt>Öncelikli bulgular</dt><dd>Etkilenen roller ve iş akışları, kullanıcı açısından sonuçları ve düzeltmeden sorumlu ekip.</dd></div>
+          <div><dt>Yayına çıkış koşulları</dt><dd>Doğrulanacak kontroller, henüz karara bağlanmamış istisnalar ve kararı verecek kişi. Yeni veri kaynağı veya araç eklendiğinde incelemenin ne zaman yenileneceğini de kaydedin.</dd></div>
         </dl>
       </section>
       <AiReleaseExample lang="tr" />
       <section class="card" aria-labelledby="sample-brief">
-        <h2 id="sample-brief">Örnek teklif özeti</h2>
-        <p>“SaaS destek asistanımız her müşterinin kendi yardım belgelerini kullanacak ve destek bileti taslağı oluşturacak. İnceleme, çalışma alanları arasındaki belge sınırlarını ve bilet oluşturmak için gereken insan onayını kapsasın. Pilot öncesi doğrulanacak kontrolleri ve kalan istisnaları bir yayın kontrol listesinde görmek istiyoruz.”</p>
+        <h2 id="sample-brief">Örnek teklif talebi</h2>
+        <p>“Destek asistanımız her müşterinin kendi belgelerinden yanıt üretecek ve ticket taslağı hazırlayacak. Asistanın yalnızca ilgili müşterinin belgelerine erişebildiğini ve ticket göndermek için yetkili bir kişinin onayını beklediğini doğrulamanızı istiyoruz. Pilot öncesinde yapılacak kontrolleri ve istisnaları bir listede görmek istiyoruz.”</p>
       </section>
       <section>
         <h2>Kapsamı belirlerken başvurulacak kaynaklar</h2>

@@ -33,7 +33,7 @@ test('visitor can read a service and send a project inquiry', async ({ page }) =
   });
 
   await page.goto('/');
-  await page.getByRole('link', { name: /Web & API Security Review/ }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Web & API Security Review', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Web & API Security Review', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Request a scoped quote' }).first().click();
   await expect(page.getByLabel('Engagement')).toHaveValue('application-security-review');
