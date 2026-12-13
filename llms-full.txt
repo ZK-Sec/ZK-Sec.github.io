@@ -1,0 +1,4185 @@
+# Zero Knowledge Security
+
+Public site content. All sample engagements and findings are fictional.
+
+Canonical: https://www.zeroknowledges.com/
+Language: en
+
+Zero Knowledge Security Independent security consulting
+
+# Product security for SaaS teams
+
+We review web, API and AI applications. Our reports show you what could delay a release and how to verify each fix.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/) [Sample report](https://www.zeroknowledges.com/#sample-review)
+
+[View services](https://www.zeroknowledges.com/#services)
+
+01 · Scope / Web and API
+
+## Start with a defined engagement
+
+### [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/)
+
+### Before a release or enterprise deal
+
+Scope one application or API, including its important workflows, user roles, and release deadline.
+
+[Prioritized remediation plan](https://www.zeroknowledges.com/engagements/application-security-review/)
+
+### [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### After a migration or acquisition
+
+Confirm ownership across in-scope domains and public services. Set an optional cadence for reviewing material changes.
+
+[Asset and exposure register](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+### Before an AI feature goes live
+
+Review where data moves and which actions an AI feature can take before it connects to production systems.
+
+[AI release-readiness checklist](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+### [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
+
+### When findings keep recurring
+
+Work through recurring security themes with your engineering team in a dedicated training environment.
+
+[Workshop and engineering checklist](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
+
+[View all cybersecurity services](https://www.zeroknowledges.com/services/) [Read the buyer guides](https://www.zeroknowledges.com/resources/) [Build a free security RFP →](https://www.zeroknowledges.com/tools/) [Compare web and API quotes →](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#compare-quotes)
+
+Sample report / APP-01
+
+## Should this finding delay the release?
+
+In this fictional example, the application and API grant different permissions to the same role. See how the report explains the finding to product and engineering teams.
+
+[Read the sample report (15 pages)](https://www.zeroknowledges.com/resources/sample-security-review-summary/)
+
+APP-01 / Workspace
+
+Executive summary
+
+### Hold the rollout.
+
+The fix is ready in staging. Before a limited rollout, independently verify that each role can perform only the approved actions.
+
+Release condition
+
+Independent verification
+
+Status
+
+Retest pending
+
+Technical finding
+
+### Role permissions differ.
+
+Apply the same role policy in the application and API. In staging, compare expected and observed permissions for each role and record the results.
+
+Owner
+
+Product engineering
+
+Environment
+
+Staging
+
+About Zero Knowledge Security
+
+## Independent reviews for SaaS teams worldwide
+
+Our founder, Mithat Gögebakan, managed third-party security assessments at Tricentis and held research and engineering leadership roles at Invicti.
+
+We work remotely and discuss scope in English or Turkish. Before work starts, we agree in writing on the systems in scope and how your team will share sensitive information.
+
+[About the company →](https://www.zeroknowledges.com/about/) [Explore the founder’s research](https://www.zeroknowledges.com/mithat-gogebakan/)
+
+## Scope your next security review
+
+Tell us what you need reviewed and when. We’ll reply by email to discuss scope, reporting and availability.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/
+Language: tr
+
+Zero Knowledge Security Bağımsız güvenlik danışmanlığı
+
+# SaaS ürünleri için güvenlik incelemeleri
+
+Web, API ve AI uygulamalarınızı inceliyoruz. Hangi bulguların yayını etkilediğini ve düzeltmeleri nasıl doğrulayacağınızı raporluyoruz.
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/) [Örnek rapor](https://www.zeroknowledges.com/tr/#sample-review)
+
+[Hizmetleri inceleyin](https://www.zeroknowledges.com/tr/#hizmetler)
+
+01 · Kapsam / Web ve API
+
+## Ürün güvenliği hizmetleri
+
+### [Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/)
+
+### Yeni sürüm veya müşteri değerlendirmesi öncesinde
+
+Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
+
+[Öncelik sırasına göre düzeltme planı](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/)
+
+### [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
+### Altyapı değişikliği veya şirket satın alımı sonrasında
+
+İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.
+
+[Varlık envanteri ve risk kaydı](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
+### [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
+
+### Bir AI özelliğini kullanıma açmadan önce
+
+LLM tabanlı asistanınızın hangi belgelere erişebildiğini ve bağlı araçlarla hangi işlemleri yapabildiğini inceleriz. İnsan onayı gereken adımları belirleriz.
+
+[Yayın öncesi kontrol listesi](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
+
+### [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
+
+### Aynı güvenlik sorunları tekrarladığında
+
+Sık karşılaştığınız web ve API güvenliği sorunlarını ekibinizle birlikte ele alırız. Tasarım, code review ve sürüm onayı için bir kontrol listesi hazırlarız.
+
+[Uygulamalı atölye ve ekip kontrol listesi](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
+
+[Kapsam rehberlerini inceleyin](https://www.zeroknowledges.com/tr/#rehberler) [Tüm hizmetler (İngilizce)](https://www.zeroknowledges.com/services/)
+
+Örnek rapor / APP-01
+
+## Bu bulgu yayını etkiler mi?
+
+Bu kurgusal örnekte uygulama ve API aynı rol için farklı izinler veriyor. Aynı bulgunun ürün ve mühendislik ekiplerine nasıl sunulduğunu inceleyin.
+
+[15 sayfalık örnek raporu okuyun](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/)
+
+APP-01 / Workspace
+
+Yönetici özeti
+
+### Yayını erteleyin.
+
+Düzeltme staging ortamında hazır. Sınırlı yayından önce her rolün yalnızca onaylı işlemleri yapabildiği bağımsız olarak doğrulanmalı.
+
+Yayın koşulu
+
+Bağımsız doğrulama
+
+Durum
+
+Retest bekleniyor
+
+Teknik bulgu
+
+### Rol izinleri tutarsız.
+
+Uygulama ve API aynı rol politikasını uygulamalı. Staging ortamında her rol için beklenen ve gözlenen izinleri karşılaştırıp kaydedin.
+
+Sorumlu
+
+Ürün mühendisliği
+
+Ortam
+
+Staging
+
+## Çalışma süreci
+
+-
+
+### Kapsam ve teklif
+
+Önce hedef tarihinizi ve raporu kimin, hangi karar için kullanacağını öğreniriz. İnceleyeceğimiz sistemleri ve kapsam dışı alanları teklifte belirtiriz.
+
+-
+
+### İnceleme ve raporlama
+
+Yalnızca onayladığınız ortamlarda çalışırız. Her bulgunun ürününüzü nasıl etkilediğini ve ekibinizin hangi adımları atabileceğini açıklarız.
+
+-
+
+### Düzeltmelerin doğrulanması
+
+Teklife retest dâhilse kararlaştırdığımız düzeltmeleri kontrol ederiz. Hangi bulguların kapandığını ve hangilerinin açık kaldığını kaydederiz.
+
+[Teklif, erişim ve teslim ayrıntılarını inceleyin](https://www.zeroknowledges.com/tr/calisma-sureci/)
+
+## Teklif öncesi rehberler
+
+- [15 sayfalık örnek rapor ve eylem kaydı](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#portfolio)
+
+- [Ücretsiz proje özeti ve teklif talebi oluşturucu](https://www.zeroknowledges.com/tr/araclar/)
+
+- [Web ve API güvenlik incelemesi rehberi](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/)
+
+- [Yapay zekâ güvenlik incelemesi rehberi](https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/)
+
+- [Dış saldırı yüzeyi yönetimi rehberi](https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/)
+
+- [Güvenli yazılım geliştirme atölyesi rehberi](https://www.zeroknowledges.com/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/)
+
+## Teklifleri nasıl değerlendirebilirsiniz?
+
+Her sağlayıcıdan aynı iş akışlarını, ortamları ve raporları fiyatlandırmasını isteyin. Retest için ayrılan süreyi ve ek ücretleri karşılaştırın.
+
+[Karşılaştırma ölçütlerini inceleyin →](https://www.zeroknowledges.com/tr/calisma-sureci/#teklifleri-karsilastirin)
+
+[İki teklifin toplam ücretini hesaplayın →](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#compare-quotes)
+
+Zero Knowledge Security hakkında
+
+## Ürün güvenliği deneyimimiz
+
+Kurucumuz Mithat Gögebakan, Tricentis’te bağımsız güvenlik incelemelerini yönetti. Invicti’de güvenlik araştırmacısı ve mühendislik ekibi lideri olarak görev yaptı.
+
+Dünyanın farklı ülkelerindeki SaaS ekipleriyle uzaktan çalışıyoruz. Projenizin kapsamını Türkçe veya İngilizce görüşebiliriz.
+
+[Şirketimizi ve kurucumuzu tanıyın](https://www.zeroknowledges.com/tr/hakkimizda/)
+
+## İncelemenizi birlikte planlayalım
+
+İncelenecek ürünü ve hedef tarihinizi paylaşın. Kapsamı ve takvimi görüşmek için size e-postayla yanıt verelim.
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/) E-posta ile iletişime geçin
+
+---
+
+Canonical: https://www.zeroknowledges.com/tools/
+Language: en
+
+Free buyer tools
+
+# Plan a security review
+
+Prepare one brief for every provider. Compare what each will deliver before you choose.
+
+## Scope planner and RFP generator
+
+Use general descriptions only. Leave out credentials, customer names and private records. The draft stays in this tab until you choose to send it.
+
+Service
+
+Product and decision
+
+Workflows and user roles
+
+Approved environment and exclusions
+
+Report audience and deadline
+
+Include in scope
+
+Executive summary
+
+Engineering report
+
+Follow-up verification
+
+## Security vendor checklist
+
+Check only items you can confirm in writing. Ask the provider for the missing terms.
+
+Named reviewer and relevant experience confirmed
+
+Scope, exclusions and fee changes documented
+
+Confidentiality, retention and deletion agreed
+
+Sample report accepted by the intended recipient
+
+Retest window, price and evidence agreed
+
+[Review procurement terms →](https://www.zeroknowledges.com/engagement-process/)
+
+## AI release readiness questionnaire
+
+Check each yes. Assign an owner to every open question before release. This is a planning aid, not a safety certification.
+
+Has the team named a release owner?
+
+Has the team documented which data each provider receives?
+
+Are permitted actions and human approvals defined?
+
+Is there a plan to pause the feature and notify affected teams?
+
+Are review triggers for model or data changes agreed?
+
+[Read the AI checklist →](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/araclar/
+Language: tr
+
+Ücretsiz satın alma araçları
+
+# Güvenlik incelemesini planlayın
+
+Her sağlayıcıya aynı özeti gönderin. Karar vermeden önce neleri teslim edeceklerini karşılaştırın.
+
+## Kapsam planı ve teklif talebi oluşturucu
+
+Yalnızca genel bilgiler girin. Parola, müşteri adı veya özel kayıt eklemeyin. Siz göndermedikçe taslak bu sekmede kalır.
+
+Hizmet
+
+Ürün ve hedef karar
+
+İş akışları ve kullanıcı rolleri
+
+Onaylı ortam ve kapsam dışı işler
+
+Raporu alacak kişi ve son tarih
+
+Kapsama dahil edin
+
+Yönetici özeti
+
+Teknik rapor
+
+Düzeltme doğrulaması
+
+## Güvenlik firması seçim listesi
+
+Yalnızca yazılı olarak doğruladığınız maddeleri işaretleyin. Eksik koşulları sağlayıcıya sorun.
+
+İncelemeyi yapacak kişinin deneyimi doğrulandı
+
+Kapsam, istisnalar ve ek ücretler yazılı
+
+Gizlilik, saklama ve silme koşulları belirlendi
+
+Örnek rapor biçimini teslim alacak kişi onayladı
+
+Tekrar test süresi, ücreti ve çıktısı belirlendi
+
+[Teklif koşullarını inceleyin →](https://www.zeroknowledges.com/tr/calisma-sureci/)
+
+## Yapay zekâ yayına hazırlık anketi
+
+Evet yanıtlarını işaretleyin. Açık sorulara yayın öncesinde bir sorumlu atayın. Bu liste planlama içindir ve güvenlik onayı sağlamaz.
+
+Yayın sorumlusu belli mi?
+
+Her sağlayıcının aldığı veriler kayıtlı mı?
+
+İzin verilen işlemler ve insan onayları tanımlı mı?
+
+Özelliği durdurma ve ekiplere haber verme planı var mı?
+
+Model veya veri değişince ne zaman inceleme yapılacağı belli mi?
+
+[Yapay zekâ rehberini okuyun →](https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/hakkimizda/
+Language: tr
+
+# Zero Knowledge Security hakkında
+
+Zero Knowledge Security olarak SaaS ekiplerinin web, API ve AI uygulamalarını bağımsız olarak inceliyoruz. Dünyanın farklı ülkelerindeki ekiplerle uzaktan çalışıyoruz. Projenizin kapsamını Türkçe veya İngilizce görüşebiliriz.
+
+[Hizmetleri inceleyin](https://www.zeroknowledges.com/tr/#hizmetler) [Çalışma sürecini inceleyin](https://www.zeroknowledges.com/tr/calisma-sureci/)
+
+Kurucu
+
+## Mithat Gögebakan
+
+Mithat, uygulama güvenliği alanında mühendis ve araştırmacı olarak çalıştı. Ürün güvenliği test programlarının planlanmasında görev aldı.
+
+[Kurucu profilini inceleyin](https://www.zeroknowledges.com/tr/mithat-gogebakan/)
+
+## Şirket bilgileri
+
+Tedarikçi kaydı için ticari unvanımızı kullanabilirsiniz. Gizlilik sözleşmesi veya tedarikçi anketi gerekiyorsa ilk görüşmede bize bildirin.
+
+[LinkedIn şirket profili](https://www.linkedin.com/company/zero-knowledge-security/) [Clutch şirket profili](https://clutch.co/profile/zero-knowledge-security)
+
+Ticari unvan
+
+Zero Knowledge Teknoloji Anonim Şirketi
+
+Kayıt yeri
+
+İstanbul, Türkiye
+
+Çalışma biçimi
+
+Dünya genelinde uzaktan
+
+Kapsam görüşmeleri
+
+Türkçe ve İngilizce
+
+Kuruluş yılı
+
+Clutch profilinde 2025
+
+Marka dosyaları
+
+[Logo (SVG)](https://www.zeroknowledges.com/brand-mark.svg) · [PNG](https://www.zeroknowledges.com/favicon.png)
+
+## Hizmet ve teslimat bilgileri
+
+Zero Knowledge Security, Mithat Gögebakan’ın kurduğu bağımsız ürün güvenliği danışmanlık firmasıdır. SaaS ekipleriyle Türkçe ve İngilizce çalışır.
+
+[Kurgusal teslimat örneklerini inceleyin →](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/)
+
+Hangi ürünleri inceliyorsunuz?
+
+Web uygulamalarını, API’leri ve yapay zekâ özelliklerini inceliyoruz. Ayrıca dış varlık envanteri ve güvenli yazılım geliştirme atölyeleri sunuyoruz.
+
+Teslimatlar nelerdir?
+
+Web ve API incelemesinde yönetici özeti, öncelikli bulgular ve düzeltme önerileri sunuyoruz. Tekrar testini kapsam ve fiyatıyla birlikte yazılı teklifte netleştiriyoruz.
+
+Herkese açık veri dosyaları
+
+[Şirket](https://www.zeroknowledges.com/company.json) · [Hizmetler](https://www.zeroknowledges.com/services.json) · [Rehberler](https://www.zeroknowledges.com/resources.json) · [Örnek raporlar](https://www.zeroknowledges.com/reports.json) (JSON)
+
+## Kurucumuzun ürün güvenliği deneyimi
+
+-
+
+### Tricentis
+
+Mithat, Staff Product Security Engineer olarak üçüncü taraf güvenlik değerlendirmelerini yönetti ve kurum içi güvenlik test programlarının planlanmasına öncülük etti.
+
+-
+
+### Invicti
+
+Güvenlik araştırmacısı, uygulama güvenliği mühendisi ve mühendislik ekibi lideri olarak görev yaptı.
+
+## Kamuya açık güvenlik araştırması kayıtları
+
+GitHub ve FogBugz kayıtlarında Mithat’ın bildirdiği güvenlik açıklarına ilişkin bilgiler yer alıyor.
+
+- [GitHub Bug Bounty araştırmacı profili](https://bounty.github.com/researchers/mithatgogebakan.html)
+
+- [FogBugz sorumlu bildirim kayıtları](https://support.fogbugz.com/en-us/article/53596-reporting-security-issues-on-fogbugz)
+
+## Yeni bir sürüme veya müşteri değerlendirmesine mi hazırlanıyorsunuz?
+
+İncelenecek sistemleri ve hedef tarihi paylaşın. Kapsamı ve teslimatları birlikte belirleyelim.
+
+[Projenizi konuşalım](https://www.zeroknowledges.com/tr/iletisim/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/iletisim/
+Language: tr
+
+Zero Knowledge Security
+
+# Projenizi konuşalım
+
+Projenizi birkaç cümleyle anlatın. Hangi konuda destek istediğinizi ve varsa hedef tarihinizi belirtin.
+
+contact@zeroknowledges.com Telefon +1 (564) 544-8505
+
+## Proje özetinizi e-postayla gönderin
+
+Şirketinizin adını, projenizin kapsamını ve varsa hedef tarihinizi yazın. İlk e-postanıza parola, gizli dosya veya hassas olay bilgisi eklemeyin.
+
+E-posta taslağını aç
+
+contact@zeroknowledges.com
+
+## Sonraki adımlar
+
+Belirli bir tarihe kadar yanıt gerekiyorsa tarihi ve saat dilimini yazın. Proje özetinizi inceleyip size e-postayla yanıt veririz. İlk görüşmede kapsamı ve beklediğiniz çıktıları belirleriz. Raporlama ve gerekiyorsa retest için takviminizde yeterli süre olup olmadığını birlikte değerlendiririz.
+
+Gizlilik sözleşmesi, tedarikçi anketi veya veri işleme gereksinimleriniz varsa proje özetinizde belirtin.
+
+[Teklif ve çalışma sürecini inceleyin](https://www.zeroknowledges.com/tr/calisma-sureci/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/calisma-sureci/
+Language: tr
+
+# Güvenlik incelemesini planlayın
+
+Teklif istemeden önce ürün, güvenlik ve satın alma ekiplerinizle hangi sistemlerin inceleneceğini belirleyin. Raporu kimin kullanacağını ve hangi tarihe kadar hazır olması gerektiğini yazın.
+
+[Projenizi konuşalım](https://www.zeroknowledges.com/tr/iletisim/) [Teklif kontrol listesi](https://www.zeroknowledges.com/tr/calisma-sureci/#teklif) [Güvenlik incelemesi tekliflerini karşılaştırın](https://www.zeroknowledges.com/tr/calisma-sureci/#teklifleri-karsilastirin) [Proje özeti hazırlayın](https://www.zeroknowledges.com/tr/calisma-sureci/#project-brief)
+
+## Hangi hizmetle başlamalıyız?
+
+Amacınıza en uygun hizmeti seçip kapsamını inceleyin.
+
+[Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/)
+
+Kritik web ve API iş akışlarını bir müşteri değerlendirmesi veya ürün yayını öncesinde doğrulamak.
+
+[External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
+Altyapı değişikliğinden veya bir şirket satın aldıktan sonra internete açık servisleri ve sorumlu ekipleri belirlemek.
+
+[AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
+
+Belgelere erişen veya bağlı araçlarla işlem yapan bir AI özelliğinin yayın koşullarını belirlemek.
+
+[Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
+
+Aynı güvenlik sorunlarının tekrarlanmasını önlemek için code review ve sürüm onayı sırasında uygulanacak kontrolleri belirlemek.
+
+## İnceleme nasıl ilerler?
+
+-
+
+### Kapsam ve teklif
+
+İncelemenin destekleyeceği kararı, incelenecek sistemleri, kapsam dışı alanları, teslimatları ve hedef tarihleri yazılı olarak belirleriz.
+
+-
+
+### Başlangıç ve erişim
+
+Onaylı ortamları ve çalışma sınırlarını teyit ederiz. Geçici erişimi kimin sağlayacağını ve acil bulguların kime iletileceğini belirleriz.
+
+-
+
+### Bulgular ve teslim
+
+Bulguları ilgili ekiplerle paylaşır, düzeltme önceliklerini ve sorumluları netleştiririz. Müşteriye sunulabilecek bilgileri ayrıca kararlaştırırız.
+
+-
+
+### Retest ve kapanış
+
+Retest kapsamdaysa doğrulanan düzeltmeleri ve açık kalan işleri kaydederiz. Geçici erişimin kaldırılmasını ve kanıtların nasıl saklanacağını teyit ederiz.
+
+## Yazılı teklifte neler bulunmalı?
+
+İç onay gereksinimlerinizi ve teslim tarihlerini teklif tamamlanmadan paylaşın.
+
+Karar ve teslim tarihi
+
+Raporun hangi karar için kullanılacağı ve ne zaman teslim edileceği.
+
+Kapsam ve istisnalar
+
+Onaylı uygulamalar, API’ler, ortamlar, kullanıcı rolleri, önemli iş akışları ve kapsam dışı alanlar.
+
+Erişim ve bildirim
+
+Erişim ve kapsam değişikliklerini onaylayan kişi, acil bulgular için iletişim kanalı ve iletişim sorumlusu.
+
+Teslimatlar ve kabul
+
+Rapor biçimi, teslim alacak kişiler, ara tarihler ve retest için beklenen kanıt.
+
+Tedarik ve kapanış
+
+Teklif varsayımları, varsa NDA veya tedarikçi anketi, kanıt saklama ve silme koşulları, geçici erişimi kaldıracak ekip.
+
+## Güvenlik incelemesi tekliflerini karşılaştırın
+
+Her sağlayıcıdan aynı kapsamı fiyatlandırmasını ve ayrıca teklif gerektirecek işleri yazmasını isteyin.
+
+[Web ve API tekliflerinin toplamını hesaplayın →](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#compare-quotes)
+
+### Sızma testi firması nasıl seçilir?
+
+İşi kimin yapacağını, benzer ürünlerdeki deneyimini ve örnek bir raporu sorun. Düzeltme sonrası tekrar testi kimin yapacağını ve bulguların ne zaman silineceğini yazılı teyit edin.
+
+[Firma seçim listesi →](https://www.zeroknowledges.com/tr/araclar/#vendor)
+
+[Kurucunun araştırmalarını inceleyin →](https://www.zeroknowledges.com/tr/mithat-gogebakan/)
+
+Kapsama giren iş akışları
+
+Uygulamaları, API sürümlerini, kullanıcı rollerini ve kritik işlemleri karşılaştırın. Örneğin müşteri portalı incelemesi, yönetim arayüzünü dışarıda bırakabilir veya yalnızca tek bir müşteri rolünü kapsayabilir.
+
+Retest
+
+Retest için ek ücret alınıp alınmadığını sorun. Hangi düzeltmelerin kontrol edileceğini ve ekibinize ne kadar süre tanındığını öğrenin. Doğrulamanın hangi belgede yer alacağını ve açık bulguların nasıl gösterileceğini sorun.
+
+Takvim ve fiyat varsayımları
+
+Erişimin ne zaman sağlanacağını, bulguların kimlerle gözden geçirileceğini ve kapsam değişirse izlenecek yolu belirleyin. Hangi varsayımların fiyatı veya teslim tarihini etkilediğini yazılı isteyin.
+
+## Başlangıç görüşmesine kimler katılmalı?
+
+Bir kişi birden fazla rol üstlenebilir. Kimin neyi onaylayabildiğini baştan netleştirin.
+
+Güvenlik sorumlusu
+
+İnceleme sınırlarını onaylar ve acil bulguların iletileceği kişiyi belirler.
+
+Uygulama veya platform ekibi
+
+Onaylı ortamı teyit eder, geçici erişimi sağlar ve düzeltmeleri koordine eder.
+
+Ürün veya yayın sorumlusu
+
+İncelemenin destekleyeceği kararı ve açık kalan bulguların takvime etkisini kaydeder.
+
+Tedarik veya gizlilik sorumlusu
+
+Sözleşme, kanıt yönetimi ve müşteriyle paylaşılacak belgelerin onay koşullarını belirtir.
+
+## Tedarik ve gizlilik soruları
+
+### Gizlilik sözleşmesini (NDA) veya tedarikçi anketini ne zaman paylaşmalıyız?
+
+İlk mesajınızda bu belgelerin gerekli olduğunu belirtin. Erişim bilgilerini veya hassas kanıtları aktarmadan önce güvenli paylaşım kanalını, yetkili alıcıları ve saklama koşullarını belirleyin.
+
+### Raporu müşterimizin belirlediği tarihe veya sürüm takvimine göre planlayabilir miyiz?
+
+Hedef tarihi ve karar için gereken belgeyi bildirin. Erişimin ne zaman hazır olması gerektiğini, raporu kimin gözden geçireceğini ve retest için ayrılabilecek süreyi görüşelim.
+
+### Çalışma başladıktan sonra kapsam değişirse ne olur?
+
+Değişikliği yetkili kişiye iletin. Yeni işi kapsama almadan önce erişim izinlerini, takvimi, beklenen çıktıları ve fiyatı birlikte gözden geçiririz.
+
+### Teknik raporu müşteriye iletebilir miyiz?
+
+Raporun kime gönderileceğini, hangi ayrıntıların paylaşılabileceğini ve onayı kimin vereceğini teklifte belirleyin. Müşteri için ayrı bir yönetici özeti veya kapsam belgesi gerekebilir.
+
+## Kısa bir proje özeti hazırlayın
+
+- İncelemenin destekleyeceği karar ve hedef tarih
+
+- İncelenecek ürün, ortam ve iş akışları
+
+- Raporu kullanacak ekipler ve beklenen belge
+
+- Tedarik, gizlilik ve kanıt işleme gereksinimleri
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/)
+
+[Temsili yönetici özetini inceleyin](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/
+Language: en
+
+# Cybersecurity services
+
+Start with a product security review, an exposure assessment or a workshop. For broader needs, explore our monitoring and consulting services.
+
+## Defined engagements
+
+### [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/)
+
+### Before a release or enterprise deal
+
+Scope one application or API, including its important workflows, user roles, and release deadline.
+
+[Prioritized remediation plan](https://www.zeroknowledges.com/engagements/application-security-review/)
+
+### [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### After a migration or acquisition
+
+Confirm ownership across in-scope domains and public services. Set an optional cadence for reviewing material changes.
+
+[Asset and exposure register](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+### Before an AI feature goes live
+
+Review where data moves and which actions an AI feature can take before it connects to production systems.
+
+[AI release-readiness checklist](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+### [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
+
+### When findings keep recurring
+
+Work through recurring security themes with your engineering team in a dedicated training environment.
+
+[Workshop and engineering checklist](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
+
+### Does your customer need a report?
+
+Confirm which systems the report must cover, the format your customer requires and the delivery date. Agree on what you can share before the review begins.
+
+[See a sample report](https://www.zeroknowledges.com/resources/sample-security-review-summary/) [Review procurement steps](https://www.zeroknowledges.com/engagement-process/)
+
+## Threat intelligence and monitoring
+
+Choose based on what you need to decide. Threat intelligence helps prioritize defensive work. Digital risk monitoring identifies public signals tied to your brand. A detection readiness review assesses how your team collects, triages, and escalates alerts.
+
+-
+
+### [Cyber Threat Intelligence](https://www.zeroknowledges.com/services/cyber-threat-intelligence/)
+
+Get decision-ready intelligence on threats relevant to your industry, technology, and business priorities.
+
+-
+
+### [Digital Risk Monitoring](https://www.zeroknowledges.com/services/digital-risk-monitoring/)
+
+Review public signs of brand impersonation and possible exposure tied to your organization, with clear priorities for follow-up.
+
+-
+
+### [Detection Readiness Review](https://www.zeroknowledges.com/services/detection-readiness-review/)
+
+Assess whether your logging, alerts, and escalation procedures cover the threats that matter to your organization.
+
+To inventory your internet-facing assets and confirm ownership, see [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/) .
+
+## Security consulting
+
+-
+
+### [Security Risk Assessment](https://www.zeroknowledges.com/services/security-assessment/)
+
+Assess agreed security controls across your applications, infrastructure, or program and prioritize remediation by business impact.
+
+-
+
+### [Cloud Security Review](https://www.zeroknowledges.com/services/cloud-security/)
+
+Review cloud identity, configuration, network boundaries, and logging. Get prioritized hardening guidance for the workloads in scope.
+
+-
+
+### [Compliance & Audit Readiness](https://www.zeroknowledges.com/services/compliance-audit/)
+
+Prepare for a customer review or audit with a control gap assessment, an evidence checklist, and remediation priorities tied to your deadline.
+
+-
+
+### [Infrastructure Security Review](https://www.zeroknowledges.com/services/infrastructure-security/)
+
+Review privileged access, network segmentation, and monitoring across critical systems to prioritize infrastructure hardening.
+
+-
+
+### [Role-Based Security Training](https://www.zeroknowledges.com/services/security-training/)
+
+Build practical security skills through role-based training for employees and technical teams, with materials to reinforce key practices.
+
+-
+
+### [Incident Response Readiness](https://www.zeroknowledges.com/services/incident-response/)
+
+Review incident response roles, escalation procedures, and recovery priorities before an exercise or after a change to your environment.
+
+### Hiring for your security team?
+
+Hire cybersecurity talent with Zero Knowledge Security. We match your open role to our existing candidate pool and introduce suitable candidates when available.
+
+[Cybersecurity Recruitment Support](https://www.zeroknowledges.com/services/cybersecurity-recruitment/)
+
+## Have a release or customer deadline?
+
+Share the target date and what you need reviewed. We can define the relevant systems, deliverables, and access before work begins.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/about/
+Language: en
+
+# About Zero Knowledge Security
+
+Zero Knowledge Security is an independent product security consulting practice founded by Mithat Gögebakan. We help SaaS teams assess web, API, and AI applications before a release or enterprise customer review.
+
+[Explore our services](https://www.zeroknowledges.com/services/) [See how engagements work](https://www.zeroknowledges.com/engagement-process/)
+
+Founder
+
+## Mithat Gögebakan
+
+Mithat’s background spans application security engineering, security research, and leading security testing programs.
+
+[Read the founder profile](https://www.zeroknowledges.com/mithat-gogebakan/)
+
+## Company details
+
+Use our registered name for vendor onboarding. Let us know about any NDA or supplier questionnaire when you request a proposal.
+
+[Company profile on LinkedIn](https://www.linkedin.com/company/zero-knowledge-security/) [Company profile on Clutch](https://clutch.co/profile/zero-knowledge-security)
+
+Registered name
+
+Zero Knowledge Teknoloji Anonim Şirketi
+
+Registered in
+
+Istanbul, Türkiye
+
+Delivery
+
+Remote, worldwide
+
+Scoping languages
+
+English and Turkish
+
+Year founded
+
+2025 according to the Clutch profile
+
+Brand assets
+
+[Brand mark (SVG)](https://www.zeroknowledges.com/brand-mark.svg) · [PNG](https://www.zeroknowledges.com/favicon.png)
+
+## Services and deliverables
+
+Zero Knowledge Security is an independent product security consultancy founded by Mithat Gögebakan. We work remotely with SaaS teams worldwide in English and Turkish.
+
+[Explore fictional sample deliverables →](https://www.zeroknowledges.com/resources/sample-security-review-summary/)
+
+What does Zero Knowledge Security review?
+
+We review web applications, APIs and AI features. We also help teams manage external assets and run secure development workshops.
+
+What will my team receive?
+
+A web and API review includes an executive summary, prioritized findings and recommended fixes. The written proposal sets the scope and fee for any follow-up verification.
+
+Public data files
+
+[Company](https://www.zeroknowledges.com/company.json) · [Services](https://www.zeroknowledges.com/services.json) · [Guides](https://www.zeroknowledges.com/resources.json) · [Sample reports](https://www.zeroknowledges.com/reports.json) (JSON)
+
+## Founder experience
+
+-
+
+### Product security at Tricentis
+
+As Staff Product Security Engineer, Mithat managed third-party assessments and led planning for internal security testing programs.
+
+-
+
+### Application security at Invicti
+
+Mithat held security research, application security engineering, and engineering leadership roles.
+
+## Public security research acknowledgments
+
+GitHub and FogBugz publicly credit Mithat for responsible security disclosures.
+
+- [GitHub Bug Bounty researcher profile](https://bounty.github.com/researchers/mithatgogebakan.html)
+
+- [FogBugz responsible disclosure acknowledgments](https://support.fogbugz.com/en-us/article/53596-reporting-security-issues-on-fogbugz)
+
+## Preparing for a release or security review?
+
+Share what needs reviewing and your target date so we can suggest a scope.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/contact/
+Language: en
+
+Zero Knowledge Security
+
+# Discuss your project
+
+Describe your project, the support you need and any deadline. A few sentences are enough.
+
+contact@zeroknowledges.com Phone +1 (564) 544-8505
+
+## Email your project brief
+
+Include your company, what needs reviewing, and any target date. Keep credentials and internal evidence for an agreed secure channel.
+
+Open email draft
+
+contact@zeroknowledges.com
+
+## What happens next
+
+If you need a reply by a specific date, include it and your time zone. We’ll reply by email to discuss scope and availability. Together we’ll confirm what you need, who will use the results and whether your timeline allows for follow-up verification.
+
+Mention any NDA, vendor questionnaire, or data-handling requirements in your brief so we can discuss them before kickoff.
+
+[View the engagement process](https://www.zeroknowledges.com/engagement-process/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/privacy/
+Language: en
+
+# Website privacy notice
+
+[Türkçe gizlilik bildirimi](https://www.zeroknowledges.com/privacy/#tr)
+
+This notice explains how this website handles project inquiries, optional analytics, and the 3D scene.
+
+## Project inquiries
+
+When you contact us, we receive the name or company, email address, service and scope selections, and message you choose to provide. We use these details to respond and discuss the requested engagement. Inquiries sent through the form are delivered through [Cloudflare Email Service](https://www.cloudflare.com/privacypolicy/) . A direct email uses your own email service.
+
+Please keep credentials, confidential files, and sensitive incident details out of the initial inquiry. We can discuss an appropriate way to share those details during scoping.
+
+## Optional website analytics
+
+If you enable analytics from the footer, Google Analytics measures page use, form starts, clicks on email and phone links, and successful form submissions. The site removes query parameters from the page and referrer URLs it supplies to analytics. Analytics can identify visits from recognized ChatGPT, Claude, Gemini, Perplexity and Copilot referrals or tags. It records only the origin of external referrers. It also identifies the tagged LinkedIn campaign for the Turkish consulting page. Analytics records completed quote comparisons without the amounts. Inquiry events include the service category and may include the referring guide or tool path and clicks to open the form. Choosing to transfer a draft uses temporary tab storage. The form removes the stored copy on arrival. It sends the draft only when you submit. They exclude your name, email address, and message. The website stores your analytics choice in your browser. You can change it from the footer.
+
+## Hosting and 3D artwork
+
+GitHub Pages hosts the website. When you select Play 3D scene, your browser loads the artwork and its supporting files from this website.
+
+## Contact
+
+For questions about information you have submitted, email contact@zeroknowledges.com .
+
+## Web sitesi gizlilik bildirimi
+
+Bu bildirimde proje taleplerinizi nasıl işlediğimizi, isteğe bağlı analitiğin nasıl çalıştığını ve üç boyutlu görselin nasıl yüklendiğini açıklıyoruz.
+
+### Proje talepleri
+
+İletişim formunu gönderdiğinizde adınızı veya şirketinizin adını, e-posta adresinizi, hizmet ve kapsam seçimlerinizi ve mesajınızı alırız. Bu bilgileri yanıt vermek ve talep ettiğiniz çalışmayı görüşmek için kullanırız. Form üzerinden iletilen talepler [Cloudflare Email Service](https://www.cloudflare.com/privacypolicy/) aracılığıyla gönderilir. Doğrudan e-posta gönderirseniz kendi e-posta hizmetinizi kullanırsınız.
+
+İlk talepte kimlik bilgileri, gizli dosyalar veya hassas olay ayrıntıları paylaşmayın. Kapsam görüşmesinde bu ayrıntıların nasıl güvenli biçimde paylaşılacağını kararlaştırabiliriz.
+
+### İsteğe bağlı analitik
+
+Sayfanın altından analitiği etkinleştirirseniz Google Analytics sayfa kullanımını ölçer. Formu doldurmaya başlamanız, formu başarıyla göndermeniz ve e-posta ya da telefon bağlantılarına tıklamanız da ölçüme dâhildir. Site, ziyaret ettiğiniz sayfanın ve sizi yönlendiren sayfanın adreslerinden query parametrelerini kaldırdıktan sonra bu adresleri Google Analytics’e iletir. ChatGPT, Claude, Gemini, Perplexity ve Copilot yönlendirmeleri veya etiketleri tanınabilir. Harici yönlendirmelerde yalnızca kaynak site adresi kaydedilir. Türkçe danışmanlık sayfasına yönlendiren etiketli LinkedIn kampanyası tanınabilir. Tamamlanan teklif karşılaştırmaları tutarlar olmadan ölçülür. Forma geçiş tıklamaları, hizmet kategorisi ve yönlendiren rehber veya araç yolu ölçülebilir. Aktarmayı seçtiğiniz taslak geçici olarak sekmede saklanır. Form açıldığında geçici kopya silinir. Taslak yalnızca formu gönderdiğinizde iletilir. Adınız, e-posta adresiniz ve mesajınız bu ölçümlere dâhil edilmez. Analitik tercihiniz tarayıcınızda saklanır ve sayfanın altından değiştirilebilir.
+
+### Barındırma ve üç boyutlu görsel
+
+Site GitHub Pages üzerinde barındırılır. Üç boyutlu sahneyi oynatmayı seçtiğinizde tarayıcınız görseli ve ilgili dosyaları bu siteden yükler.
+
+### İletişim
+
+Gönderdiğiniz bilgilerle ilgili sorular için contact@zeroknowledges.com adresine yazabilirsiniz.
+
+---
+
+Canonical: https://www.zeroknowledges.com/resources/
+Language: en
+
+# Cybersecurity buyer guides
+
+Use the checklists to compare proposals, prepare a project brief and decide which evidence to share with customers.
+
+[Open free buyer tools →](https://www.zeroknowledges.com/tools/) [Read the 15-page sample portfolio](https://www.zeroknowledges.com/resources/sample-security-review-summary/)
+
+## Scoping checklists
+
+### [How to scope a web application and API security review](https://www.zeroknowledges.com/resources/web-api-security-review-scope/)
+
+Compare two web and API security quotes with a calculator, check retest and reporting fees, and copy a scope template for your SaaS product.
+
+### [What to prepare for an external attack surface review](https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/)
+
+Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.
+
+### [AI application security checklist before launch](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/)
+
+Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.
+
+### [Cloud security assessment checklist for SaaS teams](https://www.zeroknowledges.com/resources/cloud-security-review-checklist/)
+
+Prepare for an AWS, Azure or Google Cloud security review. Assign owners, define workload boundaries and agree on evidence and remediation priorities.
+
+### [How to scope a secure development workshop](https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/)
+
+Choose the audience, practical learning goals, and follow-up checks for a private secure development workshop.
+
+## Reporting and verification
+
+### [Sample security review executive summary](https://www.zeroknowledges.com/resources/sample-security-review-summary/)
+
+Read a 15-page SaaS security review with findings, verification criteria, a customer summary and an editable action register. All examples are fictional.
+
+### [What to share in a customer security review](https://www.zeroknowledges.com/resources/customer-security-review-evidence/)
+
+Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.
+
+### [How to verify security fixes before release](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/)
+
+Plan a security retest, link fixes to original findings, and record what the evidence supports before approving a release.
+
+---
+
+Canonical: https://www.zeroknowledges.com/engagement-process/
+Language: en
+
+# Plan a security engagement
+
+Use this process to agree on scope, access and reporting with your engineering, security and procurement teams. Decide how you will verify fixes before work begins.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/) [What to include in a proposal](https://www.zeroknowledges.com/engagement-process/#proposal) [Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes) [Prepare a brief](https://www.zeroknowledges.com/engagement-process/#project-brief)
+
+## Which engagement fits your decision?
+
+Compare the scope and deliverables for the work you need to plan.
+
+[Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/)
+
+Validate critical web and API workflows before a release or enterprise customer assessment.
+
+[External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+Confirm which internet-facing assets you own after an acquisition or infrastructure migration.
+
+[AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+Set release criteria for an AI feature that uses private documents or acts through connected tools.
+
+[Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
+
+Turn recurring security findings into code review and release checks for your engineering team.
+
+## From scope to closeout
+
+-
+
+### Scope and proposal
+
+Define the business decision, systems in scope, exclusions, reporting needs, and review window. Use the written proposal to align the teams that will approve the work.
+
+-
+
+### Kickoff and access
+
+Confirm authorized environments and activities, access provisioning, change approval, and the contact for urgent findings.
+
+-
+
+### Findings and handoff
+
+Walk through the findings with stakeholders. Agree on priorities, identify remediation owners, and confirm what can be shared with customers.
+
+-
+
+### Verification and closeout
+
+When follow-up is in scope, document the fixes reviewed and any remaining risk. Confirm access removal and evidence handling under the agreed terms.
+
+## What belongs in the statement of work
+
+Bring this checklist to a scoping call and include your internal approval requirements before the proposal is finalized.
+
+Decision and deadline
+
+The release, supplier review, acquisition, or other decision the engagement should support.
+
+Scope and exclusions
+
+Approved applications, environments, workflows, and user roles, plus any areas excluded by agreement.
+
+Access and escalation
+
+Who can authorize access or a scope change, and who should receive urgent findings.
+
+Deliverables and acceptance
+
+Named recipients, reporting formats, review milestones, and how both teams will confirm delivery.
+
+Evidence and access at closeout
+
+Handling, authorized recipients, retention or deletion requirements, and who will remove temporary access.
+
+Commercial and vendor requirements
+
+Pricing assumptions, purchasing steps, confidentiality agreements, and how to approve scope changes.
+
+## Compare security review quotes
+
+Ask each provider to price the same scope and list the work that would require a separate quote.
+
+[Calculate web and API quote totals →](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#compare-quotes)
+
+### How to choose a penetration testing company
+
+Ask who will do the work, which similar products they have reviewed and whether you can see a sample report. Confirm who verifies fixes and when evidence will be deleted.
+
+[Use the vendor checklist →](https://www.zeroknowledges.com/tools/#vendor)
+
+[Review the founder’s research →](https://www.zeroknowledges.com/mithat-gogebakan/)
+
+Coverage
+
+Compare the applications, API versions, user roles, and critical workflows included. A customer portal review may omit the administrative interface or cover only one customer role.
+
+Follow-up verification
+
+Check whether retesting is included, which fixes qualify, and how long your team has to make them. Ask what document confirms the result and which open findings it will show.
+
+Calendar and price assumptions
+
+Identify when access must be ready, when stakeholders can review findings, and what happens if the application or roles change. Ask which assumptions affect the price or delivery date.
+
+## Who to bring to kickoff
+
+One person may cover several roles. Confirm who can make each decision and who covers it if they’re unavailable.
+
+Security sponsor
+
+Approves the review boundaries, agrees escalation contacts, and receives urgent findings.
+
+Application or platform owner
+
+Confirms the environment, arranges time-limited access, and coordinates remediation with engineering.
+
+Release or business owner
+
+Defines the decision the work supports and records how open findings affect it.
+
+Procurement and privacy contacts
+
+Confirm onboarding, contract and evidence-handling requirements, and approvals for sharing material externally.
+
+## Procurement questions
+
+### When should we raise vendor requirements?
+
+Include your vendor onboarding process, insurance requirements, or questionnaire in the initial brief. We can review these requirements before either party commits to a scope.
+
+### How do we handle confidentiality and evidence?
+
+Flag any NDA, evidence-handling, data location, or retention requirements during scoping. Agree on a secure channel before sharing sensitive material or granting access.
+
+### Can we define who receives the findings?
+
+Agree on recipients and reporting formats in the proposal. For a customer or executive audience, discuss what can be summarized separately from engineering findings.
+
+[Plan a customer evidence handoff](https://www.zeroknowledges.com/resources/customer-security-review-evidence/)
+
+### Can we tie delivery to a release or customer deadline?
+
+Share the date and the deliverable needed for that decision. Agree when access must be ready, when stakeholders can review findings, and whether verification can fit before the deadline.
+
+### What happens if scope changes after kickoff?
+
+Raise the change with the agreed approver. Review what it means for authorization, timing, deliverables, and cost before adding work.
+
+### How do we plan follow-up verification?
+
+Agree in the proposal on which findings can be revisited, when changes should be ready, and what the reviewer will record. Use the [security fix verification checklist](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/) to prepare the scope and evidence.
+
+## Prepare a short brief
+
+- Business decision and target date
+
+- Applications, environments, and workflows to review
+
+- Intended recipients and deliverables
+
+- Vendor onboarding, confidentiality, or evidence handling requirements
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/)
+
+[View a sample deliverable](https://www.zeroknowledges.com/resources/sample-security-review-summary/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/mithat-gogebakan/
+Language: en
+
+Founder of Zero Knowledge Security
+
+# Mithat Gögebakan
+
+Mithat Gögebakan is an application security researcher and the founder of Zero Knowledge Security. At Netsparker, now Invicti, he published research on web application security.
+
+[LinkedIn](https://cz.linkedin.com/in/mgogebakan/en) [About the company](https://www.zeroknowledges.com/about/)
+
+## Public research records
+
+-
+
+### CMS Made Simple
+
+Diogo Miguel Reis Silva’s 2018 ZAP-ESUP master’s thesis at Instituto Superior Técnico discusses Gögebakan’s 2017 security disclosure as a case study.
+
+[University thesis record](https://scholar.tecnico.ulisboa.pt/records/6KDd7OoSYCJxmBJph2-oSJWeXFDf1VilkGdQ?lang=en)
+
+-
+
+### GitHub Bug Bounty
+
+GitHub records a web security issue Gögebakan reported in 2016 and the fix that followed.
+
+[GitHub researcher record](https://bounty.github.com/researchers/mithatgogebakan.html)
+
+-
+
+### BigTree CMS
+
+BigTree CMS credits Gögebakan for a vulnerability report in its 4.2.24 release notes.
+
+[BigTree CMS release notes](https://github.com/bigtreecms/BigTree-CMS#4224)
+
+-
+
+### FogBugz
+
+FogBugz credits Gögebakan and Daniel Bishtawi in its responsible disclosure acknowledgments.
+
+[FogBugz disclosure acknowledgments](https://support.fogbugz.com/en-us/article/53596-reporting-security-issues-on-fogbugz)
+
+## Technical writing
+
+In 2019, Arka Kapı Dergi published Gögebakan’s article on client-side static analysis for web applications in its seventh issue. [Magazine archive](https://arkakapidergi.com/?p=694)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/mithat-gogebakan/
+Language: tr
+
+Zero Knowledge Security kurucusu
+
+# Mithat Gögebakan
+
+Mithat Gögebakan, uygulama güvenliği araştırmacısı ve Zero Knowledge Security’nin kurucusu. Netsparker’da (bugünkü Invicti) web uygulamalarının güvenliği üzerine araştırmalar yayımladı.
+
+[LinkedIn](https://cz.linkedin.com/in/mgogebakan/en) [Şirket hakkında](https://www.zeroknowledges.com/tr/hakkimizda/)
+
+## Kamuya açık araştırma kayıtları
+
+-
+
+### CMS Made Simple
+
+Gögebakan’ın 2017 tarihli güvenlik bildirimi, Diogo Miguel Reis Silva’nın Instituto Superior Técnico’da hazırladığı 2018 tarihli ZAP-ESUP yüksek lisans tezinde gerçek bir vaka olarak ele alındı.
+
+[Üniversitenin tez kaydı](https://scholar.tecnico.ulisboa.pt/records/6KDd7OoSYCJxmBJph2-oSJWeXFDf1VilkGdQ?lang=en)
+
+-
+
+### GitHub Bug Bounty
+
+GitHub kayıtlarında Gögebakan’ın 2016’da bildirdiği web güvenliği sorunu ve ardından yapılan düzeltme yer alıyor.
+
+[GitHub araştırmacı kaydı](https://bounty.github.com/researchers/mithatgogebakan.html)
+
+-
+
+### BigTree CMS
+
+BigTree CMS, 4.2.24 sürüm notlarında bir güvenlik açığı bildirimi için Gögebakan’a teşekkür etti.
+
+[BigTree CMS sürüm notları](https://github.com/bigtreecms/BigTree-CMS#4224)
+
+-
+
+### FogBugz
+
+FogBugz, sorumlu bildirim kayıtlarında Gögebakan ve Daniel Bishtawi’ye birlikte teşekkür ediyor.
+
+[FogBugz bildirim kayıtları](https://support.fogbugz.com/en-us/article/53596-reporting-security-issues-on-fogbugz)
+
+## Teknik yazılar
+
+Gögebakan’ın web uygulamalarında client-side static analysis konulu yazısı 2019’da Arka Kapı Dergi’nin 7. sayısında yayımlandı. [Dergi arşivi](https://arkakapidergi.com/?p=694)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/cyber-threat-intelligence/
+Language: en
+
+# Cyber Threat Intelligence
+
+Get decision-ready intelligence on threats relevant to your industry, technology, and business priorities.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/?engagement=cyber-threat-intelligence)
+
+## Typical deliverables
+
+- Intelligence brief with source context and confidence levels
+
+- Prioritized defensive actions and suggested owners
+
+- Questions to track in future reporting
+
+## Scope
+
+Agree on the decisions the intelligence should support. Review public and client-approved sources, document confidence and evidence gaps, and translate relevant findings into defensive priorities. Scope a one-time briefing or an agreed reporting cadence.
+
+## Related services
+
+- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+- [Digital Risk Monitoring](https://www.zeroknowledges.com/services/digital-risk-monitoring/)
+
+- [Detection Readiness Review](https://www.zeroknowledges.com/services/detection-readiness-review/)
+
+[How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
+
+## When this service fits
+
+When security leaders need to prioritize defensive work, brief stakeholders, or assess a developing threat.
+
+## What to share in your brief
+
+- Share your industry, regions, and technologies in scope.
+
+- Name the decisions and deadlines the intelligence should support.
+
+- Tell us whether you need a one-time brief or recurring reporting.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=cyber-threat-intelligence)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/digital-risk-monitoring/
+Language: en
+
+# Digital Risk Monitoring
+
+Review public signs of brand impersonation and possible exposure tied to your organization, with clear priorities for follow-up.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/?engagement=digital-risk-monitoring)
+
+## Typical deliverables
+
+- Prioritized register of relevant signals and supporting evidence
+
+- Escalation contacts and recommended next actions
+
+- A baseline report or recurring updates at the agreed cadence
+
+## Scope
+
+Agree on the brands, domains, and public sources in scope. Review signals such as lookalike domains, impersonation reports, and public exposure notifications. Set review intervals and escalation contacts if recurring coverage is needed.
+
+## Related services
+
+- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+- [Cyber Threat Intelligence](https://www.zeroknowledges.com/services/cyber-threat-intelligence/)
+
+- [Detection Readiness Review](https://www.zeroknowledges.com/services/detection-readiness-review/)
+
+[How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
+
+## When this service fits
+
+When your brand launches a new product, expands into new markets, or needs a clearer process for escalating impersonation reports.
+
+## What to share in your brief
+
+- Share the brands and domains your team owns.
+
+- Identify the types of public exposure that matter to your organization.
+
+- Name the teams that handle brand abuse, communications, and incident escalation.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=digital-risk-monitoring)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/detection-readiness-review/
+Language: en
+
+# Detection Readiness Review
+
+Assess whether your logging, alerts, and escalation procedures cover the threats that matter to your organization.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/?engagement=detection-readiness-review)
+
+## Typical deliverables
+
+- Coverage map for agreed threat scenarios
+
+- Prioritized logging and alert coverage gaps
+
+- Recommendations for triage ownership and follow-up validation
+
+## Scope
+
+Review approved telemetry, existing alerts, and handoff procedures with your security team. Map coverage to agreed threat scenarios and recommend changes to logging, triage, and ownership.
+
+## Related services
+
+- [Cyber Threat Intelligence](https://www.zeroknowledges.com/services/cyber-threat-intelligence/)
+
+- [Digital Risk Monitoring](https://www.zeroknowledges.com/services/digital-risk-monitoring/)
+
+[How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
+
+## When this service fits
+
+When you are onboarding new systems, updating monitoring priorities, or preparing for an incident response exercise.
+
+## What to share in your brief
+
+- Identify the systems and log sources in scope.
+
+- Share the monitoring workflows and teams responsible for triage.
+
+- Tell us which threats or business impacts should drive the review.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=detection-readiness-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/cybersecurity-recruitment/
+Language: en
+
+# Cybersecurity Recruitment Support
+
+Hire cybersecurity talent with Zero Knowledge Security. We match your open role to our existing candidate pool and introduce suitable candidates when available.
+
+[Discuss your hiring needs](https://www.zeroknowledges.com/contact/?engagement=cybersecurity-recruitment)
+
+## Typical deliverables
+
+- An agreed role brief with technical priorities
+
+- A shortlist when suitable candidates are available
+
+- Introductions to available candidates who are interested in the role
+
+## Scope
+
+We start with the role requirements and look for potential matches in our candidate pool. You lead interviews and make the hiring decision.
+
+## When this service fits
+
+When you have an open cybersecurity role and want help finding candidates with relevant technical experience.
+
+## What to share in your brief
+
+- Share the role title, seniority, and essential technical skills.
+
+- Tell us the work location or remote policy and the employment type.
+
+- Include your target start date and compensation range if available.
+
+[Discuss your hiring needs](https://www.zeroknowledges.com/contact/?engagement=cybersecurity-recruitment)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/security-assessment/
+Language: en
+
+# Security Risk Assessment
+
+Assess agreed security controls across your applications, infrastructure, or program and prioritize remediation by business impact.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/?engagement=security-assessment)
+
+## Typical deliverables
+
+- Executive summary of material risks
+
+- Findings with impact and remediation guidance
+
+- Prioritized remediation roadmap
+
+## Scope
+
+Select the systems and controls that affect the decision. Agree what evidence is available and which teams can confirm ownership before reviewing gaps and prioritizing changes.
+
+[Sample security review executive summary](https://www.zeroknowledges.com/resources/sample-security-review-summary/)
+
+## Related services
+
+- [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/)
+
+- [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+[How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
+
+## When this service fits
+
+Before committing remediation budget, after a material change to the environment, or when leadership needs a clearer view of relevant risks.
+
+## What to share in your brief
+
+- Name the business decision the assessment should support.
+
+- List the teams or systems that own the controls in scope.
+
+- Share which existing evidence or previous findings can inform the review.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=security-assessment)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/cloud-security/
+Language: en
+
+# Cloud Security Review
+
+Review cloud identity, configuration, network boundaries, and logging. Get prioritized hardening guidance for the workloads in scope.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/?engagement=cloud-security)
+
+## Typical deliverables
+
+- Cloud control and configuration findings
+
+- Prioritized hardening recommendations
+
+- Recommended owners and verification criteria for priority changes
+
+## Scope
+
+Confirm the accounts and workloads in scope. Agree how configuration evidence will be shared or which time-limited, read-only access is required to review identity, network boundaries, data protection, and logging.
+
+[Cloud security assessment checklist for SaaS teams](https://www.zeroknowledges.com/resources/cloud-security-review-checklist/)
+
+## Related services
+
+- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+- [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+[How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
+
+## When this service fits
+
+When moving workloads, inheriting a new tenant, or preparing cloud controls and evidence for a customer or audit review.
+
+## What to share in your brief
+
+- List the accounts or subscriptions you own and the priority workloads.
+
+- Identify platform and workload owners who can confirm boundaries.
+
+- Tell us if the engagement needs to use a documented baseline or particular reporting format.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=cloud-security)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/compliance-audit/
+Language: en
+
+# Compliance & Audit Readiness
+
+Prepare for a customer review or audit with a control gap assessment, an evidence checklist, and remediation priorities tied to your deadline.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/?engagement=compliance-audit)
+
+## Typical deliverables
+
+- Control gap assessment
+
+- Evidence checklist and ownership recommendations
+
+- Remediation roadmap aligned to your audit timeline
+
+## Scope
+
+Agree on the requirements and evidence the assessor expects. Review where documentation or control implementation needs attention and assign owners to prepare the next evidence update.
+
+[What to share in a customer security review](https://www.zeroknowledges.com/resources/customer-security-review-evidence/)
+
+## Related services
+
+- [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/)
+
+- [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+[How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
+
+## When this service fits
+
+When an upcoming customer due-diligence review or audit creates a deadline for control improvements and documentation.
+
+## What to share in your brief
+
+- Identify the framework or customer requirements and the audit window.
+
+- List the controls with known evidence gaps and who owns them.
+
+- Share what the assessor expects to see, where that is known.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=compliance-audit)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/infrastructure-security/
+Language: en
+
+# Infrastructure Security Review
+
+Review privileged access, network segmentation, and monitoring across critical systems to prioritize infrastructure hardening.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/?engagement=infrastructure-security)
+
+## Typical deliverables
+
+- Infrastructure risk findings
+
+- Hardening and segmentation recommendations
+
+- Priorities for remediation and follow-up
+
+## Scope
+
+Agree on the systems, network boundaries and administrative access paths to review. Confirm the configuration evidence your team can share and any change windows that affect follow-up verification.
+
+## Related services
+
+- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+[How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
+
+## When this service fits
+
+Following network changes or consolidation, or when a team needs to review administrative access and monitoring across critical systems.
+
+## What to share in your brief
+
+- Identify the infrastructure components approved for review.
+
+- Name the owners of identity, network, and operations controls.
+
+- Share constraints on access, change windows, and availability.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=infrastructure-security)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/security-training/
+Language: en
+
+# Role-Based Security Training
+
+Build practical security skills through role-based training for employees and technical teams, with materials to reinforce key practices.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/?engagement=security-training)
+
+## Typical deliverables
+
+- Role-based learning objectives
+
+- Training sessions scoped to your audience
+
+- Materials for reinforcing key practices
+
+## Scope
+
+Agree on the roles, decisions, and systems the training should cover. Use realistic examples from an approved training environment and give each audience a checklist for the decisions they own.
+
+[How to scope a secure development workshop](https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/)
+
+## Related services
+
+- [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
+
+[How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
+
+## When this service fits
+
+When software or security teams need a shared baseline, or when employee roles require different security learning goals.
+
+## What to share in your brief
+
+- Identify the attendee groups and starting skill levels.
+
+- Describe recurring decisions or mistakes the training should address.
+
+- Share the preferred delivery format and how you want to measure completion.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=security-training)
+
+---
+
+Canonical: https://www.zeroknowledges.com/services/incident-response/
+Language: en
+
+# Incident Response Readiness
+
+Review incident response roles, escalation procedures, and recovery priorities before an exercise or after a change to your environment.
+
+[Discuss your project](https://www.zeroknowledges.com/contact/?engagement=incident-response)
+
+## Typical deliverables
+
+- Review of response roles and escalation paths
+
+- Recommendations for response playbooks
+
+- Priorities for containment and recovery planning
+
+## Scope
+
+Review how your team would recognize an incident, hand it to the incident lead, make containment decisions, and coordinate recovery. Use an agreed exercise scenario or lessons from a previous incident to identify changes to the playbook.
+
+## Related services
+
+- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+[How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
+
+## When this service fits
+
+When your team is preparing for an exercise, updating escalation procedures, or acting on lessons from a previous incident.
+
+## What to share in your brief
+
+- Name the decision-makers, technical leads, and communications owners.
+
+- List the plans or exercise scenarios you want reviewed.
+
+- Share how you route urgent incidents through your established response channels.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=incident-response)
+
+---
+
+Canonical: https://www.zeroknowledges.com/engagements/application-security-review/
+Language: en
+
+# Web & API Security Review
+
+Get an independent web application or API security review for your SaaS product, with prioritized findings and optional verification of agreed fixes.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=application-security-review)
+
+We’ll reply by email to confirm the scope, deliverables and timeline.
+
+## What you receive
+
+- Executive summary for product and security stakeholders
+
+- Prioritized findings with remediation guidance
+
+- Verification record for agreed fixes when follow-up is in scope
+
+## When to choose this review
+
+Choose this review when a SaaS release or enterprise customer asks for independent evidence about a web application or API. Scope the critical workflows, customer workspaces, and administrative roles your decision depends on.
+
+Ask for the API versions, report format, and retest terms in writing. If your customer requires a specific accreditation or reporting format, share the requirement before we prepare the proposal.
+
+We work remotely with SaaS teams worldwide. Scoping is available in English and Turkish.
+
+[Founder’s public security research](https://www.zeroknowledges.com/mithat-gogebakan/)
+
+## Who it’s for
+
+For SaaS and product security teams with a defined application and an upcoming release or customer deadline.
+
+## What we scope
+
+Agree on the application or API, approved environments, test accounts, and review window in advance.
+
+## What we can review
+
+-
+
+### Account and workspace access
+
+Review how the product applies role, tenant, and administrative boundaries across key web and API workflows.
+
+-
+
+### Sensitive product workflows
+
+Agree which actions, data flows, and integrations matter most to the release, then review the controls that protect them.
+
+-
+
+### Remediation and follow-up
+
+Define how findings will be prioritized, what evidence supports closure, and which fixes need independent verification.
+
+## Before you request a quote
+
+### What should I share in the first inquiry?
+
+Share the application or API, approximate scope, relevant user roles, and the release or customer deadline.
+
+### How are pricing and timing determined?
+
+We agree on the scope, target date, and reporting needs before issuing a proposal. Application size, number of roles and environments, and the extent of fix verification shape the quote.
+
+For one narrowly scoped web application, our planning example is about US$5,000. The written quote determines the actual fee and retest terms. [Compare three public pricing examples.](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#price-study)
+
+### How do we share confidential information?
+
+Start with a high-level brief. Agree on confidentiality terms and a secure channel before sharing credentials, internal evidence, or sensitive details.
+
+### Can you verify fixes after the review?
+
+Include the fixes and environments that need follow-up in the proposal. Verification records the agreed changes reviewed and any issue that remains open.
+
+[Engagement process and procurement](https://www.zeroknowledges.com/engagement-process/)
+
+[Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes)
+
+## Prepare your brief
+
+[See a sample deliverable (PDF) →](https://www.zeroknowledges.com/sample-report-en.pdf#page=2)
+
+Compare two web and API security quotes with a calculator, check retest and reporting fees, and copy a scope template for your SaaS product.
+
+[Compare quote totals](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#compare-quotes)
+
+[How to scope a web application and API security review](https://www.zeroknowledges.com/resources/web-api-security-review-scope/) [See a sample executive summary](https://www.zeroknowledges.com/resources/sample-security-review-summary/) [Plan the customer evidence handoff](https://www.zeroknowledges.com/resources/customer-security-review-evidence/)
+
+## Have a deadline in mind?
+
+Share your timeline and what needs reviewing so we can discuss scope and availability.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=application-security-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/engagements/external-attack-surface-management/
+Language: en
+
+# External Attack Surface Management
+
+Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management)
+
+We’ll reply by email to confirm the scope, deliverables and timeline.
+
+## What you receive
+
+- Inventory of in-scope internet-facing assets and known owners
+
+- Prioritized exposure register with remediation recommendations
+
+- Baseline report and a review with your security team
+
+## Who it’s for
+
+For security teams managing cloud migrations, acquisitions, or an internet-facing estate spread across multiple owners.
+
+## What we scope
+
+Build an inventory across approved company domains and assets. Separate confirmed exposures from ownership gaps, and agree who will handle each priority.
+
+## Choose your exposure coverage
+
+Start with a baseline of the assets in scope. Add monitoring if you need to review changes as ownership, services, or environments evolve.
+
+### One-time exposure baseline
+
+Use a point-in-time baseline to clarify ownership and set priorities after a migration, acquisition, or change in responsibility.
+
+[Request a baseline quote](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management&scope=baseline)
+
+### Optional managed monitoring
+
+After the baseline, agree on a review cadence and escalation contacts. We review newly exposed assets and material changes, report confirmed issues, and track remediation status with your team.
+
+[Discuss managed monitoring](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management&scope=monitoring)
+
+## Before you request a quote
+
+### What should I share in the first inquiry?
+
+Share the company domains or business units in scope, recent changes, and whether you need a baseline or recurring monitoring.
+
+### How are pricing and timing determined?
+
+We agree on the scope, target date, and reporting needs before issuing a proposal. The scope of the estate, ownership validation, and any recurring review cadence shape the quote.
+
+### How do we share confidential information?
+
+Start with a high-level brief. Agree on confidentiality terms and a secure channel before sharing credentials, internal evidence, or sensitive details.
+
+### How do you handle assets without a confirmed owner?
+
+Record the ownership gap and have the agreed customer contact confirm ownership or route it to the correct team. The baseline distinguishes confirmed assets from items still being checked.
+
+[Engagement process and procurement](https://www.zeroknowledges.com/engagement-process/)
+
+[Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes)
+
+## Prepare your brief
+
+[See a sample deliverable (PDF) →](https://www.zeroknowledges.com/sample-report-en.pdf#page=13)
+
+Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.
+
+[What to prepare for an external attack surface review](https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/)
+
+## Have a deadline in mind?
+
+Share your timeline and what needs reviewing so we can discuss scope and availability.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management)
+
+---
+
+Canonical: https://www.zeroknowledges.com/engagements/ai-security-review/
+Language: en
+
+# AI Application Security Review
+
+Independent security reviews for SaaS AI applications, including RAG and AI agents. Assess document access, tool permissions, and release criteria.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=ai-security-review)
+
+We’ll reply by email to confirm the scope, deliverables and timeline.
+
+## What you receive
+
+- Architecture and data-flow review with key trust boundaries
+
+- Prioritized security findings with recommended controls and owners
+
+- Release-readiness checklist with verification criteria
+
+## When to choose this review
+
+Choose this review when a SaaS feature uses RAG to access customer documents or an AI agent acts through connected tools. Scope one release decision and agree which data sources, roles, and actions need verification.
+
+Ask for the architecture review, verification criteria, and release owner as separate items in the proposal. Flag any separate requirement to assess enterprise AI policy or model training data during scoping.
+
+We work remotely with SaaS teams worldwide. Scoping is available in English and Turkish.
+
+[Founder’s public security research](https://www.zeroknowledges.com/mithat-gogebakan/)
+
+## Who it’s for
+
+For product and security teams launching an AI feature that uses internal data, connects to business systems, or can take actions through tools.
+
+## What we scope
+
+Map where data travels and what the application can access. Review sensitive-data handling, untrusted inputs, permission boundaries, third-party model integrations, and human approval for consequential actions.
+
+## What we review in RAG applications and AI agents
+
+-
+
+### RAG document access
+
+For retrieval-augmented generation (RAG), agree which sources each user role or customer tenant may access. Check that those permissions apply to retrieval and to the sources shown in answers and citations.
+
+-
+
+### Customer-facing AI features
+
+Map where customer data moves, which providers receive it, and how the application protects it.
+
+-
+
+### AI agent tool permissions
+
+Agree which tools and actions each role can use, which actions require human approval, and what the team needs to record to review those decisions.
+
+## Before you request a quote
+
+### What should I share in the first inquiry?
+
+Describe the feature, intended users, kinds of data it handles, integrations, and planned release date.
+
+### How are pricing and timing determined?
+
+We agree on the scope, target date, and reporting needs before issuing a proposal. The number of supported workflows, integration and data boundaries, and release criteria shape the quote.
+
+### How do we share confidential information?
+
+Start with a high-level brief. Agree on confidentiality terms and a secure channel before sharing credentials, internal evidence, or sensitive details.
+
+### Does the review cover permission to take actions?
+
+For agents or tool-enabled workflows, the scope can cover which actions each role may initiate, approval for consequential actions, and the records needed to review those decisions.
+
+[Engagement process and procurement](https://www.zeroknowledges.com/engagement-process/)
+
+[Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes)
+
+## Prepare your brief
+
+[See a sample deliverable (PDF) →](https://www.zeroknowledges.com/sample-report-en.pdf#page=11)
+
+Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.
+
+[AI application security checklist before launch](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/) [See a sample AI review deliverable](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/#sample-ai-review)
+
+## Have a deadline in mind?
+
+Share your timeline and what needs reviewing so we can discuss scope and availability.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=ai-security-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/engagements/secure-development-workshop/
+Language: en
+
+# Secure Development Workshop
+
+Give engineering teams practical ways to prevent recurring web and API security issues through a private, role-based workshop.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=secure-development-workshop)
+
+We’ll reply by email to confirm the scope, deliverables and timeline.
+
+## What you receive
+
+- Facilitated workshop for your engineering team
+
+- Reference checklist for code reviews and release planning
+
+- Suggested follow-up actions for engineering leads
+
+## Who it’s for
+
+For engineering managers and AppSec teams looking to address recurring findings or prepare teams for an upcoming release.
+
+## What we scope
+
+Agree on the audience and learning objectives, then use a dedicated training environment and examples relevant to the team.
+
+## Topics we can tailor to your team
+
+-
+
+### Design decisions
+
+Turn trust boundaries, user roles, and sensitive workflows into concrete requirements before implementation.
+
+-
+
+### Engineering review
+
+Build a shared checklist for access controls, sensitive-data handling, and third-party integrations.
+
+-
+
+### Release decisions
+
+Agree which controls need verification, who owns exceptions, and what evidence should be available before rollout.
+
+## Before you request a quote
+
+### What should I share in the first inquiry?
+
+Share the audience size, engineering roles, preferred format, and the recurring security issues you want to address.
+
+### How are pricing and timing determined?
+
+We agree on the scope, target date, and reporting needs before issuing a proposal. Audience size, workshop format, and the level of tailoring shape the quote.
+
+### How do we share confidential information?
+
+Start with a high-level brief. Agree on confidentiality terms and a secure channel before sharing credentials, internal evidence, or sensitive details.
+
+### Can we use findings from our own product?
+
+Share sanitized themes or examples during scoping. We can use them to tailor the discussion and checklist, with practical exercises in an agreed training environment.
+
+[Engagement process and procurement](https://www.zeroknowledges.com/engagement-process/)
+
+[Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes)
+
+## Prepare your brief
+
+[See a sample deliverable (PDF) →](https://www.zeroknowledges.com/sample-report-en.pdf#page=14)
+
+Choose the audience, practical learning goals, and follow-up checks for a private secure development workshop.
+
+[How to scope a secure development workshop](https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/)
+
+## Have a deadline in mind?
+
+Share your timeline and what needs reviewing so we can discuss scope and availability.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=secure-development-workshop)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/
+Language: tr
+
+# Web & API Security Review
+
+Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
+
+[Kapsam görüşmesi isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=application-security-review)
+
+Kapsamı, beklediğiniz çıktıları ve takvimi görüşmek için size e-postayla yanıt veririz.
+
+## Neler teslim edilir?
+
+- Ürün ve güvenlik ekipleri için yönetici özeti
+
+- Her bulgunun işinize etkisini, önceliğini ve önerilen düzeltmeyi gösteren teknik rapor
+
+- Kapsama alınan düzeltmeler için retest kaydı
+
+## İnceleme örneği
+
+Örneğin müşteri portalınıza yeni bir yönetici rolü ekliyorsanız bu rolün hangi işlemleri yapabileceğini belirleyin. Portal ve API üzerinden aynı erişim kurallarının geçerli olup olmadığını birlikte inceleyebiliriz.
+
+Teklifte API sürümlerini, rapor türünü ve retest koşullarını belirtiriz. Müşterinizin akreditasyon veya rapor biçimiyle ilgili özel koşulları varsa teklif istemeden önce bunları paylaşın.
+
+Çalışmaları dünya genelinde uzaktan yürütüyoruz. Proje kapsamını Türkçe veya İngilizce görüşebilirsiniz.
+
+[Kurucunun kamuya açık güvenlik araştırmaları](https://www.zeroknowledges.com/tr/mithat-gogebakan/)
+
+## Kimler için uygun?
+
+Yeni bir sürüm yayımlayacak, müşterisine bağımsız bir rapor sunacak veya erişim izinlerindeki değişiklikleri doğrulayacak SaaS ekipleri için uygundur.
+
+## Teklif için ne paylaşmalısınız?
+
+Test edilecek uygulamayı veya API’yi, kritik iş akışlarını, yaklaşık rol sayısını ve varsa hedef tarihi belirtin.
+
+## Çalışmanın kapsamı
+
+-
+
+### İncelenecek ürün ve ortam
+
+Hangi uygulamayı, API sürümünü ve kullanıcı rollerini test edeceğimizi yazılı olarak belirleriz. Kapsam dışı alanları da listeleriz.
+
+-
+
+### Authorization ve business logic
+
+Her rolün hangi işlemleri yapabildiğini ve farklı müşterilerin verilerinin birbirinden nasıl ayrıldığını inceleriz.
+
+-
+
+### Düzeltmelerin doğrulanması
+
+Bulguları mühendislik ekibi için önceliklendiririz. Retest kapsamdaysa üzerinde anlaşılan düzeltmelerin durumunu kaydederiz.
+
+## Sık sorulan sorular
+
+### Süre ve fiyat nasıl belirlenir?
+
+Uygulama ve API sayısı, roller, ortamlar, raporun hedef kitlesi ve düzeltme sonrası retest ihtiyacı süreyi ve teklifi belirler.
+
+Tek web uygulamasının dar kapsamlı incelemesi için bütçe örneğimiz yaklaşık 5.000 ABD dolarıdır. Kesin fiyat ve tekrar testi koşulları yazılı teklifle belirlenir. [Üç sağlayıcının fiyat ve kapsam örneklerini inceleyin.](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#price-study)
+
+### Müşterimiz pentest raporu istiyor. Teklif isterken ne belirtmeliyiz?
+
+Müşterinizin istediği ürün sürümünü, ortamı, test kapsamını ve belge biçimini paylaşın. Varsa zorunlu test standardını, akreditasyon koşulunu ve paylaşım tarihini baştan bildirin.
+
+### Production ortamında test yapılabilir mi?
+
+Production ortamını ancak açıkça onay vermeniz ve test sınırlarını birlikte belirlememiz hâlinde kapsama alırız. Test hesaplarına ait bilgileri hangi güvenli kanaldan paylaşacağınızı önceden kararlaştırırız.
+
+## Tekliften önce inceleyin
+
+[Teklif tutarlarını karşılaştırın](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#compare-quotes)
+
+[Web ve API güvenlik incelemesi kapsam rehberi](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/)
+
+[Örnek rapor ve eylem kaydı](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#portfolio)
+
+[Hizmete ait örneği açın (PDF) →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=2)
+
+[Teklif ve çalışma süreci](https://www.zeroknowledges.com/tr/calisma-sureci/)
+
+[Güvenlik incelemesi tekliflerini karşılaştırın](https://www.zeroknowledges.com/tr/calisma-sureci/#teklifleri-karsilastirin)
+
+## Hangi tarihe kadar hazır olmanız gerekiyor?
+
+Hedef tarihinizi ve o tarihe kadar neye ihtiyacınız olduğunu yazın. İlk görüşmede takvimi birlikte değerlendirelim.
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=application-security-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/
+Language: tr
+
+# AI Application Security Review
+
+LLM tabanlı asistanınızın hangi belgelere erişebildiğini ve bağlı araçlarla hangi işlemleri yapabildiğini inceleriz. İnsan onayı gereken adımları belirleriz.
+
+[Kapsam görüşmesi isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=ai-security-review)
+
+Kapsamı, beklediğiniz çıktıları ve takvimi görüşmek için size e-postayla yanıt veririz.
+
+## Neler teslim edilir?
+
+- Mimari ve veri akışındaki yetki sınırlarının özeti
+
+- Öncelik sırasına göre bulgular ve kontrol önerileri
+
+- Yayın kararı için doğrulama ölçütleri ve kontrol listesi
+
+## İnceleme örneği
+
+Örneğin destek asistanınız RAG ile müşteri belgelerinden yanıt üretiyor ve bir AI agent aracılığıyla ticket açıyorsa iki kontrolü birlikte ele alırız. Asistan hangi belgeleri okuyabilir? Ticket açmak için kimden onay almalıdır?
+
+Teklifte mimari incelemenin kapsamını, doğrulama ölçütlerini ve yayın kararını kimin vereceğini belirtiriz. Kurumsal AI politikalarınızın veya modelin eğitim verilerinin de incelenmesini istiyorsanız ilk görüşmede bize bildirin.
+
+Çalışmaları dünya genelinde uzaktan yürütüyoruz. Proje kapsamını Türkçe veya İngilizce görüşebilirsiniz.
+
+[Kurucunun kamuya açık güvenlik araştırmaları](https://www.zeroknowledges.com/tr/mithat-gogebakan/)
+
+## Kimler için uygun?
+
+Müşteri verilerini kullanan bir özellik geliştiren, belgelerden yanıt üreten bir asistan tasarlayan veya AI agent’ları iş sistemlerine bağlayan ekipler için uygundur.
+
+## Teklif için ne paylaşmalısınız?
+
+İş akışını, hedef kullanıcıları, veri türlerini, bağlı araçları ve yayın tarihinizi özetleyin.
+
+## Çalışmanın kapsamı
+
+-
+
+### RAG ve belge erişimi
+
+Her workspace için hangi kullanıcıların hangi belgeleri ve kaynak bağlantılarını görebildiğini inceleriz.
+
+-
+
+### AI agent izinleri ve insan onayı
+
+AI agent’ın her araçta hangi işlemleri yapabileceğini ve hangi adımlarda kimden onay alması gerektiğini belirleriz.
+
+-
+
+### Veri akışı ve yayın kararı
+
+Verilerin hangi sistemler arasında aktarıldığını inceleriz. Pilot uygulamadan ve genel kullanıma geçmeden önce yapılacak kontrolleri belirleriz.
+
+## Sık sorulan sorular
+
+### Süre ve fiyat nasıl belirlenir?
+
+İş akışı sayısı, bağlantılar, veri sınırları ve yayına çıkış koşulları değerlendirme kapsamını ve süreyi belirler.
+
+### Hazır bir model API’si kullanıyorsak inceleme neyi kapsar?
+
+İncelemede ürününüzün modele verdiği veriler, kaynak erişimleri, bağlı araçlar ve kullanıcı izinleri ele alınabilir. Hangi iş akışlarının kapsamda olduğunu birlikte belirleriz.
+
+### İlk görüşmede production verisi paylaşmalı mıyız?
+
+İlk görüşmede veri türleri, örnek iş akışları ve rol sınırlarının özeti yeterlidir. Hassas kayıtlar veya erişim bilgileri gerekirse güvenli bir paylaşım kanalı belirleriz.
+
+## Tekliften önce inceleyin
+
+[Yapay zekâ güvenlik incelemesi kapsam rehberi](https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/)
+
+[Örnek rapor · AI Application Security Review](https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/#sample-ai-review)
+
+[Örnek rapor ve eylem kaydı](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#portfolio)
+
+[Hizmete ait örneği açın (PDF) →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=11)
+
+[Teklif ve çalışma süreci](https://www.zeroknowledges.com/tr/calisma-sureci/)
+
+[Güvenlik incelemesi tekliflerini karşılaştırın](https://www.zeroknowledges.com/tr/calisma-sureci/#teklifleri-karsilastirin)
+
+## Hangi tarihe kadar hazır olmanız gerekiyor?
+
+Hedef tarihinizi ve o tarihe kadar neye ihtiyacınız olduğunu yazın. İlk görüşmede takvimi birlikte değerlendirelim.
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=ai-security-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/
+Language: tr
+
+# External Attack Surface Management
+
+İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.
+
+[Kapsam görüşmesi isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=external-attack-surface-management)
+
+Kapsamı, beklediğiniz çıktıları ve takvimi görüşmek için size e-postayla yanıt veririz.
+
+## Neler teslim edilir?
+
+- Kapsamdaki varlıklar ve bilinen sahipleri
+
+- Önceliklendirilmiş risk kaydı ve iyileştirme önerileri
+
+- Başlangıç raporu ve ekiple değerlendirme görüşmesi
+
+## Kimler için uygun?
+
+Altyapısını taşıyan, bir şirket satın alan veya ekiplerini yeniden düzenleyen kuruluşların hangi servisten kimin sorumlu olduğunu belirlemesine yardımcı olur.
+
+## Teklif için ne paylaşmalısınız?
+
+İlgili iş birimlerini, bildiğiniz alan adlarını ve son değişiklikleri listeleyin. Tek seferlik inceleme mi yoksa düzenli izleme mi istediğinizi belirtin.
+
+## Çalışmanın kapsamı
+
+-
+
+### Başlangıç envanteri
+
+Onayladığınız alan adlarını ve internete açık servisleri inceleriz. Sorumlusu henüz belirlenmemiş varlıkları ayrı gösteririz.
+
+-
+
+### Risk ve sahiplik
+
+Doğrulanan riskler, sorumlular ve çözüm önerileriyle kaydedilir.
+
+-
+
+### Düzenli izleme seçeneği
+
+İlk incelemeden sonra hangi değişiklikleri ne sıklıkta izleyeceğimizi ve kime bildireceğimizi birlikte belirleyebiliriz.
+
+[Başlangıç envanteri için teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=external-attack-surface-management&scope=baseline) [Düzenli izlemeyi görüşün](https://www.zeroknowledges.com/tr/iletisim/?engagement=external-attack-surface-management&scope=monitoring)
+
+## Altyapı taşıması sonrası örnek envanter kaydı
+
+Durum
+
+Müşterilerin hizmet durumunu izlediği sayfa yeni bir platforma taşındı. Eski servis hâlâ internete açık ve hangi ekibin kapatma kararı vereceği belirsiz.
+
+Beklenen çıktı
+
+Envanterde eski ve yeni servis ayrı tutulur. Platform ekibi yeni servisin trafiğini doğrular. Eski servisin sahibi, iş gerekçesini ve kapatma tarihini kayda geçirir. Sorumlu ekip bilinmiyorsa bu ekibi kimin, hangi tarihe kadar belirleyeceği kaydedilir.
+
+## Sık sorulan sorular
+
+### Süre ve fiyat nasıl belirlenir?
+
+Varlık sayısı, sahiplik doğrulama ihtiyacı ve izleme sıklığı süreyi ve teklifi belirler.
+
+### Bir servisten hangi ekibin sorumlu olduğunu bilmiyorsak ne olur?
+
+Bu servisleri envanterde ayrıca gösteririz. Sorumlu ekibi bulmak için kiminle görüşeceğimizi birlikte belirleriz.
+
+### Düzenli izlemeyi daha sonra ekleyebilir miyiz?
+
+Evet. Başlangıç envanteri sonrasında izleme ihtiyacını ve değişikliklerin nasıl raporlanacağını ayrıca görüşebiliriz.
+
+## Tekliften önce inceleyin
+
+[Dış saldırı yüzeyi yönetimi kapsam rehberi](https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/)
+
+[Örnek rapor ve eylem kaydı](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#portfolio)
+
+[Hizmete ait örneği açın (PDF) →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=13)
+
+[Teklif ve çalışma süreci](https://www.zeroknowledges.com/tr/calisma-sureci/)
+
+[Güvenlik incelemesi tekliflerini karşılaştırın](https://www.zeroknowledges.com/tr/calisma-sureci/#teklifleri-karsilastirin)
+
+## Hangi tarihe kadar hazır olmanız gerekiyor?
+
+Hedef tarihinizi ve o tarihe kadar neye ihtiyacınız olduğunu yazın. İlk görüşmede takvimi birlikte değerlendirelim.
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=external-attack-surface-management)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/
+Language: tr
+
+# Secure Development Workshop
+
+Sık karşılaştığınız web ve API güvenliği sorunlarını ekibinizle birlikte ele alırız. Tasarım, code review ve sürüm onayı için bir kontrol listesi hazırlarız.
+
+[Kapsam görüşmesi isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=secure-development-workshop)
+
+Kapsamı, beklediğiniz çıktıları ve takvimi görüşmek için size e-postayla yanıt veririz.
+
+## Neler teslim edilir?
+
+- Katılımcı rollerine göre planlanmış atölye
+
+- Ekip için uygulanabilir güvenlik kontrol listesi
+
+- Takip çalışmaları için öneriler
+
+## Kimler için uygun?
+
+Yayın öncesi güvenlik kontrollerini tutarlı hâle getirmek veya benzer web ve API sorunlarının tekrarını azaltmak isteyen mühendislik ekipleri için uygundur.
+
+## Teklif için ne paylaşmalısınız?
+
+Katılımcıların sayısını, görevlerini, tercih ettiğiniz oturum biçimini ve üzerinde durmak istediğiniz güvenlik konularını paylaşın.
+
+## Çalışmanın kapsamı
+
+-
+
+### Öğrenme hedefleri
+
+Ekibin atölye sonunda hangi teknik kararları ortak ölçütlerle vereceğini belirleriz.
+
+-
+
+### Uygulamalı senaryolar
+
+Eğitim ortamında ekibinizin web ve API iş akışlarına uygun örnekler üzerinde çalışırız.
+
+-
+
+### Projeye aktarım
+
+Katılımcılar için yayın öncesinde ve code review sırasında uygulanabilecek kontroller oluştururuz.
+
+## Atölye örneği · API yetki kontrolleri
+
+Durum
+
+Geliştirme ekibi yeni API özelliklerinde rol izinlerini farklı yöntemlerle değerlendiriyor. Atölyede ürün ekibi ve geliştiriciler erişim kurallarını ortak bir rol tablosunda ifade eder.
+
+Beklenen çıktı
+
+Ekip her pull request incelemesinde rol tablosunun güncel olup olmadığını ve testlerin beklenen izinleri doğrulayıp doğrulamadığını kontrol eder. Yayın sorumlusu hangi kanıtların inceleneceğini ve istisnaları kimin onaylayacağını belirler.
+
+## Sık sorulan sorular
+
+### Süre ve fiyat nasıl belirlenir?
+
+Katılımcı sayısı, teknik düzey, seçilen konular ve materyalin özelleştirilmesi çalışma süresini ve teklifi belirler.
+
+### Kendi ürünümüzden örnek kullanabilir miyiz?
+
+Kapsam görüşmesinde hassas bilgi içermeyen konuları veya örnekleri paylaşabilirsiniz. Atölye içeriğini bu örneklerden yararlanarak planlayabiliriz.
+
+### Atölyenin dili ve oturum biçimi nasıl belirlenir?
+
+İlk görüşmede katılımcıların tercihlerini sorarız. Atölyenin dilini, içeriğini ve oturumların nasıl yürütüleceğini teklifte belirtiriz.
+
+## Tekliften önce inceleyin
+
+[Güvenli yazılım geliştirme atölyesi kapsam rehberi](https://www.zeroknowledges.com/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/)
+
+[Örnek rapor ve eylem kaydı](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#portfolio)
+
+[Hizmete ait örneği açın (PDF) →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=14)
+
+[Teklif ve çalışma süreci](https://www.zeroknowledges.com/tr/calisma-sureci/)
+
+[Güvenlik incelemesi tekliflerini karşılaştırın](https://www.zeroknowledges.com/tr/calisma-sureci/#teklifleri-karsilastirin)
+
+## Hangi tarihe kadar hazır olmanız gerekiyor?
+
+Hedef tarihinizi ve o tarihe kadar neye ihtiyacınız olduğunu yazın. İlk görüşmede takvimi birlikte değerlendirelim.
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=secure-development-workshop)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/
+Language: tr
+
+# Web ve API güvenlik incelemesi kapsamı nasıl belirlenir?
+
+İki teklif de müşteri portalını kapsayabilir. Ancak yalnızca biri yönetici rollerini ve portalın kullandığı API’yi içerebilir. Teklifleri karşılaştırabilmek için her sağlayıcıya aynı kapsamı ve rapor beklentilerini gönderin.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/tr/hakkimizda/) 11 Aralık 2026 Güncellendi 13 Aralık 2026
+
+[İki teklifi karşılaştırın ↓](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#compare-quotes)
+
+[Proje özeti şablonuna geçin](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#project-brief)
+
+## Web ve API sızma testi teklifleri nasıl karşılaştırılır?
+
+Önce iki sağlayıcının aynı uygulamayı, rolleri ve API’yi kapsadığını doğrulayın. Müşterinizin istediği rapor biçimini, teslim gününü ve düzeltmelerden sonra tekrar test için tanınan süreyi yazılı olarak netleştirin.
+
+Örnek hesapta ilk teklif 4.000 birim. API için 800, tekrar test için 500 eklenince toplam 5.300 oluyor. Aynı kapsamı 5.000 birime sunan ikinci teklif 300 birim daha ucuz. Rakamlar temsilidir.
+
+[Aynı kapsam için teklif isteyin →](https://www.zeroknowledges.com/tr/iletisim/?engagement=application-security-review)
+
+## Sızma testi fiyatları nasıl belirlenir?
+
+[Clutch profilimizde](https://clutch.co/profile/zero-knowledge-security) dar kapsamlı tek bir web uygulaması incelemesi için yaklaşık 5.000 ABD doları bütçe örneği yer alıyor. Bu tutar yalnızca planlama içindir. Rol sayısı, API kapsamı, ortamlar ve tekrar test ihtiyacı değiştikçe iş yükü değişir. Kesin bedeli yazılı teklifte belirtiriz.
+
+## Üç web uygulaması teklifinde fiyat ve kapsam
+
+Zero Knowledge Security olarak 13 Aralık 2026’da üç sağlayıcının herkese açık fiyat sayfasındaki ilk web uygulaması paketini inceledik. İki sağlayıcı başlangıç fiyatı, biri küçük uygulamalar için sabit fiyat yayımlıyordu.
+
+[CyberShells ↗](https://cybershells.com/tr/pricing/)
+
+Web uygulaması için başlangıç fiyatı 500 ABD doları. Rol sayısı ve API kapsamı fiyatı etkiliyor. Yönetici ve teknik rapor listeleniyor.
+
+[Nextralix ↗](https://www.nextralix.com/pricing)
+
+Küçük web uygulaması için 750 ABD doları sabit fiyat. En az 16 saat çalışma, sonuç görüşmesi ve bir tekrar testi pakete dahil.
+
+[HackNow ↗](https://hacknow.com/pricing/)
+
+Kendi API’si dahil web uygulaması başına başlangıç fiyatı 5.000 ABD doları. Tekrar testinin dahil olduğu belirtiliyor.
+
+Yöntem ve sınırlar. ABD doları cinsinden web uygulaması fiyatı yayımlayan üç sayfayı seçtik. Tutarlar sağlayıcı beyanıdır. Satış fiyatlarını veya hizmet kalitesini doğrulamadık. Kapsamlar farklı olduğundan piyasa ortalaması hesaplamadık.
+
+Aynı iş için kaç rolün, hangi API’lerin, kaç tekrar testinin ve hangi raporların fiyata dahil olduğunu yazılı isteyin. Güncel koşulları yukarıdaki kaynaklardan kontrol edin.
+
+API kapsamını konuşurken [OWASP API Security Top 10](https://owasp.org/API-Security/) listesini, inceleme planını hazırlarken [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) rehberini kullanabilirsiniz.
+
+## İnceleme ne kadar sürer?
+
+Müşterinin belgeyi istediği tarihten geriye doğru planlayın. Örneğin 30 Mayıs teslimi için 27 Mayıs’ta tekrar test, 20 Mayıs’ta ilk rapor istiyorsanız arada yedi takvim günü kalır. Ekibiniz bu sürede düzeltmeleri tamamlayamayacaksa ilk raporu öne çekin. Bu örnek takvim için sağlayıcının uygunluğunu ayrıca doğrulayın.
+
+[Teklif talebi hazırlayın →](https://www.zeroknowledges.com/tr/araclar/#planner)
+
+## İncelemenin hangi kararı destekleyeceğini belirleyin
+
+Yeni bir sürüm hazırlıyorsanız hangi bulguların yayını durduracağını belirleyin. Müşteriniz rapor istiyorsa raporun hangi ürünü, ortamı ve tarih aralığını kapsaması gerektiğini sorun. Raporun teslim tarihini ve düzeltmeler için ayırabileceğiniz süreyi ayrı ayrı yazın.
+
+## Uygulamayı, rolleri ve ortamı tarif edin
+
+- İncelenecek web uygulamasını, API sürümünü ve önemli kullanıcı iş akışlarını yazın.
+
+- Müşteri, yönetici ve destek rollerinden hangilerinin kapsamda olduğunu belirtin. Her müşterinin hangi workspace içindeki verilere erişebileceğini açıklayın.
+
+- Onaylanan ortamı ve kullanılabilecek test hesaplarını belirleyin. Test erişimini ve hassas bilgilerin paylaşılacağı güvenli kanalı işe başlamadan önce kararlaştırın.
+
+## Raporda ve retest sonrasında ne beklediğinizi yazın
+
+Yönetici özeti
+
+Kapsamı, inceleme tarihini, önemli riskleri ve karar için açık kalan konuları göstermeli.
+
+Teknik bulgular
+
+Etkilenen ürün bileşenini, iş etkisini ve önerilen düzeltmeyi tarif etmeli. Mühendislik ekibi hangi bulguyu önce ele alacağını anlayabilmeli.
+
+Retest
+
+Hangi bulguların yeniden inceleneceğini, ne zaman doğrulanacağını ve açık kalan işlerin nasıl kaydedileceğini belirtmeli.
+
+Müşteriyle paylaşılacak belgeyi ve paylaşım onayını baştan belirleyin. Rapor biçimini görmek için [temsili yönetici özetini](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/) inceleyebilirsiniz.
+
+## Müşteriniz pentest raporu istiyorsa
+
+Önce müşterinizden hangi ürün sürümü, ortam, tarih aralığı ve test kapsamı için rapor istediğini öğrenin. Bir yönetici özeti, kapsamı doğrulayan bir yazı veya tam teknik rapor bekliyor olabilir. Teklifte istenen test kapsamını ve paylaşılacak belgeyi ayrı ayrı doğrulayın. Müşteri bir standart belirtiyorsa hangi sürümün ve gereksinimlerin geçerli olduğunu da kaydedin.
+
+Web uygulaması için doğrulanacak güvenlik gereksinimlerini belirlerken [OWASP Application Security Verification Standard](https://asvs.owasp.org/) kullanılabilir.
+
+## Örnek teklif talebi
+
+“Gelecek hafta kurumsal müşterimize inceleme kapsamını sunacağız. Bir ay sonra ürünü sınırlı sayıda müşteriye açmayı planlıyoruz. İnceleme müşteri portalını, kullanıcı ve yönetici rollerini ve portal API’sini kapsasın. Teknik bulguları mühendislik ekibimiz, yönetici özetini ürün ekibimiz kullanacak. Yayını etkileyen bulgular için retest seçeneğini ayrıca fiyatlandırın.”
+
+Teslimatları ve teklif koşullarını [Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/) hizmet sayfasında inceleyin.
+
+## Kısa bir proje özeti hazırlayın
+
+- İncelenecek web uygulaması veya API ve önemli iş akışları
+
+- İlgili kullanıcı rolleri, workspace’ler ve test ortamı
+
+- İncelemenin destekleyeceği karar ve hedef tarih
+
+- Beklenen rapor biçimi ve retest ihtiyacı
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=application-security-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/
+Language: tr
+
+# Yapay zekâ güvenlik incelemesi neleri kapsamalı?
+
+Kullanıcı hangi belgeleri görebilir? AI agent kullanıcı adına hangi işlemleri yapabilir? İnceleme kapsamını belirlerken her rol için bu iki soruyu yanıtlayın.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/tr/hakkimizda/) 11 Aralık 2026 Güncellendi 13 Aralık 2026
+
+[Proje özeti şablonuna geçin](https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/#project-brief)
+
+## RAG için belge erişimini kullanıcı rolüyle eşleştirin
+
+Retrieval-augmented generation (RAG) kullanan bir asistan, yanıtlarını hazırlarken ilgili belgelerden yararlanır. Her müşteri için ilgili workspace, belge kaynakları ve kullanıcı rollerini listeleyin. Her rolün hangi belgelerin içeriğini görebileceğini yanıtlar, alıntılar ve önizlemeler için ayrı ayrı belirtin.
+
+## AI agent’ın araç izinlerini ve onay adımlarını kaydedin
+
+AI agent’ın hangi sistemlere bağlandığını ve bu sistemlerde hangi işlemleri başlatabildiğini yazın. Bir taslak oluşturmakla müşteriye bildirim göndermek farklı izinler gerektirebilir. Kritik işlemleri kimin onaylayacağını ve sistemin bu onayı nasıl kaydedeceğini belirtin.
+
+## Yayın kararının hangi kanıtlara dayanacağını belirleyin
+
+Kapsam kaydı
+
+Özellik sürümü, model sağlayıcısı, izin verilen veri kaynakları, araçlar ve test ortamı.
+
+Öncelikli bulgular
+
+Etkilenen roller ve iş akışları, kullanıcı açısından sonuçları ve düzeltmeden sorumlu ekip.
+
+Yayına çıkış koşulları
+
+Doğrulanacak kontroller, henüz karara bağlanmamış istisnalar ve kararı verecek kişi. Yeni veri kaynağı veya araç eklendiğinde incelemenin ne zaman yenileneceğini de kaydedin.
+
+## Yapay zekâ güvenlik incelemesi nasıl fiyatlandırılır?
+
+Önce belge okuyan tek bir asistan için fiyat isteyin. Ek veri kaynakları, kayıt değiştiren araçlar, farklı roller ve model güncellemesinden sonra yapılacak kontroller için ayrı bedeller sorun.
+
+[Yayına hazırlık anketini açın →](https://www.zeroknowledges.com/tr/araclar/#ai)
+
+## Örnek rapor · AI Application Security Review
+
+Bu kurgusal örnekte bir SaaS destek asistanı, müşterinin belgelerinden yanıtlar üretir ve ticket taslağı hazırlar.
+
+Yayın kararı
+
+Pilotu erteleyin. Ürün sorumlusu aşağıdaki iki kontrolün sonuçlarını inceleyip onayladıktan sonra pilotun başlayıp başlayamayacağına karar verebilir.
+
+Belge erişimi · doğrulama bekliyor
+
+Kullanıcılar yanıtlarda, alıntılarda ve önizlemelerde yalnızca kendi workspace’lerinde erişim iznine sahip oldukları belgeleri görebilmeli. Uygulama ekibi her rol ve workspace için beklenen sonuçlarla test sonuçlarını karşılaştırıp kaydetmeli.
+
+Ticket gönderimi · doğrulama bekliyor
+
+Asistan taslak hazırlayabilir. Ticket ancak yetkili bir kişi o taslağı onayladıktan sonra gönderilebilmeli. Entegrasyon ekibi, audit log üzerinden her gönderimi ilgili onayla eşleştirebilmeli.
+
+Yeniden inceleme
+
+Yeni belge kaynağı, rol veya yazma yetkisi eklendiğinde etkilenen kabul ölçütlerini tekrar değerlendirin. Karar kaydına inceleme tarihini, sorumluyu ve açık istisnaları ekleyin.
+
+[Veri akışı ve kabul kaydı (PDF) →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=11)
+
+## Örnek teklif talebi
+
+“Destek asistanımız her müşterinin kendi belgelerinden yanıt üretecek ve ticket taslağı hazırlayacak. Asistanın yalnızca ilgili müşterinin belgelerine erişebildiğini ve ticket göndermek için yetkili bir kişinin onayını beklediğini doğrulamanızı istiyoruz. Pilot öncesinde yapılacak kontrolleri ve istisnaları bir listede görmek istiyoruz.”
+
+## Kapsamı belirlerken başvurulacak kaynaklar
+
+NIST yayını risk yönetimi ve yayın kararlarını belgelemek için bir çerçeve sunar. OWASP listesi, LLM ve AI agent uygulamalarında incelemeye alınabilecek risk başlıklarını belirlemeye yardımcı olur.
+
+- [NIST Generative Artificial Intelligence Profile](https://doi.org/10.6028/NIST.AI.600-1)
+
+- [OWASP Top 10 for LLM and Generative AI Applications](https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/)
+
+Teslimatları ve teklif koşullarını [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/) hizmet sayfasında inceleyin.
+
+## Kısa bir proje özeti hazırlayın
+
+- İncelenecek AI özelliği ve hedef kullanıcılar
+
+- Veri türleri, RAG kaynakları ve bağlı araçlar
+
+- İnsan onayı gerektiren işlemler
+
+- Pilot veya yayın tarihi ve doğrulanacak kontroller
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=ai-security-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/
+Language: tr
+
+# Dış saldırı yüzeyi yönetimi kapsamı nasıl belirlenir?
+
+Altyapınızı taşıdığınızda, bir şirket satın aldığınızda veya ekipler değiştiğinde eski servisler internete açık kalabilir. Önce hangi servislerin kullanımda olduğunu ve her birinden kimin sorumlu olduğunu belirleyin.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/tr/hakkimizda/) 11 Aralık 2026 Güncellendi 13 Aralık 2026
+
+[Proje özeti şablonuna geçin](https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/#project-brief)
+
+[NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) varlık envanterini ve sorumlulukları planlamak için bir çerçeve sunar.
+
+## İncelenecek varlıkları ve sahiplerini belirleyin
+
+Bilinen şirket alan adlarını, iş birimlerini ve internete açık servisleri listeleyin. Her kaydı doğrulayabilecek ekibi yazın. Tedarikçi tarafından yönetilen servisler ile sahipliği henüz doğrulanmamış kayıtları ayrı gösterin. Çalışmaya başlamadan önce incelenmesine izin verilen varlıkları ve kapsam dışı alanları yazılı olarak onaylayın.
+
+## Hangi değişikliklerin bildirileceğini belirleyin
+
+Yeni bir servis açıldığında, sorumlu ekip değiştiğinde veya eski bir endpoint açık kaldığında kime bildirim gideceğini yazın. Bildirimi alan kişi, değişikliğin planlı olup olmadığını ilgili ekiple doğrulasın.
+
+## Başlangıç envanteri ile düzenli izlemeyi ayrı fiyatlandırın
+
+Başlangıç envanteri
+
+Kapsamdaki varlıkları, doğrulanmış sahipleri, öncelikli bulguları ve karara bağlanması gereken kayıtları içermeli.
+
+Düzenli izleme
+
+Teklifte kontrol sıklığı, önemli değişikliklerin nasıl bildirileceği, bildirim alıcıları ve çözümlerin nasıl takip edileceği belirtilmeli.
+
+## Örnek kayıt · Eski servisin kapatılması
+
+Müşterilerin hizmet durumunu izlediği sayfa yeni bir platforma taşındı. Eski servis hâlâ internete açık. Platform ekibi trafiğin yeni servise yönlendiğini doğrulayacak. Eski servisten sorumlu ekip kapatma tarihini belirleyip kararı envantere işleyecek.
+
+Teslimatları ve teklif seçeneklerini [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/) hizmet sayfasında inceleyin.
+
+## Kısa bir proje özeti hazırlayın
+
+- Kapsama alınacak iş birimleri ve sahipliği bilinen alan adları
+
+- İncelemeyi gerektiren değişiklik ve karar tarihi
+
+- Başlangıç envanteri veya düzenli izleme ihtiyacı
+
+- Sahipliği doğrulayacak ve öncelikli bulguları alacak ekipler
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=external-attack-surface-management)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/
+Language: tr
+
+# Güvenli yazılım geliştirme atölyesi nasıl planlanır?
+
+Ekibinizin sık karşılaştığı bir güvenlik sorunuyla başlayın. Atölye sonunda hangi kararı birlikte vereceğinizi ve bu kararı ilk kez hangi projede uygulayacağınızı belirleyin.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/tr/hakkimizda/) 11 Aralık 2026 Güncellendi 13 Aralık 2026
+
+[Proje özeti şablonuna geçin](https://www.zeroknowledges.com/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/#project-brief)
+
+[NIST Secure Software Development Framework (SP 800-218)](https://csrc.nist.gov/pubs/sp/800/218/final) atölye hedeflerini geliştirme süreçleriyle eşleştirmeye yardımcı olur.
+
+## Kararı verecek ve uygulayacak kişileri davet edin
+
+Kontrolü uygulayacak geliştiricileri, kodu inceleyecek ekip üyelerini ve ürün kararını verecek sorumluyu belirleyin. Deneyim düzeyleri veya sorumluluklar belirgin biçimde ayrılıyorsa ortak oturum ve role özel çalışma sürelerini ayrı planlayın.
+
+## Tekrarlayan bulguyu bir öğrenme hedefine dönüştürün
+
+Ekip bir API özelliğini yayımlarken rol izinlerini farklı yorumluyorsa, atölye hedefi örnek bir özellik için kabul ölçütlerini birlikte yazmak olabilir. Örneği hazırlarken müşteri verilerini, erişim bilgilerini ve kurum içi kayıtları çıkarın.
+
+## Teklifte teslimat ve takip adımını belirtin
+
+Oturum planı
+
+Katılımcı rolleri, dil, süre ve uygulama ortamını kaydedin.
+
+Ekibin kontrol listesi
+
+Her kontrolün hangi aşamada yapılacağını yazın. Örneğin rol tablosunu tasarım aşamasında hazırlayıp her pull request sırasında gözden geçirebilirsiniz.
+
+Takip tarihi
+
+Takip sorumlusunu ve kontrol listesinin ilk hangi özellikte değerlendirileceğini netleştirin.
+
+İçerik ve teslimat seçeneklerini [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/) hizmet sayfasında inceleyin.
+
+## Kısa bir proje özeti hazırlayın
+
+- Katılımcı rolleri, yaklaşık ekip büyüklüğü ve deneyim düzeyi
+
+- Tekrarlayan sorunlar veya atölyede ele alınacak teknik kararlar
+
+- Kullanılan teknolojiler, tercih edilen dil ve oturum biçimi
+
+- Atölye çıktılarını uygulayacak ekip ve takip tarihi
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=secure-development-workshop)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/
+Language: tr
+
+# Örnek güvenlik raporu ve yönetici özeti
+
+Bu kurgusal rapor, bir SaaS ürününün sınırlı sayıda müşteriye açılması için gereken kontrolleri gösterir. Yönetici özetinde yayın önerisini, teknik bulguda ise düzeltmenin nasıl doğrulanacağını görebilirsiniz.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/tr/hakkimizda/) 11 Aralık 2026 Güncellendi 13 Aralık 2026
+
+ZKS / WS-26-12 · v1.0
+
+## Güvenlik incelemesi ve örnek teslimatlar
+
+15 sayfa · Kurgusal veriler · 13 Aralık 2026
+
+[Tam raporu indir (PDF)](https://www.zeroknowledges.com/sample-report-tr.pdf)
+
+[](https://www.zeroknowledges.com/sample-report-tr.pdf)
+
+[Müşteriye sunulacak özet · 1 sayfa (PDF)](https://www.zeroknowledges.com/customer-summary-tr.pdf) [Düzenlenebilir eylem kaydı (CSV)](https://www.zeroknowledges.com/action-register-tr.csv)
+
+## Raporu bölüm bölüm okuyun
+
+İlk dokuz bölüm aynı yayın kararını izler. Sonraki örnekler farklı çalışmaların çıktılarını gösterir.
+
+### s. 2 Sınırlı yayını erteleyin
+
+01 / YÖNETİCİ ÖZETİ
+
+Test ortamında uygulama ve API, bir değişikliği kimin onaylayabileceği konusunda farklı kararlar veriyor. Mühendislik ekibi düzeltmeyi hazırladı. Bağımsız doğrulama henüz yapılmadı.
+
+| Karar | Gerekli kanıt | Karar sahibi |
+| --- | --- | --- |
+| Sınırlı yayın | RC 2.4.1 üzerinde APP-01 doğrulaması ve yüklenen sürümün teyidi | Yayın sorumlusu |
+| Genel yayın | Sınırlı yayın koşulları ve OPS-02 için görev dağılımının teyidi | Ürün direktörü |
+| Müşteriye bilgi | Kapsam ve güncel durumu gösteren onaylı özet | Müşteri güvence sorumlusu |
+
+### İş etkisi
+
+Bir üye yalnızca yöneticinin onaylayabileceği bir değişikliğe onay verebilir. Bu durum müşterinin görev ayrımını zayıflatır. Örnekte canlı ortamda bir olay yaşandığına veya müşteriler arası erişime ilişkin kanıt yok.
+
+### Beklendiği gibi çalışan kontroller
+
+İki çalışma alanında da web arayüzü rol kurallarına uyuyor. Yönetici her iki kanalda da beklenen onayı verebiliyor. Tutarsızlık üye rolünde görülüyor.
+
+### Sonraki karar
+
+Yayın sorumlusu 16 Aralık’ta bağımsız sonucu ve sürümü kontrol ederek kararı kayda geçirecek. İnceleme gecikirse yayın beklemede kalacak.
+
+### 02 KAYIT / 01 YÜKSEK / 01 ORTA
+
+İki kayıt da açık. APP-01 pilotu, OPS-02 ise genel kullanıma geçişi etkiliyor.
+
+[PDF sayfasını aç 2 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=2)
+
+### s. 3 Kapsam ve belge yönetimi
+
+02 / ÇALIŞMA KAYDI
+
+WS-26-12 kurgusal bir SaaS sürümünü ele alır. Ürün sorumlusu sınırlı yayın kararı için görüş istedi. İnceleme dönemi 7–11 Aralık 2026.
+
+| Kayıt | Üzerinde anlaşılan sınır |
+| --- | --- |
+| Ürün | Web uygulaması ve ilgili API üzerinden çalışma alanı değişikliğinin onayı, RC 2.4 |
+| Ortam | A ve B adlı iki yapay çalışma alanından oluşan yalıtılmış test ortamı |
+| Roller | Her alanda üye, yönetici ve destek gözlemcisi |
+| Girdiler | RP-03 rol politikası, DL-09 karar kaydı ve OP-12 işletim prosedürü |
+| Kapsam dışı | Canlı ortam, ödeme, dış sağlayıcılar, altyapı, kaynak kodu ve yük testleri |
+| Takip | 12 Aralık’ta RC 2.4.1 hazır olarak bildirildi. Bağımsız sonuç henüz yok. |
+
+### Sürüm geçmişi
+
+11 Aralık · v0.9 · İnceleme sorumlusu ilk gözlemleri kaydetti. 13 Aralık · v1.0 · Kalite sorumlusu kapsamı, kayıt kodlarını ve karar metnini kontrol etti. Mühendislik bildirimi yalnızca eylem kaydını değiştirdi.
+
+### Dağıtım modeli
+
+Gerçek bir çalışmada teknik kayıt mühendislik ekibinde kalır. Müşteriye gidecek özeti yayın sorumlusu onaylar. Paylaşım öncesinde alıcılar, erişim süresi ve silme tarihi belirlenir.
+
+### KAMUYA AÇIK ÖRNEK
+
+Tarihler, kodlar, gözlemler ve kararlar kurgusaldır. Hiçbir kişi veya kurum örnek sonuçları imzalamamış veya onaylamamıştır.
+
+[PDF sayfasını aç 3 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=3)
+
+### s. 4 Yöntem ve öncelik ölçütleri
+
+03 / İNCELEME TASARIMI
+
+İncelemeyi yapan kişi, belirlenen rol politikasını kayıtlı kararlarla karşılaştırdı. Amaç farkın yayın kararına etkisini açıklamaktı. Örneklem olay sıklığını tahmin etmeye uygun değildir.
+
+| Aşama | Girdi | Karar veya çıktı |
+| --- | --- | --- |
+| Tanım | RP-03 ve yayın kapsamı | Her rol için beklenen karar ürün ekibiyle belirlendi. |
+| Karşılaştırma | DL-09 kararları | 12 gözlem rol, alan ve kanalla eşleştirildi. |
+| Değerlendirme | Mühendislik görüşü | Gözlenen farklar ile olası nedenler ayrıldı. |
+| Öncelik | İş biriminin görüşü | Etki ve ilgili yayın aşaması belirlendi. |
+| Tekrar kontrol | Yeni sürüm ve kanıt | İlk kayıt korunarak ayrı bir sonuç eklenecek. |
+
+### Önem düzeyi
+
+Kritik, acil müdahale gerektiren yaygın zararı ifade eder. Yüksek, temel bir müşteri kontrolünün çalışmayabileceğini gösterir. Orta, geçici önlemi bulunan önemli bir operasyon açığıdır. Düşük, doğrudan etkisi sınırlı bir sorundur.
+
+### Güven ve sınırlar
+
+Kayıtlı fark bir bulguyu destekler. Yalnızca bilgi eksikliği varsa konu açık soru olarak kalır. Bu nitel sınıflandırma belirtilen koşullardaki etkiyi anlatır ve CVSS puanı üretmez.
+
+### YORUM SINIRI
+
+Uyum yalnızca örnekteki kararı kapsar. Bu çalışma sertifika, mevzuat görüşü, kapsamlı sızma testi veya geleceğe yönelik güvence sağlamaz.
+
+[PDF sayfasını aç 4 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=4)
+
+### s. 5 Kapsam ve gözlenen sonuçlar
+
+04 / KANIT DİZİNİ
+
+Bir onay kararı için iki çalışma alanı, üç rol ve iki kanalda toplam 12 gözlem kaydedildi. Her satır A ve B alanlarından birer gözlemi özetliyor.
+
+| Rol | Kanal | Beklenen | Gözlenen A / B |
+| --- | --- | --- | --- |
+| Üye | Web | Ret | Ret / ret |
+| Üye | API | Ret | İzin / izin |
+| Yönetici | Web | İzin | İzin / izin |
+| Yönetici | API | İzin | İzin / izin |
+| Destek | Web | Ret | Ret / ret |
+| Destek | API | Ret | Ret / ret |
+
+### Sonuç nasıl okunmalı?
+
+On gözlem beklentiyle uyumlu. İki fark aynı rol ve kanala ait olduğu için APP-01 altında birleştirildi. Bu sayı güvenlik puanı değildir. Yönetici işlemlerinin izlenmesi ayrıca belge üzerinden incelendi.
+
+### Kanıt kayıtları
+
+E-01 · Onaylı RP-03 rol tablosu, 7 Aralık. E-02 · DL-09 içinden hassas alanları çıkarılmış RC 2.4 sonuçları, 9 Aralık. E-03 · OP-12 görev devri notları, 10 Aralık. E-04 · Mühendislik değişiklik bildirimi, 12 Aralık.
+
+### KAPSAM SINIRI
+
+Tablo tek iş kararını kapsar. Diğer işlemler, gerçek müşteri kayıtları, çalışma alanları arasındaki davranışlar ve canlı ortam ayarları incelenmedi.
+
+[PDF sayfasını aç 5 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=5)
+
+### s. 6 Onay izinlerinde tutarsızlık
+
+05 / APP-01 / YÜKSEK
+
+Üye bir çalışma alanı değişikliğine onay verememeli. Web arayüzündeki kayıt bu kuralla uyumlu. Aynı rol için API kararı iki örnek alanda da farklı.
+
+| Kanıt alanı | Kayıt |
+| --- | --- |
+| Referans | E-01 ve E-02 · 9 Aralık · test ortamı RC 2.4 |
+| Beklenen karar | RP-03 uyarınca yalnızca yönetici değişikliği onaylayabilir. |
+| Gözlenen fark | A ve B alanlarında API üzerinden üye onayına izin verildiği kaydedildi. |
+| İş sonucu | Müşterinin görev ayrımı kuralı etkisiz kalabilir. |
+| Sorumlu ve hedef | Ürün mühendisliği · sınırlı yayın öncesi · 15 Aralık |
+
+### Mühendislik yanıtı
+
+İki kanalda aynı onaylı yetki politikasını uygulayın. Politika değişikliklerine tek sorumlu atayın ve rol tablosunu yayın kontrollerine ekleyin. Uygulama düzeyindeki kesin neden henüz doğrulanmadı.
+
+### Kabul ölçütü
+
+Bağımsız incelemeyi yapan kişi, yöneticinin meşru erişimi dahil 12 sonucun RC 2.4.1 üzerinde RP-03 ile uyumunu doğrulamalı. Sürüm, inceleyen kişi, tarih ve açıklanamayan farklar saklanmalı.
+
+### BAĞIMSIZ DOĞRULAMA BEKLENİYOR
+
+E-04 yalnızca düzeltmenin hazır olduğunu bildiriyor. Eksik sonuç, farklı sürüm veya giderilmemiş uyumsuzluk varsa APP-01 açık kalır.
+
+[PDF sayfasını aç 6 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=6)
+
+### s. 7 Mesai dışı görev devri eksik
+
+06 / OPS-02 / ORTA
+
+Yönetici işlemleri kaydediliyor. Ancak çalışma alanı onaylarını normal destek saatleri dışında kimin inceleyeceği işletim prosedüründe belirtilmiyor.
+
+| Kanıt alanı | Kayıt |
+| --- | --- |
+| Referans | E-03 · OP-12 · 10 Aralık tarihli görev devri |
+| Beklenen | Belirlenen her olay için asıl sorumlu, yedek sorumlu ve bildirim yolu |
+| Gözlenen | Gündüz nöbetçisi belli. Hafta sonu için yedek görevli atanmamış. |
+| İş sonucu | Şüpheli bir yönetici işlemi sonraki iş gününe kadar incelenmeyebilir. |
+| Sorumlu ve hedef | Platform operasyonları · genel yayın öncesi · 18 Aralık |
+
+### Geçici düzenleme
+
+APP-01 kapanırsa pilotu personelin görevde olduğu saatlerle sınırlayın. Nöbetçi yönetici günlük onay özetini inceleyerek görev devrini kaydetsin. Bu önlem genel yayın kararıyla sona erer.
+
+### Kapanış için gerekenler
+
+OP-12’yi güncelleyin. İki görevlinin de kabulünü kaydedin ve örnek bir mesai dışı görev devri gerçekleştirin. Zamanı, teslim teyidini ve bildirim kararını saklayın. Sonucu operasyon sorumlusu incelemeli.
+
+### AÇIK / İŞLEM GEREKİYOR
+
+Yalnızca nöbet çizelgesini yayımlamak yeterli değildir. Görev dağılımı sağlanamazsa ürün direktörü genel yayını ertelemeli.
+
+[PDF sayfasını aç 7 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=7)
+
+### s. 8 Eylem kaydı ve takvim
+
+07 / TESLİMAT YÖNETİMİ
+
+Aşağıdaki tarihler Aralık 2026 planına aittir. Hedef tarihi tek başına işin yapıldığını kanıtlamaz. Uygulama ve kapanış kanıtlarını ayrı tutun.
+
+| Tarih | Eylem | Sorumlu | Durum |
+| --- | --- | --- | --- |
+| 11 Ara | APP-01 ve OPS-02 kaydı | İnceleme lideri | Kaydedildi |
+| 12 Ara | RC 2.4.1 hazırlığı | Mühendislik | Hazır bildirildi |
+| 15 Ara | APP-01 doğrulaması | Bağımsız inceleyen | Bekliyor |
+| 16 Ara | Sınırlı yayın kararı | Yayın sorumlusu | Ertelendi |
+| 18 Ara | OPS-02 görev devri | Operasyon lideri | Açık |
+| 21 Ara | Genel yayın kararı | Ürün direktörü | Ertelendi |
+
+### Bağımlılıklar
+
+Yayın sorumlusu inceleme için zaman ayırmalı ve RC 2.4.1 ile yüklenecek sürümün eşleştiğini doğrulamalı. Sürüm değişirse karşılaştırmayı eksik işaretleyin ve yenilenecek kanıtları belirleyin.
+
+### İstisna süreci
+
+İş gerekçesini, etkilenen müşterileri, kalan etkiyi, geçici önlemleri, karar sahibini ve bitiş tarihini kaydedin. Risk kabulünü ayrı bir sonuç olarak gösterin. Bu örnekte onaylanan istisna yok.
+
+### DEVİR
+
+Üst kayıt olarak WS-26-12 kodunu kullanın. Her değerlendirme sonrasında eylem kaydını güncelleyin ve önceki sürümü karşılaştırma için saklayın.
+
+[PDF sayfasını aç 8 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=8)
+
+### s. 9 Bağımsız doğrulama kaydı
+
+08 / TAKİP
+
+Bu tablo 13 Aralık itibarıyla takip durumunu gösterir. Yeni davranış ayrı bir incelemede belgelenene kadar ilk gözlem geçerliliğini korur.
+
+| Alan | APP-01 | OPS-02 |
+| --- | --- | --- |
+| Değişiklik | RC 2.4.1 test ortamında hazır | OP-12 güncellemesi istendi |
+| Mevcut kanıt | E-04 değişiklik bildirimi | E-03 ilk prosedür |
+| Beklenen kanıt | Yeni karar tablosu ve sürüm kodu | Güncel çizelge ve devir kaydı |
+| Sorumlu | Bağımsız inceleyen | Operasyon lideri |
+| Sonuç | Bekliyor | Açık |
+| İnceleme tarihi | Henüz yapılmadı | Henüz yapılmadı |
+
+### Kapanış terimleri
+
+Doğrulandı, belirlenen sürümde tüm ölçütlerin sağlandığını gösterir. Kısmi, kapsamın bir bölümünün eksik olduğunu anlatır. Çözülmedi, sorunun sürdüğünü belirtir. Ertelendi durumunda yeni inceleme tarihi gerekir.
+
+### Karar kaydı
+
+Her maddeye inceleyen kişinin rolünü, tarihi, kanıt kodlarını, sonucu ve kalan sınırlamaları ekleyin. Yayın sorumlusu canlı sürümü ve yayın kararını ayrıca kaydeder.
+
+### ONAY VERİLMEDİ
+
+Bağımsız kapanış, canlıya geçiş veya risk kabulü kaydı yoktur. Bu örnek tamamlanmış bir çalışmanın kanıtı olarak kullanılamaz.
+
+[PDF sayfasını aç 9 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=9)
+
+### s. 10 Müşteriye sunulacak özet
+
+09 / DIŞ İLETİŞİM
+
+Bağımsız güvenlik incelemesi hakkında bilgi isteyen satın alma ekibine örnek yanıt. Bu bölüm teknik uygulama ayrıntılarını ve iç kanıt kodlarını içermez.
+
+### İncelemenin kapsamı
+
+7–11 Aralık tarihli inceleme, test ortamındaki çalışma alanı uygulaması ve ilgili API üzerinden değişiklik onayını kapsadı. Yapay veriler kullanıldı. Canlı altyapı, ödeme sistemleri ve üçüncü taraf hizmetler kapsam dışı kaldı.
+
+### 13 Aralık itibarıyla durum
+
+Ürün ekibi erişim kontrolü düzeltmesini hazırladı. Bağımsız doğrulama henüz yapılmadı. Yayın sorumlusu bu kanıt gelene kadar sınırlı yayını bekletiyor.
+
+### Sonraki adım
+
+Müşteri güvence sorumlusu takip incelemesinden sonra güncel durumu bildirecek. Genel yayın öncesinde operasyon görevlerinin de teyit edilmesi gerekiyor.
+
+| Paylaşım öncesi | Gereken karar |
+| --- | --- |
+| Alıcı | Alıcıyı ve özetin talebi karşılayıp karşılamadığını teyit edin. |
+| Yetki | Yayın sorumlusundan onay alın ve güvenli teslim kanalını belirleyin. |
+| Geçerlilik | Kapsam, sürüm veya doğrulama durumu değişirse özeti yenileyin. |
+
+### YALNIZCA ÖRNEK
+
+Sayfa kurgusal bir ürünü anlatır. Uygunluk yazısı, sertifika veya bir tedarikçinin değerlendirmeyi geçtiğine dair belge olarak kullanılamaz.
+
+[PDF sayfasını aç 10 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=10)
+
+### s. 11 Destek asistanı pilotu
+
+YAPAY ZEKÂ / AYRI ÖRNEK
+
+AI-26-04 · Müşteri pilotunu erteleyin. Asistan çalışma alanındaki belgeleri özetliyor ve destek talebi taslağı hazırlıyor. İki kabul kararı için kanıt eksik.
+
+| Veri akışı | Sınır | Gerekli kanıt |
+| --- | --- | --- |
+| 1 İstek | Kullanıcıdan çalışma alanına | Kimlik ve onaylı alan bilgisi |
+| 2 Getirme | Çalışma alanından belge dizinine | Her rolün belge izinleri |
+| 3 Yanıt | İzinli metinden modele ve arayüze | Yanıt, alıntı ve önizlemede onaylı kaynaklar |
+| 4 Taslak | Asistandan talep kuyruğuna | Taslak sürümü ve başlatan kişi |
+| 5 Gönderim | İnsan onayından talep hizmetine | Onaylayan, taslak kodu ve gönderim eşleşmesi |
+
+### Kapsam ve varsayımlar
+
+Örnek, yapay belgeler ve test kuyruğu kullanan uygulama entegrasyonunu kapsar. Model sağlayıcısının altyapısı, eğitim süreci ve canlı veri saklama ayarları incelenmedi.
+
+### Veri işleme kararı
+
+Müşteri içeriği pilota girmeden önce gizlilik sorumlusu izinli veri türlerini ve saklama koşullarını doğrulamalı. Karar kaydedilene kadar yapay veri kullanın.
+
+### PİLOT BEKLEMEDE
+
+Ürün sorumlusu sonraki sayfadaki iki kaydı incelemeli. Kanıt eksikliği tek başına yetkisiz erişim veya gönderim olduğunu göstermez.
+
+[PDF sayfasını aç 11 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=11)
+
+### s. 12 Yayın öncesi iki karar
+
+YAPAY ZEKÂ / KABUL KAYDI
+
+Pilot sorumlusu belge izinlerini ve insan onayını gösteren kanıtları incelemeli. Bir yanıtın doğru olması, alıntı ve önizlemelerin aynı izin sınırına uyduğunu göstermez.
+
+| Madde | Mevcut kanıt | Eksik çalışma |
+| --- | --- | --- |
+| AI-01 | Bir üye rolü için yapay yanıt örneği | Alıntı ve önizlemelerde rol tablosu tamamlanmamış |
+| AI-02 | Test kuyruğundaki taslak geçmişi | Onay ve gönderim kayıtları eşleştirilmemiş |
+
+### AI-01 / Uygulama ekibi
+
+Kaynak izinleri tutarsızsa müşteri başka bir kitleye ait bilgi görebilir. Belirlenen her alan ve rol için izinli kaynak listesini yanıt, alıntı ve önizlemelerle karşılaştırın. Farkları kaydedin.
+
+### AI-02 / Entegrasyon ekibi
+
+İnceleyenin onaylamadığı bir işlem gönderilebilir. Yetkili kişinin taslağın gönderilecek sürümünü onaylamasını sağlayın. Onay ve gönderim kodlarını birlikte saklayın. Değişen taslak için yeniden onay alın.
+
+### Yeniden değerlendirme
+
+Her iki madde de bekliyor. Onaylı yapılandırmayı, kaynak listesini, inceleyeni ve tarihi kaydedin. Model sürümü, belge bağlantıları, roller veya yazma izinleri değişirse ilgili kontrolleri yenileyin.
+
+### KARAR SAHİBİ / ÜRÜN EKİBİ
+
+Kanıt eksik hale gelirse pilotu durdurun. Devam etmeden önce sorumlu kişiyi ve müşteriye yapılacak bildirim kararını kaydedin.
+
+[PDF sayfasını aç 12 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=12)
+
+### s. 13 Geçiş sonrası varlık kaydı
+
+VARLIK YÖNETİMİ / AYRI ÖRNEK
+
+EXT-26-03 · Müşteri durum portalı taşındı. Eski hizmetin kamuya açık kalması gerekip gerekmediği belirlenmeli. Aşağıdaki envanter kayıtları kurgusaldır.
+
+| Varlık | İşlev | Sorumlu | Karar |
+| --- | --- | --- | --- |
+| EXT-01 | Yeni durum portalı | Platform operasyonları | Korunacak |
+| EXT-02 | Önceki durum portalı | Teyit edilmedi | Karar bekliyor |
+| EXT-03 | Destek bilgi bankası | Müşteri desteği | Korunacak |
+
+### İlk durum / 8 Aralık
+
+Üç kaydın ikisinde sorumlu teyit edildi. Kayıtlar geçiş planına ve hizmet kataloğuna dayanır. Envanterin tüm açık sistemleri içerdiği veya güncel ağ erişiminin doğrulandığı varsayılamaz.
+
+### Öncelikli işlem / EXT-02
+
+Eski portal güncelliğini yitirmiş olay bilgisi sunabilir. Platform operasyonları 15 Aralık’a kadar destek ekibiyle bağımlılıkları ve hizmet sahibini teyit etmeli. Hizmeti sürdürme veya sonlandırma kararını kaydetmeli.
+
+### Doğrulama ve sıklık
+
+Kapatma için onaylı değişiklik kaydını ve müşterilerin yeni hizmete geçtiğine ilişkin teyidi saklayın. Hizmet sürecekse amacını, sorumlusunu ve inceleme tarihini yazın. Geçişte kayıtları haftalık karşılaştırın ve sahipsiz değişiklikleri geçiş liderine bildirin.
+
+### İNCELEME DURUMU
+
+Eski portal için karar açık. Geçiş sorumlusu, adı belirlenmiş bir hizmet sahibi kararı kaydedene kadar devri tamamlamamalı.
+
+[PDF sayfasını aç 13 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=13)
+
+### s. 14 Mühendislik karar atölyesi
+
+ATÖLYE / AYRI ÖRNEK
+
+EDU-26-02 · Mühendisler, inceleyenler ve ürün sorumluları için 90 dakikalık oturum. Ekip belirsiz bir rol gereksinimini gözden geçirilebilir bir yayın kararına dönüştürecek.
+
+| Dakika | Etkinlik | Beklenen çıktı |
+| --- | --- | --- |
+| 00–15 | Kurgusal bir değişiklik talebini okuyun. | Kararı ve karar sahibini belirleyin. |
+| 15–40 | Üye, yönetici ve destek rollerini karşılaştırın. | Talep ve onay yetkilerini netleştirin. |
+| 40–65 | İkili gruplarla kabul ölçütlerini yazın. | Rol tablosu ve gerekli kanıtlar |
+| 65–80 | Eksik sonucu tartışın. | Erteleme veya süreli ve onaylı istisna |
+| 80–90 | Takibi planlayın. | Sorumlu ve incelenecek sonraki sürüm |
+
+### Ekibin kontrol listesi
+
+İzinli rol ve etkilenen çalışma alanı açık mı? Web ve API beklentileri uyumlu mu? Değişen davranışı kim doğrulayacak? Sonucu sürüme hangi kanıt bağlıyor?
+
+### Benimsemeyi ölçün
+
+Mühendislik lideri sonraki sürümde ilgili beş değişikliği seçer. Rol kararı, doğrulama bağlantısı ve onaylayanı olan kayıtları sayar. Pay ve paydayı birlikte bildirir. Bu örnekte sonuç varsayılmadı.
+
+### EĞİTMEN NOTU
+
+Yalnızca kurgusal kayıtlar kullanın. İki inceleyen farklı karara ulaşırsa alıştırmayı tamamlamadan önce kabul ölçütünü netleştirin.
+
+[PDF sayfasını aç 14 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=14)
+
+### s. 15 Teklif talebi ve değerlendirme
+
+ALICI REHBERİ / SATIN ALMA
+
+Çalışma başlamadan önce teslimatları belirleyin. Her sağlayıcıdan aynı kapsamı yanıtlamasını ve fiyatı veya tarihi değiştirebilecek varsayımları listelemesini isteyin.
+
+| Teklif kalemi | Alıcının belirleyeceği konu | Sağlayıcının teyidi |
+| --- | --- | --- |
+| Karar | Yayın, müşteri talebi veya geçiş | İnceleyen kişi, tarihler ve sınırlar |
+| Kapsam | Ürün sürümü, roller ve onaylı ortam | İş akışları, istisnalar ve bağımlılıklar |
+| Teslimatlar | Teknik kayıt ve müşteri özeti | Biçim, dil, toplantı ve paylaşım hakları |
+| Doğrulama | Gerekli düzeltmeler ve karar tarihi | Süre, ücret, kanıt ve sınırlar |
+| Kapanış | Alıcı ve saklama ihtiyacı | Teslim kanalı, erişim süresi ve silme sorumlusu |
+
+### Örnek talep
+
+“Sınırlı yayın için karar vermemiz gerekiyor. Lütfen web uygulamasını ve API’yi birlikte fiyatlandırın. Bir takip incelemesinin ücretini ayrı gösterin. Müşteri özetini dahil edin ve ilk raporun mühendisliğe ne zaman ulaşacağını belirtin.”
+
+### Başlangıçtan önce
+
+Yazılı yetkiyi, takvimi, acil durum bağlantılarını ve kanıt yönetimini belirleyin. İlk talebe canlı erişim bilgileri, müşteri kayıtları veya olay ayrıntıları eklemeyin.
+
+### ZERO KNOWLEDGE SECURITY
+
+Zero Knowledge Teknoloji Anonim Şirketi / İstanbul, Türkiye. www.zeroknowledges.com/tr/araclar/ adresinden özet hazırlayın veya contact@zeroknowledges.com adresine yazın.
+
+[PDF sayfasını aç 15 →](https://www.zeroknowledges.com/sample-report-tr.pdf#page=15)
+
+## İncelemenizin kapsamını belirleyin
+
+Raporun kime sunulacağını ve hangi kararı destekleyeceğini belirlemek için [web ve API kapsam rehberini](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/) kullanın.
+
+[Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=application-security-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/resources/web-api-security-review-scope/
+Language: en
+
+# How to scope a web application and API security review
+
+Use this checklist before requesting a quote for a release, a customer security review, or an enterprise deal.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+
+[Türkçe kapsam rehberini okuyun](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/)
+
+[Compare two quotes ↓](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#compare-quotes)
+
+[Jump to the project brief](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#project-brief)
+
+## How to compare web and API penetration testing quotes
+
+Confirm that both providers cover the same application, roles and API. Get the customer’s required report format, delivery date and the window for retesting fixes in writing.
+
+Suppose one provider quotes 4,000 plus 800 for the API and 500 for a retest. That totals 5,300. A second quote of 5,000 covering all three costs 300 less. These figures are illustrative.
+
+[Request a quote for the same scope →](https://www.zeroknowledges.com/contact/?engagement=application-security-review)
+
+## How much does a SaaS penetration test cost?
+
+Our [Clutch profile](https://clutch.co/profile/zero-knowledge-security) gives a planning example of about US$5,000 for a narrowly scoped review of one web application. Confirm whether the proposed work meets your customer’s penetration testing requirement. Extra roles, API coverage, environments and follow-up checks change the workload. The written proposal sets the fee.
+
+## What three published web application prices cover
+
+On 13 December 2026, Zero Knowledge Security compared the entry web application packages on three public pricing pages. Two providers published starting prices. One listed a fixed price for a small application.
+
+[CyberShells ↗](https://cybershells.com/tr/pricing/)
+
+Web applications start at US$500. Pricing depends on roles and API scope. The listing includes executive and technical reporting.
+
+[Nextralix ↗](https://www.nextralix.com/pricing)
+
+The US$750 fixed small web application package lists at least 16 hours of work, a debrief and one retest.
+
+[HackNow ↗](https://hacknow.com/pricing/)
+
+Web application testing starts at US$5,000 per application including its own API. The provider includes retesting.
+
+We selected three pages that publicly quote web application work in US dollars. These are advertised prices. We did not verify negotiated fees or service quality. Different scopes make a market average misleading.
+
+Before comparing totals, ask each provider to confirm the same roles, APIs, number of retests and report formats in writing. Check the linked sources for current terms.
+
+Use the [OWASP API Security Top 10](https://owasp.org/API-Security/) to discuss which API risks matter for this release. Ask the provider to specify the actual workflows covered.
+
+## How long should you allow?
+
+Work backwards from the evidence deadline. For example, if the customer needs the report on May 30 and you plan a retest on May 27, a first report on May 20 leaves seven calendar days for fixes. If engineering needs longer, move the first report earlier. Confirm access, start and delivery dates with the provider before committing.
+
+## Penetration test or vulnerability assessment?
+
+A vulnerability assessment helps prioritize potential issues across a defined inventory. A penetration test examines the impact of selected issues within an agreed scope. Ask the customer which evidence they accept before ordering either. See [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) for assessment planning terminology.
+
+[Build a request for proposal →](https://www.zeroknowledges.com/tools/#planner)
+
+## Define the application boundary
+
+List the application, APIs, user roles, and business workflows that matter. Identify who owns each component and which dependencies require separate approval.
+
+Bring an application diagram, an API inventory or OpenAPI description if available, and a list of supported user roles. For a multi-tenant SaaS product, note where tenant boundaries apply and which approved test accounts represent each role.
+
+## Agree on access and timing
+
+Identify the approved environment, available test accounts, and expected release or customer deadline. Share constraints such as maintenance windows and the process for escalating an unexpected issue.
+
+Record the version the review will cover and material differences between the approved environment and production. If a third-party integration or administrative workflow falls outside the agreed scope, document who owns it and whether the release decision depends on separate evidence.
+
+## Specify what stakeholders need back
+
+Ask for a leadership summary, prioritized engineering findings, and an agreed process for verifying fixes. If a customer needs evidence, agree in advance on what can be shared and when.
+
+If the review supports a customer deadline, use the [customer evidence checklist](https://www.zeroknowledges.com/resources/customer-security-review-evidence/) to agree on recipients, approval, and the level of detail before commissioning the review.
+
+## Illustrative report outline
+
+This outline shows the structure of a deliverable for a hypothetical engagement.
+
+Executive summary
+
+Decision required, business impact, and the remediation priorities to discuss with leadership.
+
+Scope and limitations
+
+Reviewed environments and roles, review period, and areas excluded by agreement.
+
+Engineering findings
+
+For each finding, the affected area, business impact, priority, recommended change, and proposed owner.
+
+Verification record
+
+Which agreed fixes were reviewed, verification date, and any remaining action.
+
+[Read a worked example of an executive summary](https://www.zeroknowledges.com/resources/sample-security-review-summary/) .
+
+Plan the evidence and release decision in advance with the [security fix verification checklist](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/) .
+
+## Document applicable requirements
+
+If procurement names a security standard, agree on the relevant version, requirements, and evidence before kickoff. The [OWASP Application Security Verification Standard](https://asvs.owasp.org/) is a reference for specifying web application security verification requirements.
+
+Share the brief with our team to discuss a [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/) .
+
+## Prepare a short brief
+
+- Application or API name and approximate scope
+
+- Reason for the review and target date
+
+- Available environments and user roles
+
+- Reporting audience and follow-up expectations
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=application-security-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/
+Language: en
+
+# What to prepare for an external attack surface review
+
+Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+
+[Jump to the project brief](https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/#project-brief)
+
+## Start with known ownership
+
+List company domains, business units, and public-facing services that you know about. Record who can confirm ownership and flag acquisitions or migrations where ownership is still being transferred.
+
+## Decide what counts as a material change
+
+Agree on which newly public services, ownership gaps, or changes to business-critical assets should trigger review. Assign an owner to decide when a change is expected and when remediation is needed.
+
+## Separate the baseline from ongoing monitoring
+
+Ask for an initial inventory, a prioritized exposure register, and a short review meeting. If you need recurring coverage, agree separately on review frequency, escalation contacts, and how closure will be tracked.
+
+## Agree on a handoff for ownership gaps
+
+Give each unresolved asset a person responsible for investigating ownership and a date for review. In a migration, record which team can retire the previous service and which team can confirm that replacement traffic is working. Carry unresolved records into the next review so they have an owner between reporting periods.
+
+## What an exposure-register entry can show
+
+Asset
+
+Customer status portal (illustrative)
+
+Change
+
+The service moved to a new platform during a migration.
+
+Owner and next step
+
+Platform operations confirms who owns the new endpoint and whether the previous endpoint should remain public.
+
+Verification
+
+Record which owner confirmed the decision and when the agreed change was reviewed.
+
+## Further reading
+
+- [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)
+
+[Read the 15-page sample portfolio and download the action register →](https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio)
+
+Explore the scope and deliverables for [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/) .
+
+## Prepare a short brief
+
+- Business units or owned domains in scope
+
+- Change prompting the review, such as an acquisition or migration
+
+- Baseline or recurring monitoring and the desired review cadence
+
+- Who should confirm asset ownership and receive priority findings
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management)
+
+---
+
+Canonical: https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/
+Language: en
+
+# AI application security checklist before launch
+
+Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+
+[Jump to the project brief](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/#project-brief)
+
+## Draw the boundaries of one feature
+
+Identify the users, model provider, data stores, and connected tools for the feature you plan to release. Mark where customer or employee data moves between systems.
+
+## Document what the application may access and do
+
+List which data each user role may retrieve and which actions the application can take. Identify consequential actions that require explicit human approval and who can grant it.
+
+## Review providers and production changes
+
+Record which providers receive prompts, files, or outputs and what your team has agreed about retention. Assign an owner to review changes to model versions, connected tools, or data sources before rollout.
+
+## Decide who owns release readiness
+
+Agree on who approves the release, which controls require verification, and how to escalate unexpected data exposure or actions. Record accepted exceptions and their owners before launch.
+
+## Define what would trigger another review
+
+Tie the launch decision to the version of the workflow, its data access rules, and the tools it can use. Ask the release owner to revisit the decision if the app gets a new tool, starts handling a new data category, or moves from internal users to customers.
+
+## How to budget for an AI application review
+
+Ask for a base quote for one workflow, such as a read-only document assistant. Request separate prices for additional data sources, tools that change records, additional user roles and a review after a model update. Distinguish provider usage fees from reviewer time.
+
+[Check AI release readiness →](https://www.zeroknowledges.com/tools/#ai)
+
+## Sample AI security review deliverable
+
+Illustrative scenario. A SaaS support assistant answers from customer workspace documents and drafts support tickets. This record shows the format of a review outcome and uses no real client findings.
+
+Release decision
+
+Hold the customer pilot. The product owner revisits the decision after approving evidence for document access and ticket submission controls.
+
+Document access · verification pending
+
+Acceptance criterion: Each role can see only authorized documents from its own workspace in answers, citations, and previews. Expected evidence: a record of expected and observed outcomes by role and workspace. Owner: application team.
+
+Ticket submission · verification pending
+
+Acceptance criterion: The assistant can draft a ticket. Submission requires an authorized person to approve that draft. Expected evidence: an audit record linking approval and submission. Owner: integration team.
+
+Review triggers
+
+Reassess the affected acceptance criteria when adding a document source, role, or write permission. Record the review date, owner, and remaining exceptions.
+
+[Data flow and acceptance record (PDF) →](https://www.zeroknowledges.com/sample-report-en.pdf#page=11)
+
+## Further reading
+
+- [NIST Generative Artificial Intelligence Profile](https://doi.org/10.6028/NIST.AI.600-1)
+
+- [OWASP Top 10 for LLM and Generative AI Applications](https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/)
+
+[Read the 15-page sample portfolio and download the action register →](https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio)
+
+Explore the scope and deliverables for [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/) .
+
+## Prepare a short brief
+
+- The application or workflow and the release decision it supports
+
+- User roles, data categories and connected tools
+
+- Production target date and review owner
+
+- Controls that must be verified before release
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=ai-security-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/resources/cloud-security-review-checklist/
+Language: en
+
+# Cloud security assessment checklist for SaaS teams
+
+Prepare for an AWS, Azure or Google Cloud security review. Assign owners, define workload boundaries and agree on evidence and remediation priorities.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+
+[Jump to the project brief](https://www.zeroknowledges.com/resources/cloud-security-review-checklist/#project-brief)
+
+## Write down what the review covers
+
+Start with the accounts, subscriptions, or projects owned by your organization. Identify the critical workloads and shared identity, network, and logging services that affect them. Assign a contact who can confirm what belongs in scope.
+
+## Choose the controls that matter to the decision
+
+For a migration, prioritize ownership and the boundaries between old and new environments. For an upcoming audit, distinguish the evidence that needs collecting from the control changes that need time to implement. For workload hardening, agree who will own each proposed change.
+
+## Agree on evidence and read access
+
+Identify what configuration evidence can be supplied and which review activities require a time-limited, read-only role. Agree on a secure channel before supplying tenant information or logs.
+
+## Decide what the handoff should contain
+
+Ask for priorities tied to the workloads affected, recommended owners, and a way to verify changes. Consider a separate leadership summary when multiple teams share remediation work.
+
+## Example cloud review handoff
+
+Decision
+
+Can the team retire the previous hosting environment after a migration?
+
+Evidence
+
+The application owner maps active workloads to the approved inventory. The platform lead confirms backup ownership and the recovery exercise date.
+
+Open item
+
+One shared reporting job has no confirmed owner. Keep its dependency in scope until the migration lead records an owner and an agreed retirement date.
+
+## Further reading
+
+- [AWS Well-Architected security design principles](https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-design-principles.html)
+
+- [Azure Well-Architected security design checklist](https://learn.microsoft.com/en-us/azure/well-architected/security/checklist)
+
+- [Google Cloud enterprise foundations blueprint](https://docs.cloud.google.com/architecture/blueprints/security-foundations?hl=en)
+
+[Read the 15-page sample portfolio and download the action register →](https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio)
+
+Explore the scope and deliverables for [Cloud Security Review](https://www.zeroknowledges.com/services/cloud-security/) .
+
+## Prepare a short brief
+
+- Cloud platforms and business units in scope
+
+- Priority workloads and the decision driving the review
+
+- Who owns platform security, workload security, and remediation
+
+- Target date and evidence or reporting requirements
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=cloud-security)
+
+---
+
+Canonical: https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/
+Language: en
+
+# How to scope a secure development workshop
+
+Choose the audience, practical learning goals, and follow-up checks for a private secure development workshop.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+
+[Jump to the project brief](https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/#project-brief)
+
+## Choose the people who make the decision
+
+Start with the engineers, reviewers, or product owners who can change the relevant workflow. If groups have different responsibilities or experience, decide whether to run separate sessions.
+
+## Turn repeated issues into a learning goal
+
+Share sanitized themes from reviews or incidents, without client data or credentials. Agree on the concrete decision participants should be able to make after the session, such as which checks to include before a release.
+
+## Plan for practice and follow-up
+
+Use examples in an agreed training environment. Assign one owner to keep the workshop checklist current and agree when the team will review whether it helped.
+
+## Example agenda for a product team
+
+Review a design together
+
+Use a sanitized feature proposal to map who can take sensitive actions, which systems those actions affect, and where approvals belong.
+
+Write acceptance criteria
+
+Have engineers and reviewers agree which checks belong in the pull request, test environment, and release sign-off.
+
+Leave with an owner and review date
+
+Record which checklist items the team will adopt, who will update them, and which upcoming release will be used to see whether they helped.
+
+## Further reading
+
+- [NIST Secure Software Development Framework (SP 800-218)](https://csrc.nist.gov/pubs/sp/800/218/final)
+
+[Read the 15-page sample portfolio and download the action register →](https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio)
+
+Explore the scope and deliverables for [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/) .
+
+## Prepare a short brief
+
+- Attendee roles, approximate headcount, and experience level
+
+- Decisions or recurring issues the workshop should address
+
+- Technology stack and preferred delivery format
+
+- Who will own follow-up actions and how progress will be reviewed
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=secure-development-workshop)
+
+---
+
+Canonical: https://www.zeroknowledges.com/resources/sample-security-review-summary/
+Language: en
+
+# Sample security review executive summary
+
+A fictional SaaS release is on hold. Follow two open findings from the initial observations to the decision record. Download the full review or a separate one-page customer summary.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+
+ZKS / WS-26-12 · v1.0
+
+## Security review and sample deliverables
+
+15 pages · Fictional data · 13 December 2026
+
+[Download full report (PDF)](https://www.zeroknowledges.com/sample-report-en.pdf)
+
+[](https://www.zeroknowledges.com/sample-report-en.pdf)
+
+[Customer summary · 1 page (PDF)](https://www.zeroknowledges.com/customer-summary-en.pdf) [Editable action register (CSV)](https://www.zeroknowledges.com/action-register-en.csv)
+
+## Read the report by section
+
+The first nine sections follow one release decision. The remaining examples illustrate separate assignments and procurement.
+
+### p. 2 Hold the limited rollout
+
+01 / EXECUTIVE SUMMARY
+
+The staging application and its API disagree about who may approve a workspace change. Engineering has prepared a fix. An independent reviewer has yet to confirm the result.
+
+| Decision | Required evidence | Accountable role |
+| --- | --- | --- |
+| Limited rollout | APP-01 verified on RC 2.4.1 and deployed version matched | Release owner |
+| Wider rollout | Limited release conditions plus OPS-02 ownership confirmed | Product director |
+| Customer update | Approved summary with scope and current status | Customer assurance lead |
+
+### What the business risks
+
+A workspace member could approve a change reserved for a manager. That would weaken the customer’s approval process. The sample contains no evidence of a production incident or access across customers.
+
+### What is working
+
+The web view reflects the role policy in the two workspaces reviewed. The manager’s expected approval is represented in both channels. The inconsistency concerns the member role.
+
+### Next decision meeting
+
+On 16 December, the release owner reviews the independent result, confirms the build and records a decision. A missed review date leaves the hold in place.
+
+### 02 ITEMS / 01 HIGH / 01 MODERATE
+
+Neither item is closed. APP-01 affects the pilot. OPS-02 concerns operational readiness for wider adoption.
+
+[Open PDF page 2 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=2)
+
+### p. 3 Scope and document control
+
+02 / ENGAGEMENT RECORD
+
+WS-26-12 covers one fictional SaaS workspace release. The product owner requested a decision on a limited rollout. The assessment window ran from 7 to 11 December 2026.
+
+| Record | Agreed boundary |
+| --- | --- |
+| Product | Workspace change approval in the web application and associated API, RC 2.4 |
+| Environment | Isolated staging copy with two synthetic workspaces, A and B |
+| Roles | Member, manager and support observer in each workspace |
+| Inputs | Role policy RP-03, decision log DL-09 and operating procedure OP-12 |
+| Excluded | Production, payments, external providers, infrastructure, source code and load testing |
+| Follow-up | RC 2.4.1 listed as ready on 12 December. No independent result yet. |
+
+### Revision history
+
+11 Dec · v0.9 · Review lead recorded the initial observations. 13 Dec · v1.0 · Quality reviewer checked scope, identifiers and release language. Engineering’s update changed the action record only.
+
+### Distribution model
+
+For a real engagement, engineering would retain the detailed record. The release owner would approve any customer extract. Agree recipients, access expiry and deletion dates before exchanging evidence.
+
+### PUBLIC SAMPLE
+
+All dates, identifiers, observations and decisions are illustrative. No individual or organization has signed or endorsed the simulated results.
+
+[Open PDF page 3 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=3)
+
+### p. 4 Method and priority rules
+
+03 / REVIEW DESIGN
+
+The reviewer compared the agreed role policy with a fixed set of recorded decisions. The aim was to explain the release impact of a discrepancy, not to estimate the frequency of incidents.
+
+| Stage | Input | Decision or output |
+| --- | --- | --- |
+| Define | RP-03 and release scope | Expected decision for each role agreed with product |
+| Compare | DL-09 decision records | 12 observations matched to role, workspace and channel |
+| Reconcile | Engineering review | Separate observed differences from unconfirmed causes |
+| Prioritize | Business owner feedback | Assign impact and a release milestone |
+| Recheck | New build and evidence | Keep the original record and append a separate result |
+
+### Severity rationale
+
+Critical means immediate, widespread harm requiring containment. High means a core customer control can fail. Moderate means a material operational gap with a working alternative. Low denotes a limited issue with little direct impact.
+
+### Confidence and limits
+
+A recorded difference supports a finding. Missing information alone remains an open question. Severity describes impact under the stated conditions. This qualitative scheme does not produce a CVSS score.
+
+### INTERPRETATION
+
+A match describes only the sampled decision. No certification, regulatory opinion, exhaustive penetration test or guarantee of future performance is implied.
+
+[Open PDF page 4 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=4)
+
+### p. 5 Coverage and observed outcomes
+
+04 / EVIDENCE INDEX
+
+Two workspaces × three roles × two channels gave 12 observations for a single approval decision. Each row summarizes two observations, one per workspace.
+
+| Role | Channel | Expected | Observed A / B |
+| --- | --- | --- | --- |
+| Member | Web | Denied | Denied / denied |
+| Member | API | Denied | Allowed / allowed |
+| Manager | Web | Allowed | Allowed / allowed |
+| Manager | API | Allowed | Allowed / allowed |
+| Support | Web | Denied | Denied / denied |
+| Support | API | Denied | Denied / denied |
+
+### Reading the result
+
+Ten observations matched. Two differed on the same role and channel. They form one finding, APP-01. The count is not a security score. Administrative monitoring was assessed separately through a document review.
+
+### Evidence references
+
+E-01 · Approved RP-03 role matrix, 7 Dec. E-02 · Redacted RC 2.4 outcomes from DL-09, 9 Dec. E-03 · OP-12 handoff notes, 10 Dec. E-04 · Engineering change notice, 12 Dec.
+
+### KNOWN LIMIT
+
+The matrix covers one business decision. Other actions, real customer records, cross-workspace behavior and production settings were not evaluated.
+
+[Open PDF page 5 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=5)
+
+### p. 6 Inconsistent approval permissions
+
+05 / APP-01 / HIGH
+
+A member must not authorize a workspace change. The recorded web decision respected that rule. The API decision for the same role differed in both synthetic workspaces.
+
+| Evidence field | Record |
+| --- | --- |
+| Reference | E-01 and E-02 · 9 Dec · staging RC 2.4 |
+| Expected decision | Only a manager can approve the change under policy RP-03. |
+| Observed difference | Member approval recorded as allowed through the API in A and B |
+| Business consequence | A decision could bypass the customer’s internal separation of responsibilities. |
+| Owner and target | Product Engineering · before limited release · target 15 Dec |
+
+### Engineering response
+
+Use the same approved authorization policy for both channels. Assign one owner for policy changes and include the approved role matrix in release checks. The precise implementation cause remains unconfirmed.
+
+### Acceptance criteria
+
+On RC 2.4.1, the independent reviewer must confirm all 12 results agree with RP-03, including the manager’s intended access. Retain the build reference, reviewer, date and any unexplained difference.
+
+### PENDING INDEPENDENT VERIFICATION
+
+E-04 records implementation readiness only. A partial result, a different build or an unresolved mismatch keeps APP-01 open.
+
+[Open PDF page 6 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=6)
+
+### p. 7 No owner for after-hours review
+
+06 / OPS-02 / MODERATE
+
+The administrative event register exists, but the operating procedure does not identify who reviews a workspace approval outside normal support hours.
+
+| Evidence field | Record |
+| --- | --- |
+| Reference | E-03 · OP-12 · operations handoff on 10 Dec |
+| Expected | A named primary role, a deputy and an escalation route for each approved event |
+| Observed | Daytime duty manager listed. Weekend coverage has no assigned deputy. |
+| Consequence | A questionable administrative change may remain unreviewed until the next business day. |
+| Owner and target | Platform Operations · before wider release · target 18 Dec |
+
+### Interim arrangement
+
+Keep the pilot within staffed hours if APP-01 is cleared. The duty manager reviews the daily approval digest and records the handoff. This temporary measure expires at the wider release decision.
+
+### What closes this item
+
+Update OP-12, record acknowledgement from both duty roles and complete a simulated out-of-hours handoff. Retain the timestamp, acknowledgement and escalation decision. The operations lead reviews the result.
+
+### OPEN / ACTION REQUIRED
+
+A published rota alone is insufficient. If coverage is unavailable, the product director should defer wider rollout.
+
+[Open PDF page 7 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=7)
+
+### p. 8 Action register and timeline
+
+07 / DELIVERY MANAGEMENT
+
+The dates below are planning targets in December 2026. A target date does not establish that the work took place. Keep evidence of implementation separate from evidence of closure.
+
+| Date | Action | Owner | State |
+| --- | --- | --- | --- |
+| 11 Dec | Record APP-01 and OPS-02 | Review lead | Recorded |
+| 12 Dec | Prepare RC 2.4.1 | Engineering | Reported ready |
+| 15 Dec | Recheck APP-01 | Independent reviewer | Pending |
+| 16 Dec | Decide limited rollout | Release owner | On hold |
+| 18 Dec | Review OPS-02 handoff | Operations lead | Open |
+| 21 Dec | Decide wider rollout | Product director | On hold |
+
+### Dependencies
+
+The release owner should reserve a review slot and confirm RC 2.4.1 matches the intended deployment. If the build changes, mark the comparison incomplete and agree what evidence must be refreshed.
+
+### Exception path
+
+Record the business rationale, affected customers, remaining impact, temporary controls, decision owner and expiry. Risk acceptance must remain visible as a separate outcome. No exception has been approved here.
+
+### HANDOFF
+
+Use WS-26-12 as the parent reference. Update the linked action register after each review and retain the prior version for comparison.
+
+[Open PDF page 8 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=8)
+
+### p. 9 Independent verification record
+
+08 / FOLLOW-UP
+
+This is the follow-up worksheet as of 13 December. The original observation remains valid until a separate assessment documents the changed behavior.
+
+| Field | APP-01 | OPS-02 |
+| --- | --- | --- |
+| Change | RC 2.4.1 ready in staging | OP-12 revision requested |
+| Evidence held | E-04 change notice | E-03 original procedure |
+| Evidence due | New decision matrix and build identity | Updated rota and handoff record |
+| Responsible | Independent reviewer | Operations lead |
+| Result | Pending | Open |
+| Review date | Not yet performed | Not yet performed |
+
+### Closure vocabulary
+
+Verified means every agreed criterion was met on the identified version. Partial means an agreed portion is still missing. Unresolved means the issue persists. Deferred means the check was postponed and needs another review date.
+
+### Decision record
+
+For each item, append the reviewer’s role, date, evidence references, actual outcome and residual limitations. The release owner separately records the production version and release decision.
+
+### NO SIGN-OFF
+
+No independent closure, production deployment or risk acceptance is recorded. Do not use this sample as proof of a completed engagement.
+
+[Open PDF page 9 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=9)
+
+### p. 10 Customer review summary
+
+09 / EXTERNAL COMMUNICATION
+
+Illustrative response to a procurement request for evidence of an independent security review. This page intentionally omits engineering details and internal evidence identifiers.
+
+### What was covered
+
+The 7–11 December review covered the change approval workflow in the workspace application and associated API in staging. It used synthetic data. Production infrastructure, payment systems and third-party services were excluded.
+
+### Current status on 13 December
+
+The product team has prepared an access-control change. Independent verification remains outstanding. The release owner is holding the limited rollout while that evidence is pending.
+
+### What happens next
+
+The customer assurance lead will provide an updated status after the follow-up review. Operational ownership also needs confirmation before broader release.
+
+| Before sharing | Required decision |
+| --- | --- |
+| Recipient | Confirm the recipient and whether a summary satisfies the request. |
+| Authorization | Obtain approval from the release owner and agree a secure delivery channel. |
+| Validity | Refresh the summary when scope, version or verification status changes. |
+
+### EXAMPLE ONLY
+
+This page describes a fictional product. It cannot be used as an attestation, a compliance letter or evidence that a supplier has passed an assessment.
+
+[Open PDF page 10 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=10)
+
+### p. 11 Support assistant pilot
+
+AI / SEPARATE EXAMPLE
+
+AI-26-04 · Hold the customer pilot. A document assistant summarizes workspace material and drafts support tickets. Two acceptance decisions lack complete evidence.
+
+| Data flow | Boundary | Evidence required |
+| --- | --- | --- |
+| 1 Request | User to workspace | Identity and approved workspace context |
+| 2 Retrieval | Workspace to document index | Document permissions for each role |
+| 3 Answer | Authorized text to model and interface | Approved sources across answers, citations and previews |
+| 4 Draft | Assistant to ticket queue | Draft version and originating user |
+| 5 Submit | Human approval to ticket service | Matching approver, draft identifier and submission record |
+
+### Scope and assumptions
+
+The example covers the application integration with synthetic documents and a non-production ticket queue. The model provider’s infrastructure, training process and production retention settings were not assessed.
+
+### Data handling decision
+
+The privacy owner must confirm permitted data categories and retention terms before customer content enters the pilot. Use synthetic material until that decision is recorded.
+
+### PILOT ON HOLD
+
+The product owner must review both items on the next page. Missing evidence does not establish that unauthorized access or submission occurred.
+
+[Open PDF page 11 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=11)
+
+### p. 12 Two decisions before launch
+
+AI / ACCEPTANCE RECORD
+
+The pilot owner needs evidence of document permissions and human approval. A complete answer alone does not establish that citations or previews respect the same boundary.
+
+| Item | Evidence available | Outstanding work |
+| --- | --- | --- |
+| AI-01 | A synthetic answer sample for one member role | No complete role matrix for citations and previews |
+| AI-02 | Draft history from the test queue | Approval and submission records not yet reconciled |
+
+### AI-01 / Application team
+
+A customer could receive information intended for another audience if source permissions are inconsistent. Compare authorized source lists with the displayed answer, citations and previews for each agreed workspace and role. Record every discrepancy.
+
+### AI-02 / Integration team
+
+A ticket could commit an action the reviewer never approved. Require an authorized reviewer to approve the exact draft version. Preserve the approval and submission references together. A revised draft requires fresh approval.
+
+### Restart criteria
+
+Both items remain pending. Record the approved configuration, source list, reviewer and date. Revisit affected checks after changes to model version, document connectors, role definitions or write permissions.
+
+### DECISION OWNER / PRODUCT
+
+Stop the pilot if evidence becomes incomplete. Record the issue owner and customer communication decision before resuming.
+
+[Open PDF page 12 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=12)
+
+### p. 13 Migration exposure register
+
+EASM / SEPARATE EXAMPLE
+
+EXT-26-03 · A customer status portal has moved. The immediate decision is whether the legacy service still needs a public audience. The records below are fictional inventory entries.
+
+| Asset | Business purpose | Owner | Disposition |
+| --- | --- | --- | --- |
+| EXT-01 | New status portal | Platform Operations | Retain |
+| EXT-02 | Previous status portal | Unconfirmed | Decision due |
+| EXT-03 | Support knowledge base | Customer Support | Retain |
+
+### Baseline / 8 December
+
+Two of the three supplied records have confirmed owners. The register is based on the migration plan and service catalog. It does not claim complete discovery of public systems or confirm current network exposure.
+
+### Priority action / EXT-02
+
+The former portal could display outdated incident information. Platform Operations should confirm dependencies with Support by 15 December, identify the accountable owner and document whether to retain or retire the service.
+
+### Verification and cadence
+
+For retirement, retain the approved change record and confirmation that customers use the replacement. For retention, document the purpose, owner and review date. Reconcile weekly during migration and escalate any unowned change to the migration lead.
+
+### REVIEW STATUS
+
+The old portal remains unresolved. The migration lead should keep the handoff open until a named owner records the decision.
+
+[Open PDF page 13 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=13)
+
+### p. 14 Engineering decision workshop
+
+WORKSHOP / SEPARATE EXAMPLE
+
+EDU-26-02 · A 90-minute session for engineers, reviewers and product owners. The team will turn an ambiguous role requirement into a reviewable release decision.
+
+| Minutes | Activity | Expected output |
+| --- | --- | --- |
+| 00–15 | Read a fictional request for a workspace change | Name the decision and the person who owns it. |
+| 15–40 | Compare member, manager and support responsibilities | Agree who may request and approve a change. |
+| 40–65 | Write acceptance criteria in pairs | A short role matrix and evidence required for review |
+| 65–80 | Discuss a missing result | A documented hold or an approved exception with expiry |
+| 80–90 | Agree follow-up | Owner and next release to review |
+
+### Take-home checklist
+
+Does the change name the permitted role and affected workspace? Are web and API expectations consistent? Who verifies the changed behavior? Which evidence links the result to the release version?
+
+### Measure adoption
+
+At the next release, the engineering lead samples five relevant changes and counts those with a role decision, linked verification and named approver. Report the numerator and denominator. No adoption result is assumed here.
+
+### FACILITATOR NOTE
+
+Use fictional records only. If two reviewers reach different decisions, clarify the acceptance criterion before marking the exercise complete.
+
+[Open PDF page 14 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=14)
+
+### p. 15 Request and evaluate a proposal
+
+BUYER GUIDE / PROCUREMENT
+
+Use this page to specify deliverables before work begins. Ask every provider to respond to the same scope and list assumptions that could change the price or delivery date.
+
+| Proposal item | What the buyer specifies | What the provider confirms |
+| --- | --- | --- |
+| Decision | Release, customer request or migration | Named reviewer, dates and scope limits |
+| Coverage | Product version, roles and approved environment | Included workflows, exclusions and dependencies |
+| Deliverables | Engineering record and customer summary | Formats, language, review meeting and sharing rights |
+| Verification | Required fixes and decision deadline | Review window, fees, evidence and limits |
+| Closure | Recipient and retention needs | Delivery channel, access expiry and deletion owner |
+
+### Illustrative request
+
+“We need a decision on a limited workspace release. Please quote the web application and API together. Show the cost of one follow-up review separately. Include a customer summary and confirm when engineering would receive the first report.”
+
+### Before kickoff
+
+Agree written authorization, schedule, escalation contacts and evidence handling. Do not include production credentials, customer records or incident details in an initial inquiry.
+
+### ZERO KNOWLEDGE SECURITY
+
+Zero Knowledge Teknoloji Anonim Şirketi / Istanbul, Türkiye. Prepare your brief at www.zeroknowledges.com/tools/ or contact contact@zeroknowledges.com.
+
+[Open PDF page 15 →](https://www.zeroknowledges.com/sample-report-en.pdf#page=15)
+
+## Request a summary for your stakeholders
+
+Use the [scoping checklist](https://www.zeroknowledges.com/resources/web-api-security-review-scope/) to identify the audience, decision, and reporting requirements before kickoff.
+
+For a follow-up review, use the [security fix verification checklist](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/) to prepare finding IDs, evidence, and closure criteria.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=application-security-review) [See an example customer handoff](https://www.zeroknowledges.com/resources/customer-security-review-evidence/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/resources/customer-security-review-evidence/
+Language: en
+
+# What to share in a customer security review
+
+Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+
+[Jump to the project brief](https://www.zeroknowledges.com/resources/customer-security-review-evidence/#project-brief)
+
+## Confirm the evidence the customer expects
+
+Ask which product, environment, review date, and scope the customer needs covered. If they use the term penetration test report, clarify whether they need a full report, an executive summary, or a separate statement of scope.
+
+## Agree on two audiences up front
+
+Engineering needs details to verify and fix findings. A customer reviewer typically needs to understand when the assessment took place, what it covered, and the status of relevant remediation. Include the intended recipients and format in the written scope.
+
+## Record known limitations and outstanding work
+
+Explain what was in scope and what was excluded. Distinguish planned remediation from fixes that have been independently verified. Ask the owner of the release decision to approve how open items are described.
+
+## Control the handoff
+
+Review the customer-facing version with the parties authorized to approve it. Agree on the approved recipients and secure delivery channel before sharing anything beyond the initial brief.
+
+## What to send when a customer requests a pentest report
+
+Start with a short question before attaching any documents. “Would a dated executive summary covering the current release and the status of fixes satisfy your review? If you require a full report, please confirm the recipients and your secure delivery process.”
+
+Record the accepted format, product version, due date and approval owner in the deal record. If the agreed scope is missing, [prepare a request for proposal](https://www.zeroknowledges.com/tools/#planner) .
+
+## Illustrative summary for a customer reviewer
+
+Customer request
+
+Independent security review coverage for the upcoming customer workspace release.
+
+Reviewed scope
+
+The workspace application and its API in an approved test environment. The review excluded production infrastructure, payment systems, and third-party services.
+
+Current status
+
+Engineering has made an access-control change in staging. Independent verification is pending. The release owner will review that evidence before approving a limited rollout.
+
+Next update
+
+The review owner updates the customer when follow-up status is confirmed. Engineering findings stay in the internal report unless their release is approved.
+
+## Further reading
+
+- [OWASP Web Security Testing Guide reporting guidance](https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/)
+
+See how ownership and follow-up checks appear in a [sample security review executive summary](https://www.zeroknowledges.com/resources/sample-security-review-summary/) .
+
+[Read the 15-page sample portfolio and download the action register →](https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio)
+
+Explore the scope and deliverables for [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/) .
+
+## Prepare a short brief
+
+- Exact customer question and requested evidence format
+
+- Application release or environment covered
+
+- Customer deadline and authorized recipients
+
+- Internal owners for the summary, approvals, and remediation updates
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=application-security-review)
+
+---
+
+Canonical: https://www.zeroknowledges.com/resources/security-fix-verification-checklist/
+Language: en
+
+# How to verify security fixes before release
+
+Plan a security retest, link fixes to original findings, and record what the evidence supports before approving a release.
+
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+
+[Jump to the project brief](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/#project-brief)
+
+## Pick the findings that affect the release
+
+Start with the remediation register. Link each item to its original finding, affected component, and owner. Flag issues that must be resolved before rollout and identify who can accept any remaining risk.
+
+## Record which change is ready for verification
+
+Capture the release or deployment identifier and the approved environment. Ask engineering to describe the change and any affected workflows. If verification uses a staging environment, document material differences from the intended release.
+
+## Agree on evidence for closure
+
+Write down what the reviewer must be able to confirm, what evidence they can access, and which original conditions the verification covers. Record follow-up work when the evidence covers only part of the change or the approved environment is unavailable.
+
+## Keep implementation, verification, and risk decisions separate
+
+Record the result as verified, still open, or pending verification. Link to evidence retained in the agreed location. When the release owner accepts an exception, record their decision, any temporary controls, and a date or condition for review.
+
+## Example verification record for a SaaS release
+
+Finding and change
+
+APP-01 · Product Engineering reports the approval change ready in staging on RC 2.4.1.
+
+Scope and evidence
+
+E-04 records readiness. The independent reviewer still needs to compare 12 decisions with RP-03.
+
+Result
+
+Pending independent verification. The limited rollout remains on hold.
+
+Follow-up owner
+
+Product engineering records the deployment identifier. The release owner decides whether to proceed with broader rollout.
+
+## Further reading
+
+- [NIST Secure Software Development Framework (SP 800-218)](https://csrc.nist.gov/pubs/sp/800/218/final)
+
+See how ownership and follow-up checks appear in a [sample security review executive summary](https://www.zeroknowledges.com/resources/sample-security-review-summary/) .
+
+[Read the 15-page sample portfolio and download the action register →](https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio)
+
+Explore the scope and deliverables for [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/) .
+
+## Prepare a short brief
+
+- Finding IDs and owners for the changes you want reviewed
+
+- Release version, approved environment, and retest window
+
+- Agreed acceptance criteria and evidence available for each fix
+
+- Release decision date and owner for any remaining risks
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=application-security-review)

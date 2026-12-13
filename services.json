@@ -1,0 +1,710 @@
+{
+  "services": [
+    {
+      "canonical": "https://www.zeroknowledges.com/services/cyber-threat-intelligence/",
+      "language": "en",
+      "title": "Cyber Threat Intelligence | Zero Knowledge Security",
+      "description": "Get decision-ready intelligence on threats relevant to your industry, technology, and business priorities.",
+      "markdown": "https://www.zeroknowledges.com/markdown/services/cyber-threat-intelligence/index.md",
+      "alternates": {},
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/services/cyber-threat-intelligence/#service",
+        "url": "https://www.zeroknowledges.com/services/cyber-threat-intelligence/",
+        "name": "Cyber Threat Intelligence",
+        "description": "Get decision-ready intelligence on threats relevant to your industry, technology, and business priorities.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Intelligence brief with source context and confidence levels"
+          },
+          {
+            "@type": "Thing",
+            "name": "Prioritized defensive actions and suggested owners"
+          },
+          {
+            "@type": "Thing",
+            "name": "Questions to track in future reporting"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/services/digital-risk-monitoring/",
+      "language": "en",
+      "title": "Digital Risk Monitoring | Zero Knowledge Security",
+      "description": "Review public signs of brand impersonation and possible exposure tied to your organization, with clear priorities for follow-up.",
+      "markdown": "https://www.zeroknowledges.com/markdown/services/digital-risk-monitoring/index.md",
+      "alternates": {},
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/services/digital-risk-monitoring/#service",
+        "url": "https://www.zeroknowledges.com/services/digital-risk-monitoring/",
+        "name": "Digital Risk Monitoring",
+        "description": "Review public signs of brand impersonation and possible exposure tied to your organization, with clear priorities for follow-up.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Prioritized register of relevant signals and supporting evidence"
+          },
+          {
+            "@type": "Thing",
+            "name": "Escalation contacts and recommended next actions"
+          },
+          {
+            "@type": "Thing",
+            "name": "A baseline report or recurring updates at the agreed cadence"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/services/detection-readiness-review/",
+      "language": "en",
+      "title": "Detection Readiness Review | Zero Knowledge Security",
+      "description": "Assess whether your logging, alerts, and escalation procedures cover the threats that matter to your organization.",
+      "markdown": "https://www.zeroknowledges.com/markdown/services/detection-readiness-review/index.md",
+      "alternates": {},
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/services/detection-readiness-review/#service",
+        "url": "https://www.zeroknowledges.com/services/detection-readiness-review/",
+        "name": "Detection Readiness Review",
+        "description": "Assess whether your logging, alerts, and escalation procedures cover the threats that matter to your organization.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Coverage map for agreed threat scenarios"
+          },
+          {
+            "@type": "Thing",
+            "name": "Prioritized logging and alert coverage gaps"
+          },
+          {
+            "@type": "Thing",
+            "name": "Recommendations for triage ownership and follow-up validation"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/services/cybersecurity-recruitment/",
+      "language": "en",
+      "title": "Cybersecurity Recruitment Support | Zero Knowledge Security",
+      "description": "Hire cybersecurity talent with Zero Knowledge Security. We match your open role to our existing candidate pool and introduce suitable candidates when available.",
+      "markdown": "https://www.zeroknowledges.com/markdown/services/cybersecurity-recruitment/index.md",
+      "alternates": {},
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/services/cybersecurity-recruitment/#service",
+        "url": "https://www.zeroknowledges.com/services/cybersecurity-recruitment/",
+        "name": "Cybersecurity Recruitment Support",
+        "description": "Hire cybersecurity talent with Zero Knowledge Security. We match your open role to our existing candidate pool and introduce suitable candidates when available.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "An agreed role brief with technical priorities"
+          },
+          {
+            "@type": "Thing",
+            "name": "A shortlist when suitable candidates are available"
+          },
+          {
+            "@type": "Thing",
+            "name": "Introductions to available candidates who are interested in the role"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/services/security-assessment/",
+      "language": "en",
+      "title": "Security Risk Assessment | Zero Knowledge Security",
+      "description": "Assess agreed security controls across your applications, infrastructure, or program and prioritize remediation by business impact.",
+      "markdown": "https://www.zeroknowledges.com/markdown/services/security-assessment/index.md",
+      "alternates": {},
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/services/security-assessment/#service",
+        "url": "https://www.zeroknowledges.com/services/security-assessment/",
+        "name": "Security Risk Assessment",
+        "description": "Assess agreed security controls across your applications, infrastructure, or program and prioritize remediation by business impact.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Executive summary of material risks"
+          },
+          {
+            "@type": "Thing",
+            "name": "Findings with impact and remediation guidance"
+          },
+          {
+            "@type": "Thing",
+            "name": "Prioritized remediation roadmap"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/services/cloud-security/",
+      "language": "en",
+      "title": "Cloud Security Review | Zero Knowledge Security",
+      "description": "Review cloud identity, configuration, network boundaries, and logging. Get prioritized hardening guidance for the workloads in scope.",
+      "markdown": "https://www.zeroknowledges.com/markdown/services/cloud-security/index.md",
+      "alternates": {},
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/services/cloud-security/#service",
+        "url": "https://www.zeroknowledges.com/services/cloud-security/",
+        "name": "Cloud Security Review",
+        "description": "Review cloud identity, configuration, network boundaries, and logging. Get prioritized hardening guidance for the workloads in scope.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Cloud control and configuration findings"
+          },
+          {
+            "@type": "Thing",
+            "name": "Prioritized hardening recommendations"
+          },
+          {
+            "@type": "Thing",
+            "name": "Recommended owners and verification criteria for priority changes"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/services/compliance-audit/",
+      "language": "en",
+      "title": "Compliance & Audit Readiness | Zero Knowledge Security",
+      "description": "Prepare for a customer review or audit with a control gap assessment, an evidence checklist, and remediation priorities tied to your deadline.",
+      "markdown": "https://www.zeroknowledges.com/markdown/services/compliance-audit/index.md",
+      "alternates": {},
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/services/compliance-audit/#service",
+        "url": "https://www.zeroknowledges.com/services/compliance-audit/",
+        "name": "Compliance & Audit Readiness",
+        "description": "Prepare for a customer review or audit with a control gap assessment, an evidence checklist, and remediation priorities tied to your deadline.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Control gap assessment"
+          },
+          {
+            "@type": "Thing",
+            "name": "Evidence checklist and ownership recommendations"
+          },
+          {
+            "@type": "Thing",
+            "name": "Remediation roadmap aligned to your audit timeline"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/services/infrastructure-security/",
+      "language": "en",
+      "title": "Infrastructure Security Review | Zero Knowledge Security",
+      "description": "Review privileged access, network segmentation, and monitoring across critical systems to prioritize infrastructure hardening.",
+      "markdown": "https://www.zeroknowledges.com/markdown/services/infrastructure-security/index.md",
+      "alternates": {},
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/services/infrastructure-security/#service",
+        "url": "https://www.zeroknowledges.com/services/infrastructure-security/",
+        "name": "Infrastructure Security Review",
+        "description": "Review privileged access, network segmentation, and monitoring across critical systems to prioritize infrastructure hardening.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Infrastructure risk findings"
+          },
+          {
+            "@type": "Thing",
+            "name": "Hardening and segmentation recommendations"
+          },
+          {
+            "@type": "Thing",
+            "name": "Priorities for remediation and follow-up"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/services/security-training/",
+      "language": "en",
+      "title": "Role-Based Security Training | Zero Knowledge Security",
+      "description": "Build practical security skills through role-based training for employees and technical teams, with materials to reinforce key practices.",
+      "markdown": "https://www.zeroknowledges.com/markdown/services/security-training/index.md",
+      "alternates": {},
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/services/security-training/#service",
+        "url": "https://www.zeroknowledges.com/services/security-training/",
+        "name": "Role-Based Security Training",
+        "description": "Build practical security skills through role-based training for employees and technical teams, with materials to reinforce key practices.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Role-based learning objectives"
+          },
+          {
+            "@type": "Thing",
+            "name": "Training sessions scoped to your audience"
+          },
+          {
+            "@type": "Thing",
+            "name": "Materials for reinforcing key practices"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/services/incident-response/",
+      "language": "en",
+      "title": "Incident Response Readiness | Zero Knowledge Security",
+      "description": "Review incident response roles, escalation procedures, and recovery priorities before an exercise or after a change to your environment.",
+      "markdown": "https://www.zeroknowledges.com/markdown/services/incident-response/index.md",
+      "alternates": {},
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/services/incident-response/#service",
+        "url": "https://www.zeroknowledges.com/services/incident-response/",
+        "name": "Incident Response Readiness",
+        "description": "Review incident response roles, escalation procedures, and recovery priorities before an exercise or after a change to your environment.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Review of response roles and escalation paths"
+          },
+          {
+            "@type": "Thing",
+            "name": "Recommendations for response playbooks"
+          },
+          {
+            "@type": "Thing",
+            "name": "Priorities for containment and recovery planning"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/engagements/application-security-review/",
+      "language": "en",
+      "title": "Web & API Security Review | Zero Knowledge Security",
+      "description": "Get an independent web application or API security review for your SaaS product, with prioritized findings and optional verification of agreed fixes.",
+      "markdown": "https://www.zeroknowledges.com/markdown/engagements/application-security-review/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/engagements/application-security-review/",
+        "en": "https://www.zeroknowledges.com/engagements/application-security-review/",
+        "tr": "https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/"
+      },
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/engagements/application-security-review/#service",
+        "url": "https://www.zeroknowledges.com/engagements/application-security-review/",
+        "name": "Web & API Security Review",
+        "description": "Get an independent web application or API security review for your SaaS product, with prioritized findings and optional verification of agreed fixes.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Executive summary for product and security stakeholders"
+          },
+          {
+            "@type": "Thing",
+            "name": "Prioritized findings with remediation guidance"
+          },
+          {
+            "@type": "Thing",
+            "name": "Verification record for agreed fixes when follow-up is in scope"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "serviceType": "Web application and API security testing",
+        "areaServed": "Worldwide",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://www.zeroknowledges.com/contact/?engagement=application-security-review",
+          "availableLanguage": [
+            "English",
+            "Turkish"
+          ]
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
+      "language": "en",
+      "title": "External Attack Surface Management | Zero Knowledge Security",
+      "description": "Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.",
+      "markdown": "https://www.zeroknowledges.com/markdown/engagements/external-attack-surface-management/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
+        "en": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
+        "tr": "https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/"
+      },
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/#service",
+        "url": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
+        "name": "External Attack Surface Management",
+        "description": "Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Inventory of in-scope internet-facing assets and known owners"
+          },
+          {
+            "@type": "Thing",
+            "name": "Prioritized exposure register with remediation recommendations"
+          },
+          {
+            "@type": "Thing",
+            "name": "Baseline report and a review with your security team"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "serviceType": "Internet-facing asset inventory and exposure monitoring",
+        "areaServed": "Worldwide",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management",
+          "availableLanguage": [
+            "English",
+            "Turkish"
+          ]
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/engagements/ai-security-review/",
+      "language": "en",
+      "title": "AI Application Security Review | Zero Knowledge Security",
+      "description": "Independent security reviews for SaaS AI applications, including RAG and AI agents. Assess document access, tool permissions, and release criteria.",
+      "markdown": "https://www.zeroknowledges.com/markdown/engagements/ai-security-review/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/engagements/ai-security-review/",
+        "en": "https://www.zeroknowledges.com/engagements/ai-security-review/",
+        "tr": "https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/"
+      },
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/engagements/ai-security-review/#service",
+        "url": "https://www.zeroknowledges.com/engagements/ai-security-review/",
+        "name": "AI Application Security Review",
+        "description": "Independent security reviews for SaaS AI applications, including RAG and AI agents. Assess document access, tool permissions, and release criteria.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Architecture and data-flow review with key trust boundaries"
+          },
+          {
+            "@type": "Thing",
+            "name": "Prioritized security findings with recommended controls and owners"
+          },
+          {
+            "@type": "Thing",
+            "name": "Release-readiness checklist with verification criteria"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "serviceType": "Security assessment for RAG applications and AI agents",
+        "areaServed": "Worldwide",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://www.zeroknowledges.com/contact/?engagement=ai-security-review",
+          "availableLanguage": [
+            "English",
+            "Turkish"
+          ]
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/engagements/secure-development-workshop/",
+      "language": "en",
+      "title": "Secure Development Workshop | Zero Knowledge Security",
+      "description": "Give engineering teams practical ways to prevent recurring web and API security issues through a private, role-based workshop.",
+      "markdown": "https://www.zeroknowledges.com/markdown/engagements/secure-development-workshop/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/engagements/secure-development-workshop/",
+        "en": "https://www.zeroknowledges.com/engagements/secure-development-workshop/",
+        "tr": "https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/"
+      },
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/engagements/secure-development-workshop/#service",
+        "url": "https://www.zeroknowledges.com/engagements/secure-development-workshop/",
+        "name": "Secure Development Workshop",
+        "description": "Give engineering teams practical ways to prevent recurring web and API security issues through a private, role-based workshop.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Facilitated workshop for your engineering team"
+          },
+          {
+            "@type": "Thing",
+            "name": "Reference checklist for code reviews and release planning"
+          },
+          {
+            "@type": "Thing",
+            "name": "Suggested follow-up actions for engineering leads"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "serviceType": "Secure software development training for engineering teams",
+        "areaServed": "Worldwide",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://www.zeroknowledges.com/contact/?engagement=secure-development-workshop",
+          "availableLanguage": [
+            "English",
+            "Turkish"
+          ]
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/",
+      "language": "tr",
+      "title": "Web & API Security Review — SaaS uygulamaları | Zero Knowledge Security",
+      "description": "Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/hizmetler/web-api-guvenlik-testi/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/engagements/application-security-review/",
+        "en": "https://www.zeroknowledges.com/engagements/application-security-review/",
+        "tr": "https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/"
+      },
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/#service",
+        "url": "https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/",
+        "name": "Web & API Security Review",
+        "description": "Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Ürün ve güvenlik ekipleri için yönetici özeti"
+          },
+          {
+            "@type": "Thing",
+            "name": "Her bulgunun işinize etkisini, önceliğini ve önerilen düzeltmeyi gösteren teknik rapor"
+          },
+          {
+            "@type": "Thing",
+            "name": "Kapsama alınan düzeltmeler için retest kaydı"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "serviceType": "Web application and API security testing",
+        "areaServed": "Worldwide",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://www.zeroknowledges.com/tr/iletisim/?engagement=application-security-review",
+          "availableLanguage": [
+            "English",
+            "Turkish"
+          ]
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/",
+      "language": "tr",
+      "title": "AI Application Security Review — LLM ve RAG | Zero Knowledge Security",
+      "description": "LLM tabanlı asistanınızın hangi belgelere erişebildiğini ve bağlı araçlarla hangi işlemleri yapabildiğini inceleriz. İnsan onayı gereken adımları belirleriz.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/hizmetler/yapay-zeka-guvenlik-testi/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/engagements/ai-security-review/",
+        "en": "https://www.zeroknowledges.com/engagements/ai-security-review/",
+        "tr": "https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/"
+      },
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/#service",
+        "url": "https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/",
+        "name": "AI Application Security Review",
+        "description": "LLM tabanlı asistanınızın hangi belgelere erişebildiğini ve bağlı araçlarla hangi işlemleri yapabildiğini inceleriz. İnsan onayı gereken adımları belirleriz.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Mimari ve veri akışındaki yetki sınırlarının özeti"
+          },
+          {
+            "@type": "Thing",
+            "name": "Öncelik sırasına göre bulgular ve kontrol önerileri"
+          },
+          {
+            "@type": "Thing",
+            "name": "Yayın kararı için doğrulama ölçütleri ve kontrol listesi"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "serviceType": "Security assessment for RAG applications and AI agents",
+        "areaServed": "Worldwide",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://www.zeroknowledges.com/tr/iletisim/?engagement=ai-security-review",
+          "availableLanguage": [
+            "English",
+            "Turkish"
+          ]
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/",
+      "language": "tr",
+      "title": "External Attack Surface Management — Envanter ve izleme | Zero Knowledge Security",
+      "description": "İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
+        "en": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
+        "tr": "https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/"
+      },
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/#service",
+        "url": "https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/",
+        "name": "External Attack Surface Management",
+        "description": "İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Kapsamdaki varlıklar ve bilinen sahipleri"
+          },
+          {
+            "@type": "Thing",
+            "name": "Önceliklendirilmiş risk kaydı ve iyileştirme önerileri"
+          },
+          {
+            "@type": "Thing",
+            "name": "Başlangıç raporu ve ekiple değerlendirme görüşmesi"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "serviceType": "Internet-facing asset inventory and exposure monitoring",
+        "areaServed": "Worldwide",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://www.zeroknowledges.com/tr/iletisim/?engagement=external-attack-surface-management",
+          "availableLanguage": [
+            "English",
+            "Turkish"
+          ]
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/",
+      "language": "tr",
+      "title": "Secure Development Workshop — Ekip eğitimi | Zero Knowledge Security",
+      "description": "Sık karşılaştığınız web ve API güvenliği sorunlarını ekibinizle birlikte ele alırız. Tasarım, code review ve sürüm onayı için bir kontrol listesi hazırlarız.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/engagements/secure-development-workshop/",
+        "en": "https://www.zeroknowledges.com/engagements/secure-development-workshop/",
+        "tr": "https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/"
+      },
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/#service",
+        "url": "https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/",
+        "name": "Secure Development Workshop",
+        "description": "Sık karşılaştığınız web ve API güvenliği sorunlarını ekibinizle birlikte ele alırız. Tasarım, code review ve sürüm onayı için bir kontrol listesi hazırlarız.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Katılımcı rollerine göre planlanmış atölye"
+          },
+          {
+            "@type": "Thing",
+            "name": "Ekip için uygulanabilir güvenlik kontrol listesi"
+          },
+          {
+            "@type": "Thing",
+            "name": "Takip çalışmaları için öneriler"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "serviceType": "Secure software development training for engineering teams",
+        "areaServed": "Worldwide",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://www.zeroknowledges.com/tr/iletisim/?engagement=secure-development-workshop",
+          "availableLanguage": [
+            "English",
+            "Turkish"
+          ]
+        }
+      }
+    }
+  ]
+}

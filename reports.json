@@ -1,0 +1,110 @@
+{
+  "reports": [
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/",
+      "language": "tr",
+      "title": "Örnek güvenlik raporu ve yönetici özeti | Zero Knowledge Security",
+      "description": "15 sayfalık örnek güvenlik raporunu okuyun. SaaS yayın kararını, iki açık bulguyu, müşteri özetini ve düzenlenebilir eylem kaydını inceleyin.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/ornek-guvenlik-inceleme-raporu/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+        "en": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+        "tr": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/"
+      },
+      "fictional": true,
+      "report": {
+        "@context": "https://schema.org",
+        "@type": "Report",
+        "@id": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#portfolio",
+        "url": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/",
+        "inLanguage": "tr",
+        "name": "Güvenlik incelemesi ve örnek teslimatlar",
+        "description": "Kurgusal SaaS incelemesi ve örnek teslimatlar. Gerçek müşteri verisi içermez.",
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#article"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://www.zeroknowledges.com/report-cover-tr.png"
+        },
+        "encoding": {
+          "@type": "MediaObject",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://www.zeroknowledges.com/sample-report-tr.pdf"
+        },
+        "hasPart": [
+          {
+            "@type": "DigitalDocument",
+            "name": "Örnek müşteri özeti",
+            "encodingFormat": "application/pdf",
+            "inLanguage": "tr",
+            "url": "https://www.zeroknowledges.com/customer-summary-tr.pdf"
+          },
+          {
+            "@type": "DigitalDocument",
+            "name": "Örnek eylem kaydı",
+            "encodingFormat": "text/csv",
+            "inLanguage": "tr",
+            "url": "https://www.zeroknowledges.com/action-register-tr.csv"
+          }
+        ]
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+      "language": "en",
+      "title": "Sample Security Review Executive Summary | Zero Knowledge Security",
+      "description": "Read a 15-page SaaS security review with findings, verification criteria, a customer summary and an editable action register. All examples are fictional.",
+      "markdown": "https://www.zeroknowledges.com/markdown/resources/sample-security-review-summary/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+        "en": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+        "tr": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/"
+      },
+      "fictional": true,
+      "report": {
+        "@context": "https://schema.org",
+        "@type": "Report",
+        "@id": "https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio",
+        "url": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+        "inLanguage": "en",
+        "name": "Security review and sample deliverables",
+        "description": "Fictional SaaS review and sample deliverables. No client data.",
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/resources/sample-security-review-summary/#article"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://www.zeroknowledges.com/report-cover-en.png"
+        },
+        "encoding": {
+          "@type": "MediaObject",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://www.zeroknowledges.com/sample-report-en.pdf"
+        },
+        "hasPart": [
+          {
+            "@type": "DigitalDocument",
+            "name": "Sample customer summary",
+            "encodingFormat": "application/pdf",
+            "inLanguage": "en",
+            "url": "https://www.zeroknowledges.com/customer-summary-en.pdf"
+          },
+          {
+            "@type": "DigitalDocument",
+            "name": "Sample action register",
+            "encodingFormat": "text/csv",
+            "inLanguage": "en",
+            "url": "https://www.zeroknowledges.com/action-register-en.csv"
+          }
+        ]
+      }
+    }
+  ]
+}

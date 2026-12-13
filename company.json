@@ -1,0 +1,190 @@
+{
+  "organization": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Zero Knowledge Security",
+    "legalName": "Zero Knowledge Teknoloji Anonim Şirketi",
+    "@id": "https://www.zeroknowledges.com/#organization",
+    "url": "https://www.zeroknowledges.com/",
+    "description": "Zero Knowledge Security provides independent web, API, and AI application security reviews for SaaS teams worldwide.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Istanbul",
+      "addressCountry": "TR"
+    },
+    "knowsAbout": [
+      "Web application and API security testing",
+      "Internet-facing asset inventory and exposure monitoring",
+      "Security assessment for RAG applications and AI agents",
+      "Secure software development training for engineering teams"
+    ],
+    "areaServed": "Worldwide",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Cybersecurity services",
+      "url": "https://www.zeroknowledges.com/services/",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/engagements/application-security-review/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/engagements/ai-security-review/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/engagements/secure-development-workshop/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/services/cyber-threat-intelligence/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/services/digital-risk-monitoring/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/services/detection-readiness-review/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/services/cybersecurity-recruitment/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/services/security-assessment/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/services/cloud-security/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/services/compliance-audit/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/services/infrastructure-security/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/services/security-training/#service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://www.zeroknowledges.com/services/incident-response/#service"
+          }
+        }
+      ]
+    },
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.zeroknowledges.com/favicon.png",
+      "width": 192,
+      "height": 192
+    },
+    "email": "contact@zeroknowledges.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "contact@zeroknowledges.com",
+      "telephone": "+15645448505",
+      "url": "https://www.zeroknowledges.com/contact/",
+      "availableLanguage": [
+        "English",
+        "Turkish"
+      ]
+    },
+    "founder": {
+      "@type": "Person",
+      "@id": "https://www.zeroknowledges.com/about/#founder",
+      "name": "Mithat Gögebakan",
+      "url": "https://www.zeroknowledges.com/mithat-gogebakan/",
+      "sameAs": [
+        "https://cz.linkedin.com/in/mgogebakan/en"
+      ]
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/zero-knowledge-security/",
+      "https://clutch.co/profile/zero-knowledge-security",
+      "https://github.com/ZK-Sec"
+    ]
+  },
+  "founder": {
+    "@type": "Person",
+    "@id": "https://www.zeroknowledges.com/about/#founder",
+    "name": "Mithat Gögebakan",
+    "jobTitle": "Founder",
+    "url": "https://www.zeroknowledges.com/mithat-gogebakan/",
+    "knowsAbout": [
+      "Application security",
+      "Web application security research"
+    ],
+    "subjectOf": [
+      {
+        "@type": "WebPage",
+        "name": "CMS Made Simple",
+        "url": "https://scholar.tecnico.ulisboa.pt/records/6KDd7OoSYCJxmBJph2-oSJWeXFDf1VilkGdQ?lang=en"
+      },
+      {
+        "@type": "WebPage",
+        "name": "GitHub Bug Bounty",
+        "url": "https://bounty.github.com/researchers/mithatgogebakan.html"
+      },
+      {
+        "@type": "WebPage",
+        "name": "BigTree CMS",
+        "url": "https://github.com/bigtreecms/BigTree-CMS#4224"
+      },
+      {
+        "@type": "WebPage",
+        "name": "FogBugz",
+        "url": "https://support.fogbugz.com/en-us/article/53596-reporting-security-issues-on-fogbugz"
+      }
+    ],
+    "worksFor": {
+      "@id": "https://www.zeroknowledges.com/#organization"
+    },
+    "sameAs": [
+      "https://cz.linkedin.com/in/mgogebakan/en",
+      "https://bounty.github.com/researchers/mithatgogebakan.html"
+    ]
+  },
+  "about": [
+    "https://www.zeroknowledges.com/about/",
+    "https://www.zeroknowledges.com/tr/hakkimizda/"
+  ]
+}

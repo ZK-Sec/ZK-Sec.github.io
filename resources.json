@@ -1,0 +1,571 @@
+{
+  "guides": [
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/",
+      "language": "tr",
+      "title": "Web ve API güvenlik incelemesi teklif karşılaştırma rehberi | Zero Knowledge Security",
+      "description": "İki güvenlik teklifinin API, tekrar test ve rapor ücretlerini karşılaştırın. Web uygulamanız için örnek teklif talebini kullanın.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/web-api-guvenlik-incelemesi/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/web-api-security-review-scope/",
+        "en": "https://www.zeroknowledges.com/resources/web-api-security-review-scope/",
+        "tr": "https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/"
+      },
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#article",
+        "headline": "Web ve API güvenlik incelemesi kapsamı nasıl belirlenir?",
+        "datePublished": "2026-12-11T13:50:27Z",
+        "dateModified": "2026-12-13T15:38:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/web-api-guvenlik-incelemesi.jpg",
+        "citation": [
+          "https://asvs.owasp.org/",
+          "https://owasp.org/API-Security/",
+          "https://csrc.nist.gov/pubs/sp/800/115/final",
+          "https://cybershells.com/tr/pricing/",
+          "https://www.nextralix.com/pricing",
+          "https://hacknow.com/pricing/"
+        ],
+        "description": "İki güvenlik teklifinin API, tekrar test ve rapor ücretlerini karşılaştırın. Web uygulamanız için örnek teklif talebini kullanın.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/",
+        "inLanguage": "tr",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/",
+      "language": "tr",
+      "title": "Yapay zekâ güvenlik incelemesi kapsam rehberi | Zero Knowledge Security",
+      "description": "RAG uygulamalarında belge erişimini ve AI agent izinlerini tanımlayın. Pilot öncesinde hangi kontrollerin doğrulanacağını örnek bir raporla inceleyin.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/yapay-zeka-guvenlik-incelemesi/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/",
+        "en": "https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/",
+        "tr": "https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/"
+      },
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/#article",
+        "headline": "Yapay zekâ güvenlik incelemesi neleri kapsamalı?",
+        "datePublished": "2026-12-11T13:57:53Z",
+        "dateModified": "2026-12-13T15:38:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/yapay-zeka-guvenlik-incelemesi.jpg",
+        "citation": [
+          "https://doi.org/10.6028/NIST.AI.600-1",
+          "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/"
+        ],
+        "description": "RAG uygulamalarında belge erişimini ve AI agent izinlerini tanımlayın. Pilot öncesinde hangi kontrollerin doğrulanacağını örnek bir raporla inceleyin.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/",
+        "inLanguage": "tr",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/",
+      "language": "tr",
+      "title": "Dış saldırı yüzeyi yönetimi kapsam rehberi | Zero Knowledge Security",
+      "description": "İnternete açık servislerden hangi ekiplerin sorumlu olduğunu belirleyin. İlk envanter ve düzenli izleme için teklifleri karşılaştırın.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/dis-saldiri-yuzeyi-kapsam-rehberi/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/",
+        "en": "https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/",
+        "tr": "https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/"
+      },
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/#article",
+        "headline": "Dış saldırı yüzeyi yönetimi kapsamı nasıl belirlenir?",
+        "datePublished": "2026-12-11T18:00:00Z",
+        "dateModified": "2026-12-13T15:38:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/dis-saldiri-yuzeyi-kapsam-rehberi.jpg",
+        "citation": [
+          "https://www.nist.gov/cyberframework"
+        ],
+        "description": "İnternete açık servislerden hangi ekiplerin sorumlu olduğunu belirleyin. İlk envanter ve düzenli izleme için teklifleri karşılaştırın.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/",
+        "inLanguage": "tr",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/",
+      "language": "tr",
+      "title": "Güvenli yazılım geliştirme atölyesi kapsam rehberi | Zero Knowledge Security",
+      "description": "Secure Development Workshop için katılımcıları seçin, ekibinizin çözmek istediği sorunu tanımlayın ve atölye sonrası kontrolleri planlayın.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/",
+        "en": "https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/",
+        "tr": "https://www.zeroknowledges.com/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/"
+      },
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/#article",
+        "headline": "Güvenli yazılım geliştirme atölyesi nasıl planlanır?",
+        "datePublished": "2026-12-11T18:01:00Z",
+        "dateModified": "2026-12-13T15:38:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/guvenli-yazilim-atolyesi-kapsam-rehberi.jpg",
+        "citation": [
+          "https://csrc.nist.gov/pubs/sp/800/218/final"
+        ],
+        "description": "Secure Development Workshop için katılımcıları seçin, ekibinizin çözmek istediği sorunu tanımlayın ve atölye sonrası kontrolleri planlayın.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/",
+        "inLanguage": "tr",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/",
+      "language": "tr",
+      "title": "Örnek güvenlik raporu ve yönetici özeti | Zero Knowledge Security",
+      "description": "15 sayfalık örnek güvenlik raporunu okuyun. SaaS yayın kararını, iki açık bulguyu, müşteri özetini ve düzenlenebilir eylem kaydını inceleyin.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/ornek-guvenlik-inceleme-raporu/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+        "en": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+        "tr": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/"
+      },
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#article",
+        "headline": "Örnek güvenlik raporu ve yönetici özeti",
+        "datePublished": "2026-12-11T14:32:52Z",
+        "dateModified": "2026-12-13T15:38:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/ornek-guvenlik-inceleme-raporu.jpg",
+        "description": "15 sayfalık örnek güvenlik raporunu okuyun. SaaS yayın kararını, iki açık bulguyu, müşteri özetini ve düzenlenebilir eylem kaydını inceleyin.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/",
+        "inLanguage": "tr",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/resources/web-api-security-review-scope/",
+      "language": "en",
+      "title": "Web & API Security Review Scope and Quote Comparison | Zero Knowledge Security",
+      "description": "Compare two web and API security quotes with a calculator, check retest and reporting fees, and copy a scope template for your SaaS product.",
+      "markdown": "https://www.zeroknowledges.com/markdown/resources/web-api-security-review-scope/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/web-api-security-review-scope/",
+        "en": "https://www.zeroknowledges.com/resources/web-api-security-review-scope/",
+        "tr": "https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/"
+      },
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/resources/web-api-security-review-scope/#article",
+        "headline": "How to scope a web application and API security review",
+        "datePublished": "2026-12-09T09:38:04Z",
+        "dateModified": "2026-12-13T16:52:44Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/web-api-security-review-scope.jpg",
+        "citation": [
+          "https://asvs.owasp.org/",
+          "https://owasp.org/API-Security/",
+          "https://csrc.nist.gov/pubs/sp/800/115/final",
+          "https://cybershells.com/tr/pricing/",
+          "https://www.nextralix.com/pricing",
+          "https://hacknow.com/pricing/"
+        ],
+        "description": "Compare two web and API security quotes with a calculator, check retest and reporting fees, and copy a scope template for your SaaS product.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/resources/web-api-security-review-scope/",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/",
+      "language": "en",
+      "title": "External Attack Surface Review Checklist | Zero Knowledge Security",
+      "description": "Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.",
+      "markdown": "https://www.zeroknowledges.com/markdown/resources/external-attack-surface-management-checklist/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/",
+        "en": "https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/",
+        "tr": "https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/"
+      },
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/#article",
+        "headline": "What to prepare for an external attack surface review",
+        "datePublished": "2026-12-09T09:38:04Z",
+        "dateModified": "2026-12-13T18:09:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/external-attack-surface-management-checklist.jpg",
+        "citation": [
+          "https://www.nist.gov/cyberframework"
+        ],
+        "description": "Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/",
+      "language": "en",
+      "title": "AI Application Security Launch Checklist | Zero Knowledge Security",
+      "description": "Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.",
+      "markdown": "https://www.zeroknowledges.com/markdown/resources/ai-application-security-review-checklist/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/",
+        "en": "https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/",
+        "tr": "https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/"
+      },
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/#article",
+        "headline": "AI application security checklist before launch",
+        "datePublished": "2026-12-09T09:38:04Z",
+        "dateModified": "2026-12-13T16:52:44Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/ai-application-security-review-checklist.jpg",
+        "citation": [
+          "https://doi.org/10.6028/NIST.AI.600-1",
+          "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/"
+        ],
+        "description": "Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/resources/cloud-security-review-checklist/",
+      "language": "en",
+      "title": "Cloud Security Review Checklist | Zero Knowledge Security",
+      "description": "Prepare for an AWS, Azure or Google Cloud security review. Assign owners, define workload boundaries and agree on evidence and remediation priorities.",
+      "markdown": "https://www.zeroknowledges.com/markdown/resources/cloud-security-review-checklist/index.md",
+      "alternates": {},
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/resources/cloud-security-review-checklist/#article",
+        "headline": "Cloud security assessment checklist for SaaS teams",
+        "datePublished": "2026-12-09T09:38:04Z",
+        "dateModified": "2026-12-13T18:09:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/cloud-security-review-checklist.jpg",
+        "citation": [
+          "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-design-principles.html",
+          "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist",
+          "https://docs.cloud.google.com/architecture/blueprints/security-foundations?hl=en"
+        ],
+        "description": "Prepare for an AWS, Azure or Google Cloud security review. Assign owners, define workload boundaries and agree on evidence and remediation priorities.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/resources/cloud-security-review-checklist/",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/",
+      "language": "en",
+      "title": "Secure Development Workshop Checklist | Zero Knowledge Security",
+      "description": "Choose the audience, practical learning goals, and follow-up checks for a private secure development workshop.",
+      "markdown": "https://www.zeroknowledges.com/markdown/resources/secure-development-workshop-scoping/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/",
+        "en": "https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/",
+        "tr": "https://www.zeroknowledges.com/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/"
+      },
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/#article",
+        "headline": "How to scope a secure development workshop",
+        "datePublished": "2026-12-09T09:38:04Z",
+        "dateModified": "2026-12-13T18:09:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/secure-development-workshop-scoping.jpg",
+        "citation": [
+          "https://csrc.nist.gov/pubs/sp/800/218/final"
+        ],
+        "description": "Choose the audience, practical learning goals, and follow-up checks for a private secure development workshop.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+      "language": "en",
+      "title": "Sample Security Review Executive Summary | Zero Knowledge Security",
+      "description": "Read a 15-page SaaS security review with findings, verification criteria, a customer summary and an editable action register. All examples are fictional.",
+      "markdown": "https://www.zeroknowledges.com/markdown/resources/sample-security-review-summary/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+        "en": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+        "tr": "https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/"
+      },
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/resources/sample-security-review-summary/#article",
+        "headline": "Sample security review executive summary",
+        "datePublished": "2026-12-09T09:38:04Z",
+        "dateModified": "2026-12-13T15:38:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/sample-security-review-summary.jpg",
+        "description": "Read a 15-page SaaS security review with findings, verification criteria, a customer summary and an editable action register. All examples are fictional.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/resources/sample-security-review-summary/",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/resources/customer-security-review-evidence/",
+      "language": "en",
+      "title": "Customer Security Review Evidence Checklist | Zero Knowledge Security",
+      "description": "Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.",
+      "markdown": "https://www.zeroknowledges.com/markdown/resources/customer-security-review-evidence/index.md",
+      "alternates": {},
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/resources/customer-security-review-evidence/#article",
+        "headline": "What to share in a customer security review",
+        "datePublished": "2026-12-09T09:38:04Z",
+        "dateModified": "2026-12-13T18:09:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/customer-security-review-evidence.jpg",
+        "citation": [
+          "https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/"
+        ],
+        "description": "Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/resources/customer-security-review-evidence/",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/resources/security-fix-verification-checklist/",
+      "language": "en",
+      "title": "Security Fix Verification Checklist | Zero Knowledge Security",
+      "description": "Plan a security retest, link fixes to original findings, and record what the evidence supports before approving a release.",
+      "markdown": "https://www.zeroknowledges.com/markdown/resources/security-fix-verification-checklist/index.md",
+      "alternates": {},
+      "article": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://www.zeroknowledges.com/resources/security-fix-verification-checklist/#article",
+        "headline": "How to verify security fixes before release",
+        "datePublished": "2026-12-09T09:38:04Z",
+        "dateModified": "2026-12-13T18:09:22Z",
+        "isPartOf": {
+          "@id": "https://www.zeroknowledges.com/#website"
+        },
+        "image": "https://www.zeroknowledges.com/social/security-fix-verification-checklist.jpg",
+        "citation": [
+          "https://csrc.nist.gov/pubs/sp/800/218/final"
+        ],
+        "description": "Plan a security retest, link fixes to original findings, and record what the evidence supports before approving a release.",
+        "mainEntityOfPage": "https://www.zeroknowledges.com/resources/security-fix-verification-checklist/",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://www.zeroknowledges.com/#organization",
+          "name": "Zero Knowledge Security",
+          "url": "https://www.zeroknowledges.com/"
+        },
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        }
+      }
+    }
+  ],
+  "tools": [
+    {
+      "canonical": "https://www.zeroknowledges.com/tools/",
+      "language": "en",
+      "title": "Security RFP generator and scope planner | Zero Knowledge Security",
+      "description": "Build a security review brief or request for proposal, check vendor terms, assess AI release readiness and compare web and API quotes.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tools/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/tools/",
+        "en": "https://www.zeroknowledges.com/tools/",
+        "tr": "https://www.zeroknowledges.com/tr/araclar/"
+      },
+      "application": {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "https://www.zeroknowledges.com/tools/#planner",
+        "url": "https://www.zeroknowledges.com/tools/",
+        "name": "Scope planner and RFP generator",
+        "inLanguage": "en",
+        "operatingSystem": "Any",
+        "applicationCategory": "BusinessApplication",
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "featureList": [
+          "Scope planner",
+          "RFP generator",
+          "Security vendor checklist",
+          "AI release readiness questionnaire"
+        ]
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/tr/araclar/",
+      "language": "tr",
+      "title": "Güvenlik teklifi ve kapsam hazırlama araçları | Zero Knowledge Security",
+      "description": "Güvenlik incelemesi için proje özeti veya teklif talebi hazırlayın. Firma seçimini, yapay zekâ yayın kararını ve web testi ücretlerini değerlendirin.",
+      "markdown": "https://www.zeroknowledges.com/markdown/tr/araclar/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/tools/",
+        "en": "https://www.zeroknowledges.com/tools/",
+        "tr": "https://www.zeroknowledges.com/tr/araclar/"
+      },
+      "application": {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "https://www.zeroknowledges.com/tr/araclar/#planner",
+        "url": "https://www.zeroknowledges.com/tr/araclar/",
+        "name": "Kapsam planı ve teklif talebi oluşturucu",
+        "inLanguage": "tr",
+        "operatingSystem": "Any",
+        "applicationCategory": "BusinessApplication",
+        "publisher": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "featureList": [
+          "Kapsam planı",
+          "Teklif talebi oluşturucu",
+          "Güvenlik firması seçim listesi",
+          "Yapay zekâ yayına hazırlık anketi"
+        ]
+      }
+    }
+  ]
+}
