@@ -1,0 +1,10 @@
+{
+  "name": "zk-static-recovery",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "www.zeroknowledges.com/*", "zone_name": "zeroknowledges.com" }
+  ]
+}

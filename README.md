@@ -39,6 +39,19 @@ npm audit
 
 The build check verifies the Content Security Policy, canonical URLs, sitemap coverage, unique page metadata, social cards, structured data, internal links, and the initial HTML, JavaScript, and CSS size. It also checks `CNAME` and `.nojekyll`, which GitHub Pages needs for the custom domain and Astro assets. Browser tests use synthetic form values and build in `.playwright-dist`. The normal build writes the release to `dist`.
 
+## Live engagement checks and blank responses
+
+Run the following checks after publishing. Each opens all four homepage offers in both languages and checks the response body, visible heading, description, deliverables and selected service. They stop before sending an inquiry.
+
+```sh
+npm run test:e2e -- --config playwright.engagements.config.ts
+npm run test:e2e -- --config playwright.engagements.config.ts --browser webkit
+```
+
+The Cloudflare Worker `zk-static-recovery` handles public static GETs on `www.zeroknowledges.com/*`. Keep the more specific `www.zeroknowledges.com/api/project-inquiry` route assigned to the contact Worker. The recovery Worker requests fresh HTML even when the browser has validators for a blank document. If Pages returns an empty 200, it requests the public file from the same repository's `gh-pages` branch without forwarding browser headers or query parameters. Restored responses carry `X-ZK-Recovery: gh-pages` and are never cached by the browser. If both copies fail, the Worker returns a non-cacheable 503.
+
+The Pages workflow does not deploy Workers. Publish recovery code changes with `npx wrangler deploy --config workers/static/wrangler.jsonc`. Keep the route in fail-open mode for Worker quota exhaustion. To roll back, restore the previous Worker version or remove only its wildcard route. Verify the form endpoint and run `python3 scripts/check-live.py` against the published build.
+
 ## GitHub Pages launch
 
 1. Confirm Pages serves the root of `gh-pages` and lists `www.zeroknowledges.com` as its custom domain. Verify the origin certificate covers the custom domain before enabling origin HTTPS enforcement. If Cloudflare proxies the domain, check that its origin mode supports HTTPS redirects. Verify both HTTP hosts and the HTTPS apex redirect to the HTTPS canonical URL without a downgrade.
