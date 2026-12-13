@@ -153,9 +153,6 @@ if (Astro.csp) {
     const source = referrer?.origin === location.origin && form.dataset.sources?.split(' ').includes(referrer.pathname)
       ? referrer.pathname : undefined;
     receiveBrief(form.querySelector<HTMLTextAreaElement>('#message')!);
-    form.hidden = false;
-    fieldset.disabled = false;
-    if (fallback) fallback.hidden = true;
     const trackStart = () => {
       if (trackInquiry('inquiry_form_start', engagementCategory(), source)) form.removeEventListener('input', trackStart);
     };
@@ -228,5 +225,8 @@ if (Astro.csp) {
         button.disabled = false;
       }
     });
+    form.hidden = false;
+    fieldset.disabled = false;
+    if (fallback) fallback.hidden = true;
   }
 </script>

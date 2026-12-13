@@ -3,9 +3,18 @@
   const contactAction = document.getElementById('contact-action');
   const turkish = contactAction.dataset.language === 'tr';
   const baseSubject = contactAction.dataset.emailSubject;
-  if (!window.isSecureContext) {
+  const form = document.getElementById('lead-form');
+  const showEmail = () => {
     contactAction.dataset.configured = 'no';
-    document.getElementById('lead-form').hidden = true;
+    form.hidden = true;
+  };
+  if (!window.isSecureContext) {
+    showEmail();
+  } else {
+    // Module scripts run before DOMContentLoaded, even when the CDN returns an empty file.
+    document.addEventListener('DOMContentLoaded', () => {
+      if (form.querySelector('fieldset').disabled) showEmail();
+    }, { once: true });
   }
   const engagement = document.getElementById('engagement');
   const exposureEngagement = engagement.dataset.exposureEngagement;

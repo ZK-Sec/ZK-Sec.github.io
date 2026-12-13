@@ -76,3 +76,13 @@ test('missing URLs show the styled recovery page with an actual 404 response', a
   await page.getByRole('link', { name: 'Browse services' }).click();
   await expect(page.getByRole('heading', { name: 'Cybersecurity services' })).toBeVisible();
 });
+
+test('an empty form script leaves a usable email draft with the selected service', async ({ page }) => {
+  await page.route('**/_astro/ContactPage.astro*.js', route =>
+    route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
+  await page.goto('/contact/?engagement=ai-security-review');
+  await expect(page.locator('#lead-form')).toBeHidden();
+  const draft = page.getByRole('link', { name: 'Open email draft' });
+  await expect(draft).toBeVisible();
+  await expect(draft).toHaveAttribute('href', /^mailto:.*AI%20Application%20Security%20Review/);
+});
