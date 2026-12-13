@@ -1,1 +1,0 @@
-import{r as e}from"./analytics.Dz0T4TMH.js";for(let t of document.querySelectorAll(`[data-turkish-inquiry]`))t.addEventListener(`click`,()=>e(`inquiry_email_open`,`general`));
