@@ -764,6 +764,7 @@ a.card {
   .header-inner .brand-name { display: none; }
 }
 @container (max-width: 44rem) {
+  .header-inner nav { flex-wrap: nowrap; }
   .header-inner nav > .secondary-nav-link { display: none; }
   .compact-nav { display: block; }
 }
