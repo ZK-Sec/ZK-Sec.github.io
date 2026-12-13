@@ -1,4 +1,5 @@
 ---
+import QuoteComparison from '../../../components/QuoteComparison.astro';
 import Site from '../../../layouts/Site.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import GuideBrief from '../../../components/GuideBrief.astro';
@@ -6,8 +7,8 @@ import GuideAttribution from '../../../components/GuideAttribution.astro';
 import { turkishResourcePublications, webGuide, webGuideLanguageAlternates } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
-const title = 'Web & API Security Review kapsamı nasıl belirlenir?';
-const description = 'Web uygulamanız ve API’niz için teklif isterken hangi rolleri, ortamları ve raporları belirtmeniz gerektiğini örnek bir taleple inceleyin.';
+const title = 'Web ve API güvenlik incelemesi kapsamı nasıl belirlenir?';
+const description = 'İki güvenlik teklifinin API, tekrar test ve rapor ücretlerini karşılaştırın. Web uygulamanız için örnek teklif talebini kullanın.';
 const engagement = 'application-security-review';
 const contact = `/tr/iletisim/?engagement=${engagement}`;
 const service = turkishOfferPath(turkishOffers[engagement]);
@@ -19,16 +20,23 @@ const brief = [
   'Beklenen rapor biçimi ve retest ihtiyacı',
 ];
 ---
-<Site lang="tr" title={'Web & API Security Review kapsam rehberi'} {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} articleReferences={webGuide.references} contactHref={contact} languageAlternates={webGuideLanguageAlternates}>
+<Site lang="tr" title={'Web ve API güvenlik incelemesi teklif karşılaştırma rehberi'} {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} articleReferences={webGuide.references} contactHref={contact} languageAlternates={webGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <Breadcrumbs lang="tr" current={title} />
       <h1>{title}</h1>
       <p class="lede">İki teklif de müşteri portalını kapsayabilir. Ancak yalnızca biri yönetici rollerini ve portalın kullandığı API’yi içerebilir. Teklifleri karşılaştırabilmek için her sağlayıcıya aynı kapsamı ve rapor beklentilerini gönderin.</p>
       <GuideAttribution {updatedOn} lang="tr" {publishedOn} />
-      <a class="text-link guide-jump" href="#project-brief">Proje özeti şablonuna geçin <span aria-hidden="true">↓</span></a>
+      <p><a class="text-link" href="#compare-quotes">İki teklifi karşılaştırın ↓</a></p>
+    <a class="text-link guide-jump" href="#project-brief">Proje özeti şablonuna geçin <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
+      <QuoteComparison lang="tr" />
+      <h2>Sızma testi fiyatları nasıl belirlenir?</h2>
+      <p><a href="https://clutch.co/profile/zero-knowledge-security">Clutch profilimizde</a> dar kapsamlı tek bir web uygulaması incelemesi için yaklaşık 5.000 ABD doları bütçe örneği yer alıyor. Bu tutar yalnızca planlama içindir. Rol sayısı, API kapsamı, ortamlar ve tekrar test ihtiyacı değiştikçe iş yükü değişir. Kesin bedeli yazılı teklifte belirtiriz.</p>
+      <h2>İnceleme ne kadar sürer?</h2>
+      <p>Müşterinin belgeyi istediği tarihten geriye doğru planlayın. Örneğin 30 Mayıs teslimi için 27 Mayıs’ta tekrar test, 20 Mayıs’ta ilk rapor istiyorsanız arada yedi takvim günü kalır. Ekibiniz bu sürede düzeltmeleri tamamlayamayacaksa ilk raporu öne çekin. Bu örnek takvim için sağlayıcının uygunluğunu ayrıca doğrulayın.</p>
+      <a class="text-link" href="/tr/araclar/#planner">Teklif talebi hazırlayın →</a>
       <section>
         <h2>İncelemenin hangi kararı destekleyeceğini belirleyin</h2>
         <p>Yeni bir sürüm hazırlıyorsanız hangi bulguların yayını durduracağını belirleyin. Müşteriniz rapor istiyorsa raporun hangi ürünü, ortamı ve tarih aralığını kapsaması gerektiğini sorun. Raporun teslim tarihini ve düzeltmeler için ayırabileceğiniz süreyi ayrı ayrı yazın.</p>

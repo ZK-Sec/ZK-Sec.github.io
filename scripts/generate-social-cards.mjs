@@ -132,7 +132,7 @@ try {
         { file: new URL(`${offer.slug}.jpg`, directory), title, trigger: offer.trigger, result: offer.result, siteCard: false },
         {
           file: new URL(`${offer.guide.path.split('/')[2]}.jpg`, directory),
-          title, trigger: 'KAPSAM REHBERİ', result: offer.brief, siteCard: false,
+          title: offer.guide.label.replace(/ kapsam rehberi$/, ''), trigger: 'KAPSAM REHBERİ', result: offer.brief, siteCard: false,
         },
       ];
     }),

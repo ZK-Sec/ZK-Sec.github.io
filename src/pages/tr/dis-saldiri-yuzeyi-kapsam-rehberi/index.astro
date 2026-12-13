@@ -7,7 +7,7 @@ import { EASM_SLUG } from '../../../lib/offers';
 import { exposureGuideLanguageAlternates, turkishResourcePublications } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
-const title = 'External Attack Surface Management kapsamı nasıl belirlenir?';
+const title = 'Dış saldırı yüzeyi yönetimi kapsamı nasıl belirlenir?';
 const description = 'İnternete açık servislerden hangi ekiplerin sorumlu olduğunu belirleyin. İlk envanter ve düzenli izleme için teklifleri karşılaştırın.';
 const { publishedOn, updatedOn } = turkishResourcePublications.exposureGuide;
 const serviceHref = turkishOfferPath(turkishOffers[EASM_SLUG]);
@@ -19,7 +19,7 @@ const brief = [
   'Sahipliği doğrulayacak ve öncelikli bulguları alacak ekipler',
 ];
 ---
-<Site lang="tr" title="External Attack Surface Management kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} {contactHref} languageAlternates={exposureGuideLanguageAlternates}>
+<Site lang="tr" title="Dış saldırı yüzeyi yönetimi kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} {contactHref} languageAlternates={exposureGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <Breadcrumbs lang="tr" current={title} />

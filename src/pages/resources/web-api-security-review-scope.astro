@@ -1,4 +1,5 @@
 ---
+import QuoteComparison from '../../components/QuoteComparison.astro';
 import Site from '../../layouts/Site.astro';
 import GuideAttribution from '../../components/GuideAttribution.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -12,17 +13,26 @@ const brief = [
   'Reporting audience and follow-up expectations',
 ];
 ---
-<Site title={webGuide.seoTitle} description={webGuide.description} articleHeadline={webGuide.title} articlePublishedOn={webGuide.publishedOn} articleReferences={webGuide.references} socialImage={resourceSocialImage(webGuide)} contactHref="/contact/?engagement=application-security-review" languageAlternates={webGuideLanguageAlternates}>
+<Site title={webGuide.seoTitle} description={webGuide.description} articleHeadline={webGuide.title} articleUpdatedOn={webGuide.updatedOn} articlePublishedOn={webGuide.publishedOn} articleReferences={webGuide.references} socialImage={resourceSocialImage(webGuide)} contactHref="/contact/?engagement=application-security-review" languageAlternates={webGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
     <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current={webGuide.title} />
     <h1>{webGuide.title}</h1>
     <p class="lede">Use this checklist before requesting a quote for a release, a customer security review, or an enterprise deal.</p>
-    <GuideAttribution publishedOn={webGuide.publishedOn} />
+    <GuideAttribution updatedOn={webGuide.updatedOn} publishedOn={webGuide.publishedOn} />
     <p><a class="text-link" href={webGuideLanguageAlternates.tr} hreflang="tr" lang="tr">Türkçe kapsam rehberini okuyun</a></p>
+    <p><a class="text-link" href="#compare-quotes">Compare two quotes ↓</a></p>
     <a class="text-link guide-jump" href="#project-brief">Jump to the project brief <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
+      <QuoteComparison />
+      <h2>How much does a SaaS penetration test cost?</h2>
+      <p>Our <a href="https://clutch.co/profile/zero-knowledge-security">Clutch profile</a> gives a planning example of about US$5,000 for a narrowly scoped review of one web application. Confirm whether the proposed work meets your customer’s penetration testing requirement. Extra roles, API coverage, environments and follow-up checks change the workload. The written proposal sets the fee.</p>
+      <h2>How long should you allow?</h2>
+      <p>Work backwards from the evidence deadline. For example, if the customer needs the report on May 30 and you plan a retest on May 27, a first report on May 20 leaves seven calendar days for fixes. If engineering needs longer, move the first report earlier. Confirm access, start and delivery dates with the provider before committing.</p>
+      <h2>Penetration test or vulnerability assessment?</h2>
+      <p>A vulnerability assessment helps prioritize potential issues across a defined inventory. A penetration test examines the impact of selected issues within an agreed scope. Ask the customer which evidence they accept before ordering either. See <a href="https://csrc.nist.gov/pubs/sp/800/115/final">NIST SP 800-115</a> for assessment planning terminology.</p>
+      <a class="text-link" href="/tools/#planner">Build a request for proposal →</a>
     <h2>Define the application boundary</h2>
     <p>List the application, APIs, user roles, and business workflows that matter. Identify who owns each component and which dependencies require separate approval.</p>
     <p>Bring an application diagram, an API inventory or OpenAPI description if available, and a list of supported user roles. For a multi-tenant SaaS product, note where tenant boundaries apply and which approved test accounts represent each role.</p>

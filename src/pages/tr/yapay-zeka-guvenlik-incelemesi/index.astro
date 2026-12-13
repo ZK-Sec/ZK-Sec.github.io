@@ -7,7 +7,7 @@ import AiReleaseExample from '../../../components/AiReleaseExample.astro';
 import { aiGuideLanguageAlternates, aiGuideReferences, turkishResourcePublications } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
-const title = 'AI Application Security Review neleri kapsamalı?';
+const title = 'Yapay zekâ güvenlik incelemesi neleri kapsamalı?';
 const description = 'RAG uygulamalarında belge erişimini ve AI agent izinlerini tanımlayın. Pilot öncesinde hangi kontrollerin doğrulanacağını örnek bir raporla inceleyin.';
 const engagement = 'ai-security-review';
 const contact = `/tr/iletisim/?engagement=${engagement}`;
@@ -20,7 +20,7 @@ const brief = [
   'Pilot veya yayın tarihi ve doğrulanacak kontroller',
 ];
 ---
-<Site lang="tr" title="AI Application Security Review kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} articleReferences={aiGuideReferences} contactHref={contact} languageAlternates={aiGuideLanguageAlternates}>
+<Site lang="tr" title="Yapay zekâ güvenlik incelemesi kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} articleReferences={aiGuideReferences} contactHref={contact} languageAlternates={aiGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <Breadcrumbs lang="tr" current={title} />
@@ -46,6 +46,9 @@ const brief = [
           <div><dt>Yayına çıkış koşulları</dt><dd>Doğrulanacak kontroller, henüz karara bağlanmamış istisnalar ve kararı verecek kişi. Yeni veri kaynağı veya araç eklendiğinde incelemenin ne zaman yenileneceğini de kaydedin.</dd></div>
         </dl>
       </section>
+      <h2>Yapay zekâ güvenlik incelemesi nasıl fiyatlandırılır?</h2>
+      <p>Önce belge okuyan tek bir asistan için fiyat isteyin. Ek veri kaynakları, kayıt değiştiren araçlar, farklı roller ve model güncellemesinden sonra yapılacak kontroller için ayrı bedeller sorun.</p>
+      <a class="text-link" href="/tr/araclar/#ai">Yayına hazırlık anketini açın →</a>
       <AiReleaseExample lang="tr" />
       <section class="card" aria-labelledby="sample-brief">
         <h2 id="sample-brief">Örnek teklif talebi</h2>

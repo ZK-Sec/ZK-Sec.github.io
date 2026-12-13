@@ -13,17 +13,24 @@ const turkish = lang === 'tr';
   <ul id="brief-prompts">{items.map((item) => <li>{item}</li>)}</ul>
   <div class="guide-brief-actions">
     <a class="button" href={href}>{turkish ? 'Teklif isteyin' : 'Request a scoped quote'}</a>
+    <a class="button button-outline" id="brief-transfer" href={href} hidden>{turkish ? 'Şablonu forma aktar' : 'Use template in form'}</a>
     <button class="button button-outline" id="brief-copy" type="button" hidden>{turkish ? 'Özet şablonunu kopyala' : 'Copy brief template'}</button>
   </div>
   <p class="brief-status" id="brief-status" role="status"></p>
   <slot />
 </aside>
 <script>
+  import { transferBrief } from '../lib/brief';
   const copy = document.querySelector<HTMLButtonElement>('#brief-copy');
   const status = document.getElementById('brief-status');
   const prompts = document.querySelectorAll('#brief-prompts li');
   const turkish = document.getElementById('project-brief')?.lang === 'tr';
 
+  const transfer = document.querySelector<HTMLAnchorElement>('#brief-transfer');
+  if (transfer) {
+    transferBrief(transfer, () => Array.from(prompts, item => item.textContent?.trim() + ': ').join('\n'));
+    transfer.hidden = false;
+  }
   if (copy && status && navigator.clipboard?.writeText) {
     copy.hidden = false;
     copy.addEventListener('click', async () => {

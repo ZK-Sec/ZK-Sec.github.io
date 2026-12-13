@@ -6,7 +6,7 @@ import GuideBrief from '../../../components/GuideBrief.astro';
 import { turkishResourcePublications, workshopGuideLanguageAlternates } from '../../../lib/resources';
 import { turkishOfferPath, turkishOffers } from '../../../lib/turkish-offers';
 
-const title = 'Secure Development Workshop nasıl planlanır?';
+const title = 'Güvenli yazılım geliştirme atölyesi nasıl planlanır?';
 const description = 'Secure Development Workshop için katılımcıları seçin, ekibinizin çözmek istediği sorunu tanımlayın ve atölye sonrası kontrolleri planlayın.';
 const engagement = 'secure-development-workshop';
 const { publishedOn, updatedOn } = turkishResourcePublications.workshopGuide;
@@ -19,7 +19,7 @@ const brief = [
   'Atölye çıktılarını uygulayacak ekip ve takip tarihi',
 ];
 ---
-<Site lang="tr" title="Secure Development Workshop kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} {contactHref} languageAlternates={workshopGuideLanguageAlternates}>
+<Site lang="tr" title="Güvenli yazılım geliştirme atölyesi kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} {contactHref} languageAlternates={workshopGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <Breadcrumbs lang="tr" current={title} />

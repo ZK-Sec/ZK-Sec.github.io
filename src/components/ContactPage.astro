@@ -1,4 +1,7 @@
 ---
+import { resources, turkishResourcePublications } from '../lib/resources';
+const sources = ['/', '/tr/', '/tools/', '/tr/araclar/', '/resources/', '/engagement-process/', '/tr/calisma-sureci/',
+  ...resources.map(x => `/resources/${x.slug}/`), ...Object.values(turkishResourcePublications).map(x => x.path)];
 import Site from '../layouts/Site.astro';
 import EmailLink from './EmailLink.astro';
 import inquiryContext from '../lib/inquiry-context.js?raw';
@@ -52,7 +55,7 @@ if (Astro.csp) {
         <EmailLink class="button" data-inquiry-email href={emailDraft}>{turkish ? 'E-posta taslağını aç' : 'Open email draft'}</EmailLink>
         <p class="email-address"><EmailLink href={`mailto:${CONTACT_RECIPIENT}`}>{CONTACT_RECIPIENT}</EmailLink></p>
       </aside>
-      <form class="card form" id="lead-form" method="post">
+      <form class="card form" id="lead-form" data-sources={sources.join(" ")} method="post">
         <p class="email-address">{turkish ? 'E-postayı mı tercih edersiniz?' : 'Prefer email?'} <EmailLink data-inquiry-email href={emailDraft}>{turkish ? 'Proje e-postası taslağını aç' : 'Open a project email draft'}</EmailLink></p>
         <fieldset class="contact-fields" disabled aria-label={turkish ? 'Proje talebi bilgileri' : 'Project inquiry details'}>
           <label for="company">{turkish ? 'Adınız veya şirketiniz' : 'Name or company'}</label>
@@ -96,7 +99,7 @@ if (Astro.csp) {
     </div>
     <div class="contact-next">
       <h2>{turkish ? 'Sonraki adımlar' : 'What happens next'}</h2>
-      <p>{turkish ? 'Proje özetinizi inceleyip size e-postayla yanıt veririz. İlk görüşmede kapsamı ve beklediğiniz çıktıları belirleriz. Raporlama ve gerekiyorsa retest için takviminizde yeterli süre olup olmadığını birlikte değerlendiririz.' : 'We’ll reply by email to discuss scope and availability. Together we’ll confirm what you need, who will use the results and whether your timeline allows for follow-up verification.'}</p>
+      <p>{turkish ? 'Belirli bir tarihe kadar yanıt gerekiyorsa tarihi ve saat dilimini yazın. Proje özetinizi inceleyip size e-postayla yanıt veririz. İlk görüşmede kapsamı ve beklediğiniz çıktıları belirleriz. Raporlama ve gerekiyorsa retest için takviminizde yeterli süre olup olmadığını birlikte değerlendiririz.' : 'If you need a reply by a specific date, include it and your time zone. We’ll reply by email to discuss scope and availability. Together we’ll confirm what you need, who will use the results and whether your timeline allows for follow-up verification.'}</p>
       <p>{turkish ? 'Gizlilik sözleşmesi, tedarikçi anketi veya veri işleme gereksinimleriniz varsa proje özetinizde belirtin.' : 'Mention any NDA, vendor questionnaire, or data-handling requirements in your brief so we can discuss them before kickoff.'}</p>
       <a class="text-link" href={turkish ? '/tr/calisma-sureci/' : '/engagement-process/'}>{turkish ? 'Teklif ve çalışma sürecini inceleyin' : 'View the engagement process'} <span aria-hidden="true">→</span></a>
     </div>
@@ -104,6 +107,7 @@ if (Astro.csp) {
 </Site>
 <script is:inline set:html={inquiryContext} />
 <script>
+  import { receiveBrief } from '../lib/brief';
   import { trackInquiry } from '../lib/analytics';
   import { ContactSendError, sendContactMessage, validateContactForm } from '../lib/contact';
 
@@ -145,11 +149,15 @@ if (Astro.csp) {
       const scopeLabel = turkish ? 'İzleme kapsamı' : 'Exposure coverage';
       return `${engagementLabel}: ${selected}${scope ? `\n${scopeLabel}: ${scope}` : ''}\n\n${message}`;
     };
+    const referrer = document.referrer && URL.canParse(document.referrer) ? new URL(document.referrer) : null;
+    const source = referrer?.origin === location.origin && form.dataset.sources?.split(' ').includes(referrer.pathname)
+      ? referrer.pathname : undefined;
+    receiveBrief(form.querySelector<HTMLTextAreaElement>('#message')!);
     form.hidden = false;
     fieldset.disabled = false;
     if (fallback) fallback.hidden = true;
     const trackStart = () => {
-      if (trackInquiry('inquiry_form_start', engagementCategory())) form.removeEventListener('input', trackStart);
+      if (trackInquiry('inquiry_form_start', engagementCategory(), source)) form.removeEventListener('input', trackStart);
     };
     form.addEventListener('input', trackStart);
     copy?.addEventListener('click', async () => {
@@ -210,7 +218,7 @@ if (Astro.csp) {
         if (exposureScope) exposureScope.value = initialScope;
         engagement?.dispatchEvent(new Event('change'));
         setStatus(turkish ? 'Proje talebiniz gönderildi.' : 'Your project inquiry was sent.', 'success');
-        trackInquiry('generate_lead', category);
+        trackInquiry('generate_lead', category, source);
       } catch (error) {
         const message = error instanceof ContactSendError ? error.message : 'Please email us directly.';
         setStatus(turkish ? 'Mesajınızın bize ulaşıp ulaşmadığını doğrulayamadık. Yeniden deneyebilir veya e-posta gönderebilirsiniz.' : message, 'error');

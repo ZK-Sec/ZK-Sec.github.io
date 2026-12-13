@@ -204,6 +204,14 @@ const article = articleHeadline && {
 <script>
   import { trackInquiry } from '../lib/analytics';
 
+  document.addEventListener('click', event => {
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+    if (!link || link.origin !== location.origin || !['/contact/', '/tr/iletisim/'].includes(link.pathname)) return;
+    if (['/contact/', '/tr/iletisim/'].includes(location.pathname)) return;
+    const engagement = new URL(link.href).searchParams.get('engagement') || 'general';
+    trackInquiry('inquiry_cta_click', engagement, document.querySelector('link[rel=canonical]') ? location.pathname : undefined);
+  });
+
   const languageSuggestion = document.querySelector<HTMLElement>('.language-suggestion');
   if (languageSuggestion && navigator.languages[0]?.split('-')[0].toLowerCase() === 'tr') {
     const preferenceKey = 'zk-language-suggestion-dismissed';

@@ -1,14 +1,18 @@
 import type { APIRoute } from 'astro';
 import { founder } from '../lib/identity';
 import { offers } from '../lib/offers';
-import { aiGuideLanguageAlternates, aiGuideUpdatedOn, resources, sampleReport, turkishResourcePublications } from '../lib/resources';
+import { aiGuideLanguageAlternates, aiGuideUpdatedOn, resources, sampleReport, turkishResourcePublications, webGuide } from '../lib/resources';
 import { services } from '../lib/services';
 import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 
 // Record significant published changes to these pages, independently of build dates.
 const contentUpdates: Record<string, string> = {
+  [`/resources/${webGuide.slug}/`]: webGuide.updatedOn.slice(0, 10),
   [aiGuideLanguageAlternates.en]: aiGuideUpdatedOn.slice(0, 10),
   [`/resources/${sampleReport.slug}/`]: sampleReport.updatedOn.slice(0, 10),
+  '/resources/customer-security-review-evidence/': '2026-12-13',
+  '/tools/': '2026-12-13',
+  '/tr/araclar/': '2026-12-13',
   '/services/': '2026-12-13',
   '/resources/': '2026-12-13',
   '/': '2026-12-13',
@@ -32,7 +36,7 @@ const contentUpdates: Record<string, string> = {
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
-    '/', '/tr/', '/tr/hakkimizda/', '/tr/iletisim/', '/tr/calisma-sureci/', '/services/', '/about/', '/contact/', '/privacy/', '/resources/', '/engagement-process/',
+    '/', '/tr/', '/tools/', '/tr/araclar/', '/tr/hakkimizda/', '/tr/iletisim/', '/tr/calisma-sureci/', '/services/', '/about/', '/contact/', '/privacy/', '/resources/', '/engagement-process/',
     ...Object.values(founder.languageAlternates),
     ...services.map(({ slug }) => `/services/${slug}/`),
     ...offers.map(({ slug }) => `/engagements/${slug}/`),

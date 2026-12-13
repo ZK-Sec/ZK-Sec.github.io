@@ -30,7 +30,7 @@ export const turkishResourcePublications = {
   sampleReport: { path: '/tr/ornek-guvenlik-inceleme-raporu/', publishedOn: '2026-12-11T14:32:52Z', updatedOn: editorialUpdate },
 } as const;
 
-export const aiGuideUpdatedOn = '2026-12-12T09:09:00Z';
+export const aiGuideUpdatedOn = '2026-12-13T16:52:44Z';
 
 export const aiGuideReferences = [
   { title: 'NIST Generative Artificial Intelligence Profile', href: 'https://doi.org/10.6028/NIST.AI.600-1' },
@@ -127,10 +127,11 @@ export const webGuide = {
   slug: 'web-api-security-review-scope',
   references: [{ title: 'OWASP Application Security Verification Standard', href: 'https://asvs.owasp.org/' }],
   publishedOn: firstPublication,
-  seoTitle: 'Web & API Security Scoping Checklist',
+  updatedOn: '2026-12-13T16:52:44Z',
+  seoTitle: 'Web & API Security Review Scope and Quote Comparison',
   engagement: 'application-security-review',
   title: 'How to scope a web application and API security review',
-  description: 'What to prepare for a web application or API security review, from application scope and test access to reporting and fix verification.',
+  description: 'Compare two web and API security quotes with a calculator, check retest and reporting fees, and copy a scope template for your SaaS product.',
 };
 
 export const customerEvidenceGuide = {

@@ -39,7 +39,7 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
       { question: 'Müşterimiz pentest raporu istiyor. Teklif isterken ne belirtmeliyiz?', answer: 'Müşterinizin istediği ürün sürümünü, ortamı, test kapsamını ve belge biçimini paylaşın. Varsa zorunlu test standardını, akreditasyon koşulunu ve paylaşım tarihini baştan bildirin.' },
       { question: 'Production ortamında test yapılabilir mi?', answer: 'Production ortamını ancak açıkça onay vermeniz ve test sınırlarını birlikte belirlememiz hâlinde kapsama alırız. Test hesaplarına ait bilgileri hangi güvenli kanaldan paylaşacağınızı önceden kararlaştırırız.' },
     ],
-    guide: { path: '/tr/web-api-guvenlik-incelemesi/', label: 'Web & API Security Review kapsam rehberi' },
+    guide: { path: '/tr/web-api-guvenlik-incelemesi/', label: 'Web ve API güvenlik incelemesi kapsam rehberi' },
   },
   'ai-security-review': {
     slug: 'yapay-zeka-guvenlik-testi',
@@ -60,7 +60,7 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
       { question: 'Hazır bir model API’si kullanıyorsak inceleme neyi kapsar?', answer: 'İncelemede ürününüzün modele verdiği veriler, kaynak erişimleri, bağlı araçlar ve kullanıcı izinleri ele alınabilir. Hangi iş akışlarının kapsamda olduğunu birlikte belirleriz.' },
       { question: 'İlk görüşmede production verisi paylaşmalı mıyız?', answer: 'İlk görüşmede veri türleri, örnek iş akışları ve rol sınırlarının özeti yeterlidir. Hassas kayıtlar veya erişim bilgileri gerekirse güvenli bir paylaşım kanalı belirleriz.' },
     ],
-    guide: { path: '/tr/yapay-zeka-guvenlik-incelemesi/', label: 'AI Application Security Review kapsam rehberi' },
+    guide: { path: '/tr/yapay-zeka-guvenlik-incelemesi/', label: 'Yapay zekâ güvenlik incelemesi kapsam rehberi' },
   },
   'external-attack-surface-management': {
     slug: 'dis-saldiri-yuzeyi-yonetimi',
@@ -82,7 +82,7 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
       context: 'Müşterilerin hizmet durumunu izlediği sayfa yeni bir platforma taşındı. Eski servis hâlâ internete açık ve hangi ekibin kapatma kararı vereceği belirsiz.',
       outcome: 'Envanterde eski ve yeni servis ayrı tutulur. Platform ekibi yeni servisin trafiğini doğrular. Eski servisin sahibi, iş gerekçesini ve kapatma tarihini kayda geçirir. Sorumlu ekip bilinmiyorsa bu ekibi kimin, hangi tarihe kadar belirleyeceği kaydedilir.',
     },
-    guide: { path: exposureGuideLanguageAlternates.tr, label: 'External Attack Surface Management kapsam rehberi' },
+    guide: { path: exposureGuideLanguageAlternates.tr, label: 'Dış saldırı yüzeyi yönetimi kapsam rehberi' },
     questions: [
       { question: 'Bir servisten hangi ekibin sorumlu olduğunu bilmiyorsak ne olur?', answer: 'Bu servisleri envanterde ayrıca gösteririz. Sorumlu ekibi bulmak için kiminle görüşeceğimizi birlikte belirleriz.' },
       { question: 'Düzenli izlemeyi daha sonra ekleyebilir miyiz?', answer: 'Evet. Başlangıç envanteri sonrasında izleme ihtiyacını ve değişikliklerin nasıl raporlanacağını ayrıca görüşebiliriz.' },
@@ -108,7 +108,7 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
       context: 'Geliştirme ekibi yeni API özelliklerinde rol izinlerini farklı yöntemlerle değerlendiriyor. Atölyede ürün ekibi ve geliştiriciler erişim kurallarını ortak bir rol tablosunda ifade eder.',
       outcome: 'Ekip her pull request incelemesinde rol tablosunun güncel olup olmadığını ve testlerin beklenen izinleri doğrulayıp doğrulamadığını kontrol eder. Yayın sorumlusu hangi kanıtların inceleneceğini ve istisnaları kimin onaylayacağını belirler.',
     },
-    guide: { path: workshopGuideLanguageAlternates.tr, label: 'Secure Development Workshop kapsam rehberi' },
+    guide: { path: workshopGuideLanguageAlternates.tr, label: 'Güvenli yazılım geliştirme atölyesi kapsam rehberi' },
     questions: [
       { question: 'Kendi ürünümüzden örnek kullanabilir miyiz?', answer: 'Kapsam görüşmesinde hassas bilgi içermeyen konuları veya örnekleri paylaşabilirsiniz. Atölye içeriğini bu örneklerden yararlanarak planlayabiliriz.' },
       { question: 'Atölyenin dili ve oturum biçimi nasıl belirlenir?', answer: 'İlk görüşmede katılımcıların tercihlerini sorarız. Atölyenin dilini, içeriğini ve oturumların nasıl yürütüleceğini teklifte belirtiriz.' },

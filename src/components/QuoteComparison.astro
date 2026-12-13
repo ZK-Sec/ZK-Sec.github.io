@@ -1,0 +1,78 @@
+---
+interface Props { lang?: 'en' | 'tr' }
+const { lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const fields = tr
+  ? ['Temel ücret', 'API için ek ücret', 'Tekrar test ücreti', 'Müşteri raporu için ek ücret']
+  : ['Base fee', 'API supplement', 'Retest fee', 'Customer report supplement'];
+---
+<section id="compare-quotes" aria-labelledby="compare-title" lang={lang}>
+  <h2 id="compare-title">{tr ? 'Web ve API sızma testi teklifleri nasıl karşılaştırılır?' : 'How to compare web and API penetration testing quotes'}</h2>
+  <p>{tr
+    ? 'Önce iki sağlayıcının aynı uygulamayı, rolleri ve API’yi kapsadığını doğrulayın. Müşterinizin istediği rapor biçimini, teslim gününü ve düzeltmelerden sonra tekrar test için tanınan süreyi yazılı olarak netleştirin.'
+    : 'Confirm that both providers cover the same application, roles and API. Get the customer’s required report format, delivery date and the window for retesting fixes in writing.'}</p>
+  <p>{tr
+    ? 'Örnek hesapta ilk teklif 4.000 birim. API için 800, tekrar test için 500 eklenince toplam 5.300 oluyor. Aynı kapsamı 5.000 birime sunan ikinci teklif 300 birim daha ucuz. Rakamlar temsilidir.'
+    : 'Suppose one provider quotes 4,000 plus 800 for the API and 500 for a retest. That totals 5,300. A second quote of 5,000 covering all three costs 300 less. These figures are illustrative.'}</p>
+  <div class="comparison card" hidden>
+    <p id="quote-help">{tr
+      ? 'Aynı para birimini ve vergi esasını kullanın. Tam sayı girin. Dahil veya gereksiz kalemlere 0 yazın. Bilinmeyenleri boş bırakın. Tutarlar tarayıcınızda hesaplanır.'
+      : 'Use whole amounts in one currency on the same tax basis. Enter 0 for included or unnecessary items. Leave unknowns blank. Your browser calculates the totals locally.'}</p>
+    <div class="quotes">
+      {['A', 'B'].map(letter => (
+        <fieldset aria-describedby="quote-help">
+          <legend>{tr ? 'Teklif' : 'Quote'} {letter}</legend>
+          {fields.map(field => <label>{field}<input type="number" min="0" max="999999999" step="1" inputmode="numeric" autocomplete="off" required /></label>)}
+          <strong>{tr ? 'Toplam' : 'Total'} <span>—</span></strong>
+        </fieldset>
+      ))}
+    </div>
+    <p role="status"></p>
+    <button class="button button-outline" type="button">{tr ? 'Temizle' : 'Clear amounts'}</button>
+  </div>
+  <p><a class="text-link" href={tr ? '/tr/iletisim/?engagement=application-security-review' : '/contact/?engagement=application-security-review'}>{tr ? 'Aynı kapsam için teklif isteyin' : 'Request a quote for the same scope'} →</a></p>
+</section>
+<script>
+  import { trackInquiry } from '../lib/analytics';
+  const root = document.querySelector<HTMLElement>('#compare-quotes')!;
+  const panel = root.querySelector<HTMLElement>('.comparison')!;
+  const tr = root.lang === 'tr';
+  const format = new Intl.NumberFormat(root.lang);
+  let measured = false;
+  function calculate() {
+    const [a, b] = Array.from(panel.querySelectorAll('fieldset'), group => {
+      const inputs = Array.from(group.querySelectorAll('input'));
+      const sum = inputs.every(input => input.validity.valid)
+        ? inputs.reduce((total, input) => total + input.valueAsNumber, 0) : null;
+      group.querySelector('span')!.textContent = sum === null ? '—' : format.format(sum);
+      return sum;
+    });
+    const status = panel.querySelector('[role=status]')!;
+    if (a === null || b === null) {
+      status.textContent = tr ? 'Karşılaştırmak için tüm alanlara 0 ile 999999999 arasında tam sayı girin.' : 'To compare, fill every field with a whole number from 0 to 999999999.';
+      return;
+    }
+    const lower = a < b ? 'A' : 'B';
+    const gap = format.format(Math.abs(a - b));
+    status.textContent = a === b ? (tr ? 'Toplamlar eşit.' : 'The totals are equal.')
+      : tr ? `Teklif ${lower}, ${gap} birim daha düşük.` : `Quote ${lower} costs ${gap} less.`;
+    if (!measured) measured = trackInquiry('quote_comparison_complete', 'application-security-review');
+  }
+  panel.addEventListener('input', calculate);
+  panel.querySelector('button')!.addEventListener('click', () => {
+    panel.querySelectorAll('input').forEach(input => { input.value = ''; });
+    calculate();
+    panel.querySelector('input')!.focus();
+  });
+  panel.hidden = false;
+</script>
+<style>
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.25rem; margin-block: 1rem; }
+  fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+  legend, strong { color: var(--signal); font-weight: 650; }
+  label { display: block; font-size: .95rem; margin-block: .7rem; }
+  input { display: block; width: 100%; min-height: 44px; margin-top: .25rem; border: 1px solid var(--text-muted); background: var(--paper); color: var(--ink); padding: .5rem; font-size: 1rem; }
+  .comparison[hidden] { display: none; }
+  .comparison { margin-block: 1rem; }
+  [role=status] { font-weight: 600; }
+</style>

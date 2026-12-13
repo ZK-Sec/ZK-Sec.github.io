@@ -1,0 +1,129 @@
+---
+import Site from '../layouts/Site.astro';
+const { tr = false } = Astro.props as {tr?: boolean};
+const t = (en: string, turkish: string) => tr ? turkish : en;
+const paths = { en:'/tools/', tr:'/tr/araclar/' };
+const checks = [
+  {
+    id:'vendor', title:t('Security vendor checklist','Güvenlik firması seçim listesi'),
+    items:[
+      t('Named reviewer and relevant experience confirmed','İncelemeyi yapacak kişinin deneyimi doğrulandı'),
+      t('Scope, exclusions and fee changes documented','Kapsam, istisnalar ve ek ücretler yazılı'),
+      t('Confidentiality, retention and deletion agreed','Gizlilik, saklama ve silme koşulları belirlendi'),
+      t('Sample report accepted by the intended recipient','Örnek rapor biçimini teslim alacak kişi onayladı'),
+      t('Retest window, price and evidence agreed','Tekrar test süresi, ücreti ve çıktısı belirlendi'),
+    ],
+  },
+  {
+    id:'ai', title:t('AI release readiness questionnaire','Yapay zekâ yayına hazırlık anketi'),
+    items:[
+      t('Has the team named a release owner?','Yayın sorumlusu belli mi?'),
+      t('Has the team documented which data each provider receives?','Her sağlayıcının aldığı veriler kayıtlı mı?'),
+      t('Are permitted actions and human approvals defined?','İzin verilen işlemler ve insan onayları tanımlı mı?'),
+      t('Is there a plan to pause the feature and notify affected teams?','Özelliği durdurma ve ekiplere haber verme planı var mı?'),
+      t('Are review triggers for model or data changes agreed?','Model veya veri değişince ne zaman inceleme yapılacağı belli mi?'),
+    ],
+  },
+];
+const fields = [
+  t('Product and decision','Ürün ve hedef karar'),
+  t('Workflows and user roles','İş akışları ve kullanıcı rolleri'),
+  t('Approved environment and exclusions','Onaylı ortam ve kapsam dışı işler'),
+  t('Report audience and deadline','Raporu alacak kişi ve son tarih'),
+];
+const services = [
+  ['application-security-review',t('Web application and API','Web uygulaması ve API')],
+  ['ai-security-review',t('AI application','Yapay zekâ uygulaması')],
+  ['external-attack-surface-management',t('External attack surface','Dış saldırı yüzeyi')],
+  ['secure-development-workshop',t('Secure development workshop','Güvenli yazılım atölyesi')],
+];
+const contact = t('/contact/','/tr/iletisim/');
+---
+<Site lang={tr?'tr':'en'} languageAlternates={paths} title={t('Security RFP generator and scope planner','Güvenlik teklifi ve kapsam hazırlama araçları')} description={t('Build a security review brief or request for proposal, check vendor terms, assess AI release readiness and compare web and API quotes.','Güvenlik incelemesi için proje özeti veya teklif talebi hazırlayın. Firma seçimini, yapay zekâ yayın kararını ve web testi ücretlerini değerlendirin.')}>
+  <article class="section wrap prose tools">
+    <p class="eyebrow">{t('Free buyer tools','Ücretsiz satın alma araçları')}</p>
+    <h1>{t('Plan a security review','Güvenlik incelemesini planlayın')}</h1>
+    <p class="lede">{t('Prepare one brief for every provider. Compare what each will deliver before you choose.','Her sağlayıcıya aynı özeti gönderin. Karar vermeden önce neleri teslim edeceklerini karşılaştırın.')}</p>
+    <nav class="actions">
+      <a class="text-link" href={t('/resources/web-api-security-review-scope/#compare-quotes','/tr/web-api-guvenlik-incelemesi/#compare-quotes')}>{t('Compare two quotes','İki teklifi karşılaştırın')} →</a>
+      {checks.map(c => <a class="text-link" href={'#'+c.id}>{c.title} ↓</a>)}
+    </nav>
+    <h2 id="planner">{t('Scope planner and RFP generator','Kapsam planı ve teklif talebi oluşturucu')}</h2>
+    <p>{t('Use general descriptions only. Leave out credentials, customer names and private records. The draft stays in this tab until you choose to send it.','Yalnızca genel bilgiler girin. Parola, müşteri adı veya özel kayıt eklemeyin. Siz göndermedikçe taslak bu sekmede kalır.')}</p>
+    <div class="card planner">
+      <label>{t('Service','Hizmet')}<select id="service">{services.map(([value,label]) => <option value={value}>{label}</option>)}</select></label>
+      {fields.map(name => <label>{name}<input maxlength="300" autocomplete="off" /></label>)}
+      <fieldset>
+        <legend>{t('Include in scope','Kapsama dahil edin')}</legend>
+        { [t('Executive summary','Yönetici özeti'),t('Engineering report','Teknik rapor'),t('Follow-up verification','Düzeltme doğrulaması')].map((item,i) =>
+          <label><input type="checkbox" checked={i===0} value={item} /> {item}</label>) }
+      </fieldset>
+      <noscript>{t('Copy these headings into your request and ask for an itemized fee and delivery date.','Başlıkları talebinize kopyalayın. Kalem bazında ücret ve teslim tarihi isteyin.')}</noscript>
+      <div id="draft-panel" hidden>
+        <label>{t('Document','Belge')}<select id="kind"><option value="brief">{t('Project brief','Proje özeti')}</option><option value="rfp">{t('Request for proposal (RFP)','Teklif talebi (RFP)')}</option></select></label>
+        <label>{t('Preview','Önizleme')}<textarea rows="9" readonly></textarea></label>
+        <div class="actions">
+          <button type="button" class="button button-outline" id="save">{t('Download text','Metin indir')}</button>
+          <a class="button" href={contact} id="transfer">{t('Review in contact form','İletişim formunda inceleyin')}</a>
+        </div>
+      </div>
+    </div>
+    {checks.map(({title,id,items}) => <section id={id}>
+      <h2>{title}</h2>
+      <p>{id==='ai' ? t('Check each yes. Assign an owner to every open question before release. This is a planning aid, not a safety certification.','Evet yanıtlarını işaretleyin. Açık sorulara yayın öncesinde bir sorumlu atayın. Bu liste planlama içindir ve güvenlik onayı sağlamaz.') : t('Check only items you can confirm in writing. Ask the provider for the missing terms.','Yalnızca yazılı olarak doğruladığınız maddeleri işaretleyin. Eksik koşulları sağlayıcıya sorun.')}</p>
+      <div class="card checks">{items.map(item => <label><input type="checkbox" /> {item}</label>)}<p role="status"></p></div>
+      <a class="text-link" href={id==='ai'?t('/resources/ai-application-security-review-checklist/','/tr/yapay-zeka-guvenlik-incelemesi/'):t('/engagement-process/','/tr/calisma-sureci/')}>{id==='ai'?t('Read the AI checklist','Yapay zekâ rehberini okuyun'):t('Review procurement terms','Teklif koşullarını inceleyin')} →</a>
+    </section>)}
+  </article>
+</Site>
+<script>
+  import { transferBrief } from '../lib/brief';
+  const tr = document.documentElement.lang === 'tr';
+  const planner = document.querySelector<HTMLElement>('.planner')!;
+  const service = planner.querySelector<HTMLSelectElement>('#service')!;
+  const kind = planner.querySelector<HTMLSelectElement>('#kind')!;
+  const preview = planner.querySelector('textarea')!;
+  const transfer = planner.querySelector<HTMLAnchorElement>('#transfer')!;
+  function render() {
+    const lines = [kind.selectedOptions[0].text, service.selectedOptions[0].text];
+    for (const input of planner.querySelectorAll<HTMLInputElement>('input:not([type=checkbox])')) {
+      lines.push(input.labels![0].textContent!.trim() + ' — ' + (input.value.trim() || (tr?'Belirlenecek':'To agree')));
+    }
+    for (const box of planner.querySelectorAll<HTMLInputElement>('input:checked')) lines.push('• ' + box.value);
+    if (kind.value === 'rfp') lines.push('', tr
+      ? 'Lütfen kapsamı, istisnaları ve sorumlu ekibi belirtin. Çalışma ve rapor teslim tarihlerini, kalem bazında ücretleri, ek ücret koşullarını ve teklif geçerlilik süresini yazın. Veri saklama ve silme koşullarınızı açıklayın.'
+      : 'Please state scope, exclusions and the responsible team. Include start and report dates, itemized fees, conditions for extra charges and proposal validity. Describe your data retention and deletion terms.');
+    preview.value = lines.join('\n');
+    transfer.search = '?engagement=' + service.value;
+  }
+  planner.addEventListener('input',render);
+  render();
+  planner.querySelector<HTMLElement>('#draft-panel')!.hidden = false;
+  transferBrief(transfer, () => preview.value);
+  planner.querySelector('#save')!.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = kind.value + '.txt';
+    link.href = URL.createObjectURL(new Blob([preview.value], {type:'text/plain;charset=utf-8'}));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+  document.querySelectorAll('.checks').forEach(group => {
+    const update = () => {
+      const open = group.querySelectorAll('input:not(:checked)').length;
+      group.querySelector('p')!.textContent = tr ? `Açık madde sayısı: ${open}` : `Open items: ${open}`;
+    };
+    group.addEventListener('change',update);
+    update();
+  });
+</script>
+<style>
+  .tools {max-width: 52rem}
+  .tools h1 {font-size:clamp(2rem,5vw,4rem)}
+  label {display:block; padding-block:.55rem; line-height:1.55}
+  input:not([type=checkbox]),select,textarea {display:block;width:100%;margin-top:.3rem;background:var(--paper);color:var(--ink);font:inherit;padding:.65rem;border:1px solid var(--text-muted)}
+  input[type=checkbox] {width:1.15rem;height:1.15rem;vertical-align:middle}
+  fieldset {border:0;min-width:0;padding:0;margin:1rem 0}
+  legend {font-weight:600}
+  .checks {margin-bottom:1rem}
+  .checks p {color:var(--signal);font-weight:600}
+</style>

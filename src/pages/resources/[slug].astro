@@ -22,7 +22,7 @@ export function getStaticPaths() {
 
 const { guide, engagement, serviceHref, contactHref } = Astro.props;
 const isAiGuide = Astro.url.pathname === aiGuideLanguageAlternates.en;
-const updatedOn = isAiGuide ? aiGuideUpdatedOn : undefined;
+const updatedOn = isAiGuide ? aiGuideUpdatedOn : guide.slug === customerEvidenceGuide.slug ? '2026-12-13T16:52:44Z' : undefined;
 const languageAlternates = [aiGuideLanguageAlternates, exposureGuideLanguageAlternates, workshopGuideLanguageAlternates]
   .find(({ en }) => Astro.url.pathname === en);
 ---
@@ -37,7 +37,17 @@ const languageAlternates = [aiGuideLanguageAlternates, exposureGuideLanguageAlte
     </div>
     <div class="prose">
       {guide.sections.map(({ title, text }) => <section><h2>{title}</h2><p>{text}</p></section>)}
-      {isAiGuide && <AiReleaseExample />}
+      {isAiGuide && <>
+        <h2>How to budget for an AI application review</h2>
+        <p>Ask for a base quote for one workflow, such as a read-only document assistant. Request separate prices for additional data sources, tools that change records, additional user roles and a review after a model update. Distinguish provider usage fees from reviewer time.</p>
+        <a class="text-link" href="/tools/#ai">Check AI release readiness →</a>
+        <AiReleaseExample />
+      </>}
+      {guide.slug === customerEvidenceGuide.slug && <section>
+        <h2>What to send when a customer requests a pentest report</h2>
+        <p>Start with a short question before attaching any documents. “Would a dated executive summary covering the current release and the status of fixes satisfy your review? If you require a full report, please confirm the recipients and your secure delivery process.”</p>
+        <p>Record the accepted format, product version, due date and approval owner in the deal record. If the agreed scope is missing, <a href="/tools/#planner">prepare a request for proposal</a>.</p>
+      </section>}
       {'example' in guide && (
         <section class="card guide-example" aria-labelledby="example-title">
           <h2 id="example-title">{guide.example.title}</h2>
