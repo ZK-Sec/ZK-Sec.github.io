@@ -10,6 +10,7 @@ const directory = new URL('../public/social/', import.meta.url);
 const logo = await readFile(new URL('../public/brand-mark.svg', import.meta.url), 'base64');
 const hero = await readFile(new URL('../public/hero-security.svg', import.meta.url), 'base64');
 const favicon = await readFile(new URL('../public/favicon.svg', import.meta.url), 'base64');
+const palette = await readFile(new URL('../src/brand.css', import.meta.url), 'utf8');
 const browser = await chromium.launch();
 
 try {
@@ -51,37 +52,50 @@ try {
 <html lang="en">
 <meta charset="UTF-8">
 <style>
+  ${palette}
   * { box-sizing: border-box; }
   body {
     width: 1200px;
     height: 630px;
     margin: 0;
-    color: #f2f4fb;
+    color: var(--paper);
     font: 20px/1.35 Arial, sans-serif;
-    background:
-      linear-gradient(90deg, rgba(184, 93, 228, .08) 1px, transparent 1px),
-      linear-gradient(rgba(184, 93, 228, .08) 1px, transparent 1px),
-      radial-gradient(ellipse at 92% 20%, #321a48, #111827 64%);
-    background-size: 56px 56px, 56px 56px, auto;
+    background: var(--ink);
   }
   main {
     height: 100%;
     padding: 68px 78px 70px;
-    border-top: 8px solid #cc73f8;
+    position: relative; overflow: hidden;
     display: grid;
     grid-template-rows: auto 1fr auto;
   }
   header { display: flex; align-items: center; gap: 16px; font-size: 23px; font-weight: 700; }
-  header img { width: 48px; height: 48px; }
+  header img { width: 60px; height: auto; }
   section { align-self: center; max-width: 930px; }
   h1 { margin: 14px 0 0; max-width: 18ch; font-size: 72px; line-height: 1.03; letter-spacing: -.035em; }
-  .content-label { color: #e0a4ff; font-weight: 700; font-size: 19px; }
+  .content-label { color: var(--accent); font-weight: 700; font-size: 19px; }
   body.site-card main {
-    background: url("data:image/svg+xml;base64,${hero}") right 22px center / 550px auto no-repeat;
+    color: var(--ink);
+    background: var(--paper) url("data:image/svg+xml;base64,${hero}") right 32px top 65px / 510px auto no-repeat;
   }
   .site-card section { max-width: 555px; }
   .site-card h1 { font-size: 64px; }
-  footer { padding-top: 22px; border-top: 1px solid #514266; color: #c9c4d9; font-size: 25px; }
+  body:not(.site-card) main::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 3px;
+    width: 196px;
+    height: 400px;
+    transform: skewX(-32deg);
+    background: repeating-linear-gradient(90deg, #8093ad 0 1px, transparent 1px 14px);
+    border-left: 24px solid #e76545;
+  }
+  body:not(.site-card) header img { filter: brightness(0) invert(1); }
+  body:not(.site-card) .content-label { color: #ff977d; }
+  body:not(.site-card) section { max-width: 860px; }
+  footer { padding-top: 22px; border-top: 1px solid var(--rule); color: var(--raised); font-size: 25px; }
+  .site-card footer { color: var(--text-muted); }
 </style>
 <main>
   <header><img src="data:image/svg+xml;base64,${logo}" alt="">${brand}</header>
@@ -94,13 +108,13 @@ try {
     {
       file: new URL('../public/og-image.jpg', import.meta.url),
       title: 'Product security for SaaS teams',
-      trigger: 'INDEPENDENT CYBERSECURITY CONSULTING',
+      trigger: 'INDEPENDENT SECURITY CONSULTING',
       result: 'Web, API, and AI application security reviews',
       siteCard: true,
     },
     {
       file: new URL('tr.jpg', directory),
-      title: 'SaaS ekipleri için ürün güvenliği',
+      title: 'SaaS ürünleri için güvenlik incelemeleri',
       trigger: 'BAĞIMSIZ GÜVENLİK DANIŞMANLIĞI',
       result: 'Web, API ve AI uygulamaları için güvenlik incelemeleri',
       siteCard: true,

@@ -4,6 +4,7 @@ import EmailLink from '../../components/EmailLink.astro';
 import { CONTACT_RECIPIENT } from '../../lib/contact';
 import { turkishInquiryEmail } from '../../lib/contact-language';
 import { brand, founder, homeLanguageAlternates } from '../../lib/identity';
+import ReportPreview from '../../components/ReportPreview.astro';
 import HomeHero from '../../components/HomeHero.astro';
 import EngagementCards from '../../components/EngagementCards.astro';
 import { exposureGuideLanguageAlternates, workshopGuideLanguageAlternates } from '../../lib/resources';
@@ -26,21 +27,7 @@ const page = {
 <Site lang="tr" {title} {description} languageAlternates={homeLanguageAlternates}>
   <script type="application/ld+json" set:html={JSON.stringify(page)} />
   <HomeHero lang="tr" />
-  <nav class="wrap buyer-paths" aria-label="Güvenlik incelemesi hedefleri">
-    <a href="/tr/web-api-guvenlik-incelemesi/">
-      <strong>Yeni sürüme hazırlanın <span aria-hidden="true">→</span></strong>
-      <span>Kritik iş akışlarını ve kullanıcı izinlerini doğrulayın.</span>
-    </a>
-    <a href="/tr/ornek-guvenlik-inceleme-raporu/">
-      <strong>Örnek raporu inceleyin <span aria-hidden="true">→</span></strong>
-      <span>Teknik bir bulgunun yayın kararını nasıl etkilediğini görün.</span>
-    </a>
-    <a href="/tr/calisma-sureci/#teklifleri-karsilastirin">
-      <strong>Teklifleri karşılaştırın <span aria-hidden="true">→</span></strong>
-      <span>Kapsamı, erişim koşullarını ve retest seçeneklerini değerlendirin.</span>
-    </a>
-  </nav>
-  <section class="section band" id="hizmetler">
+  <section class="service-directory" id="hizmetler">
     <div class="wrap">
       <h2>Ürün güvenliği hizmetleri</h2>
       <EngagementCards lang="tr" />
@@ -50,6 +37,7 @@ const page = {
       </div>
     </div>
   </section>
+  <ReportPreview lang="tr" />
   <section class="section wrap" id="surec">
     <h2>Çalışma süreci</h2>
     <ol class="approach-list">
@@ -60,7 +48,7 @@ const page = {
     <a class="text-link" href="/tr/calisma-sureci/">Teklif, erişim ve teslim ayrıntılarını inceleyin <span aria-hidden="true">→</span></a>
   </section>
   <section class="section band" id="rehberler">
-    <div class="wrap home-evidence">
+    <div class="wrap split">
       <div>
         <h2>Teklif öncesi rehberler</h2>
         <ul class="guide-directory">
@@ -70,16 +58,11 @@ const page = {
           <li><a href={workshopGuideLanguageAlternates.tr}><span lang="en">Secure Development Workshop</span> kapsam rehberi</a></li>
         </ul>
       </div>
-      <aside class="card evidence-preview" aria-labelledby="sample-preview">
-        <p class="eyebrow">Örnek yönetici özeti</p>
-        <h3 id="sample-preview">Yeni workspace özelliği</h3>
-        <dl>
-          <div><dt>Öneri</dt><dd>Sınırlı yayını erteleyin.</dd></div>
-          <div><dt>Yayın koşulu</dt><dd>Her rolün yalnızca izin verilen işlemleri yapabildiğini doğrulayın.</dd></div>
-          <div><dt>Retest durumu</dt><dd>Düzeltme staging ortamında hazır. Bağımsız doğrulama bekleniyor.</dd></div>
-        </dl>
-        <a class="text-link" href="/tr/ornek-guvenlik-inceleme-raporu/">Örnek raporu okuyun <span aria-hidden="true">→</span></a>
-      </aside>
+      <div>
+        <h2>Teklifleri nasıl değerlendirebilirsiniz?</h2>
+        <p>Her sağlayıcıdan aynı iş akışlarını, ortamları ve raporları fiyatlandırmasını isteyin. Retest için ayrılan süreyi ve ek ücretleri karşılaştırın.</p>
+        <a class="text-link" href="/tr/calisma-sureci/#teklifleri-karsilastirin">Karşılaştırma ölçütlerini inceleyin →</a>
+      </div>
     </div>
   </section>
   <section class="wrap practice-overview" id="hakkimizda">

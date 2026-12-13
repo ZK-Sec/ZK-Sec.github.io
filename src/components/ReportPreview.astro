@@ -1,0 +1,76 @@
+---
+import { sampleReport, turkishResourcePublications } from '../lib/resources';
+interface Props { lang?: 'en' | 'tr' }
+const tr = Astro.props.lang === 'tr';
+const report = tr ? turkishResourcePublications.sampleReport.path : `/resources/${sampleReport.slug}/`;
+const sections = tr ? [
+  { name: 'Yönetici özeti', title: 'Yayını erteleyin.', detail: 'Düzeltme staging ortamında hazır. Sınırlı yayından önce her rolün yalnızca onaylı işlemleri yapabildiği bağımsız olarak doğrulanmalı.', fields: [['Yayın koşulu', 'Bağımsız doğrulama'], ['Durum', 'Retest bekleniyor']] },
+  { name: 'Teknik bulgu', title: 'Rol izinleri tutarsız.', detail: 'Uygulama ve API aynı rol politikasını uygulamalı. Staging ortamında her rol için beklenen ve gözlenen izinleri karşılaştırıp kaydedin.', fields: [['Sorumlu', 'Ürün mühendisliği'], ['Ortam', 'Staging']] },
+] : [
+  { name: 'Executive summary', title: 'Hold the rollout.', detail: 'The fix is ready in staging. Before a limited rollout, independently verify that each role can perform only the approved actions.', fields: [['Release condition', 'Independent verification'], ['Status', 'Retest pending']] },
+  { name: 'Technical finding', title: 'Role permissions differ.', detail: 'Apply the same role policy in the application and API. In staging, compare expected and observed permissions for each role and record the results.', fields: [['Owner', 'Product engineering'], ['Environment', 'Staging']] },
+];
+---
+<section class="report-strip section" id="sample-review">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{tr ? 'Örnek rapor' : 'Sample report'} &nbsp; / &nbsp; APP-01</p>
+      <h2>{tr ? 'Bu bulgu yayını etkiler mi?' : 'Should this finding delay the release?'}</h2>
+      <p class="lede">{tr ? 'Bu kurgusal örnekte uygulama ve API aynı rol için farklı izinler veriyor. Aynı bulgunun ürün ve mühendislik ekiplerine nasıl sunulduğunu inceleyin.' : 'In this fictional example, the application and API grant different permissions to the same role. See how the report explains the finding to product and engineering teams.'}</p>
+      <a href={report}>{tr ? 'Örnek raporu okuyun' : 'Read the sample report'} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="report-sheet">
+      <p class="sheet-title">APP-01 &nbsp; / &nbsp; Workspace</p>
+      <div class="report-switch" hidden>
+        {sections.map(({ name }, i) => <button type="button" aria-pressed={i === 0} aria-controls={`report-view-${i}`}>{name}</button>)}
+      </div>
+      <div aria-live="polite">
+        {sections.map(({ name, title, detail, fields }, i) => (
+          <div class="report-view" id={`report-view-${i}`}>
+            <p class="view-label">{name}</p>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+            <dl>{fields.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const toggle = document.querySelector<HTMLElement>('.report-switch');
+  if (toggle) {
+    const buttons = toggle.querySelectorAll('button');
+    function select(index: number) {
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        document.getElementById(button.getAttribute('aria-controls')!)!.hidden = i !== index;
+      });
+    }
+    buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    select(0);
+    toggle.hidden = false;
+  }
+</script>
+<style>
+  .report-strip { background:var(--ink); color:var(--paper); }
+  .split { align-items:center; }
+  .report-strip .lede, .report-strip .eyebrow { color:#c6d2e7; }
+  .report-strip a { display:inline-block; padding-block:.5rem; }
+  .report-strip a:focus-visible { outline-color:var(--paper); }
+  .report-strip a:hover { color:#ffbda7; }
+  h2 { font-size:clamp(2.35rem,4.35vw,4.75rem); }
+  .report-sheet { position:relative; padding:clamp(1.25rem,3vw,3.5rem); background:var(--paper); color:var(--ink); }
+  .report-sheet::before { content:''; position:absolute; inset:0 auto auto 0; height:27%; border-left:6px solid var(--accent); }
+  .sheet-title,dt { font: .75rem/1.5 var(--display-mono); text-transform:uppercase; letter-spacing:.06em; }
+  .sheet-title { padding-bottom:1rem; border-bottom:1px solid; }
+  .report-switch { display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin-bottom:1rem; }
+  button { appearance:none; padding:0; min-height:44px; cursor:pointer; font:inherit; font-size:.94rem; color:inherit; background:none; border:0; border-bottom:2px solid transparent; }
+  button:is(:hover,[aria-pressed=true]) { color:var(--accent); border-color:currentColor; }
+  .report-switch:not([hidden]) + div .view-label { display:none; }
+  h3 { font-size:clamp(1.7rem,2.4vw,2.8rem); }
+  dl { display:grid; grid-template-columns:1fr 1fr; gap:1rem; padding-top:1rem; margin:1.6rem 0 0; border-top:1px solid var(--line); }
+  dt { color:var(--text-muted); font-size:.68rem; }
+  dd { margin:.4rem 0 0; font-size:.95rem; font-weight:550; }
+  .view-label { margin:1.5rem 0 .4rem; }
+</style>

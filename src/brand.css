@@ -1,0 +1,18 @@
+/* Kesit — the website, technical drawings and social cards share these colors. */
+:root {
+  --ink: #131f33;
+  --paper: #f7f8f6;
+  --surface: #ffffff;
+  --band: #eff2f5;
+  --raised: #e6ecf3;
+  --line: #c6cdd6;
+  --rule: #a4afbf;
+  --field-edge: #69798f;
+  --text-muted: #465568;
+  --accent: #bb4025;
+  --accent-hover: #932e19;
+  --signal: #234984;
+  --signal-muted: #405979;
+  --negative: #9c2a23;
+  --positive: #146447;
+}

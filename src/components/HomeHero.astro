@@ -3,31 +3,48 @@ import { brand } from '../lib/identity';
 const { lang = 'en' } = Astro.props as { lang?: 'en' | 'tr' };
 const turkish = lang === 'tr';
 
+const frames = [
+  { src: '/hero-security.svg', caption: turkish ? 'Kapsam / Web ve API' : 'Scope / Web and API' },
+  { src: '/hero-security-finding.svg', caption: turkish ? 'APP-01 / Rol izinleri farklı' : 'APP-01 / Role permissions differ' },
+  { src: '/hero-security-retest.svg', caption: turkish ? 'Retest / Doğrulama bekleniyor' : 'Retest / Verification pending' },
+];
+
 // The optional local scene uses a Draco WebAssembly decoder in a blob worker.
 Astro.csp?.insertDirective("worker-src 'self' blob:");
 Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
 ---
-<section class="home-hero">
-  <div class="hero-static-art" aria-hidden="true">
-    <img src="/hero-security.svg" alt="" width="640" height="480" fetchpriority="high" />
+<section class="home-hero wrap">
+  <div class="home-hero-copy">
+    <p class="eyebrow"><span class="hero-brand">{brand}</span><span class="hero-category">{turkish ? 'Bağımsız güvenlik danışmanlığı' : 'Independent security consulting'}</span></p>
+    <h1>{turkish ? <>SaaS ürünleri için<br />güvenlik<br />incelemeleri</> : <>Product security<br />for SaaS teams</>}<span aria-hidden="true">.</span></h1>
+    <p class="lede">{turkish ? 'Web, API ve AI uygulamalarınızı inceliyoruz. Hangi bulguların yayını etkilediğini ve düzeltmeleri nasıl doğrulayacağınızı raporluyoruz.' : 'We review web, API and AI applications. Our reports show you what could delay a release and how to verify each fix.'}</p>
+    <div class="actions">
+      <a class="button" href={turkish ? '/tr/iletisim/' : '/contact/'}>{turkish ? 'Teklif isteyin' : 'Request a scoped quote'} <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="#sample-review">{turkish ? 'Örnek rapor' : 'Sample report'} <span aria-hidden="true">↓</span></a>
+    </div>
+    <a class="hero-services" href={turkish ? '#hizmetler' : '#services'}>{turkish ? 'Hizmetleri inceleyin' : 'View services'} <span aria-hidden="true">↓</span></a>
   </div>
-  <div id="home-scene" class="home-scene" aria-hidden="true" inert></div>
-  <div class="hero-field" aria-hidden="true"></div>
-  <div class="wrap home-hero-inner">
-    <div class="home-hero-copy">
-      <p class="eyebrow"><span class="hero-brand">{brand}</span><span class="hero-category">{turkish ? 'Bağımsız güvenlik danışmanlığı' : 'Independent security consulting'}</span></p>
-      {turkish ? <h1>SaaS ekipleri için <span>ürün güvenliği</span></h1> : <h1>Product security <span>for SaaS teams</span></h1>}
-      <p class="lede">{turkish ? 'Web, API ve AI uygulamalarınızı inceliyor, yayından önce hangi riskleri gidermeniz gerektiğini raporluyoruz.' : 'We review web, API and AI applications so you know what to fix before a release or a customer review.'}</p>
-      <div class="actions">
-        <a class="button" href={turkish ? '/tr/iletisim/' : '/contact/'}>{turkish ? 'Teklif isteyin' : 'Request a scoped quote'} <span aria-hidden="true">→</span></a>
-        <a class="button button-outline" href={turkish ? '#hizmetler' : '#services'}>{turkish ? 'Hizmetleri inceleyin' : 'View services'}</a>
+  <figure class="section-drawing">
+    <div class="drawing-stage">
+      <img class="hero-static-art" src={frames[0].src} alt="" width="610" height="488" fetchpriority="high" />
+      <div id="home-scene" class="home-scene" aria-hidden="true" inert></div>
+    </div>
+    <figcaption>
+      <div class="frame-controls">
+        <span aria-live="polite" aria-atomic="true">
+          {frames.map(({ src, caption }, i) => <span data-frame={src} hidden={i !== 0}>0{i + 1} · {caption}</span>)}
+        </span>
+        <div class="frame-buttons" hidden>
+          <button type="button" aria-label={turkish ? 'Önceki kesit' : 'Previous layer'} data-step="-1">←</button>
+          <button type="button" aria-label={turkish ? 'Sonraki kesit' : 'Next layer'} data-step="1">→</button>
+        </div>
       </div>
       <div class="scene-tools">
         <button class="scene-control" id="scene-control" type="button" hidden>{turkish ? '3D sahneyi oynat' : 'Play 3D scene'}</button>
         <span class="scene-status" id="scene-status" role="status"></span>
       </div>
-    </div>
-  </div>
+    </figcaption>
+  </figure>
 </section>
 <script>
   import type { Application } from '@splinetool/runtime';
@@ -130,6 +147,22 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
         }
       }
     };
+
+    const image = document.querySelector<HTMLImageElement>('.hero-static-art');
+    const buttons = document.querySelector<HTMLElement>('.frame-buttons');
+    const captions = Array.from(document.querySelectorAll<HTMLElement>('[data-frame]'));
+    if (image && buttons && captions.length) {
+      buttons.hidden = false;
+      let index = 0;
+      for (const button of buttons.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+        button.addEventListener('click', () => {
+          stop();
+          index = (index + Number(button.dataset.step) + captions.length) % captions.length;
+          image.src = captions[index].dataset.frame!;
+          captions.forEach((caption, i) => { caption.hidden = i !== index; });
+        });
+      }
+    }
 
     control.hidden = false;
     control.addEventListener('click', () => {

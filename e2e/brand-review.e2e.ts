@@ -43,3 +43,33 @@ test('public pages fit mobile and desktop screens', async ({ page }) => {
     }
   }
 });
+
+for (const home of ['/', '/tr/']) {
+  test(`drawing and report controls on ${home}`, async ({ page }) => {
+    await page.goto(home);
+    for (const [step, suffix] of [[1, '-finding'], [1, '-retest'], [1, ''], [-1, '-retest']] as const) {
+      await page.locator(`[data-step="${step}"]`).click();
+      const drawing = page.locator('.hero-static-art');
+      await expect(drawing).toHaveAttribute('src', `/hero-security${suffix}.svg`);
+      await drawing.evaluate((img: HTMLImageElement) => img.decode());
+    }
+    const views = page.locator('#sample-review button');
+    for (const index of [1, 0]) {
+      await views.nth(index).click();
+      await expect(views.nth(index)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator(`#report-view-${index}`)).toBeVisible();
+      await expect(page.locator(`#report-view-${1 - index}`)).toBeHidden();
+    }
+  });
+
+  test(`report is readable without scripts on ${home}`, async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false });
+    try {
+      await page.goto(home);
+      await expect(page.locator('.report-view:visible')).toHaveCount(2);
+      await expect(page.locator('.frame-buttons')).toBeHidden();
+    } finally {
+      await page.close();
+    }
+  });
+}

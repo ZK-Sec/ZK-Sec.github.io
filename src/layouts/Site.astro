@@ -94,7 +94,7 @@ const article = articleHeadline && {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#111827" />
+    <meta name="theme-color" content="#f7f8f6" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{pageTitle}</title>
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -129,7 +129,7 @@ const article = articleHeadline && {
     <a class="skip" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
     <header class="site-header" {lang}>
       <div class="wrap header-inner">
-        <a class="brand" href={siteHome} aria-label={brand}><img src="/brand-mark.svg" alt="" width="34" height="34" /><span class="brand-name">{brand}</span></a>
+        <a class="brand" href={siteHome} aria-label={brand}><img src="/brand-mark.svg" alt="" width="50" height="36" /><span class="brand-name">{brand}</span></a>
         <nav aria-label={turkish ? 'Ana menü' : 'Main navigation'}>
           <a class="direct-services" href={servicesHref} aria-current={servicesCurrent}>{servicesLabel}</a>
           {secondaryNav.map(({ title, href, current }) => (
@@ -163,7 +163,7 @@ const article = articleHeadline && {
     <footer class="footer" {lang}>
       <div class="wrap footer-directory">
         <div class="footer-brand">
-          <a class="brand" href={siteHome}><img src="/brand-mark.svg" alt="" width="36" height="36" />{brand}</a>
+          <a class="brand" href={siteHome}><img src="/brand-mark.svg" alt="" width="46" height="33" />{brand}</a>
           <p>{turkish ? 'SaaS ekipleri için bağımsız ürün güvenliği danışmanlığı.' : positioning.summary}</p>
           <div class="company-profiles">
             <a href={companyProfiles.linkedIn} aria-label={turkish ? 'LinkedIn şirket profili' : 'Company profile on LinkedIn'}>LinkedIn <span aria-hidden="true">↗</span></a>
