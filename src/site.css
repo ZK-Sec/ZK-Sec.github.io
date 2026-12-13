@@ -852,3 +852,35 @@ a.card {
   .sample-report .engineering-example { break-before: page; margin-top: 0; }
   .sample-finding .proposal-checklist div { padding-block: .35rem; }
 }
+
+.header-language { white-space: nowrap; }
+
+.language-suggestion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  padding-inline: .75rem;
+  background: var(--surface);
+}
+
+.language-suggestion a { text-decoration: underline; }
+
+.language-suggestion button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.language-suggestion {
+  position: absolute;
+  inset-block-start: var(--anchor-offset, 112px);
+  inset-inline: 0;
+  z-index: 1;
+}
+
+.language-suggestion:not([hidden]) ~ .home-hero { padding-block-start: 2.75rem; }

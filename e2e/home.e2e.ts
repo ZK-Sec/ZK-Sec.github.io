@@ -177,3 +177,28 @@ test('buyer pages reflow when text is doubled on a compact screen', async ({ pag
     }), { message: path }).toBe(true);
   }
 });
+
+test('language switch is visible without opening the mobile menu and uses the matching page', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/engagements/ai-security-review/');
+  const header = page.locator('.site-header');
+  await header.getByRole('link', { name: 'Türkçe', exact: true }).click();
+  await expect(page).toHaveURL(/\/tr\/hizmetler\/yapay-zeka-guvenlik-testi\/$/);
+  await header.getByRole('link', { name: 'English', exact: true }).click();
+  await expect(page).toHaveURL(/\/engagements\/ai-security-review\/$/);
+});
+
+test.describe('with Turkish as the preferred browser language', () => {
+  test.use({ locale: 'tr-TR' });
+
+  test('the language suggestion is optional and its dismissal lasts for the tab session', async ({ page }) => {
+    await page.goto('/');
+    const hint = page.getByRole('complementary', { name: 'Dil önerisi' });
+    await expect(hint.getByRole('link', { name: 'Türkçe devam et' })).toHaveAttribute('href', '/tr/');
+    await expect(page).toHaveURL(/\/$/);
+    await hint.getByRole('button', { name: 'Dil önerisini kapat' }).click();
+    await expect(hint).toBeHidden();
+    await page.reload();
+    await expect(hint).toBeHidden();
+  });
+});

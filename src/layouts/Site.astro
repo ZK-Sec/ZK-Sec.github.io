@@ -143,14 +143,20 @@ const article = articleHeadline && {
               {secondaryNav.map(({ title, href, current }) => (
                 <a href={href} aria-current={current}>{title}</a>
               ))}
-              <a href={languageLink.href} data-contact-language={contactPage ? '' : undefined} lang={languageLink.lang} hreflang={languageLink.lang}>{languageLink.label}</a>
             </div>
           </details>
+          <a class="header-language" href={languageLink.href} data-contact-language={contactPage ? '' : undefined} lang={languageLink.lang} hreflang={languageLink.lang} aria-label={languageAlternates?.[alternateLang] ? undefined : "Türkçe ana sayfa"}>{languageLink.label}</a>
           <a class="button" href={contactHref} lang={lang} aria-current={path === contactHref ? "page" : undefined}><span class="desktop-cta">{lang === 'tr' ? 'Projenizi konuşalım' : 'Discuss your project'}</span><span class="mobile-cta">{lang === 'tr' ? 'İletişim' : 'Contact'}</span></a>
         </nav>
       </div>
     </header>
-    <main id="main" tabindex="-1"><slot /></main>
+    <main id="main" tabindex="-1">
+      {home && <aside class="language-suggestion" lang="tr" aria-label="Dil önerisi" hidden>
+        <a href={languageLink.href} hreflang="tr">Türkçe devam et</a>
+        <button type="button" aria-label="Dil önerisini kapat">×</button>
+      </aside>}
+      <slot />
+    </main>
     <footer class="footer" {lang}>
       <div class="wrap footer-directory">
         <div class="footer-brand">
@@ -195,6 +201,25 @@ const article = articleHeadline && {
 
 <script>
   import { trackInquiry } from '../lib/analytics';
+
+  const languageSuggestion = document.querySelector<HTMLElement>('.language-suggestion');
+  if (languageSuggestion && navigator.languages[0]?.split('-')[0].toLowerCase() === 'tr') {
+    const preferenceKey = 'zk-language-suggestion-dismissed';
+    try {
+      languageSuggestion.hidden = sessionStorage.getItem(preferenceKey) === '1';
+    } catch {
+      languageSuggestion.hidden = false;
+    }
+    languageSuggestion.querySelector('button')?.addEventListener('click', () => {
+      languageSuggestion.hidden = true;
+      document.querySelector<HTMLElement>('.header-language')?.focus();
+      try {
+        sessionStorage.setItem(preferenceKey, '1');
+      } catch {
+        // The suggestion can still be dismissed on this page.
+      }
+    });
+  }
 
   const footerEmail = document.querySelector<HTMLAnchorElement>('.footer-email');
   if (footerEmail) {
