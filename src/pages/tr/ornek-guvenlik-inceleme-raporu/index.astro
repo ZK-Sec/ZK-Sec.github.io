@@ -1,11 +1,12 @@
 ---
+import ReportLibrary from '../../../components/ReportLibrary.astro';
 import Site from '../../../layouts/Site.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
 import { turkishResourcePublications } from '../../../lib/resources';
 
 const title = 'Örnek güvenlik raporu ve yönetici özeti';
-const description = 'Bir SaaS ürününün yeni sürümü için örnek güvenlik raporu. Kapsamı, düzeltme sorumlularını, teknik bulguyu ve retest durumunu inceleyin.';
+const description = '15 sayfalık örnek güvenlik raporunu okuyun. SaaS yayın kararını, iki açık bulguyu, müşteri özetini ve düzenlenebilir eylem kaydını inceleyin.';
 const { path, publishedOn, updatedOn } = turkishResourcePublications.sampleReport;
 const languageAlternates = {
   en: '/resources/sample-security-review-summary/',
@@ -20,11 +21,11 @@ const contact = '/tr/iletisim/?engagement=application-security-review';
     <p class="lede">Bu kurgusal rapor, bir SaaS ürününün sınırlı sayıda müşteriye açılması için gereken kontrolleri gösterir. Yönetici özetinde yayın önerisini, teknik bulguda ise düzeltmenin nasıl doğrulanacağını görebilirsiniz.</p>
     <GuideAttribution {updatedOn} {publishedOn} lang="tr" />
 
-    <a class="button sample-print-download" href="/sample-report-tr.pdf" download>Örnek raporu indir (PDF)</a>
+    <ReportLibrary lang="tr" />
     <button class="button button-outline sample-print" type="button" hidden>Örneği yazdır</button>
-    <header class="card sample-report-header">
+    <div class="print-extract"><header class="card sample-report-header">
       <p class="eyebrow">Temsili inceleme</p>
-      <h2>Yeni workspace özelliği</h2>
+      <h2>Yeni çalışma alanı özelliği</h2>
       <dl>
         <div><dt>Karar</dt><dd>Ürünün sınırlı sayıda müşteriye açılıp açılmayacağı</dd></div>
         <div><dt>İncelenen sistemler</dt><dd>Staging ortamındaki workspace uygulaması ve ilgili API</dd></div>
@@ -39,18 +40,18 @@ const contact = '/tr/iletisim/?engagement=application-security-review';
     <section>
       <h2>Düzeltme öncelikleri</h2>
       <dl class="report-outline">
-        <dt>Sınırlı yayından önce · Erişim sınırları</dt>
+        <dt>APP-01 · Yüksek · Sınırlı yayın öncesi</dt>
         <dd>Ürün mühendisliği ekibi her rolün izinlerini belgelemeli ve uygulama ile API’nin aynı kuralları uyguladığını doğrulamak için retest sürecini takip etmeli.</dd>
-        <dt>Genel kullanıma açmadan önce · Operasyonel izleme</dt>
+        <dt>OPS-02 · Orta · Genel yayın öncesi</dt>
         <dd>Platform operasyonları ekibi hangi yönetici işlemlerinin izleneceğini ve olayların kime bildirileceğini belirlemeli.</dd>
       </dl>
     </section>
     <section class="engineering-example">
       <h2>Örnek teknik bulgu</h2>
       <div class="card sample-finding">
-        <h3>APP-01 · Workspace erişim izinleri</h3>
+        <h3>APP-01 · Çalışma alanı erişim izinleri</h3>
         <dl class="proposal-checklist">
-          <div><dt>İş etkisi</dt><dd>Kullanıcılar kendi rollerine tanımlanmamış işlemleri yapabilir.</dd></div>
+          <div><dt>İş etkisi</dt><dd>Üye, yöneticiye ayrılan bir değişikliği onaylayabilir. Örnekte 12 gözlemin ikisi rol politikasından farklı.</dd></div>
           <div><dt>Öncelik ve sorumlu</dt><dd>Sınırlı yayından önce · Ürün mühendisliği</dd></div>
           <div><dt>Önerilen düzeltme</dt><dd>Uygulamada ve API’de her rol için aynı onaylı izinleri kullanın.</dd></div>
           <div><dt>Kapatma ölçütü</dt><dd>Staging ortamında onaylı test hesaplarını kullanarak her rolün yalnızca izin verilen işlemleri yapabildiğini doğrulayın. Kontrol edilen rolleri ve iş akışlarını kaydedin.</dd></div>
@@ -62,9 +63,9 @@ const contact = '/tr/iletisim/?engagement=application-security-review';
       <h2>Retest kaydı</h2>
       <p>APP-01 hâlâ açık. Bağımsız inceleme tamamlandığında yayın sorumlusu, staging ortamında hangi rollerin ve işlemlerin kontrol edildiğini gözden geçirecek. Sonucu ve varsa kabul edilen istisnaları yayın kararına ekleyecek.</p>
     </section>
-    <section class="sample-next">
+    </div><section class="sample-next">
       <h2>İncelemenizin kapsamını belirleyin</h2>
-      <p>Raporun kime sunulacağını ve hangi kararı destekleyeceğini belirlemek için <a href="/tr/web-api-guvenlik-incelemesi/">Web &amp; API Security Review rehberini</a> kullanın.</p>
+      <p>Raporun kime sunulacağını ve hangi kararı destekleyeceğini belirlemek için <a href="/tr/web-api-guvenlik-incelemesi/">web ve API kapsam rehberini</a> kullanın.</p>
       <a class="button" href={contact}>Teklif isteyin <span aria-hidden="true">→</span></a>
     </section>
   </article>

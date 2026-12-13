@@ -10,6 +10,7 @@ const contentUpdates: Record<string, string> = {
   [`/resources/${webGuide.slug}/`]: webGuide.updatedOn.slice(0, 10),
   [aiGuideLanguageAlternates.en]: aiGuideUpdatedOn.slice(0, 10),
   [`/resources/${sampleReport.slug}/`]: sampleReport.updatedOn.slice(0, 10),
+  '/resources/security-fix-verification-checklist/': '2026-12-13',
   '/resources/customer-security-review-evidence/': '2026-12-13',
   '/tools/': '2026-12-13',
   '/tr/araclar/': '2026-12-13',

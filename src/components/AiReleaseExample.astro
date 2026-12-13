@@ -30,4 +30,5 @@ const copy = lang === 'tr' ? {
   <dl class="proposal-checklist">
     {copy.rows.map(([label, detail]) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}
   </dl>
+  <a class="text-link" href={`/sample-report-${lang}.pdf#page=11`}>{lang === 'tr' ? 'Veri akışı ve kabul kaydı (PDF) →' : 'Data flow and acceptance record (PDF) →'}</a>
 </section>

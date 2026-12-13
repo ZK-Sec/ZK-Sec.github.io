@@ -1,0 +1,3 @@
+﻿Zero Knowledge Security örneği,Kod,Önem,Konu,Sorumlu,Hedef,Durum,Mevcut kanıt,Kapanış ölçütü,İnceleyen,Doğrulama tarihi,Sonuç
+WS-26-12 kurgusal,APP-01,Yüksek,Onay izinleri,Ürün mühendisliği,2026-12-15,Doğrulama bekliyor,E-01 / E-02 / E-04,RC 2.4.1 üzerinde 12 karar RP-03 ile uyumlu,,,
+WS-26-12 kurgusal,OPS-02,Orta,Mesai dışı görev devri,Platform operasyonları,2026-12-18,Açık,E-03,OP-12 onaylı ve örnek devir kayıtlı,,,

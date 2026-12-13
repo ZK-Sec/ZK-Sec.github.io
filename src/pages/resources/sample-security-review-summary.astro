@@ -1,4 +1,5 @@
 ---
+import ReportLibrary from '../../components/ReportLibrary.astro';
 import Site from '../../layouts/Site.astro';
 import GuideAttribution from '../../components/GuideAttribution.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -17,13 +18,13 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
   <article class="section wrap prose sample-report">
     <Breadcrumbs trail={[{ title: 'Buyer guides', path: '/resources/' }]} current="Sample review summary" />
     <h1>{sampleReport.title}</h1>
-    <p class="lede">A fictional SaaS release review with an executive summary and an engineering finding. See how the scope, remediation owner, and verification status inform a rollout decision.</p>
+    <p class="lede">A fictional SaaS release is on hold. Follow two open findings from the initial observations to the decision record. Download the full review or a separate one-page customer summary.</p>
 
     <GuideAttribution updatedOn={sampleReport.updatedOn} publishedOn={sampleReport.publishedOn} />
 
-    <a class="button sample-print-download" href="/sample-report-en.pdf" download>Download sample report (PDF)</a>
+    <ReportLibrary lang="en" />
     <button class="button button-outline sample-print" type="button" hidden>Print sample</button>
-    <header class="card sample-report-header">
+    <div class="print-extract"><header class="card sample-report-header">
       <p class="eyebrow">Illustrative engagement</p>
       <h2>Customer workspace release</h2>
       <dl>
@@ -40,9 +41,9 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
     <section>
       <h2>Illustrative remediation priorities</h2>
       <dl class="report-outline">
-        <dt>Before rollout · Access boundaries</dt>
+        <dt>APP-01 · High · Before limited rollout</dt>
         <dd>Define the approved workspace roles and confirm that the relevant application and API actions follow them. Product engineering owns follow-up verification in this example.</dd>
-        <dt>Before broader release · Operational visibility</dt>
+        <dt>OPS-02 · Moderate · Before broader release</dt>
         <dd>Agree which administrative events the team needs to review and who owns the escalation path. Platform operations owns the planned remediation in this example.</dd>
       </dl>
     </section>
@@ -51,7 +52,7 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
       <div class="card sample-finding">
         <h3>APP-01 · Workspace access boundaries</h3>
         <dl class="proposal-checklist">
-          <div><dt>Business impact</dt><dd>A workspace role could be granted access beyond its approved responsibilities.</dd></div>
+          <div><dt>Business impact</dt><dd>A member could approve a change reserved for a manager. In the example, two of twelve observations differ from the role policy.</dd></div>
           <div><dt>Release priority and owner</dt><dd>Before limited rollout · Product Engineering</dd></div>
           <div><dt>Recommended change</dt><dd>Apply the approved workspace role policy consistently in the application and API.</dd></div>
           <div><dt>Closure criteria</dt><dd>Use approved test accounts in staging to confirm expected access for each affected role. Record which workflows and roles were checked.</dd></div>
@@ -64,7 +65,7 @@ import { resourceSocialImage, sampleReport, verificationGuide } from '../../lib/
       <p>The follow-up record identifies the agreed changes reviewed, the environment used, and whether evidence supports closing each item. It also notes what verification remains outstanding.</p>
       <p>In this example, engineering confirmed that a change for workspace access was ready in staging. Independent verification is pending, so the release owner keeps access verification as a condition for the limited rollout. Platform operations tracks the monitoring item separately before a broader release.</p>
     </section>
-    <section class="sample-next">
+    </div><section class="sample-next">
       <h2>Request a summary for your stakeholders</h2>
       <p>Use the <a href="/resources/web-api-security-review-scope/">scoping checklist</a> to identify the audience, decision, and reporting requirements before kickoff.</p>
       <p>For a follow-up review, use the <a href={`/resources/${verificationGuide.slug}/`}>security fix verification checklist</a> to prepare finding IDs, evidence, and closure criteria.</p>

@@ -123,7 +123,7 @@ try {
       file: new URL(`${turkishResourcePublications.sampleReport.path.split('/')[2]}.jpg`, directory),
       title: 'Örnek güvenlik raporu ve yönetici özeti',
       trigger: 'ÖRNEK RAPOR',
-      result: 'Bir SaaS sürümü için teknik bulgu, düzeltme önceliği ve retest durumu',
+      result: '15 sayfalık örnek rapor, müşteri özeti ve eylem kaydı',
       siteCard: false,
     },
     ...offers.flatMap(({ slug, title }) => {

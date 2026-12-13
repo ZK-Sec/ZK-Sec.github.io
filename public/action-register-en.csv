@@ -1,0 +1,3 @@
+﻿Zero Knowledge Security sample,ID,Severity,Item,Owner,Target,Status,Current evidence,Closure criteria,Reviewer,Verified on,Outcome
+WS-26-12 fictional,APP-01,High,Approval permissions,Product Engineering,2026-12-15,Pending verification,E-01 / E-02 / E-04,12 decisions agree with RP-03 on RC 2.4.1,,,
+WS-26-12 fictional,OPS-02,Moderate,After-hours handoff,Platform Operations,2026-12-18,Open,E-03,OP-12 approved and simulated handoff recorded,,,

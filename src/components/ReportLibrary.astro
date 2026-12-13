@@ -1,0 +1,86 @@
+---
+import english from '../../scripts/reports/en.txt?raw';
+import turkish from '../../scripts/reports/tr.txt?raw';
+
+const { lang = 'en' } = Astro.props as { lang?: 'en'|'tr' };
+const tr = lang === 'tr';
+const pdf = `/sample-report-${lang}.pdf`;
+const sections = (tr ? turkish : english).trim().split('\n\n').slice(1).map((page, i) => {
+  const [heading, intro, ...lines] = page.split('\n');
+  const [category,title] = heading.split('|');
+  const blocks: { rows: string[][], table: boolean }[] = [];
+  for (const line of lines) {
+    const table = line.startsWith('>');
+    if (!table || !blocks.at(-1)?.table) blocks.push({ table, rows: [] });
+    blocks.at(-1)!.rows.push((table ? line.slice(1) : line).split('|'));
+  }
+  return { title, intro, category, blocks, number: i+2 };
+});
+---
+<section class="library" id="portfolio" aria-labelledby="sample-library">
+  <div class="cover">
+    <div>
+      <p class="edition">ZKS &nbsp; / &nbsp; WS-26-12 &nbsp; · &nbsp; v1.0</p>
+      <h2 id="sample-library">{tr ? 'Güvenlik incelemesi ve örnek teslimatlar' : 'Security review and sample deliverables'}</h2>
+      <p>{tr ? '15 sayfa · Kurgusal veriler · 13 Aralık 2026' : '15 pages · Fictional data · 13 December 2026'}</p>
+      <a class="button" href={pdf} download>{tr ? 'Tam raporu indir (PDF)' : 'Download full report (PDF)'}</a>
+    </div>
+    <a class="preview" href={pdf} aria-label={tr ? 'Raporu aç' : 'Open the report'}><img src={`/report-cover-${lang}.png`} alt="" width="460" height="650" /></a>
+  </div>
+  <div class="extras">
+    <a href={`/customer-summary-${lang}.pdf`} download>{tr ? 'Müşteriye sunulacak özet · 1 sayfa (PDF)' : 'Customer summary · 1 page (PDF)'}</a>
+    <a href={`/action-register-${lang}.csv`} download>{tr ? 'Düzenlenebilir eylem kaydı (CSV)' : 'Editable action register (CSV)'}</a>
+  </div>
+  <h2>{tr ? 'Raporu bölüm bölüm okuyun' : 'Read the report by section'}</h2>
+  <p>{tr ? 'İlk dokuz bölüm aynı yayın kararını izler. Sonraki örnekler farklı çalışmaların çıktılarını gösterir.' : 'The first nine sections follow one release decision. The remaining examples illustrate separate assignments and procurement.'}</p>
+  {sections.map(({title,intro,category,blocks,number}) => (
+    <details open={number === 2} id={`report-${number}`}>
+      <summary><span>{(tr ? 's. ' : 'p. ') + number}</span>{title}</summary>
+      <div class="chapter">
+        <p class="edition">{category}</p>
+        <p>{intro}</p>
+        {blocks.map(({rows,table}) => table ? (
+          <div class="matrix">
+            <table aria-label={title}>
+              <thead><tr>{rows[0].map(cell => <th scope="col">{cell}</th>)}</tr></thead>
+              <tbody>{rows.slice(1).map(row => <tr>
+                <th scope="row">{row[0]}</th>
+                {row.slice(1).map((cell,i) => <td><span aria-hidden="true">{rows[0][i+1]}</span>{cell}</td>)}
+              </tr>)}</tbody>
+            </table>
+          </div>
+        ) : <div class="note"><h3>{rows[0][0]}</h3><p>{rows[0][1]}</p></div>)}
+        <a class="text-link" href={`${pdf}#page=${number}`}>{tr ? 'PDF sayfasını aç' : 'Open PDF page'} {number} →</a>
+      </div>
+    </details>
+  ))}
+</section>
+<style>
+  .library {margin-block:2rem}
+  .cover {background:var(--ink);padding:clamp(1rem,4vw,2.5rem);display:grid;grid-template-columns:1fr 32%;align-items:center;gap:2rem}
+  .cover h2,.cover p {color:var(--paper);margin:0 0 1.2rem}
+  .cover .button {background:var(--paper);color:var(--ink)}
+  .cover .button:hover {background:#dce7fa}
+  .preview img {display:block;width:100%;height:auto}
+  .edition {font: .85rem/1.6 var(--display-mono);letter-spacing:.04em}
+  .extras {display:flex;flex-wrap:wrap;gap:.8rem 2rem;padding:1.2rem 0}
+  .extras a {color:var(--signal);font-weight:600}
+  details {border-top:1px solid var(--line);overflow-wrap:anywhere}
+  summary {cursor:pointer;padding:1rem .25rem;font-weight:600;color:var(--ink)}
+  summary span {color:var(--accent);font: .9rem var(--display-mono);margin-inline:.65rem 1rem}
+  .chapter {padding:1rem 0 1.7rem}
+  .note h3 {margin-top:1.5rem;font-size:1.15rem}
+  .matrix table {border-collapse:collapse;width:100%;text-align:left;font-size:.96rem}
+  th,td {padding:.75rem;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead {background:var(--ink);color:var(--paper)}
+  td span {display:none}
+  @media(max-width:680px){
+    .cover {grid-template-columns:1fr}
+    .preview {display:none}
+    table,tbody,tr,th,td {display:block}
+    thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    td span {display:block;color:var(--signal);font-weight:600}
+    th {background:var(--ink);color:var(--paper)}
+  }
+  @media print {.library {display:none}}
+</style>

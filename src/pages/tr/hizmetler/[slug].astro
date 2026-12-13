@@ -91,7 +91,8 @@ const english = `/engagements/${id}/`;
       {id === 'ai-security-review' && (
         <p><a class="text-link" href={`${offer.guide.path}#sample-ai-review`}>Örnek rapor · AI Application Security Review</a></p>
       )}
-      <p><a class="text-link" href="/tr/ornek-guvenlik-inceleme-raporu/">Temsili yönetici özeti</a></p>
+      <p><a class="text-link" href="/tr/ornek-guvenlik-inceleme-raporu/#portfolio">Örnek rapor ve eylem kaydı</a></p>
+      <a class="text-link" href={`/sample-report-tr.pdf#page=${id === 'ai-security-review' ? 11 : id === EASM_SLUG ? 13 : id === 'secure-development-workshop' ? 14 : 2}`}>Hizmete ait örneği açın (PDF) →</a>
       <p><a class="text-link" href="/tr/calisma-sureci/">Teklif ve çalışma süreci</a></p>
       <p><a class="text-link" href="/tr/calisma-sureci/#teklifleri-karsilastirin">Güvenlik incelemesi tekliflerini karşılaştırın</a></p>
     </aside>

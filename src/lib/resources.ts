@@ -182,9 +182,9 @@ export const verificationGuide = {
   example: {
     title: 'Example verification record for a SaaS release',
     terms: [
-      { label: 'Finding and change', detail: 'ZK-01 · The engineering team updated a workspace approval workflow for the release candidate.' },
-      { label: 'Scope and evidence', detail: 'The reviewer checked the agreed workspace roles in staging and linked the evidence in the internal findings register.' },
-      { label: 'Result', detail: 'Verified in the release candidate for the agreed roles. The release owner still needs to confirm deployment of that version.' },
+      { label: 'Finding and change', detail: 'APP-01 · Product Engineering reports the approval change ready in staging on RC 2.4.1.' },
+      { label: 'Scope and evidence', detail: 'E-04 records readiness. The independent reviewer still needs to compare 12 decisions with RP-03.' },
+      { label: 'Result', detail: 'Pending independent verification. The limited rollout remains on hold.' },
       { label: 'Follow-up owner', detail: 'Product engineering records the deployment identifier. The release owner decides whether to proceed with broader rollout.' },
     ],
   },
@@ -196,7 +196,7 @@ export const sampleReport = {
   publishedOn: firstPublication,
   seoTitle: 'Sample Security Review Executive Summary',
   title: 'Sample security review executive summary',
-  description: 'See an example executive summary and engineering finding for a fictional SaaS release, with scope, ownership, and verification status.',
+  description: 'Read a 15-page SaaS security review with findings, verification criteria, a customer summary and an editable action register. All examples are fictional.',
 };
 
 export const scopingGuides = [webGuide, ...guides];

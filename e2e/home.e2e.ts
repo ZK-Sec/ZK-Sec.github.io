@@ -131,7 +131,10 @@ test('the compact navigation stays in the viewport and supports keyboard dismiss
 test('buyers can open the report and procurement paths from the homepage', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Read the sample report' }).click();
-  await expect(page.getByRole('heading', { name: 'Sample engineering finding' })).toBeVisible();
+  await page.locator('#report-6 summary').click();
+  await expect(page.locator('#report-6 .chapter')).toBeVisible();
+  await expect(page.locator('#report-6 .chapter')).toContainText('APP-01');
+  await expect(page.locator('#report-6 .chapter')).toContainText('PENDING INDEPENDENT VERIFICATION');
   await page.goto('/');
   const paths = page.getByRole('navigation', { name: 'Common security objectives' });
   await paths.getByRole('link', { name: /Approve a security supplier/ }).click();
