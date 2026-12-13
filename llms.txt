@@ -28,18 +28,18 @@ Zero Knowledge Security operates as Zero Knowledge Teknoloji Anonim Şirketi, a 
 
 ## Türkçe hizmet kapsamı
 
-- [Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/): SaaS ürününüz için bağımsız web ve API güvenlik testi. Kritik iş akışları, yetki sınırları, teknik bulgular ve düzeltme öncelikleri tek kapsamda.
-- [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/): İnternete açık alan adları ve servisler için varlık envanteri oluşturun. Sahipliği doğrulayın, riskleri önceliklendirin ve düzenli izleme planlayın.
-- [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/): SaaS ürününüzdeki LLM, RAG ve AI agent iş akışları için yapay zekâ güvenlik testi. Belge erişimi, araç izinleri ve yayın öncesi doğrulanacak kontroller.
-- [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/): Mühendislik ekipleri için özel uygulama güvenliği atölyesi. Tekrarlayan web ve API güvenlik bulgularını tasarım, kod inceleme ve yayın kontrollerine dönüştürün.
+- [Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/): Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
+- [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/): İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.
+- [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/): LLM tabanlı asistanınızın hangi belgelere erişebildiğini ve bağlı araçlarla hangi işlemleri yapabildiğini inceleriz. İnsan onayı gereken adımları belirleriz.
+- [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/): Sık karşılaştığınız web ve API güvenliği sorunlarını ekibinizle birlikte ele alırız. Tasarım, code review ve sürüm onayı için bir kontrol listesi hazırlarız.
 
 ## Buyer guides and sample report
 
-- [Web ve API güvenlik incelemesi kapsam rehberi](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/): Turkish buyer guide to scope, reporting, and verification for web and API reviews.
-- [Yapay zekâ güvenliği inceleme rehberi](https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/): Turkish guide to scoping RAG, agent permissions, approvals, and SaaS release evidence.
-- [Dış saldırı yüzeyi kapsam rehberi](https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/): Turkish guide to asset ownership, exposure baselines, and monitoring scope.
+- [Web & API Security Review kapsam rehberi](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/): Turkish buyer guide to scope, reporting, and verification for web and API reviews.
+- [AI Application Security Review kapsam rehberi](https://www.zeroknowledges.com/tr/yapay-zeka-guvenlik-incelemesi/): Turkish guide to scoping RAG, agent permissions, approvals, and SaaS release evidence.
+- [External Attack Surface Management kapsam rehberi](https://www.zeroknowledges.com/tr/dis-saldiri-yuzeyi-kapsam-rehberi/): Turkish guide to asset ownership, exposure baselines, and monitoring scope.
 - [Secure Development Workshop kapsam rehberi](https://www.zeroknowledges.com/tr/guvenli-yazilim-atolyesi-kapsam-rehberi/): Turkish guide to workshop goals, participants, and follow-up checks.
-- [Örnek güvenlik incelemesi yönetici özeti](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/): Illustrative SaaS release security review report in Turkish.
+- [Örnek güvenlik raporu ve yönetici özeti](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/): Illustrative SaaS release security review report in Turkish.
 - [How to scope a web application and API security review](https://www.zeroknowledges.com/resources/web-api-security-review-scope/): What to prepare for a web application or API security review, from application scope and test access to reporting and fix verification.
 - [What to prepare for an external attack surface review](https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/): Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.
 - [AI application security checklist before launch](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/): Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.
