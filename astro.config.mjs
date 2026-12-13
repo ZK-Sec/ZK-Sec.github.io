@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
 // The pinned Spline runtime embeds this Draco CDN URL and has no decoder-path option.
@@ -22,6 +24,14 @@ const localSplineRuntime = {
 };
 
 export default defineConfig({
+  integrations: [{
+    name: 'public-content-exports',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        execFileSync('python3', ['scripts/export-content.py', fileURLToPath(dir)], { stdio: 'inherit' });
+      },
+    },
+  }],
   site: 'https://www.zeroknowledges.com',
   trailingSlash: 'always',
   markdown: { syntaxHighlight: false },

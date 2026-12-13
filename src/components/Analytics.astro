@@ -32,7 +32,10 @@ const { lang = 'en' } = Astro.props;
     const pageLocation = new URL(location.pathname, location.origin);
     const referrer = document.referrer ? new URL(document.referrer) : null;
     const query = new URLSearchParams(location.search);
-    const fromChatGPT = query.get('utm_source') === 'chatgpt.com';
+    const assistants = ['chatgpt.com','claude.ai','perplexity.ai','gemini.google.com','copilot.microsoft.com'];
+    const referredBy = referrer?.hostname.replace(/^www[.]/,'');
+    const assistant = assistants.find(host => host === referredBy) ??
+      assistants.find(host => host === query.get('utm_source'));
     const fromTurkishLinkedInPost = location.pathname === '/tr/' &&
       query.get('utm_source') === 'linkedin' &&
       query.get('utm_medium') === 'organic_social' &&
@@ -41,13 +44,13 @@ const { lang = 'en' } = Astro.props;
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       page_location: pageLocation.href,
-      page_referrer: referrer ? `${referrer.origin}${referrer.pathname}` : '',
-      ...(fromChatGPT && {
-        campaign_source: 'chatgpt.com',
+      page_referrer: referrer ? (referrer.origin === location.origin ? referrer.origin + referrer.pathname : referrer.origin + '/') : '',
+      ...(assistant && {
+        campaign_source: assistant,
         campaign_medium: 'ai-assistant',
         campaign_name: '(ai-assistant)',
       }),
-      ...(fromTurkishLinkedInPost && {
+      ...(!assistant && fromTurkishLinkedInPost && {
         campaign_source: 'linkedin',
         campaign_medium: 'organic_social',
         campaign_name: 'turkish_consulting',

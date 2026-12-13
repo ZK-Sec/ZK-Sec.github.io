@@ -14,6 +14,10 @@ export const GET: APIRoute = ({ site }) => {
     `> ${positioning.description}`,
     `${brand} was founded by ${founder.name}. Teams agree on scope, deliverables, access, and evidence handling before work begins.`,
     `${brand} operates as ${legalName}, a company registered in Istanbul, Türkiye, serving clients worldwide.`,
+    'Markdown versions: use the text/markdown alternate link on each HTML page. The canonical HTML is the primary source.',
+    'Full public text: ' + new URL('/llms-full.txt', site).href,
+    'Machine-readable catalogs: ' + ['company','services','resources','reports'].map(name=>new URL('/'+name+'.json',site).href).join(' · '),
+    'The sample reports contain fictional scenarios. For current fees, scope and verification terms request a written proposal.',
     '## About and procurement',
     [
       link('About Zero Knowledge Security', '/about/', 'Founder background and public disclosure acknowledgments.'),

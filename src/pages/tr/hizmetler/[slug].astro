@@ -81,6 +81,7 @@ const english = `/engagements/${id}/`;
       <details>
         <summary>Süre ve fiyat nasıl belirlenir?</summary>
         <p>{offer.quoteFactors}</p>
+        {id === 'application-security-review' && <p>Tek web uygulamasının dar kapsamlı incelemesi için bütçe örneğimiz yaklaşık 5.000 ABD dolarıdır. Kesin fiyat ve tekrar testi koşulları yazılı teklifle belirlenir. <a href="/tr/web-api-guvenlik-incelemesi/#price-study">Üç sağlayıcının fiyat ve kapsam örneklerini inceleyin.</a></p>}
       </details>
       {offer.questions.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
     </div>

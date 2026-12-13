@@ -1,0 +1,28 @@
+---
+import { priceSources } from '../lib/resources';
+const tr = Astro.props.lang === 'tr';
+const rows = tr ? [
+  'Web uygulaması için başlangıç fiyatı 500 ABD doları. Rol sayısı ve API kapsamı fiyatı etkiliyor. Yönetici ve teknik rapor listeleniyor.',
+  'Küçük web uygulaması için 750 ABD doları sabit fiyat. En az 16 saat çalışma, sonuç görüşmesi ve bir tekrar testi pakete dahil.',
+  'Kendi API’si dahil web uygulaması başına başlangıç fiyatı 5.000 ABD doları. Tekrar testinin dahil olduğu belirtiliyor.',
+] : [
+  'Web applications start at US$500. Pricing depends on roles and API scope. The listing includes executive and technical reporting.',
+  'The US$750 fixed small web application package lists at least 16 hours of work, a debrief and one retest.',
+  'Web application testing starts at US$5,000 per application including its own API. The provider includes retesting.',
+];
+---
+<section id="price-study">
+  <h2>{tr ? 'Üç web uygulaması teklifinde fiyat ve kapsam' : 'What three published web application prices cover'}</h2>
+  <p>{tr
+    ? 'Zero Knowledge Security olarak 13 Aralık 2026’da üç sağlayıcının herkese açık fiyat sayfasındaki ilk web uygulaması paketini inceledik. İki sağlayıcı başlangıç fiyatı, biri küçük uygulamalar için sabit fiyat yayımlıyordu.'
+    : 'On 13 December 2026, Zero Knowledge Security compared the entry web application packages on three public pricing pages. Two providers published starting prices. One listed a fixed price for a small application.'}</p>
+  <dl class="proposal-checklist">
+    {priceSources.map(({title,href},i) => <div><dt><a href={href}>{title} ↗</a></dt><dd>{rows[i]}</dd></div>)}
+  </dl>
+  <p>{tr
+    ? 'Yöntem ve sınırlar. ABD doları cinsinden web uygulaması fiyatı yayımlayan üç sayfayı seçtik. Tutarlar sağlayıcı beyanıdır. Satış fiyatlarını veya hizmet kalitesini doğrulamadık. Kapsamlar farklı olduğundan piyasa ortalaması hesaplamadık.'
+    : 'We selected three pages that publicly quote web application work in US dollars. These are advertised prices. We did not verify negotiated fees or service quality. Different scopes make a market average misleading.'}</p>
+  <p>{tr
+    ? 'Aynı iş için kaç rolün, hangi API’lerin, kaç tekrar testinin ve hangi raporların fiyata dahil olduğunu yazılı isteyin. Güncel koşulları yukarıdaki kaynaklardan kontrol edin.'
+    : 'Before comparing totals, ask each provider to confirm the same roles, APIs, number of retests and report formats in writing. Check the linked sources for current terms.'}</p>
+</section>

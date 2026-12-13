@@ -23,6 +23,8 @@ const organization = {
   '@id': new URL('/#organization', Astro.site).href,
   url: new URL('/', Astro.site).href,
   description: positioning.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
+  knowsAbout: offers.map(offer => offer.serviceType),
   areaServed: 'Worldwide',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -36,7 +38,7 @@ const organization = {
       itemOffered: { '@id': new URL(`${path}#service`, Astro.site).href },
     })),
   },
-  logo: new URL('/favicon.png', Astro.site).href,
+  logo: { '@type': 'ImageObject', url: new URL('/favicon.png', Astro.site).href, width: 192, height: 192 },
   email: CONTACT_RECIPIENT,
   contactPoint: {
     '@type': 'ContactPoint',
@@ -50,6 +52,7 @@ const organization = {
     '@type': 'Person',
     '@id': new URL('/about/#founder', Astro.site).href,
     name: founder.name,
+    url: new URL(founder.languageAlternates.en, Astro.site).href,
     sameAs: [founder.profile],
   },
   sameAs: [

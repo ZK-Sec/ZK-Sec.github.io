@@ -5,6 +5,21 @@ import turkish from '../../scripts/reports/tr.txt?raw';
 const { lang = 'en' } = Astro.props as { lang?: 'en'|'tr' };
 const tr = lang === 'tr';
 const pdf = `/sample-report-${lang}.pdf`;
+const report = {
+  '@context':'https://schema.org', '@type':'Report',
+  '@id':new URL('#portfolio',Astro.url).href,
+  url:Astro.url.href, inLanguage:lang,
+  name:tr?'Güvenlik incelemesi ve örnek teslimatlar':'Security review and sample deliverables',
+  description:tr?'Kurgusal SaaS incelemesi ve örnek teslimatlar. Gerçek müşteri verisi içermez.':'Fictional SaaS review and sample deliverables. No client data.',
+  publisher:{'@id':new URL('/#organization',Astro.site).href},
+  isPartOf:{'@id':new URL('#article',Astro.url).href},
+  image:{'@type':'ImageObject',url:new URL(`/report-cover-${lang}.png`,Astro.site).href},
+  encoding:{'@type':'MediaObject',encodingFormat:'application/pdf',contentUrl:new URL(pdf,Astro.site).href},
+  hasPart:[
+    {name:tr?'Örnek müşteri özeti':'Sample customer summary',file:`customer-summary-${lang}.pdf`,format:'application/pdf'},
+    {name:tr?'Örnek eylem kaydı':'Sample action register',file:`action-register-${lang}.csv`,format:'text/csv'},
+  ].map(({name,file,format})=>({'@type':'DigitalDocument',name,encodingFormat:format,inLanguage:lang,url:new URL('/'+file,Astro.site).href})),
+};
 const sections = (tr ? turkish : english).trim().split('\n\n').slice(1).map((page, i) => {
   const [heading, intro, ...lines] = page.split('\n');
   const [category,title] = heading.split('|');
@@ -17,6 +32,7 @@ const sections = (tr ? turkish : english).trim().split('\n\n').slice(1).map((pag
   return { title, intro, category, blocks, number: i+2 };
 });
 ---
+<script type="application/ld+json" set:html={JSON.stringify(report)} />
 <section class="library" id="portfolio" aria-labelledby="sample-library">
   <div class="cover">
     <div>

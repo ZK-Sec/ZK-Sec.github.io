@@ -1,5 +1,6 @@
 ---
 import QuoteComparison from '../../components/QuoteComparison.astro';
+import PriceStudy from '../../components/PriceStudy.astro';
 import Site from '../../layouts/Site.astro';
 import GuideAttribution from '../../components/GuideAttribution.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -28,6 +29,8 @@ const brief = [
       <QuoteComparison />
       <h2>How much does a SaaS penetration test cost?</h2>
       <p>Our <a href="https://clutch.co/profile/zero-knowledge-security">Clutch profile</a> gives a planning example of about US$5,000 for a narrowly scoped review of one web application. Confirm whether the proposed work meets your customer’s penetration testing requirement. Extra roles, API coverage, environments and follow-up checks change the workload. The written proposal sets the fee.</p>
+      <PriceStudy lang="en" />
+      <p>Use the <a href={webGuide.references[1].href}>OWASP API Security Top 10</a> to discuss which API risks matter for this release. Ask the provider to specify the actual workflows covered.</p>
       <h2>How long should you allow?</h2>
       <p>Work backwards from the evidence deadline. For example, if the customer needs the report on May 30 and you plan a retest on May 27, a first report on May 20 leaves seven calendar days for fixes. If engineering needs longer, move the first report earlier. Confirm access, start and delivery dates with the provider before committing.</p>
       <h2>Penetration test or vulnerability assessment?</h2>

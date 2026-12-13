@@ -1,5 +1,6 @@
 ---
 import QuoteComparison from '../../../components/QuoteComparison.astro';
+import PriceStudy from '../../../components/PriceStudy.astro';
 import Site from '../../../layouts/Site.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import GuideBrief from '../../../components/GuideBrief.astro';
@@ -34,6 +35,8 @@ const brief = [
       <QuoteComparison lang="tr" />
       <h2>Sızma testi fiyatları nasıl belirlenir?</h2>
       <p><a href="https://clutch.co/profile/zero-knowledge-security">Clutch profilimizde</a> dar kapsamlı tek bir web uygulaması incelemesi için yaklaşık 5.000 ABD doları bütçe örneği yer alıyor. Bu tutar yalnızca planlama içindir. Rol sayısı, API kapsamı, ortamlar ve tekrar test ihtiyacı değiştikçe iş yükü değişir. Kesin bedeli yazılı teklifte belirtiriz.</p>
+      <PriceStudy lang="tr" />
+      <p>API kapsamını konuşurken <a href={webGuide.references[1].href}>OWASP API Security Top 10</a> listesini, inceleme planını hazırlarken <a href={webGuide.references[2].href}>NIST SP 800-115</a> rehberini kullanabilirsiniz.</p>
       <h2>İnceleme ne kadar sürer?</h2>
       <p>Müşterinin belgeyi istediği tarihten geriye doğru planlayın. Örneğin 30 Mayıs teslimi için 27 Mayıs’ta tekrar test, 20 Mayıs’ta ilk rapor istiyorsanız arada yedi takvim günü kalır. Ekibiniz bu sürede düzeltmeleri tamamlayamayacaksa ilk raporu öne çekin. Bu örnek takvim için sağlayıcının uygunluğunu ayrıca doğrulayın.</p>
       <a class="text-link" href="/tr/araclar/#planner">Teklif talebi hazırlayın →</a>

@@ -1,4 +1,6 @@
 ---
+import CatalogSchema from '../../components/CatalogSchema.astro';
+import { offers } from '../../lib/offers';
 import Site from '../../layouts/Site.astro';
 import EngagementCards from '../../components/EngagementCards.astro';
 import { sampleReport } from '../../lib/resources';
@@ -8,6 +10,7 @@ const recruitment = services.find(({ slug }) => slug === 'cybersecurity-recruitm
 const consulting = services.filter((service) => service !== recruitment && !threatServices.some(({ slug }) => slug === service.slug));
 ---
 <Site title="Cybersecurity Services" description="Explore cybersecurity consulting, including web and API security, AI security, cyber threat intelligence, digital risk monitoring, and recruitment support.">
+  <CatalogSchema items={[...offers.map(({title,slug})=>({title,path:`/engagements/${slug}/`})),...services.map(({title,slug})=>({title,path:`/services/${slug}/`}))]} />
   <section class="section page-intro catalog-intro">
     <div class="wrap">
       <h1>Cybersecurity services</h1>

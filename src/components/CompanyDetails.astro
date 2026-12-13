@@ -20,5 +20,19 @@ const tr = Astro.props.lang === 'tr';
     <div><dt>{tr ? 'Kayıt yeri' : 'Registered in'}</dt><dd>{tr ? 'İstanbul, Türkiye' : 'Istanbul, Türkiye'}</dd></div>
     <div><dt>{tr ? 'Çalışma biçimi' : 'Delivery'}</dt><dd>{tr ? 'Dünya genelinde uzaktan' : 'Remote, worldwide'}</dd></div>
     <div><dt>{tr ? 'Kapsam görüşmeleri' : 'Scoping languages'}</dt><dd>{tr ? 'Türkçe ve İngilizce' : 'English and Turkish'}</dd></div>
+    <div><dt>{tr ? 'Kuruluş yılı' : 'Year founded'}</dt><dd>{tr ? 'Clutch profilinde 2025' : '2025 according to the Clutch profile'}</dd></div>
+    <div><dt>{tr ? 'Marka dosyaları' : 'Brand assets'}</dt><dd><a href="/brand-mark.svg" download>{tr ? 'Logo (SVG)' : 'Brand mark (SVG)'}</a> · <a href="/favicon.png" download>PNG</a></dd></div>
+  </dl>
+</section>
+<section class="section wrap proposal-section">
+  <div>
+    <h2>{tr ? 'Hizmet ve teslimat bilgileri' : 'Services and deliverables'}</h2>
+    <p>{tr ? 'Zero Knowledge Security, Mithat Gögebakan’ın kurduğu bağımsız ürün güvenliği danışmanlık firmasıdır. SaaS ekipleriyle Türkçe ve İngilizce çalışır.' : 'Zero Knowledge Security is an independent product security consultancy founded by Mithat Gögebakan. We work remotely with SaaS teams worldwide in English and Turkish.'}</p>
+    <a class="text-link" href={tr ? '/tr/ornek-guvenlik-inceleme-raporu/' : '/resources/sample-security-review-summary/'}>{tr ? 'Kurgusal teslimat örneklerini inceleyin' : 'Explore fictional sample deliverables'} →</a>
+  </div>
+  <dl class="proposal-checklist">
+    <div><dt>{tr ? 'Hangi ürünleri inceliyorsunuz?' : 'What does Zero Knowledge Security review?'}</dt><dd>{tr ? 'Web uygulamalarını, API’leri ve yapay zekâ özelliklerini inceliyoruz. Ayrıca dış varlık envanteri ve güvenli yazılım geliştirme atölyeleri sunuyoruz.' : 'We review web applications, APIs and AI features. We also help teams manage external assets and run secure development workshops.'}</dd></div>
+    <div><dt>{tr ? 'Teslimatlar nelerdir?' : 'What will my team receive?'}</dt><dd>{tr ? 'Web ve API incelemesinde yönetici özeti, öncelikli bulgular ve düzeltme önerileri sunuyoruz. Tekrar testini kapsam ve fiyatıyla birlikte yazılı teklifte netleştiriyoruz.' : 'A web and API review includes an executive summary, prioritized findings and recommended fixes. The written proposal sets the scope and fee for any follow-up verification.'}</dd></div>
+    <div><dt>{tr ? 'Herkese açık veri dosyaları' : 'Public data files'}</dt><dd><a href="/company.json">{tr ? 'Şirket' : 'Company'}</a> · <a href="/services.json">{tr ? 'Hizmetler' : 'Services'}</a> · <a href="/resources.json">{tr ? 'Rehberler' : 'Guides'}</a> · <a href="/reports.json">{tr ? 'Örnek raporlar' : 'Sample reports'}</a> (JSON)</dd></div>
   </dl>
 </section>

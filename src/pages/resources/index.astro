@@ -1,8 +1,11 @@
 ---
+import CatalogSchema from '../../components/CatalogSchema.astro';
+
 import Site from '../../layouts/Site.astro';
 import { reportingGuides, sampleReport, scopingGuides, webGuide } from '../../lib/resources';
 ---
 <Site title="Cybersecurity Buyer Guides" description="Scope an AppSec, AI, cloud, or attack surface review. See a sample security report and checklists for customer evidence and fix verification.">
+  <CatalogSchema items={[...scopingGuides,...reportingGuides].map(({title,slug})=>({title,path:`/resources/${slug}/`}))} />
   <section class="section page-intro catalog-intro">
     <div class="wrap">
       <h1>Cybersecurity buyer guides</h1>

@@ -37,9 +37,21 @@ export const aiGuideReferences = [
   { title: 'OWASP Top 10 for LLM and Generative AI Applications', href: 'https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/' },
 ] as const;
 
+export const assetReferences = [
+  { title: 'NIST Cybersecurity Framework 2.0', href: 'https://www.nist.gov/cyberframework' },
+];
+export const developmentReferences = [
+  { title: 'NIST Secure Software Development Framework (SP 800-218)', href: 'https://csrc.nist.gov/pubs/sp/800/218/final' },
+];
+export const priceSources = [
+  { title: 'CyberShells', href: 'https://cybershells.com/tr/pricing/' },
+  { title: 'Nextralix', href: 'https://www.nextralix.com/pricing' },
+  { title: 'HackNow', href: 'https://hacknow.com/pricing/' },
+];
 export const guides = [
   {
     slug: 'external-attack-surface-management-checklist',
+    references: assetReferences,
     publishedOn: firstPublication,
     seoTitle: 'External Attack Surface Review Checklist',
     engagement: 'external-attack-surface-management',
@@ -84,8 +96,16 @@ export const guides = [
     publishedOn: firstPublication,
     seoTitle: 'Cloud Security Review Checklist',
     engagement: 'cloud-security',
-    title: 'What to prepare for a cloud security review',
-    description: 'Define cloud ownership, workload boundaries, evidence access, and remediation priorities before commissioning a cloud security review.',
+    title: 'Cloud security assessment checklist for SaaS teams',
+    description: 'Prepare for an AWS, Azure or Google Cloud security review. Assign owners, define workload boundaries and agree on evidence and remediation priorities.',
+    example: {
+      title: 'Example cloud review handoff',
+      terms: [
+        {label: 'Decision', detail: 'Can the team retire the previous hosting environment after a migration?'},
+        {label: 'Evidence', detail: 'The application owner maps active workloads to the approved inventory. The platform lead confirms backup ownership and the recovery exercise date.'},
+        {label: 'Open item', detail: 'One shared reporting job has no confirmed owner. Keep its dependency in scope until the migration lead records an owner and an agreed retirement date.'},
+      ],
+    },
     brief: ['Cloud platforms and business units in scope', 'Priority workloads and the decision driving the review', 'Who owns platform security, workload security, and remediation', 'Target date and evidence or reporting requirements'],
     references: [
       { title: 'AWS Well-Architected security design principles', href: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-design-principles.html' },
@@ -101,6 +121,7 @@ export const guides = [
   },
   {
     slug: 'secure-development-workshop-scoping',
+    references: developmentReferences,
     publishedOn: firstPublication,
     seoTitle: 'Secure Development Workshop Checklist',
     engagement: 'secure-development-workshop',
@@ -125,7 +146,10 @@ export const guides = [
 
 export const webGuide = {
   slug: 'web-api-security-review-scope',
-  references: [{ title: 'OWASP Application Security Verification Standard', href: 'https://asvs.owasp.org/' }],
+  references: [{ title: 'OWASP Application Security Verification Standard', href: 'https://asvs.owasp.org/' },
+    { title: 'OWASP API Security Top 10', href: 'https://owasp.org/API-Security/' },
+    { title: 'NIST SP 800-115', href: 'https://csrc.nist.gov/pubs/sp/800/115/final' },
+    ...priceSources],
   publishedOn: firstPublication,
   updatedOn: '2026-12-13T16:52:44Z',
   seoTitle: 'Web & API Security Review Scope and Quote Comparison',
@@ -162,6 +186,7 @@ export const customerEvidenceGuide = {
 
 export const verificationGuide = {
   slug: 'security-fix-verification-checklist',
+  references: developmentReferences,
   publishedOn: firstPublication,
   seoTitle: 'Security Fix Verification Checklist',
   engagement: 'application-security-review',

@@ -1,4 +1,8 @@
 ---
+import { offers } from '../lib/offers';
+import { services } from '../lib/services';
+import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
+
 interface Props {
   title: string;
   description: string;
@@ -7,6 +11,9 @@ interface Props {
 
 const { title, description, engagement } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
+const localized = Object.values(turkishOffers).find(x => turkishOfferPath(x) === Astro.url.pathname);
+const service = [...offers,...services].find(x => x.title === title);
+const deliverables = localized?.deliverables ?? service?.deliverables ?? [];
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -14,6 +21,7 @@ const schema = {
   url,
   name: title,
   description,
+  serviceOutput: deliverables.map(name => ({ '@type':'Thing', name })),
   provider: { '@id': new URL('/#organization', Astro.site).href },
   ...(engagement && {
     serviceType: engagement.serviceType,

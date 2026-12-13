@@ -22,7 +22,7 @@ export function getStaticPaths() {
 
 const { guide, engagement, serviceHref, contactHref } = Astro.props;
 const isAiGuide = Astro.url.pathname === aiGuideLanguageAlternates.en;
-const updatedOn = isAiGuide ? aiGuideUpdatedOn : (guide.slug === customerEvidenceGuide.slug || guide.slug === verificationGuide.slug) ? '2026-12-13T16:52:44Z' : undefined;
+const updatedOn = isAiGuide ? aiGuideUpdatedOn : '2026-12-13T18:09:22Z';
 const languageAlternates = [aiGuideLanguageAlternates, exposureGuideLanguageAlternates, workshopGuideLanguageAlternates]
   .find(({ en }) => Astro.url.pathname === en);
 ---

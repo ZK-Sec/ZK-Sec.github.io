@@ -90,3 +90,9 @@ In Search Console and Bing Webmaster Tools, check sitemap processing and coverag
 ### Local performance comparison
 
 The WebGL loading change was tested with 1,000 Chromium navigations across two builds, 25 URLs and four simulated device and network profiles. On desktop with WebGL disabled, the median homepage transfer from the local origin fell from 565 kB to 15 kB. In the slowest mobile profile, the median homepage LCP was 1.69 s in both builds. The comparison used cold browser contexts, gzip compression, and blocked third-party requests. Use Search Console field data to measure visitor performance after launch.
+
+## Public content and visibility checks
+
+The Astro build uses Python 3 to generate Markdown and JSON from the HTML in the release directory. Change the source pages or structured data, then run `npm run build` and `python3 scripts/check-exports.py`. After deployment, `python3 scripts/check-exports.py --live` compares the files with production. Markdown pages identify their canonical HTML URL. The two example portfolios remain explicitly fictional.
+
+For a repeatable, private visibility panel run `python3 scripts/visibility.py /tmp/visibility.csv --init` with a fresh output name. In each product use the same search settings, language and region in a fresh conversation. Keep the actual observation date and a private record reference in evidence. Enter 1 or 0 for brand mention, a linked citation to zeroknowledges.com, and an explicit provider recommendation. Score factual accuracy against the official company record only if the answer makes a checkable claim. Leave unsupported observations empty. Run `python3 scripts/visibility.py /tmp/visibility.csv` to separate branded questions from unprompted discovery. Keep response records out of the public repository. Crawler counts, AI referral sessions and model recommendations are distinct measures.

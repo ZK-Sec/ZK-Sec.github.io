@@ -1,4 +1,5 @@
 ---
+import { assetReferences } from '../../../lib/resources';
 import Site from '../../../layouts/Site.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
@@ -19,7 +20,7 @@ const brief = [
   'Sahipliği doğrulayacak ve öncelikli bulguları alacak ekipler',
 ];
 ---
-<Site lang="tr" title="Dış saldırı yüzeyi yönetimi kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} {contactHref} languageAlternates={exposureGuideLanguageAlternates}>
+<Site lang="tr" title="Dış saldırı yüzeyi yönetimi kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleReferences={assetReferences} articleUpdatedOn={updatedOn} {contactHref} languageAlternates={exposureGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <Breadcrumbs lang="tr" current={title} />
@@ -29,6 +30,7 @@ const brief = [
       <a class="text-link guide-jump" href="#project-brief">Proje özeti şablonuna geçin <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
+      <p><a href={assetReferences[0].href} lang="en">{assetReferences[0].title}</a> varlık envanterini ve sorumlulukları planlamak için bir çerçeve sunar.</p>
       <section>
         <h2>İncelenecek varlıkları ve sahiplerini belirleyin</h2>
         <p>Bilinen şirket alan adlarını, iş birimlerini ve internete açık servisleri listeleyin. Her kaydı doğrulayabilecek ekibi yazın. Tedarikçi tarafından yönetilen servisler ile sahipliği henüz doğrulanmamış kayıtları ayrı gösterin. Çalışmaya başlamadan önce incelenmesine izin verilen varlıkları ve kapsam dışı alanları yazılı olarak onaylayın.</p>

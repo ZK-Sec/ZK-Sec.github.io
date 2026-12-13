@@ -86,6 +86,7 @@ const guide = scopingGuides.find(({ engagement: slug }) => slug === offer.slug);
       <details>
         <summary>How are pricing and timing determined?</summary>
         <p>We agree on the scope, target date, and reporting needs before issuing a proposal. {offer.quoteFactors}</p>
+        {offer.slug === 'application-security-review' && <p>For one narrowly scoped web application, our planning example is about US$5,000. The written quote determines the actual fee and retest terms. <a href="/resources/web-api-security-review-scope/#price-study">Compare three public pricing examples.</a></p>}
       </details>
       <details>
         <summary>How do we share confidential information?</summary>

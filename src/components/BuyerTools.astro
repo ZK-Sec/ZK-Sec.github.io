@@ -37,9 +37,18 @@ const services = [
   ['external-attack-surface-management',t('External attack surface','Dış saldırı yüzeyi')],
   ['secure-development-workshop',t('Secure development workshop','Güvenli yazılım atölyesi')],
 ];
+const application = {
+  '@context': 'https://schema.org', '@type': 'WebApplication',
+  '@id': new URL('#planner',Astro.url).href, url:Astro.url.href,
+  name:t('Scope planner and RFP generator','Kapsam planı ve teklif talebi oluşturucu'),
+  inLanguage:t('en','tr'), operatingSystem:'Any', applicationCategory:'BusinessApplication',
+  publisher:{'@id':new URL('/#organization',Astro.site).href},
+  featureList:[t('Scope planner','Kapsam planı'),t('RFP generator','Teklif talebi oluşturucu'),...checks.map(x=>x.title)],
+};
 const contact = t('/contact/','/tr/iletisim/');
 ---
 <Site lang={tr?'tr':'en'} languageAlternates={paths} title={t('Security RFP generator and scope planner','Güvenlik teklifi ve kapsam hazırlama araçları')} description={t('Build a security review brief or request for proposal, check vendor terms, assess AI release readiness and compare web and API quotes.','Güvenlik incelemesi için proje özeti veya teklif talebi hazırlayın. Firma seçimini, yapay zekâ yayın kararını ve web testi ücretlerini değerlendirin.')}>
+  <script type="application/ld+json" set:html={JSON.stringify(application)} />
   <article class="section wrap prose tools">
     <p class="eyebrow">{t('Free buyer tools','Ücretsiz satın alma araçları')}</p>
     <h1>{t('Plan a security review','Güvenlik incelemesini planlayın')}</h1>

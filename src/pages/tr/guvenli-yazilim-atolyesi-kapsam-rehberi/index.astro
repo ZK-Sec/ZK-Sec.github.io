@@ -1,4 +1,5 @@
 ---
+import { developmentReferences } from '../../../lib/resources';
 import Site from '../../../layouts/Site.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import GuideAttribution from '../../../components/GuideAttribution.astro';
@@ -19,7 +20,7 @@ const brief = [
   'Atölye çıktılarını uygulayacak ekip ve takip tarihi',
 ];
 ---
-<Site lang="tr" title="Güvenli yazılım geliştirme atölyesi kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleUpdatedOn={updatedOn} {contactHref} languageAlternates={workshopGuideLanguageAlternates}>
+<Site lang="tr" title="Güvenli yazılım geliştirme atölyesi kapsam rehberi" {description} articleHeadline={title} articlePublishedOn={publishedOn} articleReferences={developmentReferences} articleUpdatedOn={updatedOn} {contactHref} languageAlternates={workshopGuideLanguageAlternates}>
   <article class="section wrap guide-layout">
     <div class="guide-heading">
       <Breadcrumbs lang="tr" current={title} />
@@ -29,6 +30,7 @@ const brief = [
       <a class="text-link guide-jump" href="#project-brief">Proje özeti şablonuna geçin <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
+      <p><a href={developmentReferences[0].href} lang="en">{developmentReferences[0].title}</a> atölye hedeflerini geliştirme süreçleriyle eşleştirmeye yardımcı olur.</p>
       <section>
         <h2>Kararı verecek ve uygulayacak kişileri davet edin</h2>
         <p>Kontrolü uygulayacak geliştiricileri, kodu inceleyecek ekip üyelerini ve ürün kararını verecek sorumluyu belirleyin. Deneyim düzeyleri veya sorumluluklar belirgin biçimde ayrılıyorsa ortak oturum ve role özel çalışma sürelerini ayrı planlayın.</p>

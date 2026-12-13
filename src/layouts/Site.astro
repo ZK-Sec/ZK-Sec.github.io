@@ -98,9 +98,10 @@ const article = articleHeadline && {
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{pageTitle}</title>
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    {!noindex && languageAlternates && Object.entries(languageAlternates).map(([locale, pathname]) => (
+    {!noindex && languageAlternates && Object.entries({ 'x-default': languageAlternates.en ?? '/', ...languageAlternates }).map(([locale, pathname]) => (
       <link rel="alternate" hreflang={locale} href={new URL(pathname, Astro.site)} />
     ))}
+    {!noindex && <link rel="alternate" type="text/markdown" href={new URL('/markdown'+path+'index.md',Astro.site)} />}
     <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
