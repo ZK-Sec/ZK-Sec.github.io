@@ -23,4 +23,6 @@ If you need a reply by a specific date, include it and your time zone. We’ll r
 
 Mention any NDA, vendor questionnaire, or data-handling requirements in your brief so we can discuss them before kickoff.
 
+[Vendor information and sample deliverables](https://www.zeroknowledges.com/engagement-process/#vendor-review)
+
 [View the engagement process](https://www.zeroknowledges.com/engagement-process/)

@@ -23,4 +23,6 @@ Belirli bir tarihe kadar yanıt gerekiyorsa tarihi ve saat dilimini yazın. Proj
 
 Gizlilik sözleşmesi, tedarikçi anketi veya veri işleme gereksinimleriniz varsa proje özetinizde belirtin.
 
+[Tedarikçi bilgileri ve örnek teslimatlar](https://www.zeroknowledges.com/tr/calisma-sureci/#vendor-review)
+
 [Teklif ve çalışma sürecini inceleyin](https://www.zeroknowledges.com/tr/calisma-sureci/)

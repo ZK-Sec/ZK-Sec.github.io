@@ -5,11 +5,11 @@ Zero Knowledge Security Independent security consulting
 
 # Product security for SaaS teams
 
-We review web, API and AI applications. Our reports show you what could delay a release and how to verify each fix.
+We review web, API and AI applications so you can prioritize fixes before a release or an enterprise customer review.
 
 [Request a scoped quote](https://www.zeroknowledges.com/contact/) [Sample report](https://www.zeroknowledges.com/#sample-review)
 
-[View services](https://www.zeroknowledges.com/#services)
+[View services](https://www.zeroknowledges.com/#services) [Vendor information](https://www.zeroknowledges.com/engagement-process/#vendor-review)
 
 01 · Scope / Web and API
 
@@ -47,7 +47,7 @@ Work through recurring security themes with your engineering team in a dedicated
 
 [Workshop and engineering checklist](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
 
-[View all cybersecurity services](https://www.zeroknowledges.com/services/) [Read the buyer guides](https://www.zeroknowledges.com/resources/) [Build a free security RFP →](https://www.zeroknowledges.com/tools/) [Compare web and API quotes →](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#compare-quotes)
+[View all cybersecurity services](https://www.zeroknowledges.com/services/) [Read the buyer guides](https://www.zeroknowledges.com/resources/) [Prepare a security RFP →](https://www.zeroknowledges.com/tools/) [Compare web and API quotes →](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#compare-quotes)
 
 Sample report / APP-01
 

@@ -9,11 +9,11 @@ Zero Knowledge Security Independent security consulting
 
 # Product security for SaaS teams
 
-We review web, API and AI applications. Our reports show you what could delay a release and how to verify each fix.
+We review web, API and AI applications so you can prioritize fixes before a release or an enterprise customer review.
 
 [Request a scoped quote](https://www.zeroknowledges.com/contact/) [Sample report](https://www.zeroknowledges.com/#sample-review)
 
-[View services](https://www.zeroknowledges.com/#services)
+[View services](https://www.zeroknowledges.com/#services) [Vendor information](https://www.zeroknowledges.com/engagement-process/#vendor-review)
 
 01 · Scope / Web and API
 
@@ -51,7 +51,7 @@ Work through recurring security themes with your engineering team in a dedicated
 
 [Workshop and engineering checklist](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
 
-[View all cybersecurity services](https://www.zeroknowledges.com/services/) [Read the buyer guides](https://www.zeroknowledges.com/resources/) [Build a free security RFP →](https://www.zeroknowledges.com/tools/) [Compare web and API quotes →](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#compare-quotes)
+[View all cybersecurity services](https://www.zeroknowledges.com/services/) [Read the buyer guides](https://www.zeroknowledges.com/resources/) [Prepare a security RFP →](https://www.zeroknowledges.com/tools/) [Compare web and API quotes →](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#compare-quotes)
 
 Sample report / APP-01
 
@@ -116,11 +116,11 @@ Zero Knowledge Security Bağımsız güvenlik danışmanlığı
 
 # SaaS ürünleri için güvenlik incelemeleri
 
-Web, API ve AI uygulamalarınızı inceliyoruz. Hangi bulguların yayını etkilediğini ve düzeltmeleri nasıl doğrulayacağınızı raporluyoruz.
+Web, API ve AI uygulamalarınızı inceliyor, ürün yayını veya kurumsal müşteri değerlendirmesi öncesinde hangi riskleri gidermeniz gerektiğini raporluyoruz.
 
 [Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/) [Örnek rapor](https://www.zeroknowledges.com/tr/#sample-review)
 
-[Hizmetleri inceleyin](https://www.zeroknowledges.com/tr/#hizmetler)
+[Hizmetleri inceleyin](https://www.zeroknowledges.com/tr/#hizmetler) [Tedarikçi bilgileri](https://www.zeroknowledges.com/tr/calisma-sureci/#vendor-review)
 
 01 · Kapsam / Web ve API
 
@@ -224,7 +224,7 @@ Teklife retest dâhilse kararlaştırdığımız düzeltmeleri kontrol ederiz. H
 
 - [15 sayfalık örnek rapor ve eylem kaydı](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#portfolio)
 
-- [Ücretsiz proje özeti ve teklif talebi oluşturucu](https://www.zeroknowledges.com/tr/araclar/)
+- [Proje özeti ve teklif talebi hazırlayın](https://www.zeroknowledges.com/tr/araclar/)
 
 - [Web ve API güvenlik incelemesi rehberi](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/)
 
@@ -510,6 +510,8 @@ Belirli bir tarihe kadar yanıt gerekiyorsa tarihi ve saat dilimini yazın. Proj
 
 Gizlilik sözleşmesi, tedarikçi anketi veya veri işleme gereksinimleriniz varsa proje özetinizde belirtin.
 
+[Tedarikçi bilgileri ve örnek teslimatlar](https://www.zeroknowledges.com/tr/calisma-sureci/#vendor-review)
+
 [Teklif ve çalışma sürecini inceleyin](https://www.zeroknowledges.com/tr/calisma-sureci/)
 
 ---
@@ -521,7 +523,7 @@ Language: tr
 
 Teklif istemeden önce ürün, güvenlik ve satın alma ekiplerinizle hangi sistemlerin inceleneceğini belirleyin. Raporu kimin kullanacağını ve hangi tarihe kadar hazır olması gerektiğini yazın.
 
-[Projenizi konuşalım](https://www.zeroknowledges.com/tr/iletisim/) [Teklif kontrol listesi](https://www.zeroknowledges.com/tr/calisma-sureci/#teklif) [Güvenlik incelemesi tekliflerini karşılaştırın](https://www.zeroknowledges.com/tr/calisma-sureci/#teklifleri-karsilastirin) [Proje özeti hazırlayın](https://www.zeroknowledges.com/tr/calisma-sureci/#project-brief)
+[Projenizi konuşalım](https://www.zeroknowledges.com/tr/iletisim/) [Teklif kontrol listesi](https://www.zeroknowledges.com/tr/calisma-sureci/#teklif) [Güvenlik incelemesi tekliflerini karşılaştırın](https://www.zeroknowledges.com/tr/calisma-sureci/#teklifleri-karsilastirin) [Tedarikçi değerlendirmesi](https://www.zeroknowledges.com/tr/calisma-sureci/#vendor-review) [Proje özeti hazırlayın](https://www.zeroknowledges.com/tr/calisma-sureci/#project-brief)
 
 ## Hangi hizmetle başlamalıyız?
 
@@ -568,6 +570,30 @@ Bulguları ilgili ekiplerle paylaşır, düzeltme önceliklerini ve sorumluları
 ### Retest ve kapanış
 
 Retest kapsamdaysa doğrulanan düzeltmeleri ve açık kalan işleri kaydederiz. Geçici erişimin kaldırılmasını ve kanıtların nasıl saklanacağını teyit ederiz.
+
+Satın alma
+
+## Tedarikçi değerlendirmesi
+
+İç onay için bu bölümü satın alma, güvenlik ve hukuk ekiplerinizle paylaşabilirsiniz.
+
+[Tedarik koşullarınızı iletin](https://www.zeroknowledges.com/tr/iletisim/)
+
+Sözleşme tarafı
+
+Zero Knowledge Teknoloji Anonim Şirketi · İstanbul, Türkiye
+
+[Şirket bilgileri ve profilleri](https://www.zeroknowledges.com/tr/hakkimizda/#company)
+
+Rapor ve kabul ölçütleri
+
+Kurgusal örnekte yönetici özetini ve bulgu kaydını inceleyin. Teklifte raporu kimlerin alacağını, müşterinizle hangi bilgileri paylaşabileceğinizi ve retest kapsamını netleştirin.
+
+[Örnek rapor ve eylem kaydı](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#portfolio)
+
+Gizlilik ve erişim
+
+İlk mesajınızda varsa NDA, tedarikçi anketi ve veri konumu şartlarını belirtin. Hassas bilgi paylaşmadan önce aktarım kanalını, kanıtların ne zaman silineceğini ve geçici erişimi kimin kaldıracağını birlikte belirleyelim.
 
 ## Yazılı teklifte neler bulunmalı?
 
@@ -916,6 +942,8 @@ If you need a reply by a specific date, include it and your time zone. We’ll r
 
 Mention any NDA, vendor questionnaire, or data-handling requirements in your brief so we can discuss them before kickoff.
 
+[Vendor information and sample deliverables](https://www.zeroknowledges.com/engagement-process/#vendor-review)
+
 [View the engagement process](https://www.zeroknowledges.com/engagement-process/)
 
 ---
@@ -939,9 +967,9 @@ Please keep credentials, confidential files, and sensitive incident details out 
 
 If you enable analytics from the footer, Google Analytics measures page use, form starts, clicks on email and phone links, and successful form submissions. The site removes query parameters from the page and referrer URLs it supplies to analytics. Analytics can identify visits from recognized ChatGPT, Claude, Gemini, Perplexity and Copilot referrals or tags. It records only the origin of external referrers. It also identifies the tagged LinkedIn campaign for the Turkish consulting page. Analytics records completed quote comparisons without the amounts. Inquiry events include the service category and may include the referring guide or tool path and clicks to open the form. Choosing to transfer a draft uses temporary tab storage. The form removes the stored copy on arrival. It sends the draft only when you submit. They exclude your name, email address, and message. The website stores your analytics choice in your browser. You can change it from the footer.
 
-## Hosting and 3D artwork
+## 3D artwork
 
-GitHub Pages hosts the website. When you select Play 3D scene, your browser loads the artwork and its supporting files from this website.
+When you select Play 3D scene, your browser loads the artwork and its supporting files from this website.
 
 ## Contact
 
@@ -961,9 +989,9 @@ Bu bildirimde proje taleplerinizi nasıl işlediğimizi, isteğe bağlı analiti
 
 Sayfanın altından analitiği etkinleştirirseniz Google Analytics sayfa kullanımını ölçer. Formu doldurmaya başlamanız, formu başarıyla göndermeniz ve e-posta ya da telefon bağlantılarına tıklamanız da ölçüme dâhildir. Site, ziyaret ettiğiniz sayfanın ve sizi yönlendiren sayfanın adreslerinden query parametrelerini kaldırdıktan sonra bu adresleri Google Analytics’e iletir. ChatGPT, Claude, Gemini, Perplexity ve Copilot yönlendirmeleri veya etiketleri tanınabilir. Harici yönlendirmelerde yalnızca kaynak site adresi kaydedilir. Türkçe danışmanlık sayfasına yönlendiren etiketli LinkedIn kampanyası tanınabilir. Tamamlanan teklif karşılaştırmaları tutarlar olmadan ölçülür. Forma geçiş tıklamaları, hizmet kategorisi ve yönlendiren rehber veya araç yolu ölçülebilir. Aktarmayı seçtiğiniz taslak geçici olarak sekmede saklanır. Form açıldığında geçici kopya silinir. Taslak yalnızca formu gönderdiğinizde iletilir. Adınız, e-posta adresiniz ve mesajınız bu ölçümlere dâhil edilmez. Analitik tercihiniz tarayıcınızda saklanır ve sayfanın altından değiştirilebilir.
 
-### Barındırma ve üç boyutlu görsel
+### Üç boyutlu görsel
 
-Site GitHub Pages üzerinde barındırılır. Üç boyutlu sahneyi oynatmayı seçtiğinizde tarayıcınız görseli ve ilgili dosyaları bu siteden yükler.
+Üç boyutlu sahneyi oynatmayı seçtiğinizde tarayıcınız görseli ve ilgili dosyaları bu siteden yükler.
 
 ### İletişim
 
@@ -1025,7 +1053,7 @@ Language: en
 
 Use this process to agree on scope, access and reporting with your engineering, security and procurement teams. Decide how you will verify fixes before work begins.
 
-[Discuss your project](https://www.zeroknowledges.com/contact/) [What to include in a proposal](https://www.zeroknowledges.com/engagement-process/#proposal) [Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes) [Prepare a brief](https://www.zeroknowledges.com/engagement-process/#project-brief)
+[Discuss your project](https://www.zeroknowledges.com/contact/) [What to include in a proposal](https://www.zeroknowledges.com/engagement-process/#proposal) [Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes) [Vendor assessment](https://www.zeroknowledges.com/engagement-process/#vendor-review) [Prepare a brief](https://www.zeroknowledges.com/engagement-process/#project-brief)
 
 ## Which engagement fits your decision?
 
@@ -1072,6 +1100,30 @@ Walk through the findings with stakeholders. Agree on priorities, identify remed
 ### Verification and closeout
 
 When follow-up is in scope, document the fixes reviewed and any remaining risk. Confirm access removal and evidence handling under the agreed terms.
+
+Procurement
+
+## Vendor assessment
+
+Share this section with procurement, security and legal teams before they approve the engagement.
+
+[Discuss vendor requirements](https://www.zeroknowledges.com/contact/)
+
+Contracting entity
+
+Zero Knowledge Teknoloji Anonim Şirketi · Istanbul, Türkiye
+
+[Company details and profiles](https://www.zeroknowledges.com/about/#company)
+
+Reporting and acceptance
+
+Use the fictional executive summary and findings log to assess the reporting format. Specify recipients, what you may share with customers and any retest coverage in the proposal.
+
+[Sample report and action log](https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio)
+
+Confidentiality and access
+
+Flag any NDA, supplier questionnaire or data location requirements in your first message. Before sharing sensitive material, agree with us on a transfer channel, when to delete evidence and who will revoke temporary access.
 
 ## What belongs in the statement of work
 

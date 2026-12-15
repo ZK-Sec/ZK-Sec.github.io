@@ -5,11 +5,11 @@ Zero Knowledge Security Bağımsız güvenlik danışmanlığı
 
 # SaaS ürünleri için güvenlik incelemeleri
 
-Web, API ve AI uygulamalarınızı inceliyoruz. Hangi bulguların yayını etkilediğini ve düzeltmeleri nasıl doğrulayacağınızı raporluyoruz.
+Web, API ve AI uygulamalarınızı inceliyor, ürün yayını veya kurumsal müşteri değerlendirmesi öncesinde hangi riskleri gidermeniz gerektiğini raporluyoruz.
 
 [Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/) [Örnek rapor](https://www.zeroknowledges.com/tr/#sample-review)
 
-[Hizmetleri inceleyin](https://www.zeroknowledges.com/tr/#hizmetler)
+[Hizmetleri inceleyin](https://www.zeroknowledges.com/tr/#hizmetler) [Tedarikçi bilgileri](https://www.zeroknowledges.com/tr/calisma-sureci/#vendor-review)
 
 01 · Kapsam / Web ve API
 
@@ -113,7 +113,7 @@ Teklife retest dâhilse kararlaştırdığımız düzeltmeleri kontrol ederiz. H
 
 - [15 sayfalık örnek rapor ve eylem kaydı](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#portfolio)
 
-- [Ücretsiz proje özeti ve teklif talebi oluşturucu](https://www.zeroknowledges.com/tr/araclar/)
+- [Proje özeti ve teklif talebi hazırlayın](https://www.zeroknowledges.com/tr/araclar/)
 
 - [Web ve API güvenlik incelemesi rehberi](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/)
 

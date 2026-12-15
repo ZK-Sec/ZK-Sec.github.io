@@ -5,7 +5,7 @@ Language: en
 
 Use this process to agree on scope, access and reporting with your engineering, security and procurement teams. Decide how you will verify fixes before work begins.
 
-[Discuss your project](https://www.zeroknowledges.com/contact/) [What to include in a proposal](https://www.zeroknowledges.com/engagement-process/#proposal) [Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes) [Prepare a brief](https://www.zeroknowledges.com/engagement-process/#project-brief)
+[Discuss your project](https://www.zeroknowledges.com/contact/) [What to include in a proposal](https://www.zeroknowledges.com/engagement-process/#proposal) [Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes) [Vendor assessment](https://www.zeroknowledges.com/engagement-process/#vendor-review) [Prepare a brief](https://www.zeroknowledges.com/engagement-process/#project-brief)
 
 ## Which engagement fits your decision?
 
@@ -52,6 +52,30 @@ Walk through the findings with stakeholders. Agree on priorities, identify remed
 ### Verification and closeout
 
 When follow-up is in scope, document the fixes reviewed and any remaining risk. Confirm access removal and evidence handling under the agreed terms.
+
+Procurement
+
+## Vendor assessment
+
+Share this section with procurement, security and legal teams before they approve the engagement.
+
+[Discuss vendor requirements](https://www.zeroknowledges.com/contact/)
+
+Contracting entity
+
+Zero Knowledge Teknoloji Anonim Şirketi · Istanbul, Türkiye
+
+[Company details and profiles](https://www.zeroknowledges.com/about/#company)
+
+Reporting and acceptance
+
+Use the fictional executive summary and findings log to assess the reporting format. Specify recipients, what you may share with customers and any retest coverage in the proposal.
+
+[Sample report and action log](https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio)
+
+Confidentiality and access
+
+Flag any NDA, supplier questionnaire or data location requirements in your first message. Before sharing sensitive material, agree with us on a transfer channel, when to delete evidence and who will revoke temporary access.
 
 ## What belongs in the statement of work
 

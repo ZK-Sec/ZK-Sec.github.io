@@ -5,7 +5,7 @@ Language: tr
 
 Teklif istemeden önce ürün, güvenlik ve satın alma ekiplerinizle hangi sistemlerin inceleneceğini belirleyin. Raporu kimin kullanacağını ve hangi tarihe kadar hazır olması gerektiğini yazın.
 
-[Projenizi konuşalım](https://www.zeroknowledges.com/tr/iletisim/) [Teklif kontrol listesi](https://www.zeroknowledges.com/tr/calisma-sureci/#teklif) [Güvenlik incelemesi tekliflerini karşılaştırın](https://www.zeroknowledges.com/tr/calisma-sureci/#teklifleri-karsilastirin) [Proje özeti hazırlayın](https://www.zeroknowledges.com/tr/calisma-sureci/#project-brief)
+[Projenizi konuşalım](https://www.zeroknowledges.com/tr/iletisim/) [Teklif kontrol listesi](https://www.zeroknowledges.com/tr/calisma-sureci/#teklif) [Güvenlik incelemesi tekliflerini karşılaştırın](https://www.zeroknowledges.com/tr/calisma-sureci/#teklifleri-karsilastirin) [Tedarikçi değerlendirmesi](https://www.zeroknowledges.com/tr/calisma-sureci/#vendor-review) [Proje özeti hazırlayın](https://www.zeroknowledges.com/tr/calisma-sureci/#project-brief)
 
 ## Hangi hizmetle başlamalıyız?
 
@@ -52,6 +52,30 @@ Bulguları ilgili ekiplerle paylaşır, düzeltme önceliklerini ve sorumluları
 ### Retest ve kapanış
 
 Retest kapsamdaysa doğrulanan düzeltmeleri ve açık kalan işleri kaydederiz. Geçici erişimin kaldırılmasını ve kanıtların nasıl saklanacağını teyit ederiz.
+
+Satın alma
+
+## Tedarikçi değerlendirmesi
+
+İç onay için bu bölümü satın alma, güvenlik ve hukuk ekiplerinizle paylaşabilirsiniz.
+
+[Tedarik koşullarınızı iletin](https://www.zeroknowledges.com/tr/iletisim/)
+
+Sözleşme tarafı
+
+Zero Knowledge Teknoloji Anonim Şirketi · İstanbul, Türkiye
+
+[Şirket bilgileri ve profilleri](https://www.zeroknowledges.com/tr/hakkimizda/#company)
+
+Rapor ve kabul ölçütleri
+
+Kurgusal örnekte yönetici özetini ve bulgu kaydını inceleyin. Teklifte raporu kimlerin alacağını, müşterinizle hangi bilgileri paylaşabileceğinizi ve retest kapsamını netleştirin.
+
+[Örnek rapor ve eylem kaydı](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/#portfolio)
+
+Gizlilik ve erişim
+
+İlk mesajınızda varsa NDA, tedarikçi anketi ve veri konumu şartlarını belirtin. Hassas bilgi paylaşmadan önce aktarım kanalını, kanıtların ne zaman silineceğini ve geçici erişimi kimin kaldıracağını birlikte belirleyelim.
 
 ## Yazılı teklifte neler bulunmalı?
 
