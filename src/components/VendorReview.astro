@@ -1,0 +1,42 @@
+---
+import { legalName } from '../lib/identity';
+import { sampleReport, turkishResourcePublications } from '../lib/resources';
+
+interface Props { lang: 'en' | 'tr' }
+const tr = Astro.props.lang === 'tr';
+const report = tr ? turkishResourcePublications.sampleReport.path : `/resources/${sampleReport.slug}/`;
+---
+<section class="section band" id="vendor-review" aria-labelledby="vendor-title">
+  <div class="wrap proposal-section">
+    <div>
+      <p class="eyebrow">{tr ? 'Satın alma' : 'Procurement'}</p>
+      <h2 id="vendor-title">{tr ? 'Tedarikçi değerlendirmesi' : 'Vendor assessment'}</h2>
+      <p class="lede">{tr
+        ? 'İç onay için bu bölümü satın alma, güvenlik ve hukuk ekiplerinizle paylaşabilirsiniz.'
+        : 'Share this section with procurement, security and legal teams before they approve the engagement.'}</p>
+      <a class="text-link" href={tr ? '/tr/iletisim/' : '/contact/'}>
+        {tr ? 'Tedarik koşullarınızı iletin' : 'Discuss vendor requirements'} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <dl class="proposal-checklist">
+      <div>
+        <dt>{tr ? 'Sözleşme tarafı' : 'Contracting entity'}</dt>
+        <dd><span lang="tr">{legalName}</span> · {tr ? 'İstanbul, Türkiye' : 'Istanbul, Türkiye'}</dd>
+        <dd><a href={tr ? '/tr/hakkimizda/#company' : '/about/#company'}>{tr ? 'Şirket bilgileri ve profilleri' : 'Company details and profiles'}</a></dd>
+      </div>
+      <div>
+        <dt>{tr ? 'Rapor ve kabul ölçütleri' : 'Reporting and acceptance'}</dt>
+        <dd>{tr
+          ? 'Kurgusal örnekte yönetici özetini ve bulgu kaydını inceleyin. Teklifte raporu kimlerin alacağını, müşterinizle hangi bilgileri paylaşabileceğinizi ve retest kapsamını netleştirin.'
+          : 'Use the fictional executive summary and findings log to assess the reporting format. Specify recipients, what you may share with customers and any retest coverage in the proposal.'}</dd>
+        <dd><a href={report + '#portfolio'}>{tr ? 'Örnek rapor ve eylem kaydı' : 'Sample report and action log'}</a></dd>
+      </div>
+      <div>
+        <dt>{tr ? 'Gizlilik ve erişim' : 'Confidentiality and access'}</dt>
+        <dd>{tr
+          ? 'İlk mesajınızda varsa NDA, tedarikçi anketi ve veri konumu şartlarını belirtin. Hassas bilgi paylaşmadan önce aktarım kanalını, kanıtların ne zaman silineceğini ve geçici erişimi kimin kaldıracağını birlikte belirleyelim.'
+          : 'Flag any NDA, supplier questionnaire or data location requirements in your first message. Before sharing sensitive material, agree with us on a transfer channel, when to delete evidence and who will revoke temporary access.'}</dd>
+      </div>
+    </dl>
+  </div>
+</section>

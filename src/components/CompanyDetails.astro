@@ -4,7 +4,7 @@ import { companyProfiles, legalName } from '../lib/identity';
 interface Props { lang: 'en' | 'tr' }
 const tr = Astro.props.lang === 'tr';
 ---
-<section class="section wrap proposal-section company-details">
+<section id="company" class="section wrap proposal-section company-details">
   <div>
     <h2>{tr ? 'Şirket bilgileri' : 'Company details'}</h2>
     <p>{tr

@@ -48,7 +48,7 @@ npm run test:e2e -- --config playwright.engagements.config.ts
 npm run test:e2e -- --config playwright.engagements.config.ts --browser webkit
 ```
 
-The Cloudflare Worker `zk-static-recovery` handles public static GETs on `www.zeroknowledges.com/*`. Keep the more specific `www.zeroknowledges.com/api/project-inquiry` route assigned to the contact Worker. The recovery Worker requests fresh HTML even when the browser has validators for a blank document. If Pages returns an empty 200, it requests the public file from the same repository's `gh-pages` branch without forwarding browser headers or query parameters. Restored responses carry `X-ZK-Recovery: gh-pages` and are never cached by the browser. If both copies fail, the Worker returns a non-cacheable 503.
+The Cloudflare Worker `zk-static-recovery` handles public static GETs on `www.zeroknowledges.com/*`. Keep the more specific `www.zeroknowledges.com/api/project-inquiry` route assigned to the contact Worker. The recovery Worker requests fresh HTML even when the browser has validators for a blank document. If Pages returns an empty 200, it requests the public file from the same repository's `gh-pages` branch without forwarding browser headers or query parameters. Restored responses carry `X-ZK-Recovery: backup` and are never cached by the browser. If both copies fail, the Worker returns a non-cacheable 503.
 
 The Pages workflow does not deploy Workers. Publish recovery code changes with `npx wrangler deploy --config workers/static/wrangler.jsonc`. Keep the route in fail-open mode for Worker quota exhaustion. To roll back, restore the previous Worker version or remove only its wildcard route. Verify the form endpoint and run `python3 scripts/check-live.py` against the published build.
 

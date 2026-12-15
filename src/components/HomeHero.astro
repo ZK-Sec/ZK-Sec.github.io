@@ -17,12 +17,15 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
   <div class="home-hero-copy">
     <p class="eyebrow"><span class="hero-brand">{brand}</span><span class="hero-category">{turkish ? 'Bağımsız güvenlik danışmanlığı' : 'Independent security consulting'}</span></p>
     <h1>{turkish ? <>SaaS ürünleri için<br />güvenlik<br />incelemeleri</> : <>Product security<br />for SaaS teams</>}<span aria-hidden="true">.</span></h1>
-    <p class="lede">{turkish ? 'Web, API ve AI uygulamalarınızı inceliyoruz. Hangi bulguların yayını etkilediğini ve düzeltmeleri nasıl doğrulayacağınızı raporluyoruz.' : 'We review web, API and AI applications. Our reports show you what could delay a release and how to verify each fix.'}</p>
+    <p class="lede">{turkish ? 'Web, API ve AI uygulamalarınızı inceliyor, ürün yayını veya kurumsal müşteri değerlendirmesi öncesinde hangi riskleri gidermeniz gerektiğini raporluyoruz.' : 'We review web, API and AI applications so you can prioritize fixes before a release or an enterprise customer review.'}</p>
     <div class="actions">
       <a class="button" href={turkish ? '/tr/iletisim/' : '/contact/'}>{turkish ? 'Teklif isteyin' : 'Request a scoped quote'} <span aria-hidden="true">→</span></a>
       <a class="text-link" href="#sample-review">{turkish ? 'Örnek rapor' : 'Sample report'} <span aria-hidden="true">↓</span></a>
     </div>
-    <a class="hero-services" href={turkish ? '#hizmetler' : '#services'}>{turkish ? 'Hizmetleri inceleyin' : 'View services'} <span aria-hidden="true">↓</span></a>
+    <div class="hero-links">
+      <a class="hero-services" href={turkish ? '#hizmetler' : '#services'}>{turkish ? 'Hizmetleri inceleyin' : 'View services'} <span aria-hidden="true">↓</span></a>
+      <a class="hero-services" href={turkish ? '/tr/calisma-sureci/#vendor-review' : '/engagement-process/#vendor-review'}>{turkish ? 'Tedarikçi bilgileri' : 'Vendor information'} <span aria-hidden="true">→</span></a>
+    </div>
   </div>
   <figure class="section-drawing">
     <div class="drawing-stage">

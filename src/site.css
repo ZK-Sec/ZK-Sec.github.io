@@ -152,6 +152,7 @@ main { padding-top: max(88px, calc(var(--anchor-offset, 100px) - 12px)); }
 .home-hero .actions { margin-top: 2rem; gap: 1.65rem; }
 .home-hero .actions .text-link { color: var(--ink); }
 .home-hero .button { min-height: 52px; gap: 1.25rem; padding-inline: 1.3rem; }
+.hero-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
 .hero-services { display: inline-flex; gap: .55rem; align-items: center; min-height: 44px; font-size: .93rem; color: var(--text-muted); margin-top: .5rem; }
 .section-drawing { margin: 0 0 0 2%; }
 .drawing-stage { position: relative; }

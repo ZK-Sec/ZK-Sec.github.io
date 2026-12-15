@@ -1,4 +1,5 @@
 ---
+import VendorReview from '../../../components/VendorReview.astro';
 import Site from '../../../layouts/Site.astro';
 import GuideBrief from '../../../components/GuideBrief.astro';
 import { offers } from '../../../lib/offers';
@@ -40,6 +41,7 @@ const brief = [
         <a class="button" href="/tr/iletisim/">Projenizi konuşalım</a>
         <a class="text-link" href="#teklif">Teklif kontrol listesi <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="#teklifleri-karsilastirin">Güvenlik incelemesi tekliflerini karşılaştırın <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#vendor-review">Tedarikçi değerlendirmesi <span aria-hidden="true">↓</span></a>
         <a class="text-link" href="#project-brief">Proje özeti hazırlayın <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -66,6 +68,7 @@ const brief = [
       </ol>
     </div>
   </section>
+  <VendorReview lang="tr" />
   <section class="section wrap proposal-section" id="teklif">
     <div>
       <h2>Yazılı teklifte neler bulunmalı?</h2>

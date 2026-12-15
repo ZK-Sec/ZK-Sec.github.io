@@ -45,7 +45,7 @@ export default {
           for (const key of ['etag', 'last-modified', 'age', 'expires']) headers.delete(key);
           headers.set('Content-Type', types[ext]);
           headers.set('Cache-Control', 'no-store');
-          headers.set('X-ZK-Recovery', 'gh-pages');
+          headers.set('X-ZK-Recovery', 'backup');
           return new Response(bytes, { headers });
         }
       }
