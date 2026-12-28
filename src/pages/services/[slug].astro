@@ -45,6 +45,15 @@ const inquiryLabel = service.inquiryLabel;
     <div class:list={['wrap', { split: related.length > 0 }]}>
       <div>
         <h2>Scope</h2><p>{service.scope}</p>
+        {service.slug === 'security-training' && <>
+          <h2>Role-based security training examples</h2>
+          <ul>
+            <li>Support agents decide which customer records they can share and when to escalate a request.</li>
+            <li>Developers use a fictional change request to document the expected permissions for a new feature.</li>
+            <li>Engineering managers review a <a href="/resources/security-fix-verification-checklist/">fix verification record</a> and decide whether the evidence supports release.</li>
+          </ul>
+          <p>Give each group a second scenario after the session. Compare the decisions with a scoring guide agreed in advance, then repeat missed decisions in a team exercise.</p>
+        </>}
         {guide && <a class="text-link" href={`/resources/${guide.slug}/`}>{guide.title} <span aria-hidden="true">→</span></a>}
       </div>
       {related.length > 0 && <div>

@@ -52,7 +52,7 @@ const proposal = [
   <section class="section wrap proposal-section">
     <div>
       <h2>Which engagement fits your decision?</h2>
-      <p class="lede">Compare the scope and deliverables for the work you need to plan.</p>
+      <p class="lede"><a href="/engagements/">Compare the four engagements</a> and check what each provider needs to price the work.</p>
     </div>
     <dl class="proposal-checklist">
       {offers.map(({ slug, title }) => (
@@ -70,6 +70,12 @@ const proposal = [
         {stages.map(({ title, detail }) => <li><h3>{title}</h3><p>{detail}</p></li>)}
       </ol>
     </div>
+  </section>
+  <section class="section wrap prose">
+    <h2>Security checks in the procurement process</h2>
+    <p>Before shortlisting a supplier, have the product owner document the systems involved and the data the supplier will see. Ask each bidder to mark exclusions on the same brief.</p>
+    <p>Before issuing a purchase order, agree on who can approve access, where evidence will be stored and which deliverables trigger acceptance. For a hosted service, attach the <a href="/resources/cloud-security-review-checklist/">cloud review checklist</a>. For an assistant that acts on a user’s behalf, include the <a href="/resources/ai-application-security-review-checklist/">AI agent approval criteria</a>.</p>
+    <p>At closeout, reconcile the report with the brief. If a promised environment was unavailable, record who will arrange follow-up and whether it is covered by the original fee.</p>
   </section>
   <VendorReview lang="en" />
   <section class="section wrap proposal-section" id="proposal">

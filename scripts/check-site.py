@@ -319,6 +319,15 @@ if args.require_contact_form:
     contact_page = pages.get(ROOT / "contact" / "index.html")
     assert contact_page and contact_page.contact_configured, "The release must include a configured contact form"
 
+# The two directory URLs appeared as missing in Search Console. Keep their
+# localized comparison pages and links to/from each service in the release.
+for directory in ("/engagements/", "/tr/hizmetler/"):
+    assert directory in site_links, f"Missing service directory: {directory}"
+    children = {path for path in site_links if path.startswith(directory) and path != directory}
+    assert children and children <= site_links[directory], f"Incomplete directory: {directory}"
+    for child in children:
+        assert directory in site_links[child], f"{child} has no link back to {directory}"
+
 reachable = set()
 pending = ["/"]
 while pending:

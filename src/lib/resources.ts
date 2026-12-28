@@ -30,7 +30,7 @@ export const turkishResourcePublications = {
   sampleReport: { path: '/tr/ornek-guvenlik-inceleme-raporu/', publishedOn: '2026-12-11T14:32:52Z', updatedOn: editorialUpdate },
 } as const;
 
-export const aiGuideUpdatedOn = '2026-12-13T16:52:44Z';
+export const checklistUpdate = '2026-12-28T18:56:00Z';
 
 export const aiGuideReferences = [
   { title: 'NIST Generative Artificial Intelligence Profile', href: 'https://doi.org/10.6028/NIST.AI.600-1' },
@@ -217,7 +217,7 @@ export const verificationGuide = {
 
 export const sampleReport = {
   slug: 'sample-security-review-summary',
-  updatedOn: editorialUpdate,
+  updatedOn: checklistUpdate,
   publishedOn: firstPublication,
   seoTitle: 'Sample Security Review Executive Summary',
   title: 'Sample security review executive summary',

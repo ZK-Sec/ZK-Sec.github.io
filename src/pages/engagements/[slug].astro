@@ -26,7 +26,7 @@ const guide = scopingGuides.find(({ engagement: slug }) => slug === offer.slug);
   <ServiceSchema title={offer.title} description={offer.description} engagement={{ serviceType: offer.serviceType, inquiry }} />
   <section class="section page-intro">
     <div class="wrap">
-      <Breadcrumbs trail={[{ title: 'Services', path: '/services/' }]} current={offer.title} />
+      <Breadcrumbs trail={[{ title: 'Engagements', path: '/engagements/' }]} current={offer.title} />
       <div class="engagement-intro">
         <div>
           <h1>{offer.title}</h1>

@@ -4,7 +4,7 @@ import GuideAttribution from '../../components/GuideAttribution.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import GuideBrief from '../../components/GuideBrief.astro';
 import AiReleaseExample from '../../components/AiReleaseExample.astro';
-import { aiGuideLanguageAlternates, aiGuideUpdatedOn, customerEvidenceGuide, exposureGuideLanguageAlternates, guides, resourceSocialImage, sampleReport, verificationGuide, workshopGuideLanguageAlternates } from '../../lib/resources';
+import { aiGuideLanguageAlternates, checklistUpdate, customerEvidenceGuide, exposureGuideLanguageAlternates, guides, resourceSocialImage, sampleReport, verificationGuide, workshopGuideLanguageAlternates } from '../../lib/resources';
 import { offers } from '../../lib/offers';
 import { services } from '../../lib/services';
 
@@ -22,7 +22,8 @@ export function getStaticPaths() {
 
 const { guide, engagement, serviceHref, contactHref } = Astro.props;
 const isAiGuide = Astro.url.pathname === aiGuideLanguageAlternates.en;
-const updatedOn = isAiGuide ? aiGuideUpdatedOn : '2026-12-13T18:09:22Z';
+const isCloudGuide = guide.slug === 'cloud-security-review-checklist';
+const updatedOn = isAiGuide || isCloudGuide || guide.slug === verificationGuide.slug ? checklistUpdate : '2026-12-13T18:09:22Z';
 const languageAlternates = [aiGuideLanguageAlternates, exposureGuideLanguageAlternates, workshopGuideLanguageAlternates]
   .find(({ en }) => Astro.url.pathname === en);
 ---
@@ -36,8 +37,29 @@ const languageAlternates = [aiGuideLanguageAlternates, exposureGuideLanguageAlte
       <a class="text-link guide-jump" href="#project-brief">Jump to the project brief <span aria-hidden="true">↓</span></a>
     </div>
     <div class="prose">
+      {isCloudGuide && <section>
+        <h2>Cloud security audit checklist for one workload</h2>
+        <p>Use one row per control in your evidence register. Record the workload, reviewer, evidence date and decision. A policy alone cannot establish what happened in a particular environment.</p>
+        <ol>
+          <li><strong>Inventory.</strong> Match the AWS account, Azure subscription or Google Cloud project to an owner and a data classification. Flag shared services that the application depends on.</li>
+          <li><strong>Access.</strong> Ask the identity owner for a dated review of administrator roles, service identities and expiring exceptions. Record the next review date.</li>
+          <li><strong>Data handling.</strong> Have the data owner confirm approved storage locations, retention periods and who manages the encryption keys for backups.</li>
+          <li><strong>Monitoring.</strong> Ask operations to show a redacted record of a routine change, the team that received the notification and its acknowledgement.</li>
+          <li><strong>Recovery.</strong> Compare the latest restore exercise with the agreed recovery time and acceptable data loss. Record any gap and a date for the next exercise.</li>
+        </ol>
+        <p>For example, if the team has a four-hour recovery target and the last restore took six hours, record a two-hour gap. Keep the item open until the service owner reviews the next exercise or explicitly accepts the exception. Use the <a href="/resources/security-fix-verification-checklist/">fix verification checklist</a> to document the outcome.</p>
+      </section>}
+      {guide.slug === verificationGuide.slug && <section>
+        <h2>When can a reviewer close a finding?</h2>
+        <p>Suppose a change covers the customer portal but the original finding also covered the mobile API. Record the portal evidence and leave the API decision pending. List the missing build, owner and next review date in the <a href="/resources/sample-security-review-summary/#portfolio">sample action register</a>.</p>
+        <p>For infrastructure changes, carry over the workload identifier and recovery target from the <a href="/resources/cloud-security-review-checklist/">cloud assessment checklist</a>.</p>
+      </section>}
       {guide.sections.map(({ title, text }) => <section><h2>{title}</h2><p>{text}</p></section>)}
       {isAiGuide && <>
+        <h2>What should an AI agent security review include?</h2>
+        <p>For each tool, record the business action, permitted role, data source, approval owner and evidence of the final result. Separate permission to draft from permission to publish.</p>
+        <p>For example, a support agent can prepare a refund request. A named approver confirms the amount and recipient. If either changes, the team should require a new approval. Before launch, retain a redacted example of the approved request and the corresponding transaction record.</p>
+        <p>When the assistant writes through an existing API, include that workflow in the <a href="/resources/web-api-security-review-scope/">API review scope</a>. Use the <a href="/resources/security-fix-verification-checklist/">retest record</a> for outstanding release conditions.</p>
         <h2>How to budget for an AI application review</h2>
         <p>Ask for a base quote for one workflow, such as a read-only document assistant. Request separate prices for additional data sources, tools that change records, additional user roles and a review after a model update. Distinguish provider usage fees from reviewer time.</p>
         <a class="text-link" href="/tools/#ai">Check AI release readiness →</a>
