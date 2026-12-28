@@ -20,6 +20,8 @@ The sample reports contain fictional scenarios. For current fees, scope and veri
 - [Zero Knowledge Security hakkında](https://www.zeroknowledges.com/tr/hakkimizda/): Founder background and public disclosure acknowledgments in Turkish.
 - [Mithat Gögebakan – Founder Profile](https://www.zeroknowledges.com/mithat-gogebakan/): Application security research and academic citations.
 - [Mithat Gögebakan – Kurucu profili](https://www.zeroknowledges.com/tr/mithat-gogebakan/): Uygulama güvenliği araştırmaları ve akademik atıflar.
+- [Compare engagements](https://www.zeroknowledges.com/engagements/): Inputs and deliverables for four product security services.
+- [Hizmet karşılaştırması](https://www.zeroknowledges.com/tr/hizmetler/): Teklif hazırlığı ve hizmet çıktıları.
 - [Service catalog](https://www.zeroknowledges.com/services/): Overview of defined engagements and consulting services.
 - [Türkçe siber güvenlik danışmanlığı](https://www.zeroknowledges.com/tr/): Turkish-language overview of independent web, API, and AI security reviews for SaaS teams worldwide.
 - [Türkçe iletişim](https://www.zeroknowledges.com/tr/iletisim/): Submit a Turkish-language project inquiry.

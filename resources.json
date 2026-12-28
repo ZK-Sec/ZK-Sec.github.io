@@ -298,7 +298,7 @@
         "@id": "https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/#article",
         "headline": "AI application security checklist before launch",
         "datePublished": "2026-12-09T09:38:04Z",
-        "dateModified": "2026-12-13T16:52:44Z",
+        "dateModified": "2026-12-28T18:56:00Z",
         "isPartOf": {
           "@id": "https://www.zeroknowledges.com/#website"
         },
@@ -334,7 +334,7 @@
         "@id": "https://www.zeroknowledges.com/resources/cloud-security-review-checklist/#article",
         "headline": "Cloud security assessment checklist for SaaS teams",
         "datePublished": "2026-12-09T09:38:04Z",
-        "dateModified": "2026-12-13T18:09:22Z",
+        "dateModified": "2026-12-28T18:56:00Z",
         "isPartOf": {
           "@id": "https://www.zeroknowledges.com/#website"
         },
@@ -414,7 +414,7 @@
         "@id": "https://www.zeroknowledges.com/resources/sample-security-review-summary/#article",
         "headline": "Sample security review executive summary",
         "datePublished": "2026-12-09T09:38:04Z",
-        "dateModified": "2026-12-13T15:38:22Z",
+        "dateModified": "2026-12-28T18:56:00Z",
         "isPartOf": {
           "@id": "https://www.zeroknowledges.com/#website"
         },
@@ -481,7 +481,7 @@
         "@id": "https://www.zeroknowledges.com/resources/security-fix-verification-checklist/#article",
         "headline": "How to verify security fixes before release",
         "datePublished": "2026-12-09T09:38:04Z",
-        "dateModified": "2026-12-13T18:09:22Z",
+        "dateModified": "2026-12-28T18:56:00Z",
         "isPartOf": {
           "@id": "https://www.zeroknowledges.com/#website"
         },

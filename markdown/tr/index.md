@@ -47,7 +47,7 @@ Sık karşılaştığınız web ve API güvenliği sorunlarını ekibinizle birl
 
 [Uygulamalı atölye ve ekip kontrol listesi](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
 
-[Kapsam rehberlerini inceleyin](https://www.zeroknowledges.com/tr/#rehberler) [Tüm hizmetler (İngilizce)](https://www.zeroknowledges.com/services/)
+[Hizmetleri karşılaştırın →](https://www.zeroknowledges.com/tr/hizmetler/) [Kapsam rehberlerini inceleyin](https://www.zeroknowledges.com/tr/#rehberler) [Tüm hizmetler (İngilizce)](https://www.zeroknowledges.com/services/)
 
 Örnek rapor / APP-01
 

@@ -19,6 +19,16 @@ Build practical security skills through role-based training for employees and te
 
 Agree on the roles, decisions, and systems the training should cover. Use realistic examples from an approved training environment and give each audience a checklist for the decisions they own.
 
+## Role-based security training examples
+
+- Support agents decide which customer records they can share and when to escalate a request.
+
+- Developers use a fictional change request to document the expected permissions for a new feature.
+
+- Engineering managers review a [fix verification record](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/) and decide whether the evidence supports release.
+
+Give each group a second scenario after the session. Compare the decisions with a scoring guide agreed in advance, then repeat missed decisions in a team exercise.
+
 [How to scope a secure development workshop](https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/)
 
 ## Related services

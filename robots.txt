@@ -1,5 +1,8 @@
 # Public pages are open to web search and AI retrieval crawlers.
 User-agent: *
 Allow: /
+# Form submissions and obsolete email obfuscation URLs do not serve documents.
+Disallow: /api/project-inquiry
+Disallow: /cdn-cgi/l/email-protection
 
 Sitemap: https://www.zeroknowledges.com/sitemap.xml

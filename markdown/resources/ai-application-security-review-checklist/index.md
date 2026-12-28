@@ -5,7 +5,7 @@ Language: en
 
 Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 28, 2026
 
 [Jump to the project brief](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/#project-brief)
 
@@ -28,6 +28,14 @@ Agree on who approves the release, which controls require verification, and how 
 ## Define what would trigger another review
 
 Tie the launch decision to the version of the workflow, its data access rules, and the tools it can use. Ask the release owner to revisit the decision if the app gets a new tool, starts handling a new data category, or moves from internal users to customers.
+
+## What should an AI agent security review include?
+
+For each tool, record the business action, permitted role, data source, approval owner and evidence of the final result. Separate permission to draft from permission to publish.
+
+For example, a support agent can prepare a refund request. A named approver confirms the amount and recipient. If either changes, the team should require a new approval. Before launch, retain a redacted example of the approved request and the corresponding transaction record.
+
+When the assistant writes through an existing API, include that workflow in the [API review scope](https://www.zeroknowledges.com/resources/web-api-security-review-scope/) . Use the [retest record](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/) for outstanding release conditions.
 
 ## How to budget for an AI application review
 

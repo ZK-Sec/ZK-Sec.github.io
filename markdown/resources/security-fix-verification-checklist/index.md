@@ -5,9 +5,15 @@ Language: en
 
 Plan a security retest, link fixes to original findings, and record what the evidence supports before approving a release.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 28, 2026
 
 [Jump to the project brief](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/#project-brief)
+
+## When can a reviewer close a finding?
+
+Suppose a change covers the customer portal but the original finding also covered the mobile API. Record the portal evidence and leave the API decision pending. List the missing build, owner and next review date in the [sample action register](https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio) .
+
+For infrastructure changes, carry over the workload identifier and recovery target from the [cloud assessment checklist](https://www.zeroknowledges.com/resources/cloud-security-review-checklist/) .
 
 ## Pick the findings that affect the release
 

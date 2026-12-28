@@ -158,7 +158,7 @@ Sık karşılaştığınız web ve API güvenliği sorunlarını ekibinizle birl
 
 [Uygulamalı atölye ve ekip kontrol listesi](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
 
-[Kapsam rehberlerini inceleyin](https://www.zeroknowledges.com/tr/#rehberler) [Tüm hizmetler (İngilizce)](https://www.zeroknowledges.com/services/)
+[Hizmetleri karşılaştırın →](https://www.zeroknowledges.com/tr/hizmetler/) [Kapsam rehberlerini inceleyin](https://www.zeroknowledges.com/tr/#rehberler) [Tüm hizmetler (İngilizce)](https://www.zeroknowledges.com/services/)
 
 Örnek rapor / APP-01
 
@@ -257,6 +257,132 @@ Dünyanın farklı ülkelerindeki SaaS ekipleriyle uzaktan çalışıyoruz. Proj
 İncelenecek ürünü ve hedef tarihinizi paylaşın. Kapsamı ve takvimi görüşmek için size e-postayla yanıt verelim.
 
 [Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/) E-posta ile iletişime geçin
+
+---
+
+Canonical: https://www.zeroknowledges.com/engagements/
+Language: en
+
+# Compare SaaS security engagements
+
+Start with the decision your team needs to make. For each engagement, check what to include in a quote request and what your team will receive.
+
+Before a release or enterprise deal
+
+## [Web & API Security Review →](https://www.zeroknowledges.com/engagements/application-security-review/)
+
+### For the quote
+
+Share the application or API, approximate scope, relevant user roles, and the release or customer deadline.
+
+### Expected outcome
+
+Prioritized remediation plan
+
+After a migration or acquisition
+
+## [External Attack Surface Management →](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### For the quote
+
+Share the company domains or business units in scope, recent changes, and whether you need a baseline or recurring monitoring.
+
+### Expected outcome
+
+Asset and exposure register
+
+Before an AI feature goes live
+
+## [AI Application Security Review →](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+### For the quote
+
+Describe the feature, intended users, kinds of data it handles, integrations, and planned release date.
+
+### Expected outcome
+
+AI release-readiness checklist
+
+When findings keep recurring
+
+## [Secure Development Workshop →](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
+
+### For the quote
+
+Share the audience size, engineering roles, preferred format, and the recurring security issues you want to address.
+
+### Expected outcome
+
+Workshop and engineering checklist
+
+## When two reviews overlap
+
+For a document assistant inside a customer portal, assign user roles and API permissions to the web review. Assign document access and approvals for assistant actions to the AI review. Ask for one shared setup cost and a separate verification price for each workstream.
+
+[Compare quotes](https://www.zeroknowledges.com/tools/) [Procurement steps →](https://www.zeroknowledges.com/engagement-process/)
+
+---
+
+Canonical: https://www.zeroknowledges.com/tr/hizmetler/
+Language: tr
+
+# Ürün güvenliği hizmetlerini karşılaştırın
+
+Önce hangi kararı vermeniz gerektiğini belirleyin. Her hizmet için teklif öncesinde paylaşacağınız bilgileri ve teslim alacağınız çıktıyı aşağıda bulabilirsiniz.
+
+Yeni sürüm veya müşteri değerlendirmesi öncesinde
+
+## [Web & API Security Review →](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/)
+
+### Teklif için
+
+Test edilecek uygulamayı veya API’yi, kritik iş akışlarını, yaklaşık rol sayısını ve varsa hedef tarihi belirtin.
+
+### Beklenen çıktı
+
+Öncelik sırasına göre düzeltme planı
+
+Altyapı değişikliği veya şirket satın alımı sonrasında
+
+## [External Attack Surface Management →](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
+### Teklif için
+
+İlgili iş birimlerini, bildiğiniz alan adlarını ve son değişiklikleri listeleyin. Tek seferlik inceleme mi yoksa düzenli izleme mi istediğinizi belirtin.
+
+### Beklenen çıktı
+
+Varlık envanteri ve risk kaydı
+
+Bir AI özelliğini kullanıma açmadan önce
+
+## [AI Application Security Review →](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
+
+### Teklif için
+
+İş akışını, hedef kullanıcıları, veri türlerini, bağlı araçları ve yayın tarihinizi özetleyin.
+
+### Beklenen çıktı
+
+Yayın öncesi kontrol listesi
+
+Aynı güvenlik sorunları tekrarladığında
+
+## [Secure Development Workshop →](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
+
+### Teklif için
+
+Katılımcıların sayısını, görevlerini, tercih ettiğiniz oturum biçimini ve üzerinde durmak istediğiniz güvenlik konularını paylaşın.
+
+### Beklenen çıktı
+
+Uygulamalı atölye ve ekip kontrol listesi
+
+## Birden fazla hizmet gerekiyorsa
+
+Örneğin bir müşteri portalına belge asistanı ekliyorsanız kullanıcı rolleri ve API izinlerini web incelemesine, asistanın erişebildiği belgeleri ve onay gerektiren işlemleri yapay zekâ incelemesine dahil edin. Ortak hazırlık ve yeniden test bedellerini teklifte ayrı ayrı isteyin.
+
+[Teklifleri karşılaştırın](https://www.zeroknowledges.com/tr/araclar/) [Satın alma adımları →](https://www.zeroknowledges.com/tr/calisma-sureci/)
 
 ---
 
@@ -740,6 +866,8 @@ Work through recurring security themes with your engineering team in a dedicated
 
 [Workshop and engineering checklist](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
 
+[Compare scope and deliverables for all four engagements →](https://www.zeroknowledges.com/engagements/)
+
 ### Does your customer need a report?
 
 Confirm which systems the report must cover, the format your customer requires and the delivery date. Agree on what you can share before the review begins.
@@ -1057,7 +1185,7 @@ Use this process to agree on scope, access and reporting with your engineering, 
 
 ## Which engagement fits your decision?
 
-Compare the scope and deliverables for the work you need to plan.
+[Compare the four engagements](https://www.zeroknowledges.com/engagements/) and check what each provider needs to price the work.
 
 [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/)
 
@@ -1100,6 +1228,14 @@ Walk through the findings with stakeholders. Agree on priorities, identify remed
 ### Verification and closeout
 
 When follow-up is in scope, document the fixes reviewed and any remaining risk. Confirm access removal and evidence handling under the agreed terms.
+
+## Security checks in the procurement process
+
+Before shortlisting a supplier, have the product owner document the systems involved and the data the supplier will see. Ask each bidder to mark exclusions on the same brief.
+
+Before issuing a purchase order, agree on who can approve access, where evidence will be stored and which deliverables trigger acceptance. For a hosted service, attach the [cloud review checklist](https://www.zeroknowledges.com/resources/cloud-security-review-checklist/) . For an assistant that acts on a user’s behalf, include the [AI agent approval criteria](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/) .
+
+At closeout, reconcile the report with the brief. If a promised environment was unavailable, record who will arrange follow-up and whether it is covered by the original fee.
 
 Procurement
 
@@ -1725,6 +1861,16 @@ Build practical security skills through role-based training for employees and te
 ## Scope
 
 Agree on the roles, decisions, and systems the training should cover. Use realistic examples from an approved training environment and give each audience a checklist for the decisions they own.
+
+## Role-based security training examples
+
+- Support agents decide which customer records they can share and when to escalate a request.
+
+- Developers use a fictional change request to document the expected permissions for a new feature.
+
+- Engineering managers review a [fix verification record](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/) and decide whether the evidence supports release.
+
+Give each group a second scenario after the session. Compare the decisions with a scoring guide agreed in advance, then repeat missed decisions in a team exercise.
 
 [How to scope a secure development workshop](https://www.zeroknowledges.com/resources/secure-development-workshop-scoping/)
 
@@ -3454,7 +3600,7 @@ Language: en
 
 Scope a security review for one AI feature by documenting data flows, tool permissions, and release decisions.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 28, 2026
 
 [Jump to the project brief](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/#project-brief)
 
@@ -3477,6 +3623,14 @@ Agree on who approves the release, which controls require verification, and how 
 ## Define what would trigger another review
 
 Tie the launch decision to the version of the workflow, its data access rules, and the tools it can use. Ask the release owner to revisit the decision if the app gets a new tool, starts handling a new data category, or moves from internal users to customers.
+
+## What should an AI agent security review include?
+
+For each tool, record the business action, permitted role, data source, approval owner and evidence of the final result. Separate permission to draft from permission to publish.
+
+For example, a support agent can prepare a refund request. A named approver confirms the amount and recipient. If either changes, the team should require a new approval. Before launch, retain a redacted example of the approved request and the corresponding transaction record.
+
+When the assistant writes through an existing API, include that workflow in the [API review scope](https://www.zeroknowledges.com/resources/web-api-security-review-scope/) . Use the [retest record](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/) for outstanding release conditions.
 
 ## How to budget for an AI application review
 
@@ -3537,9 +3691,25 @@ Language: en
 
 Prepare for an AWS, Azure or Google Cloud security review. Assign owners, define workload boundaries and agree on evidence and remediation priorities.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 28, 2026
 
 [Jump to the project brief](https://www.zeroknowledges.com/resources/cloud-security-review-checklist/#project-brief)
+
+## Cloud security audit checklist for one workload
+
+Use one row per control in your evidence register. Record the workload, reviewer, evidence date and decision. A policy alone cannot establish what happened in a particular environment.
+
+- Inventory. Match the AWS account, Azure subscription or Google Cloud project to an owner and a data classification. Flag shared services that the application depends on.
+
+- Access. Ask the identity owner for a dated review of administrator roles, service identities and expiring exceptions. Record the next review date.
+
+- Data handling. Have the data owner confirm approved storage locations, retention periods and who manages the encryption keys for backups.
+
+- Monitoring. Ask operations to show a redacted record of a routine change, the team that received the notification and its acknowledgement.
+
+- Recovery. Compare the latest restore exercise with the agreed recovery time and acceptable data loss. Record any gap and a date for the next exercise.
+
+For example, if the team has a four-hour recovery target and the last restore took six hours, record a two-hour gap. Keep the item open until the service owner reviews the next exercise or explicitly accepts the exception. Use the [fix verification checklist](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/) to document the outcome.
 
 ## Write down what the review covers
 
@@ -3663,7 +3833,13 @@ Language: en
 
 A fictional SaaS release is on hold. Follow two open findings from the initial observations to the decision record. Download the full review or a separate one-page customer summary.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 28, 2026
+
+## Cybersecurity executive summary example
+
+“We recommend delaying the customer pilot. Product engineering has a proposed fix for workspace access, but the reviewer still needs to confirm it in the release build. Operations must assign an owner for administrative alerts before wider rollout.”
+
+This fictional example separates the immediate release decision from later work. For a customer request, [confirm what evidence the recipient needs](https://www.zeroknowledges.com/resources/customer-security-review-evidence/) before sharing a report.
 
 ZKS / WS-26-12 · v1.0
 
@@ -4176,9 +4352,15 @@ Language: en
 
 Plan a security retest, link fixes to original findings, and record what the evidence supports before approving a release.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 28, 2026
 
 [Jump to the project brief](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/#project-brief)
+
+## When can a reviewer close a finding?
+
+Suppose a change covers the customer portal but the original finding also covered the mobile API. Record the portal evidence and leave the API decision pending. List the missing build, owner and next review date in the [sample action register](https://www.zeroknowledges.com/resources/sample-security-review-summary/#portfolio) .
+
+For infrastructure changes, carry over the workload identifier and recovery target from the [cloud assessment checklist](https://www.zeroknowledges.com/resources/cloud-security-review-checklist/) .
 
 ## Pick the findings that affect the release
 

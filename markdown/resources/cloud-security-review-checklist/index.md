@@ -5,9 +5,25 @@ Language: en
 
 Prepare for an AWS, Azure or Google Cloud security review. Assign owners, define workload boundaries and agree on evidence and remediation priorities.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 28, 2026
 
 [Jump to the project brief](https://www.zeroknowledges.com/resources/cloud-security-review-checklist/#project-brief)
+
+## Cloud security audit checklist for one workload
+
+Use one row per control in your evidence register. Record the workload, reviewer, evidence date and decision. A policy alone cannot establish what happened in a particular environment.
+
+- Inventory. Match the AWS account, Azure subscription or Google Cloud project to an owner and a data classification. Flag shared services that the application depends on.
+
+- Access. Ask the identity owner for a dated review of administrator roles, service identities and expiring exceptions. Record the next review date.
+
+- Data handling. Have the data owner confirm approved storage locations, retention periods and who manages the encryption keys for backups.
+
+- Monitoring. Ask operations to show a redacted record of a routine change, the team that received the notification and its acknowledgement.
+
+- Recovery. Compare the latest restore exercise with the agreed recovery time and acceptable data loss. Record any gap and a date for the next exercise.
+
+For example, if the team has a four-hour recovery target and the last restore took six hours, record a two-hour gap. Keep the item open until the service owner reviews the next exercise or explicitly accepts the exception. Use the [fix verification checklist](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/) to document the outcome.
 
 ## Write down what the review covers
 

@@ -39,6 +39,8 @@ Work through recurring security themes with your engineering team in a dedicated
 
 [Workshop and engineering checklist](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
 
+[Compare scope and deliverables for all four engagements →](https://www.zeroknowledges.com/engagements/)
+
 ### Does your customer need a report?
 
 Confirm which systems the report must cover, the format your customer requires and the delivery date. Agree on what you can share before the review begins.

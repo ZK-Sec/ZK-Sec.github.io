@@ -5,7 +5,13 @@ Language: en
 
 A fictional SaaS release is on hold. Follow two open findings from the initial observations to the decision record. Download the full review or a separate one-page customer summary.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 28, 2026
+
+## Cybersecurity executive summary example
+
+“We recommend delaying the customer pilot. Product engineering has a proposed fix for workspace access, but the reviewer still needs to confirm it in the release build. Operations must assign an owner for administrative alerts before wider rollout.”
+
+This fictional example separates the immediate release decision from later work. For a customer request, [confirm what evidence the recipient needs](https://www.zeroknowledges.com/resources/customer-security-review-evidence/) before sharing a report.
 
 ZKS / WS-26-12 · v1.0
 

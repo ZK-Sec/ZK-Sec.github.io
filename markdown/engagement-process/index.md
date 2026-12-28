@@ -9,7 +9,7 @@ Use this process to agree on scope, access and reporting with your engineering, 
 
 ## Which engagement fits your decision?
 
-Compare the scope and deliverables for the work you need to plan.
+[Compare the four engagements](https://www.zeroknowledges.com/engagements/) and check what each provider needs to price the work.
 
 [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/)
 
@@ -52,6 +52,14 @@ Walk through the findings with stakeholders. Agree on priorities, identify remed
 ### Verification and closeout
 
 When follow-up is in scope, document the fixes reviewed and any remaining risk. Confirm access removal and evidence handling under the agreed terms.
+
+## Security checks in the procurement process
+
+Before shortlisting a supplier, have the product owner document the systems involved and the data the supplier will see. Ask each bidder to mark exclusions on the same brief.
+
+Before issuing a purchase order, agree on who can approve access, where evidence will be stored and which deliverables trigger acceptance. For a hosted service, attach the [cloud review checklist](https://www.zeroknowledges.com/resources/cloud-security-review-checklist/) . For an assistant that acts on a user’s behalf, include the [AI agent approval criteria](https://www.zeroknowledges.com/resources/ai-application-security-review-checklist/) .
+
+At closeout, reconcile the report with the brief. If a promised environment was unavailable, record who will arrange follow-up and whether it is covered by the original fee.
 
 Procurement
 
