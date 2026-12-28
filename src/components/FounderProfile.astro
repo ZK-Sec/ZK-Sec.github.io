@@ -10,6 +10,15 @@ const description = turkish
 const title = turkish ? `${founder.name} – Kurucu profili` : `${founder.name} – Founder Profile`;
 const research = [
   {
+    title: 'Kanboard — CVE-2019-7324',
+    detail: turkish
+      ? 'Invicti’nin 2019 tarihli NS-19-001 bildirimi, Kanboard 1.2.7’deki yansıtılmış XSS açığının Netsparker güvenlik tarayıcısını test ederken Gögebakan tarafından keşfedildiğini belirtiyor.'
+      : 'Invicti’s 2019 advisory NS-19-001 credits Gögebakan with discovering reflected XSS in Kanboard 1.2.7 while testing the Netsparker web application security scanner.',
+    href: founder.kanboardAdvisory,
+    label: turkish ? 'Invicti güvenlik bildirimi' : 'Invicti security advisory',
+    secondary: { href: founder.kanboardCve, label: 'NVD · CVE-2019-7324' },
+  },
+  {
     title: 'CMS Made Simple',
     detail: turkish
       ? 'Gögebakan’ın 2017 tarihli güvenlik bildirimi, Diogo Miguel Reis Silva’nın Instituto Superior Técnico’da hazırladığı 2018 tarihli ZAP-ESUP yüksek lisans tezinde gerçek bir vaka olarak ele alındı.'
@@ -63,7 +72,7 @@ const schema = {
     worksFor: { '@id': new URL('/#organization', Astro.site).href },
     sameAs: [founder.profile, founder.disclosureCredit],
   },
-  citation: research.map(({ href }) => href),
+  citation: [...research.map(({ href }) => href), founder.kanboardCve],
 };
 ---
 <Site {lang} {title} {description} languageAlternates={founder.languageAlternates}>
@@ -84,9 +93,10 @@ const schema = {
   <section class="section band">
     <div class="wrap">
       <h2>{turkish ? 'Kamuya açık araştırma kayıtları' : 'Public research records'}</h2>
+      <p>{turkish ? 'Bu kayıtlar kurucunun kişisel araştırma geçmişine aittir; Zero Knowledge Security müşteri projeleri veya müşteri referansları değildir.' : 'These records document the founder’s individual research, not Zero Knowledge Security client engagements or endorsements.'}</p>
       <ul class="approach-list profile-grid" role="list">
-        {research.map(({ title, detail, href, label }) => (
-          <li><h3>{title}</h3><p>{detail}</p><a href={href}>{label}</a></li>
+        {research.map(({ title, detail, href, label, secondary }) => (
+          <li><h3>{title}</h3><p>{detail}</p><a href={href}>{label}</a>{secondary && <> · <a href={secondary.href}>{secondary.label}</a></>}</li>
         ))}
       </ul>
       <h2>{turkish ? 'Teknik yazılar' : 'Technical writing'}</h2>

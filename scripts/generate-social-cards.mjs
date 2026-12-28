@@ -109,14 +109,14 @@ try {
       file: new URL('../public/og-image.jpg', import.meta.url),
       title: 'Product security for SaaS teams',
       trigger: 'INDEPENDENT SECURITY CONSULTING',
-      result: 'Web, API, and AI application security reviews',
+      result: 'Web & API penetration testing · AI security reviews',
       siteCard: true,
     },
     {
       file: new URL('tr.jpg', directory),
       title: 'SaaS ürünleri için güvenlik incelemeleri',
       trigger: 'BAĞIMSIZ GÜVENLİK DANIŞMANLIĞI',
-      result: 'Web, API ve AI uygulamaları için güvenlik incelemeleri',
+      result: 'Web ve API sızma testleri · AI güvenlik incelemeleri',
       siteCard: true,
     },
     {

@@ -25,7 +25,7 @@ export const turkishOffers: Record<OfferId, TurkishOffer> = {
     searchContext: 'SaaS uygulamaları',
     trigger: 'Yeni sürüm veya müşteri değerlendirmesi öncesinde',
     result: 'Öncelik sırasına göre düzeltme planı',
-    description: 'Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.',
+    description: 'Web uygulamanız ve API’niz için bağımsız sızma testi yaparız. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.',
     fit: 'Yeni bir sürüm yayımlayacak, müşterisine bağımsız bir rapor sunacak veya erişim izinlerindeki değişiklikleri doğrulayacak SaaS ekipleri için uygundur.',
     brief: 'Test edilecek uygulamayı veya API’yi, kritik iş akışlarını, yaklaşık rol sayısını ve varsa hedef tarihi belirtin.',
     quoteFactors: 'Uygulama ve API sayısı, roller, ortamlar, raporun hedef kitlesi ve düzeltme sonrası retest ihtiyacı süreyi ve teklifi belirler.',

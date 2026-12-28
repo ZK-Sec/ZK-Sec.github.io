@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readdirSync } from 'node:fs';
-import { brand, companyProfiles, legalName } from '../src/lib/identity';
+import { brand, companyProfiles, founder, legalName, positioning } from '../src/lib/identity';
 import { offers } from '../src/lib/offers';
 
 test('company identity and engagement names stay consistent in both languages', async ({ page }) => {
@@ -73,3 +73,20 @@ for (const home of ['/', '/tr/']) {
     }
   });
 }
+
+test('the public positioning and research evidence match across both homepages', async ({ page }) => {
+  for (const [path, copy] of [['/', positioning], ['/tr/', positioning.tr]] as const) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', copy.description);
+    await expect(page.locator('.home-hero .lede')).toHaveText(copy.hero);
+    await expect(page.locator('.service-directory .lede')).toHaveText(copy.focus);
+    await expect(page.locator('.practice-overview a[href="' + founder.disclosureCredit + '"]')).toBeVisible();
+    await expect(page.locator('.practice-overview a[href="' + founder.fogBugzAcknowledgment + '"]')).toBeVisible();
+    await expect(page.locator('.footer-brand p')).toHaveText(copy.summary);
+  }
+  const company = await (await page.request.get('/company.json')).json();
+  expect(company.organization.description).toBe(positioning.description);
+  const llms = await (await page.request.get('/llms.txt')).text();
+  expect(llms).toContain(positioning.description);
+  expect(llms).toContain(positioning.focus);
+});

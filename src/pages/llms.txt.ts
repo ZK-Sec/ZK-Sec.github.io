@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { brand, founder, legalName, positioning } from '../lib/identity';
+import { brand, employeeCount, founder, legalName, positioning } from '../lib/identity';
 import { offers } from '../lib/offers';
 import { exposureGuideLanguageAlternates, resources, workshopGuideLanguageAlternates } from '../lib/resources';
 import { services, threatServices } from '../lib/services';
@@ -12,8 +12,9 @@ export const GET: APIRoute = ({ site }) => {
   const content = [
     `# ${brand}`,
     `> ${positioning.description}`,
+    positioning.focus,
     `${brand} was founded by ${founder.name}. Teams agree on scope, deliverables, access, and evidence handling before work begins.`,
-    `${brand} operates as ${legalName}, a company registered in Istanbul, Türkiye, serving clients worldwide.`,
+    `${brand} operates as ${legalName}, a company registered in Istanbul, Türkiye, serving clients worldwide. Company employee count: ${employeeCount}.`,
     'Markdown versions: use the text/markdown alternate link on each HTML page. The canonical HTML is the primary source.',
     'Full public text: ' + new URL('/llms-full.txt', site).href,
     'Machine-readable catalogs: ' + ['company','services','resources','reports'].map(name=>new URL('/'+name+'.json',site).href).join(' · '),
@@ -51,7 +52,7 @@ export const GET: APIRoute = ({ site }) => {
       link('Örnek güvenlik raporu ve yönetici özeti', '/tr/ornek-guvenlik-inceleme-raporu/', 'Illustrative SaaS release security review report in Turkish.'),
       ...resources.map(({ slug, title, description }) => link(title, `/resources/${slug}/`, description)),
     ].join('\n'),
-    '## Threat intelligence and monitoring',
+    '## Complementary threat intelligence and monitoring',
     threatServices.map(({ slug, title, description }) => link(title, `/services/${slug}/`, description)).join('\n'),
     '## Other consulting services',
     services.filter((service) => !threatServices.includes(service))

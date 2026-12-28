@@ -1,5 +1,5 @@
 ---
-import { priceSources } from '../lib/resources';
+import { europeanPriceSources, priceSources } from '../lib/resources';
 const tr = Astro.props.lang === 'tr';
 const rows = tr ? [
   'Web uygulaması için başlangıç fiyatı 500 ABD doları. Rol sayısı ve API kapsamı fiyatı etkiliyor. Yönetici ve teknik rapor listeleniyor.',
@@ -25,4 +25,10 @@ const rows = tr ? [
   <p>{tr
     ? 'Aynı iş için kaç rolün, hangi API’lerin, kaç tekrar testinin ve hangi raporların fiyata dahil olduğunu yazılı isteyin. Güncel koşulları yukarıdaki kaynaklardan kontrol edin.'
     : 'Before comparing totals, ask each provider to confirm the same roles, APIs, number of retests and report formats in writing. Check the linked sources for current terms.'}</p>
+  <h3>{tr ? 'Avrupa’dan üç ek fiyat örneği' : 'Three additional European pricing examples'}</h3>
+  <p>{tr ? '28 Aralık 2026 tarihinde incelenen kamuya açık sağlayıcı sayfaları. Fiyatlar farklı kapsamlara ait ilan edilen tutarlardır; piyasa ortalaması veya eşdeğer teklifler değildir.' : 'Public provider pages reviewed on 28 December 2026. These are advertised prices for different scopes, not a market average or equivalent quotes.'}</p>
+  <dl class="proposal-checklist">
+    {europeanPriceSources.map(({title,href,en,tr: turkish}) => <div><dt><a href={href}>{title} ↗</a></dt><dd>{tr ? turkish : en}</dd></div>)}
+  </dl>
+  <p>{tr ? 'KDV, rapor türü, API kapsamı, doğrulama ve varsa iş ortağı kullanımını iki teklifte de yazılı teyit edin. Fiyat veya test kalitesi bağımsız olarak doğrulanmamıştır.' : 'Confirm VAT, report format, API coverage, verification and any delivery partner in writing for both quotes. Negotiated prices and testing quality were not independently verified.'}</p>
 </section>
