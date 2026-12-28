@@ -5,7 +5,7 @@ Zero Knowledge Security Independent security consulting
 
 # Product security for SaaS teams
 
-We review web, API and AI applications so you can prioritize fixes before a release or an enterprise customer review.
+Web and API penetration testing and AI security reviews to prioritize fixes before a release or enterprise customer review.
 
 [Request a scoped quote](https://www.zeroknowledges.com/contact/) [Sample report](https://www.zeroknowledges.com/#sample-review)
 
@@ -15,6 +15,8 @@ We review web, API and AI applications so you can prioritize fixes before a rele
 
 ## Start with a defined engagement
 
+Our core work is web and API penetration testing and AI application security reviews. Exposure management and developer workshops support the wider product security lifecycle.
+
 ### [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/)
 
 ### Before a release or enterprise deal
@@ -22,14 +24,6 @@ We review web, API and AI applications so you can prioritize fixes before a rele
 Scope one application or API, including its important workflows, user roles, and release deadline.
 
 [Prioritized remediation plan](https://www.zeroknowledges.com/engagements/application-security-review/)
-
-### [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
-### After a migration or acquisition
-
-Confirm ownership across in-scope domains and public services. Set an optional cadence for reviewing material changes.
-
-[Asset and exposure register](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
 
 ### [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
 
@@ -39,6 +33,14 @@ Review where data moves and which actions an AI feature can take before it conne
 
 [AI release-readiness checklist](https://www.zeroknowledges.com/engagements/ai-security-review/)
 
+### [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### After a migration or acquisition
+
+Confirm ownership across in-scope domains and public services. Set an optional cadence for reviewing material changes.
+
+[Asset and exposure register](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
 ### [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
 
 ### When findings keep recurring
@@ -46,6 +48,8 @@ Review where data moves and which actions an AI feature can take before it conne
 Work through recurring security themes with your engineering team in a dedicated training environment.
 
 [Workshop and engineering checklist](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
+
+Scope customer data boundaries, role permissions and critical workflows around your release decision. [See the deliverables in a fictional sample report](https://www.zeroknowledges.com/resources/sample-security-review-summary/) .
 
 [View all cybersecurity services](https://www.zeroknowledges.com/services/) [Read the buyer guides](https://www.zeroknowledges.com/resources/) [Prepare a security RFP →](https://www.zeroknowledges.com/tools/) [Compare web and API quotes →](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#compare-quotes)
 
@@ -94,6 +98,8 @@ About Zero Knowledge Security
 Our founder, Mithat Gögebakan, managed third-party security assessments at Tricentis and held research and engineering leadership roles at Invicti.
 
 We work remotely and discuss scope in English or Turkish. Before work starts, we agree in writing on the systems in scope and how your team will share sensitive information.
+
+Verify the founder’s responsible disclosure work in the public [GitHub Bug Bounty record](https://bounty.github.com/researchers/mithatgogebakan.html) and [FogBugz acknowledgments](https://support.fogbugz.com/en-us/article/53596-reporting-security-issues-on-fogbugz) . These are personal research credits, not client endorsements.
 
 [About the company →](https://www.zeroknowledges.com/about/) [Explore the founder’s research](https://www.zeroknowledges.com/mithat-gogebakan/)
 

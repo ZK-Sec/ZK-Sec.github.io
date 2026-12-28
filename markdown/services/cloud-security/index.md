@@ -23,9 +23,9 @@ Confirm the accounts and workloads in scope. Agree how configuration evidence wi
 
 ## Related services
 
-- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
 - [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
 
 [How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
 

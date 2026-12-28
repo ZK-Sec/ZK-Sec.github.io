@@ -3,7 +3,7 @@ Language: tr
 
 # Zero Knowledge Security hakkında
 
-Zero Knowledge Security olarak SaaS ekiplerinin web, API ve AI uygulamalarını bağımsız olarak inceliyoruz. Dünyanın farklı ülkelerindeki ekiplerle uzaktan çalışıyoruz. Projenizin kapsamını Türkçe veya İngilizce görüşebiliriz.
+Zero Knowledge Security olarak SaaS ekipleri için bağımsız web ve API sızma testleri ile yapay zekâ uygulama güvenliği incelemeleri yürütüyoruz. Dünyanın farklı ülkelerindeki ekiplerle uzaktan çalışıyoruz. Projenizin kapsamını Türkçe veya İngilizce görüşebiliriz.
 
 [Hizmetleri inceleyin](https://www.zeroknowledges.com/tr/#hizmetler) [Çalışma sürecini inceleyin](https://www.zeroknowledges.com/tr/calisma-sureci/)
 
@@ -19,11 +19,15 @@ Mithat, uygulama güvenliği alanında mühendis ve araştırmacı olarak çalı
 
 Tedarikçi kaydı için ticari unvanımızı kullanabilirsiniz. Gizlilik sözleşmesi veya tedarikçi anketi gerekiyorsa ilk görüşmede bize bildirin.
 
-[LinkedIn şirket profili](https://www.linkedin.com/company/zero-knowledge-security/) [Clutch şirket profili](https://clutch.co/profile/zero-knowledge-security)
+[LinkedIn şirket profili](https://www.linkedin.com/company/zero-knowledge-security/) [Clutch şirket profili](https://clutch.co/profile/zero-knowledge-security) [TechBehemoths](https://techbehemoths.com/company/zero-knowledge-security) [Crunchbase](https://www.crunchbase.com/organization/zero-knowledge-security)
 
 Ticari unvan
 
 Zero Knowledge Teknoloji Anonim Şirketi
+
+Çalışan sayısı
+
+10
 
 Kayıt yeri
 

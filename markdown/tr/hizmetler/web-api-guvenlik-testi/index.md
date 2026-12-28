@@ -3,7 +3,7 @@ Language: tr
 
 # Web & API Security Review
 
-Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
+Web uygulamanız ve API’niz için bağımsız sızma testi yaparız. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
 
 [Kapsam görüşmesi isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=application-security-review)
 
@@ -61,7 +61,7 @@ Bulguları mühendislik ekibi için önceliklendiririz. Retest kapsamdaysa üzer
 
 Uygulama ve API sayısı, roller, ortamlar, raporun hedef kitlesi ve düzeltme sonrası retest ihtiyacı süreyi ve teklifi belirler.
 
-Tek web uygulamasının dar kapsamlı incelemesi için bütçe örneğimiz yaklaşık 5.000 ABD dolarıdır. Kesin fiyat ve tekrar testi koşulları yazılı teklifle belirlenir. [Üç sağlayıcının fiyat ve kapsam örneklerini inceleyin.](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#price-study)
+Tek web uygulamasının dar kapsamlı incelemesi için bütçe örneğimiz yaklaşık 5.000 ABD dolarıdır. Kesin fiyat ve tekrar testi koşulları yazılı teklifle belirlenir. [Sağlayıcıların fiyat ve kapsam örneklerini inceleyin.](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#price-study)
 
 ### Müşterimiz pentest raporu istiyor. Teklif isterken ne belirtmeliyiz?
 

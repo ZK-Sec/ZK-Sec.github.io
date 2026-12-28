@@ -5,7 +5,7 @@ Language: en
 
 Use this checklist before requesting a quote for a release, a customer security review, or an enterprise deal.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 28, 2026
 
 [Türkçe kapsam rehberini okuyun](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/)
 
@@ -44,6 +44,24 @@ Web application testing starts at US$5,000 per application including its own API
 We selected three pages that publicly quote web application work in US dollars. These are advertised prices. We did not verify negotiated fees or service quality. Different scopes make a market average misleading.
 
 Before comparing totals, ask each provider to confirm the same roles, APIs, number of retests and report formats in writing. Check the linked sources for current terms.
+
+### Three additional European pricing examples
+
+Public provider pages reviewed on 28 December 2026. These are advertised prices for different scopes, not a market average or equivalent quotes.
+
+[Europe Cyber-Safe ↗](https://cyber-safe.eu/services/penetration-testing/)
+
+From €4,450 plus VAT for a typical small web application or external test, fixed after scoping. The provider describes testing by a vetted partner.
+
+[CyberScore ↗](https://cyberscore.nl/en.html)
+
+€6,500 fixed for one web application with API, about three roles, 75 endpoints and one environment; retest is advertised as included.
+
+[SafetyBis ↗](https://www.safetybis.com/pentest/saas-penetration-testing/)
+
+SaaS testing starts at €3,500 for the core platform; role count, tenant types, API and SSO scope affect the price.
+
+Confirm VAT, report format, API coverage, verification and any delivery partner in writing for both quotes. Negotiated prices and testing quality were not independently verified.
 
 Use the [OWASP API Security Top 10](https://owasp.org/API-Security/) to discuss which API risks matter for this release. Ask the provider to specify the actual workflows covered.
 

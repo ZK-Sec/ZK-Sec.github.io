@@ -3,7 +3,7 @@ Language: en
 
 # Web & API Security Review
 
-Get an independent web application or API security review for your SaaS product, with prioritized findings and optional verification of agreed fixes.
+Get independent web application and API penetration testing for your SaaS product, with prioritized findings and optional verification of agreed fixes.
 
 [Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=application-security-review)
 
@@ -65,7 +65,7 @@ Share the application or API, approximate scope, relevant user roles, and the re
 
 We agree on the scope, target date, and reporting needs before issuing a proposal. Application size, number of roles and environments, and the extent of fix verification shape the quote.
 
-For one narrowly scoped web application, our planning example is about US$5,000. The written quote determines the actual fee and retest terms. [Compare three public pricing examples.](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#price-study)
+For one narrowly scoped web application, our planning example is about US$5,000. The written quote determines the actual fee and retest terms. [Compare public pricing and scope examples.](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#price-study)
 
 ### How do we share confidential information?
 

@@ -334,7 +334,7 @@
       "canonical": "https://www.zeroknowledges.com/engagements/application-security-review/",
       "language": "en",
       "title": "Web & API Security Review | Zero Knowledge Security",
-      "description": "Get an independent web application or API security review for your SaaS product, with prioritized findings and optional verification of agreed fixes.",
+      "description": "Get independent web application and API penetration testing for your SaaS product, with prioritized findings and optional verification of agreed fixes.",
       "markdown": "https://www.zeroknowledges.com/markdown/engagements/application-security-review/index.md",
       "alternates": {
         "x-default": "https://www.zeroknowledges.com/engagements/application-security-review/",
@@ -347,7 +347,7 @@
         "@id": "https://www.zeroknowledges.com/engagements/application-security-review/#service",
         "url": "https://www.zeroknowledges.com/engagements/application-security-review/",
         "name": "Web & API Security Review",
-        "description": "Get an independent web application or API security review for your SaaS product, with prioritized findings and optional verification of agreed fixes.",
+        "description": "Get independent web application and API penetration testing for your SaaS product, with prioritized findings and optional verification of agreed fixes.",
         "serviceOutput": [
           {
             "@type": "Thing",
@@ -365,58 +365,11 @@
         "provider": {
           "@id": "https://www.zeroknowledges.com/#organization"
         },
-        "serviceType": "Web application and API security testing",
+        "serviceType": "Web application and API penetration testing",
         "areaServed": "Worldwide",
         "availableChannel": {
           "@type": "ServiceChannel",
           "serviceUrl": "https://www.zeroknowledges.com/contact/?engagement=application-security-review",
-          "availableLanguage": [
-            "English",
-            "Turkish"
-          ]
-        }
-      }
-    },
-    {
-      "canonical": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
-      "language": "en",
-      "title": "External Attack Surface Management | Zero Knowledge Security",
-      "description": "Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.",
-      "markdown": "https://www.zeroknowledges.com/markdown/engagements/external-attack-surface-management/index.md",
-      "alternates": {
-        "x-default": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
-        "en": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
-        "tr": "https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/"
-      },
-      "service": {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "@id": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/#service",
-        "url": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
-        "name": "External Attack Surface Management",
-        "description": "Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.",
-        "serviceOutput": [
-          {
-            "@type": "Thing",
-            "name": "Inventory of in-scope internet-facing assets and known owners"
-          },
-          {
-            "@type": "Thing",
-            "name": "Prioritized exposure register with remediation recommendations"
-          },
-          {
-            "@type": "Thing",
-            "name": "Baseline report and a review with your security team"
-          }
-        ],
-        "provider": {
-          "@id": "https://www.zeroknowledges.com/#organization"
-        },
-        "serviceType": "Internet-facing asset inventory and exposure monitoring",
-        "areaServed": "Worldwide",
-        "availableChannel": {
-          "@type": "ServiceChannel",
-          "serviceUrl": "https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management",
           "availableLanguage": [
             "English",
             "Turkish"
@@ -464,6 +417,53 @@
         "availableChannel": {
           "@type": "ServiceChannel",
           "serviceUrl": "https://www.zeroknowledges.com/contact/?engagement=ai-security-review",
+          "availableLanguage": [
+            "English",
+            "Turkish"
+          ]
+        }
+      }
+    },
+    {
+      "canonical": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
+      "language": "en",
+      "title": "External Attack Surface Management | Zero Knowledge Security",
+      "description": "Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.",
+      "markdown": "https://www.zeroknowledges.com/markdown/engagements/external-attack-surface-management/index.md",
+      "alternates": {
+        "x-default": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
+        "en": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
+        "tr": "https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/"
+      },
+      "service": {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/#service",
+        "url": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/",
+        "name": "External Attack Surface Management",
+        "description": "Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.",
+        "serviceOutput": [
+          {
+            "@type": "Thing",
+            "name": "Inventory of in-scope internet-facing assets and known owners"
+          },
+          {
+            "@type": "Thing",
+            "name": "Prioritized exposure register with remediation recommendations"
+          },
+          {
+            "@type": "Thing",
+            "name": "Baseline report and a review with your security team"
+          }
+        ],
+        "provider": {
+          "@id": "https://www.zeroknowledges.com/#organization"
+        },
+        "serviceType": "Internet-facing asset inventory and exposure monitoring",
+        "areaServed": "Worldwide",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management",
           "availableLanguage": [
             "English",
             "Turkish"
@@ -522,7 +522,7 @@
       "canonical": "https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/",
       "language": "tr",
       "title": "Web & API Security Review — SaaS uygulamaları | Zero Knowledge Security",
-      "description": "Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.",
+      "description": "Web uygulamanız ve API’niz için bağımsız sızma testi yaparız. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.",
       "markdown": "https://www.zeroknowledges.com/markdown/tr/hizmetler/web-api-guvenlik-testi/index.md",
       "alternates": {
         "x-default": "https://www.zeroknowledges.com/engagements/application-security-review/",
@@ -535,7 +535,7 @@
         "@id": "https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/#service",
         "url": "https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/",
         "name": "Web & API Security Review",
-        "description": "Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.",
+        "description": "Web uygulamanız ve API’niz için bağımsız sızma testi yaparız. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.",
         "serviceOutput": [
           {
             "@type": "Thing",
@@ -553,7 +553,7 @@
         "provider": {
           "@id": "https://www.zeroknowledges.com/#organization"
         },
-        "serviceType": "Web application and API security testing",
+        "serviceType": "Web application and API penetration testing",
         "areaServed": "Worldwide",
         "availableChannel": {
           "@type": "ServiceChannel",

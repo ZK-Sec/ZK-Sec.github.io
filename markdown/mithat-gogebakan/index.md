@@ -11,6 +11,16 @@ Mithat Gögebakan is an application security researcher and the founder of Zero 
 
 ## Public research records
 
+These records document the founder’s individual research, not Zero Knowledge Security client engagements or endorsements.
+
+-
+
+### Kanboard — CVE-2019-7324
+
+Invicti’s 2019 advisory NS-19-001 credits Gögebakan with discovering reflected XSS in Kanboard 1.2.7 while testing the Netsparker web application security scanner.
+
+[Invicti security advisory](https://www.invicti.com/web-applications-advisories/ns-19-001-reflected-cross-site-scripting-in-kanboard) · [NVD · CVE-2019-7324](https://nvd.nist.gov/vuln/detail/CVE-2019-7324)
+
 -
 
 ### CMS Made Simple

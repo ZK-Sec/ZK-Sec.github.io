@@ -9,7 +9,7 @@ Zero Knowledge Security Independent security consulting
 
 # Product security for SaaS teams
 
-We review web, API and AI applications so you can prioritize fixes before a release or an enterprise customer review.
+Web and API penetration testing and AI security reviews to prioritize fixes before a release or enterprise customer review.
 
 [Request a scoped quote](https://www.zeroknowledges.com/contact/) [Sample report](https://www.zeroknowledges.com/#sample-review)
 
@@ -19,6 +19,8 @@ We review web, API and AI applications so you can prioritize fixes before a rele
 
 ## Start with a defined engagement
 
+Our core work is web and API penetration testing and AI application security reviews. Exposure management and developer workshops support the wider product security lifecycle.
+
 ### [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/)
 
 ### Before a release or enterprise deal
@@ -26,14 +28,6 @@ We review web, API and AI applications so you can prioritize fixes before a rele
 Scope one application or API, including its important workflows, user roles, and release deadline.
 
 [Prioritized remediation plan](https://www.zeroknowledges.com/engagements/application-security-review/)
-
-### [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
-### After a migration or acquisition
-
-Confirm ownership across in-scope domains and public services. Set an optional cadence for reviewing material changes.
-
-[Asset and exposure register](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
 
 ### [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
 
@@ -43,6 +37,14 @@ Review where data moves and which actions an AI feature can take before it conne
 
 [AI release-readiness checklist](https://www.zeroknowledges.com/engagements/ai-security-review/)
 
+### [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### After a migration or acquisition
+
+Confirm ownership across in-scope domains and public services. Set an optional cadence for reviewing material changes.
+
+[Asset and exposure register](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
 ### [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
 
 ### When findings keep recurring
@@ -50,6 +52,8 @@ Review where data moves and which actions an AI feature can take before it conne
 Work through recurring security themes with your engineering team in a dedicated training environment.
 
 [Workshop and engineering checklist](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
+
+Scope customer data boundaries, role permissions and critical workflows around your release decision. [See the deliverables in a fictional sample report](https://www.zeroknowledges.com/resources/sample-security-review-summary/) .
 
 [View all cybersecurity services](https://www.zeroknowledges.com/services/) [Read the buyer guides](https://www.zeroknowledges.com/resources/) [Prepare a security RFP →](https://www.zeroknowledges.com/tools/) [Compare web and API quotes →](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#compare-quotes)
 
@@ -99,6 +103,8 @@ Our founder, Mithat Gögebakan, managed third-party security assessments at Tric
 
 We work remotely and discuss scope in English or Turkish. Before work starts, we agree in writing on the systems in scope and how your team will share sensitive information.
 
+Verify the founder’s responsible disclosure work in the public [GitHub Bug Bounty record](https://bounty.github.com/researchers/mithatgogebakan.html) and [FogBugz acknowledgments](https://support.fogbugz.com/en-us/article/53596-reporting-security-issues-on-fogbugz) . These are personal research credits, not client endorsements.
+
 [About the company →](https://www.zeroknowledges.com/about/) [Explore the founder’s research](https://www.zeroknowledges.com/mithat-gogebakan/)
 
 ## Scope your next security review
@@ -116,7 +122,7 @@ Zero Knowledge Security Bağımsız güvenlik danışmanlığı
 
 # SaaS ürünleri için güvenlik incelemeleri
 
-Web, API ve AI uygulamalarınızı inceliyor, ürün yayını veya kurumsal müşteri değerlendirmesi öncesinde hangi riskleri gidermeniz gerektiğini raporluyoruz.
+Yeni sürüm veya kurumsal müşteri değerlendirmesi öncesinde web ve API sızma testleri ve yapay zekâ güvenlik incelemeleriyle düzeltmeleri önceliklendirin.
 
 [Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/) [Örnek rapor](https://www.zeroknowledges.com/tr/#sample-review)
 
@@ -126,21 +132,15 @@ Web, API ve AI uygulamalarınızı inceliyor, ürün yayını veya kurumsal mü�
 
 ## Ürün güvenliği hizmetleri
 
+Ana uzmanlığımız web ve API sızma testleri ile yapay zekâ uygulama güvenliği incelemeleri. Saldırı yüzeyi yönetimi ve geliştirici atölyeleri ürün güvenliği sürecini destekler.
+
 ### [Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/)
 
 ### Yeni sürüm veya müşteri değerlendirmesi öncesinde
 
-Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
+Web uygulamanız ve API’niz için bağımsız sızma testi yaparız. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
 
 [Öncelik sırasına göre düzeltme planı](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/)
-
-### [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
-
-### Altyapı değişikliği veya şirket satın alımı sonrasında
-
-İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.
-
-[Varlık envanteri ve risk kaydı](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
 
 ### [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
 
@@ -150,6 +150,14 @@ LLM tabanlı asistanınızın hangi belgelere erişebildiğini ve bağlı araçl
 
 [Yayın öncesi kontrol listesi](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
 
+### [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
+### Altyapı değişikliği veya şirket satın alımı sonrasında
+
+İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.
+
+[Varlık envanteri ve risk kaydı](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
 ### [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
 
 ### Aynı güvenlik sorunları tekrarladığında
@@ -157,6 +165,8 @@ LLM tabanlı asistanınızın hangi belgelere erişebildiğini ve bağlı araçl
 Sık karşılaştığınız web ve API güvenliği sorunlarını ekibinizle birlikte ele alırız. Tasarım, code review ve sürüm onayı için bir kontrol listesi hazırlarız.
 
 [Uygulamalı atölye ve ekip kontrol listesi](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
+
+Yayına çıkış kararınızı desteklemek için müşteri verisi sınırlarını, erişim yetkilerini ve kritik iş akışlarını birlikte kapsamlandırıyoruz. [Kurgusal örnek raporda teslimat biçimini görün](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/) .
 
 [Hizmetleri karşılaştırın →](https://www.zeroknowledges.com/tr/hizmetler/) [Kapsam rehberlerini inceleyin](https://www.zeroknowledges.com/tr/#rehberler) [Tüm hizmetler (İngilizce)](https://www.zeroknowledges.com/services/)
 
@@ -250,7 +260,9 @@ Kurucumuz Mithat Gögebakan, Tricentis’te bağımsız güvenlik incelemelerini
 
 Dünyanın farklı ülkelerindeki SaaS ekipleriyle uzaktan çalışıyoruz. Projenizin kapsamını Türkçe veya İngilizce görüşebiliriz.
 
-[Şirketimizi ve kurucumuzu tanıyın](https://www.zeroknowledges.com/tr/hakkimizda/)
+Kurucumuzun sorumlu bildirimlerini [GitHub Bug Bounty kaydından](https://bounty.github.com/researchers/mithatgogebakan.html) ve [FogBugz bildirim kayıtlarından](https://support.fogbugz.com/en-us/article/53596-reporting-security-issues-on-fogbugz) doğrulayabilirsiniz. Bunlar kişisel araştırma kayıtlarıdır, müşteri referansı değildir.
+
+[Şirket hakkında →](https://www.zeroknowledges.com/tr/hakkimizda/) [Kurucunun araştırmalarını inceleyin →](https://www.zeroknowledges.com/tr/mithat-gogebakan/)
 
 ## İncelemenizi birlikte planlayalım
 
@@ -267,6 +279,8 @@ Language: en
 
 Start with the decision your team needs to make. For each engagement, check what to include in a quote request and what your team will receive.
 
+Our core work is web and API penetration testing and AI application security reviews. Exposure management and developer workshops support the wider product security lifecycle.
+
 Before a release or enterprise deal
 
 ## [Web & API Security Review →](https://www.zeroknowledges.com/engagements/application-security-review/)
@@ -279,18 +293,6 @@ Share the application or API, approximate scope, relevant user roles, and the re
 
 Prioritized remediation plan
 
-After a migration or acquisition
-
-## [External Attack Surface Management →](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
-### For the quote
-
-Share the company domains or business units in scope, recent changes, and whether you need a baseline or recurring monitoring.
-
-### Expected outcome
-
-Asset and exposure register
-
 Before an AI feature goes live
 
 ## [AI Application Security Review →](https://www.zeroknowledges.com/engagements/ai-security-review/)
@@ -302,6 +304,18 @@ Describe the feature, intended users, kinds of data it handles, integrations, an
 ### Expected outcome
 
 AI release-readiness checklist
+
+After a migration or acquisition
+
+## [External Attack Surface Management →](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### For the quote
+
+Share the company domains or business units in scope, recent changes, and whether you need a baseline or recurring monitoring.
+
+### Expected outcome
+
+Asset and exposure register
 
 When findings keep recurring
 
@@ -330,6 +344,8 @@ Language: tr
 
 Önce hangi kararı vermeniz gerektiğini belirleyin. Her hizmet için teklif öncesinde paylaşacağınız bilgileri ve teslim alacağınız çıktıyı aşağıda bulabilirsiniz.
 
+Ana uzmanlığımız web ve API sızma testleri ile yapay zekâ uygulama güvenliği incelemeleri. Saldırı yüzeyi yönetimi ve geliştirici atölyeleri ürün güvenliği sürecini destekler.
+
 Yeni sürüm veya müşteri değerlendirmesi öncesinde
 
 ## [Web & API Security Review →](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/)
@@ -342,18 +358,6 @@ Test edilecek uygulamayı veya API’yi, kritik iş akışlarını, yaklaşık r
 
 Öncelik sırasına göre düzeltme planı
 
-Altyapı değişikliği veya şirket satın alımı sonrasında
-
-## [External Attack Surface Management →](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
-
-### Teklif için
-
-İlgili iş birimlerini, bildiğiniz alan adlarını ve son değişiklikleri listeleyin. Tek seferlik inceleme mi yoksa düzenli izleme mi istediğinizi belirtin.
-
-### Beklenen çıktı
-
-Varlık envanteri ve risk kaydı
-
 Bir AI özelliğini kullanıma açmadan önce
 
 ## [AI Application Security Review →](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
@@ -365,6 +369,18 @@ Bir AI özelliğini kullanıma açmadan önce
 ### Beklenen çıktı
 
 Yayın öncesi kontrol listesi
+
+Altyapı değişikliği veya şirket satın alımı sonrasında
+
+## [External Attack Surface Management →](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
+### Teklif için
+
+İlgili iş birimlerini, bildiğiniz alan adlarını ve son değişiklikleri listeleyin. Tek seferlik inceleme mi yoksa düzenli izleme mi istediğinizi belirtin.
+
+### Beklenen çıktı
+
+Varlık envanteri ve risk kaydı
 
 Aynı güvenlik sorunları tekrarladığında
 
@@ -521,7 +537,7 @@ Language: tr
 
 # Zero Knowledge Security hakkında
 
-Zero Knowledge Security olarak SaaS ekiplerinin web, API ve AI uygulamalarını bağımsız olarak inceliyoruz. Dünyanın farklı ülkelerindeki ekiplerle uzaktan çalışıyoruz. Projenizin kapsamını Türkçe veya İngilizce görüşebiliriz.
+Zero Knowledge Security olarak SaaS ekipleri için bağımsız web ve API sızma testleri ile yapay zekâ uygulama güvenliği incelemeleri yürütüyoruz. Dünyanın farklı ülkelerindeki ekiplerle uzaktan çalışıyoruz. Projenizin kapsamını Türkçe veya İngilizce görüşebiliriz.
 
 [Hizmetleri inceleyin](https://www.zeroknowledges.com/tr/#hizmetler) [Çalışma sürecini inceleyin](https://www.zeroknowledges.com/tr/calisma-sureci/)
 
@@ -537,11 +553,15 @@ Mithat, uygulama güvenliği alanında mühendis ve araştırmacı olarak çalı
 
 Tedarikçi kaydı için ticari unvanımızı kullanabilirsiniz. Gizlilik sözleşmesi veya tedarikçi anketi gerekiyorsa ilk görüşmede bize bildirin.
 
-[LinkedIn şirket profili](https://www.linkedin.com/company/zero-knowledge-security/) [Clutch şirket profili](https://clutch.co/profile/zero-knowledge-security)
+[LinkedIn şirket profili](https://www.linkedin.com/company/zero-knowledge-security/) [Clutch şirket profili](https://clutch.co/profile/zero-knowledge-security) [TechBehemoths](https://techbehemoths.com/company/zero-knowledge-security) [Crunchbase](https://www.crunchbase.com/organization/zero-knowledge-security)
 
 Ticari unvan
 
 Zero Knowledge Teknoloji Anonim Şirketi
+
+Çalışan sayısı
+
+10
 
 Kayıt yeri
 
@@ -659,13 +679,13 @@ Amacınıza en uygun hizmeti seçip kapsamını inceleyin.
 
 Kritik web ve API iş akışlarını bir müşteri değerlendirmesi veya ürün yayını öncesinde doğrulamak.
 
-[External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
-
-Altyapı değişikliğinden veya bir şirket satın aldıktan sonra internete açık servisleri ve sorumlu ekipleri belirlemek.
-
 [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
 
 Belgelere erişen veya bağlı araçlarla işlem yapan bir AI özelliğinin yayın koşullarını belirlemek.
+
+[External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
+Altyapı değişikliğinden veya bir şirket satın aldıktan sonra internete açık servisleri ve sorumlu ekipleri belirlemek.
 
 [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
 
@@ -830,7 +850,7 @@ Language: en
 
 # Cybersecurity services
 
-Start with a product security review, an exposure assessment or a workshop. For broader needs, explore our monitoring and consulting services.
+Our core work is web and API penetration testing and AI application security reviews. Exposure management and developer workshops support the wider product security lifecycle. Broader consulting and monitoring are scoped separately.
 
 ## Defined engagements
 
@@ -842,14 +862,6 @@ Scope one application or API, including its important workflows, user roles, and
 
 [Prioritized remediation plan](https://www.zeroknowledges.com/engagements/application-security-review/)
 
-### [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
-### After a migration or acquisition
-
-Confirm ownership across in-scope domains and public services. Set an optional cadence for reviewing material changes.
-
-[Asset and exposure register](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
 ### [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
 
 ### Before an AI feature goes live
@@ -857,6 +869,14 @@ Confirm ownership across in-scope domains and public services. Set an optional c
 Review where data moves and which actions an AI feature can take before it connects to production systems.
 
 [AI release-readiness checklist](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+### [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### After a migration or acquisition
+
+Confirm ownership across in-scope domains and public services. Set an optional cadence for reviewing material changes.
+
+[Asset and exposure register](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
 
 ### [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
 
@@ -874,7 +894,7 @@ Confirm which systems the report must cover, the format your customer requires a
 
 [See a sample report](https://www.zeroknowledges.com/resources/sample-security-review-summary/) [Review procurement steps](https://www.zeroknowledges.com/engagement-process/)
 
-## Threat intelligence and monitoring
+## Complementary threat intelligence and monitoring
 
 Choose based on what you need to decide. Threat intelligence helps prioritize defensive work. Digital risk monitoring identifies public signals tied to your brand. A detection readiness review assesses how your team collects, triages, and escalates alerts.
 
@@ -898,7 +918,7 @@ Assess whether your logging, alerts, and escalation procedures cover the threats
 
 To inventory your internet-facing assets and confirm ownership, see [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/) .
 
-## Security consulting
+## Additional security consulting
 
 -
 
@@ -955,7 +975,7 @@ Language: en
 
 # About Zero Knowledge Security
 
-Zero Knowledge Security is an independent product security consulting practice founded by Mithat Gögebakan. We help SaaS teams assess web, API, and AI applications before a release or enterprise customer review.
+Zero Knowledge Security is an independent product security consulting practice founded by Mithat Gögebakan. We help SaaS teams prepare for releases and enterprise customer reviews through independent web and API penetration testing and AI application security reviews.
 
 [Explore our services](https://www.zeroknowledges.com/services/) [See how engagements work](https://www.zeroknowledges.com/engagement-process/)
 
@@ -971,11 +991,15 @@ Mithat’s background spans application security engineering, security research,
 
 Use our registered name for vendor onboarding. Let us know about any NDA or supplier questionnaire when you request a proposal.
 
-[Company profile on LinkedIn](https://www.linkedin.com/company/zero-knowledge-security/) [Company profile on Clutch](https://clutch.co/profile/zero-knowledge-security)
+[Company profile on LinkedIn](https://www.linkedin.com/company/zero-knowledge-security/) [Company profile on Clutch](https://clutch.co/profile/zero-knowledge-security) [TechBehemoths](https://techbehemoths.com/company/zero-knowledge-security) [Crunchbase](https://www.crunchbase.com/organization/zero-knowledge-security)
 
 Registered name
 
 Zero Knowledge Teknoloji Anonim Şirketi
+
+Employees
+
+10
 
 Registered in
 
@@ -1191,13 +1215,13 @@ Use this process to agree on scope, access and reporting with your engineering, 
 
 Validate critical web and API workflows before a release or enterprise customer assessment.
 
-[External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
-Confirm which internet-facing assets you own after an acquisition or infrastructure migration.
-
 [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
 
 Set release criteria for an AI feature that uses private documents or acts through connected tools.
+
+[External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+Confirm which internet-facing assets you own after an acquisition or infrastructure migration.
 
 [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
 
@@ -1392,6 +1416,16 @@ Mithat Gögebakan is an application security researcher and the founder of Zero 
 
 ## Public research records
 
+These records document the founder’s individual research, not Zero Knowledge Security client engagements or endorsements.
+
+-
+
+### Kanboard — CVE-2019-7324
+
+Invicti’s 2019 advisory NS-19-001 credits Gögebakan with discovering reflected XSS in Kanboard 1.2.7 while testing the Netsparker web application security scanner.
+
+[Invicti security advisory](https://www.invicti.com/web-applications-advisories/ns-19-001-reflected-cross-site-scripting-in-kanboard) · [NVD · CVE-2019-7324](https://nvd.nist.gov/vuln/detail/CVE-2019-7324)
+
 -
 
 ### CMS Made Simple
@@ -1442,6 +1476,16 @@ Mithat Gögebakan, uygulama güvenliği araştırmacısı ve Zero Knowledge Secu
 [LinkedIn](https://cz.linkedin.com/in/mgogebakan/en) [Şirket hakkında](https://www.zeroknowledges.com/tr/hakkimizda/)
 
 ## Kamuya açık araştırma kayıtları
+
+Bu kayıtlar kurucunun kişisel araştırma geçmişine aittir; Zero Knowledge Security müşteri projeleri veya müşteri referansları değildir.
+
+-
+
+### Kanboard — CVE-2019-7324
+
+Invicti’nin 2019 tarihli NS-19-001 bildirimi, Kanboard 1.2.7’deki yansıtılmış XSS açığının Netsparker güvenlik tarayıcısını test ederken Gögebakan tarafından keşfedildiğini belirtiyor.
+
+[Invicti güvenlik bildirimi](https://www.invicti.com/web-applications-advisories/ns-19-001-reflected-cross-site-scripting-in-kanboard) · [NVD · CVE-2019-7324](https://nvd.nist.gov/vuln/detail/CVE-2019-7324)
 
 -
 
@@ -1729,9 +1773,9 @@ Confirm the accounts and workloads in scope. Agree how configuration evidence wi
 
 ## Related services
 
-- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
 - [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
 
 [How we scope and deliver the work](https://www.zeroknowledges.com/engagement-process/)
 
@@ -1944,7 +1988,7 @@ Language: en
 
 # Web & API Security Review
 
-Get an independent web application or API security review for your SaaS product, with prioritized findings and optional verification of agreed fixes.
+Get independent web application and API penetration testing for your SaaS product, with prioritized findings and optional verification of agreed fixes.
 
 [Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=application-security-review)
 
@@ -2006,7 +2050,7 @@ Share the application or API, approximate scope, relevant user roles, and the re
 
 We agree on the scope, target date, and reporting needs before issuing a proposal. Application size, number of roles and environments, and the extent of fix verification shape the quote.
 
-For one narrowly scoped web application, our planning example is about US$5,000. The written quote determines the actual fee and retest terms. [Compare three public pricing examples.](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#price-study)
+For one narrowly scoped web application, our planning example is about US$5,000. The written quote determines the actual fee and retest terms. [Compare public pricing and scope examples.](https://www.zeroknowledges.com/resources/web-api-security-review-scope/#price-study)
 
 ### How do we share confidential information?
 
@@ -2035,87 +2079,6 @@ Compare two web and API security quotes with a calculator, check retest and repo
 Share your timeline and what needs reviewing so we can discuss scope and availability.
 
 [Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=application-security-review)
-
----
-
-Canonical: https://www.zeroknowledges.com/engagements/external-attack-surface-management/
-Language: en
-
-# External Attack Surface Management
-
-Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.
-
-[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management)
-
-We’ll reply by email to confirm the scope, deliverables and timeline.
-
-## What you receive
-
-- Inventory of in-scope internet-facing assets and known owners
-
-- Prioritized exposure register with remediation recommendations
-
-- Baseline report and a review with your security team
-
-## Who it’s for
-
-For security teams managing cloud migrations, acquisitions, or an internet-facing estate spread across multiple owners.
-
-## What we scope
-
-Build an inventory across approved company domains and assets. Separate confirmed exposures from ownership gaps, and agree who will handle each priority.
-
-## Choose your exposure coverage
-
-Start with a baseline of the assets in scope. Add monitoring if you need to review changes as ownership, services, or environments evolve.
-
-### One-time exposure baseline
-
-Use a point-in-time baseline to clarify ownership and set priorities after a migration, acquisition, or change in responsibility.
-
-[Request a baseline quote](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management&scope=baseline)
-
-### Optional managed monitoring
-
-After the baseline, agree on a review cadence and escalation contacts. We review newly exposed assets and material changes, report confirmed issues, and track remediation status with your team.
-
-[Discuss managed monitoring](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management&scope=monitoring)
-
-## Before you request a quote
-
-### What should I share in the first inquiry?
-
-Share the company domains or business units in scope, recent changes, and whether you need a baseline or recurring monitoring.
-
-### How are pricing and timing determined?
-
-We agree on the scope, target date, and reporting needs before issuing a proposal. The scope of the estate, ownership validation, and any recurring review cadence shape the quote.
-
-### How do we share confidential information?
-
-Start with a high-level brief. Agree on confidentiality terms and a secure channel before sharing credentials, internal evidence, or sensitive details.
-
-### How do you handle assets without a confirmed owner?
-
-Record the ownership gap and have the agreed customer contact confirm ownership or route it to the correct team. The baseline distinguishes confirmed assets from items still being checked.
-
-[Engagement process and procurement](https://www.zeroknowledges.com/engagement-process/)
-
-[Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes)
-
-## Prepare your brief
-
-[See a sample deliverable (PDF) →](https://www.zeroknowledges.com/sample-report-en.pdf#page=13)
-
-Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.
-
-[What to prepare for an external attack surface review](https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/)
-
-## Have a deadline in mind?
-
-Share your timeline and what needs reviewing so we can discuss scope and availability.
-
-[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management)
 
 ---
 
@@ -2214,6 +2177,87 @@ Share your timeline and what needs reviewing so we can discuss scope and availab
 
 ---
 
+Canonical: https://www.zeroknowledges.com/engagements/external-attack-surface-management/
+Language: en
+
+# External Attack Surface Management
+
+Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management)
+
+We’ll reply by email to confirm the scope, deliverables and timeline.
+
+## What you receive
+
+- Inventory of in-scope internet-facing assets and known owners
+
+- Prioritized exposure register with remediation recommendations
+
+- Baseline report and a review with your security team
+
+## Who it’s for
+
+For security teams managing cloud migrations, acquisitions, or an internet-facing estate spread across multiple owners.
+
+## What we scope
+
+Build an inventory across approved company domains and assets. Separate confirmed exposures from ownership gaps, and agree who will handle each priority.
+
+## Choose your exposure coverage
+
+Start with a baseline of the assets in scope. Add monitoring if you need to review changes as ownership, services, or environments evolve.
+
+### One-time exposure baseline
+
+Use a point-in-time baseline to clarify ownership and set priorities after a migration, acquisition, or change in responsibility.
+
+[Request a baseline quote](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management&scope=baseline)
+
+### Optional managed monitoring
+
+After the baseline, agree on a review cadence and escalation contacts. We review newly exposed assets and material changes, report confirmed issues, and track remediation status with your team.
+
+[Discuss managed monitoring](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management&scope=monitoring)
+
+## Before you request a quote
+
+### What should I share in the first inquiry?
+
+Share the company domains or business units in scope, recent changes, and whether you need a baseline or recurring monitoring.
+
+### How are pricing and timing determined?
+
+We agree on the scope, target date, and reporting needs before issuing a proposal. The scope of the estate, ownership validation, and any recurring review cadence shape the quote.
+
+### How do we share confidential information?
+
+Start with a high-level brief. Agree on confidentiality terms and a secure channel before sharing credentials, internal evidence, or sensitive details.
+
+### How do you handle assets without a confirmed owner?
+
+Record the ownership gap and have the agreed customer contact confirm ownership or route it to the correct team. The baseline distinguishes confirmed assets from items still being checked.
+
+[Engagement process and procurement](https://www.zeroknowledges.com/engagement-process/)
+
+[Compare security review quotes](https://www.zeroknowledges.com/engagement-process/#compare-quotes)
+
+## Prepare your brief
+
+[See a sample deliverable (PDF) →](https://www.zeroknowledges.com/sample-report-en.pdf#page=13)
+
+Prepare an ownership baseline, escalation rules, and monitoring requirements before scoping external attack surface management.
+
+[What to prepare for an external attack surface review](https://www.zeroknowledges.com/resources/external-attack-surface-management-checklist/)
+
+## Have a deadline in mind?
+
+Share your timeline and what needs reviewing so we can discuss scope and availability.
+
+[Request a scoped quote](https://www.zeroknowledges.com/contact/?engagement=external-attack-surface-management)
+
+---
+
 Canonical: https://www.zeroknowledges.com/engagements/secure-development-workshop/
 Language: en
 
@@ -2304,7 +2348,7 @@ Language: tr
 
 # Web & API Security Review
 
-Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
+Web uygulamanız ve API’niz için bağımsız sızma testi yaparız. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
 
 [Kapsam görüşmesi isteyin](https://www.zeroknowledges.com/tr/iletisim/?engagement=application-security-review)
 
@@ -2362,7 +2406,7 @@ Bulguları mühendislik ekibi için önceliklendiririz. Retest kapsamdaysa üzer
 
 Uygulama ve API sayısı, roller, ortamlar, raporun hedef kitlesi ve düzeltme sonrası retest ihtiyacı süreyi ve teklifi belirler.
 
-Tek web uygulamasının dar kapsamlı incelemesi için bütçe örneğimiz yaklaşık 5.000 ABD dolarıdır. Kesin fiyat ve tekrar testi koşulları yazılı teklifle belirlenir. [Üç sağlayıcının fiyat ve kapsam örneklerini inceleyin.](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#price-study)
+Tek web uygulamasının dar kapsamlı incelemesi için bütçe örneğimiz yaklaşık 5.000 ABD dolarıdır. Kesin fiyat ve tekrar testi koşulları yazılı teklifle belirlenir. [Sağlayıcıların fiyat ve kapsam örneklerini inceleyin.](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#price-study)
 
 ### Müşterimiz pentest raporu istiyor. Teklif isterken ne belirtmeliyiz?
 
@@ -2678,7 +2722,7 @@ Language: tr
 
 İki teklif de müşteri portalını kapsayabilir. Ancak yalnızca biri yönetici rollerini ve portalın kullandığı API’yi içerebilir. Teklifleri karşılaştırabilmek için her sağlayıcıya aynı kapsamı ve rapor beklentilerini gönderin.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/tr/hakkimizda/) 11 Aralık 2026 Güncellendi 13 Aralık 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/tr/hakkimizda/) 11 Aralık 2026 Güncellendi 28 Aralık 2026
 
 [İki teklifi karşılaştırın ↓](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#compare-quotes)
 
@@ -2715,6 +2759,24 @@ Kendi API’si dahil web uygulaması başına başlangıç fiyatı 5.000 ABD dol
 Yöntem ve sınırlar. ABD doları cinsinden web uygulaması fiyatı yayımlayan üç sayfayı seçtik. Tutarlar sağlayıcı beyanıdır. Satış fiyatlarını veya hizmet kalitesini doğrulamadık. Kapsamlar farklı olduğundan piyasa ortalaması hesaplamadık.
 
 Aynı iş için kaç rolün, hangi API’lerin, kaç tekrar testinin ve hangi raporların fiyata dahil olduğunu yazılı isteyin. Güncel koşulları yukarıdaki kaynaklardan kontrol edin.
+
+### Avrupa’dan üç ek fiyat örneği
+
+28 Aralık 2026 tarihinde incelenen kamuya açık sağlayıcı sayfaları. Fiyatlar farklı kapsamlara ait ilan edilen tutarlardır; piyasa ortalaması veya eşdeğer teklifler değildir.
+
+[Europe Cyber-Safe ↗](https://cyber-safe.eu/services/penetration-testing/)
+
+Tipik küçük web uygulaması veya dış sistem testi için KDV hariç 4.450 € başlangıç fiyatı. Kapsam sonrası sabit teklif; testin değerlendirilen bir iş ortağınca yapıldığı belirtiliyor.
+
+[CyberScore ↗](https://cyberscore.nl/en.html)
+
+API dahil tek web uygulaması, yaklaşık üç rol, 75 endpoint ve bir ortam için 6.500 € sabit fiyat; tekrar testinin dahil olduğu belirtiliyor.
+
+[SafetyBis ↗](https://www.safetybis.com/pentest/saas-penetration-testing/)
+
+Temel SaaS platformu için 3.500 € başlangıç fiyatı; rol sayısı, tenant türleri, API ve SSO kapsamı fiyatı etkiliyor.
+
+KDV, rapor türü, API kapsamı, doğrulama ve varsa iş ortağı kullanımını iki teklifte de yazılı teyit edin. Fiyat veya test kalitesi bağımsız olarak doğrulanmamıştır.
 
 API kapsamını konuşurken [OWASP API Security Top 10](https://owasp.org/API-Security/) listesini, inceleme planını hazırlarken [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) rehberini kullanabilirsiniz.
 
@@ -3412,7 +3474,7 @@ Language: en
 
 Use this checklist before requesting a quote for a release, a customer security review, or an enterprise deal.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 13, 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/about/) December 9, 2026 Updated December 28, 2026
 
 [Türkçe kapsam rehberini okuyun](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/)
 
@@ -3451,6 +3513,24 @@ Web application testing starts at US$5,000 per application including its own API
 We selected three pages that publicly quote web application work in US dollars. These are advertised prices. We did not verify negotiated fees or service quality. Different scopes make a market average misleading.
 
 Before comparing totals, ask each provider to confirm the same roles, APIs, number of retests and report formats in writing. Check the linked sources for current terms.
+
+### Three additional European pricing examples
+
+Public provider pages reviewed on 28 December 2026. These are advertised prices for different scopes, not a market average or equivalent quotes.
+
+[Europe Cyber-Safe ↗](https://cyber-safe.eu/services/penetration-testing/)
+
+From €4,450 plus VAT for a typical small web application or external test, fixed after scoping. The provider describes testing by a vetted partner.
+
+[CyberScore ↗](https://cyberscore.nl/en.html)
+
+€6,500 fixed for one web application with API, about three roles, 75 endpoints and one environment; retest is advertised as included.
+
+[SafetyBis ↗](https://www.safetybis.com/pentest/saas-penetration-testing/)
+
+SaaS testing starts at €3,500 for the core platform; role count, tenant types, API and SSO scope affect the price.
+
+Confirm VAT, report format, API coverage, verification and any delivery partner in writing for both quotes. Negotiated prices and testing quality were not independently verified.
 
 Use the [OWASP API Security Top 10](https://owasp.org/API-Security/) to discuss which API risks matter for this release. Ask the provider to specify the actual workflows covered.
 

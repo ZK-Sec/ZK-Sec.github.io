@@ -17,7 +17,7 @@
         "@id": "https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#article",
         "headline": "Web ve API güvenlik incelemesi kapsamı nasıl belirlenir?",
         "datePublished": "2026-12-11T13:50:27Z",
-        "dateModified": "2026-12-13T15:38:22Z",
+        "dateModified": "2026-12-28T19:21:30Z",
         "isPartOf": {
           "@id": "https://www.zeroknowledges.com/#website"
         },
@@ -28,7 +28,10 @@
           "https://csrc.nist.gov/pubs/sp/800/115/final",
           "https://cybershells.com/tr/pricing/",
           "https://www.nextralix.com/pricing",
-          "https://hacknow.com/pricing/"
+          "https://hacknow.com/pricing/",
+          "https://cyber-safe.eu/services/penetration-testing/",
+          "https://cyberscore.nl/en.html",
+          "https://www.safetybis.com/pentest/saas-penetration-testing/"
         ],
         "description": "İki güvenlik teklifinin API, tekrar test ve rapor ücretlerini karşılaştırın. Web uygulamanız için örnek teklif talebini kullanın.",
         "mainEntityOfPage": "https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/",
@@ -215,7 +218,7 @@
         "@id": "https://www.zeroknowledges.com/resources/web-api-security-review-scope/#article",
         "headline": "How to scope a web application and API security review",
         "datePublished": "2026-12-09T09:38:04Z",
-        "dateModified": "2026-12-13T16:52:44Z",
+        "dateModified": "2026-12-28T19:21:30Z",
         "isPartOf": {
           "@id": "https://www.zeroknowledges.com/#website"
         },
@@ -226,7 +229,10 @@
           "https://csrc.nist.gov/pubs/sp/800/115/final",
           "https://cybershells.com/tr/pricing/",
           "https://www.nextralix.com/pricing",
-          "https://hacknow.com/pricing/"
+          "https://hacknow.com/pricing/",
+          "https://cyber-safe.eu/services/penetration-testing/",
+          "https://cyberscore.nl/en.html",
+          "https://www.safetybis.com/pentest/saas-penetration-testing/"
         ],
         "description": "Compare two web and API security quotes with a calculator, check retest and reporting fees, and copy a scope template for your SaaS product.",
         "mainEntityOfPage": "https://www.zeroknowledges.com/resources/web-api-security-review-scope/",

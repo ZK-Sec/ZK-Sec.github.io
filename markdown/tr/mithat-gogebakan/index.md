@@ -11,6 +11,16 @@ Mithat Gögebakan, uygulama güvenliği araştırmacısı ve Zero Knowledge Secu
 
 ## Kamuya açık araştırma kayıtları
 
+Bu kayıtlar kurucunun kişisel araştırma geçmişine aittir; Zero Knowledge Security müşteri projeleri veya müşteri referansları değildir.
+
+-
+
+### Kanboard — CVE-2019-7324
+
+Invicti’nin 2019 tarihli NS-19-001 bildirimi, Kanboard 1.2.7’deki yansıtılmış XSS açığının Netsparker güvenlik tarayıcısını test ederken Gögebakan tarafından keşfedildiğini belirtiyor.
+
+[Invicti güvenlik bildirimi](https://www.invicti.com/web-applications-advisories/ns-19-001-reflected-cross-site-scripting-in-kanboard) · [NVD · CVE-2019-7324](https://nvd.nist.gov/vuln/detail/CVE-2019-7324)
+
 -
 
 ### CMS Made Simple

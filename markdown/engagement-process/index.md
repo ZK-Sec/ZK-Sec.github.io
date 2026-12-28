@@ -15,13 +15,13 @@ Use this process to agree on scope, access and reporting with your engineering, 
 
 Validate critical web and API workflows before a release or enterprise customer assessment.
 
-[External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
-Confirm which internet-facing assets you own after an acquisition or infrastructure migration.
-
 [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
 
 Set release criteria for an AI feature that uses private documents or acts through connected tools.
+
+[External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+Confirm which internet-facing assets you own after an acquisition or infrastructure migration.
 
 [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
 

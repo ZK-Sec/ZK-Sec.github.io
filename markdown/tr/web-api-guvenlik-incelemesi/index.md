@@ -5,7 +5,7 @@ Language: tr
 
 İki teklif de müşteri portalını kapsayabilir. Ancak yalnızca biri yönetici rollerini ve portalın kullandığı API’yi içerebilir. Teklifleri karşılaştırabilmek için her sağlayıcıya aynı kapsamı ve rapor beklentilerini gönderin.
 
-[Zero Knowledge Security](https://www.zeroknowledges.com/tr/hakkimizda/) 11 Aralık 2026 Güncellendi 13 Aralık 2026
+[Zero Knowledge Security](https://www.zeroknowledges.com/tr/hakkimizda/) 11 Aralık 2026 Güncellendi 28 Aralık 2026
 
 [İki teklifi karşılaştırın ↓](https://www.zeroknowledges.com/tr/web-api-guvenlik-incelemesi/#compare-quotes)
 
@@ -42,6 +42,24 @@ Kendi API’si dahil web uygulaması başına başlangıç fiyatı 5.000 ABD dol
 Yöntem ve sınırlar. ABD doları cinsinden web uygulaması fiyatı yayımlayan üç sayfayı seçtik. Tutarlar sağlayıcı beyanıdır. Satış fiyatlarını veya hizmet kalitesini doğrulamadık. Kapsamlar farklı olduğundan piyasa ortalaması hesaplamadık.
 
 Aynı iş için kaç rolün, hangi API’lerin, kaç tekrar testinin ve hangi raporların fiyata dahil olduğunu yazılı isteyin. Güncel koşulları yukarıdaki kaynaklardan kontrol edin.
+
+### Avrupa’dan üç ek fiyat örneği
+
+28 Aralık 2026 tarihinde incelenen kamuya açık sağlayıcı sayfaları. Fiyatlar farklı kapsamlara ait ilan edilen tutarlardır; piyasa ortalaması veya eşdeğer teklifler değildir.
+
+[Europe Cyber-Safe ↗](https://cyber-safe.eu/services/penetration-testing/)
+
+Tipik küçük web uygulaması veya dış sistem testi için KDV hariç 4.450 € başlangıç fiyatı. Kapsam sonrası sabit teklif; testin değerlendirilen bir iş ortağınca yapıldığı belirtiliyor.
+
+[CyberScore ↗](https://cyberscore.nl/en.html)
+
+API dahil tek web uygulaması, yaklaşık üç rol, 75 endpoint ve bir ortam için 6.500 € sabit fiyat; tekrar testinin dahil olduğu belirtiliyor.
+
+[SafetyBis ↗](https://www.safetybis.com/pentest/saas-penetration-testing/)
+
+Temel SaaS platformu için 3.500 € başlangıç fiyatı; rol sayısı, tenant türleri, API ve SSO kapsamı fiyatı etkiliyor.
+
+KDV, rapor türü, API kapsamı, doğrulama ve varsa iş ortağı kullanımını iki teklifte de yazılı teyit edin. Fiyat veya test kalitesi bağımsız olarak doğrulanmamıştır.
 
 API kapsamını konuşurken [OWASP API Security Top 10](https://owasp.org/API-Security/) listesini, inceleme planını hazırlarken [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) rehberini kullanabilirsiniz.
 

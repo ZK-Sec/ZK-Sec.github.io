@@ -4,18 +4,22 @@
     "@type": "Organization",
     "name": "Zero Knowledge Security",
     "legalName": "Zero Knowledge Teknoloji Anonim Şirketi",
+    "numberOfEmployees": {
+      "@type": "QuantitativeValue",
+      "value": 10
+    },
     "@id": "https://www.zeroknowledges.com/#organization",
     "url": "https://www.zeroknowledges.com/",
-    "description": "Zero Knowledge Security provides independent web, API, and AI application security reviews for SaaS teams worldwide.",
+    "description": "Independent web and API penetration testing and AI application security reviews for SaaS teams preparing for releases and enterprise customer reviews.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Istanbul",
       "addressCountry": "TR"
     },
     "knowsAbout": [
-      "Web application and API security testing",
-      "Internet-facing asset inventory and exposure monitoring",
+      "Web application and API penetration testing",
       "Security assessment for RAG applications and AI agents",
+      "Internet-facing asset inventory and exposure monitoring",
       "Secure software development training for engineering teams"
     ],
     "areaServed": "Worldwide",
@@ -33,13 +37,13 @@
         {
           "@type": "Offer",
           "itemOffered": {
-            "@id": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/#service"
+            "@id": "https://www.zeroknowledges.com/engagements/ai-security-review/#service"
           }
         },
         {
           "@type": "Offer",
           "itemOffered": {
-            "@id": "https://www.zeroknowledges.com/engagements/ai-security-review/#service"
+            "@id": "https://www.zeroknowledges.com/engagements/external-attack-surface-management/#service"
           }
         },
         {
@@ -140,6 +144,8 @@
     "sameAs": [
       "https://www.linkedin.com/company/zero-knowledge-security/",
       "https://clutch.co/profile/zero-knowledge-security",
+      "https://techbehemoths.com/company/zero-knowledge-security",
+      "https://www.crunchbase.com/organization/zero-knowledge-security",
       "https://github.com/ZK-Sec"
     ]
   },
@@ -154,6 +160,11 @@
       "Web application security research"
     ],
     "subjectOf": [
+      {
+        "@type": "WebPage",
+        "name": "Kanboard — CVE-2019-7324",
+        "url": "https://www.invicti.com/web-applications-advisories/ns-19-001-reflected-cross-site-scripting-in-kanboard"
+      },
       {
         "@type": "WebPage",
         "name": "CMS Made Simple",

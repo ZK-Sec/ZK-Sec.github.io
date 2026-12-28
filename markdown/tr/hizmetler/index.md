@@ -5,6 +5,8 @@ Language: tr
 
 Önce hangi kararı vermeniz gerektiğini belirleyin. Her hizmet için teklif öncesinde paylaşacağınız bilgileri ve teslim alacağınız çıktıyı aşağıda bulabilirsiniz.
 
+Ana uzmanlığımız web ve API sızma testleri ile yapay zekâ uygulama güvenliği incelemeleri. Saldırı yüzeyi yönetimi ve geliştirici atölyeleri ürün güvenliği sürecini destekler.
+
 Yeni sürüm veya müşteri değerlendirmesi öncesinde
 
 ## [Web & API Security Review →](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/)
@@ -17,18 +19,6 @@ Test edilecek uygulamayı veya API’yi, kritik iş akışlarını, yaklaşık r
 
 Öncelik sırasına göre düzeltme planı
 
-Altyapı değişikliği veya şirket satın alımı sonrasında
-
-## [External Attack Surface Management →](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
-
-### Teklif için
-
-İlgili iş birimlerini, bildiğiniz alan adlarını ve son değişiklikleri listeleyin. Tek seferlik inceleme mi yoksa düzenli izleme mi istediğinizi belirtin.
-
-### Beklenen çıktı
-
-Varlık envanteri ve risk kaydı
-
 Bir AI özelliğini kullanıma açmadan önce
 
 ## [AI Application Security Review →](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
@@ -40,6 +30,18 @@ Bir AI özelliğini kullanıma açmadan önce
 ### Beklenen çıktı
 
 Yayın öncesi kontrol listesi
+
+Altyapı değişikliği veya şirket satın alımı sonrasında
+
+## [External Attack Surface Management →](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
+### Teklif için
+
+İlgili iş birimlerini, bildiğiniz alan adlarını ve son değişiklikleri listeleyin. Tek seferlik inceleme mi yoksa düzenli izleme mi istediğinizi belirtin.
+
+### Beklenen çıktı
+
+Varlık envanteri ve risk kaydı
 
 Aynı güvenlik sorunları tekrarladığında
 

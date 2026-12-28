@@ -5,7 +5,7 @@ Zero Knowledge Security Bağımsız güvenlik danışmanlığı
 
 # SaaS ürünleri için güvenlik incelemeleri
 
-Web, API ve AI uygulamalarınızı inceliyor, ürün yayını veya kurumsal müşteri değerlendirmesi öncesinde hangi riskleri gidermeniz gerektiğini raporluyoruz.
+Yeni sürüm veya kurumsal müşteri değerlendirmesi öncesinde web ve API sızma testleri ve yapay zekâ güvenlik incelemeleriyle düzeltmeleri önceliklendirin.
 
 [Teklif isteyin](https://www.zeroknowledges.com/tr/iletisim/) [Örnek rapor](https://www.zeroknowledges.com/tr/#sample-review)
 
@@ -15,21 +15,15 @@ Web, API ve AI uygulamalarınızı inceliyor, ürün yayını veya kurumsal mü�
 
 ## Ürün güvenliği hizmetleri
 
+Ana uzmanlığımız web ve API sızma testleri ile yapay zekâ uygulama güvenliği incelemeleri. Saldırı yüzeyi yönetimi ve geliştirici atölyeleri ürün güvenliği sürecini destekler.
+
 ### [Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/)
 
 ### Yeni sürüm veya müşteri değerlendirmesi öncesinde
 
-Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
+Web uygulamanız ve API’niz için bağımsız sızma testi yaparız. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
 
 [Öncelik sırasına göre düzeltme planı](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/)
-
-### [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
-
-### Altyapı değişikliği veya şirket satın alımı sonrasında
-
-İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.
-
-[Varlık envanteri ve risk kaydı](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
 
 ### [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
 
@@ -39,6 +33,14 @@ LLM tabanlı asistanınızın hangi belgelere erişebildiğini ve bağlı araçl
 
 [Yayın öncesi kontrol listesi](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
 
+### [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
+### Altyapı değişikliği veya şirket satın alımı sonrasında
+
+İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.
+
+[Varlık envanteri ve risk kaydı](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
 ### [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
 
 ### Aynı güvenlik sorunları tekrarladığında
@@ -46,6 +48,8 @@ LLM tabanlı asistanınızın hangi belgelere erişebildiğini ve bağlı araçl
 Sık karşılaştığınız web ve API güvenliği sorunlarını ekibinizle birlikte ele alırız. Tasarım, code review ve sürüm onayı için bir kontrol listesi hazırlarız.
 
 [Uygulamalı atölye ve ekip kontrol listesi](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
+
+Yayına çıkış kararınızı desteklemek için müşteri verisi sınırlarını, erişim yetkilerini ve kritik iş akışlarını birlikte kapsamlandırıyoruz. [Kurgusal örnek raporda teslimat biçimini görün](https://www.zeroknowledges.com/tr/ornek-guvenlik-inceleme-raporu/) .
 
 [Hizmetleri karşılaştırın →](https://www.zeroknowledges.com/tr/hizmetler/) [Kapsam rehberlerini inceleyin](https://www.zeroknowledges.com/tr/#rehberler) [Tüm hizmetler (İngilizce)](https://www.zeroknowledges.com/services/)
 
@@ -139,7 +143,9 @@ Kurucumuz Mithat Gögebakan, Tricentis’te bağımsız güvenlik incelemelerini
 
 Dünyanın farklı ülkelerindeki SaaS ekipleriyle uzaktan çalışıyoruz. Projenizin kapsamını Türkçe veya İngilizce görüşebiliriz.
 
-[Şirketimizi ve kurucumuzu tanıyın](https://www.zeroknowledges.com/tr/hakkimizda/)
+Kurucumuzun sorumlu bildirimlerini [GitHub Bug Bounty kaydından](https://bounty.github.com/researchers/mithatgogebakan.html) ve [FogBugz bildirim kayıtlarından](https://support.fogbugz.com/en-us/article/53596-reporting-security-issues-on-fogbugz) doğrulayabilirsiniz. Bunlar kişisel araştırma kayıtlarıdır, müşteri referansı değildir.
+
+[Şirket hakkında →](https://www.zeroknowledges.com/tr/hakkimizda/) [Kurucunun araştırmalarını inceleyin →](https://www.zeroknowledges.com/tr/mithat-gogebakan/)
 
 ## İncelemenizi birlikte planlayalım
 

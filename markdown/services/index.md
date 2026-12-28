@@ -3,7 +3,7 @@ Language: en
 
 # Cybersecurity services
 
-Start with a product security review, an exposure assessment or a workshop. For broader needs, explore our monitoring and consulting services.
+Our core work is web and API penetration testing and AI application security reviews. Exposure management and developer workshops support the wider product security lifecycle. Broader consulting and monitoring are scoped separately.
 
 ## Defined engagements
 
@@ -15,14 +15,6 @@ Scope one application or API, including its important workflows, user roles, and
 
 [Prioritized remediation plan](https://www.zeroknowledges.com/engagements/application-security-review/)
 
-### [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
-### After a migration or acquisition
-
-Confirm ownership across in-scope domains and public services. Set an optional cadence for reviewing material changes.
-
-[Asset and exposure register](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
 ### [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/)
 
 ### Before an AI feature goes live
@@ -30,6 +22,14 @@ Confirm ownership across in-scope domains and public services. Set an optional c
 Review where data moves and which actions an AI feature can take before it connects to production systems.
 
 [AI release-readiness checklist](https://www.zeroknowledges.com/engagements/ai-security-review/)
+
+### [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### After a migration or acquisition
+
+Confirm ownership across in-scope domains and public services. Set an optional cadence for reviewing material changes.
+
+[Asset and exposure register](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
 
 ### [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/)
 
@@ -47,7 +47,7 @@ Confirm which systems the report must cover, the format your customer requires a
 
 [See a sample report](https://www.zeroknowledges.com/resources/sample-security-review-summary/) [Review procurement steps](https://www.zeroknowledges.com/engagement-process/)
 
-## Threat intelligence and monitoring
+## Complementary threat intelligence and monitoring
 
 Choose based on what you need to decide. Threat intelligence helps prioritize defensive work. Digital risk monitoring identifies public signals tied to your brand. A detection readiness review assesses how your team collects, triages, and escalates alerts.
 
@@ -71,7 +71,7 @@ Assess whether your logging, alerts, and escalation procedures cover the threats
 
 To inventory your internet-facing assets and confirm ownership, see [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/) .
 
-## Security consulting
+## Additional security consulting
 
 -
 

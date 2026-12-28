@@ -5,6 +5,8 @@ Language: en
 
 Start with the decision your team needs to make. For each engagement, check what to include in a quote request and what your team will receive.
 
+Our core work is web and API penetration testing and AI application security reviews. Exposure management and developer workshops support the wider product security lifecycle.
+
 Before a release or enterprise deal
 
 ## [Web & API Security Review →](https://www.zeroknowledges.com/engagements/application-security-review/)
@@ -17,18 +19,6 @@ Share the application or API, approximate scope, relevant user roles, and the re
 
 Prioritized remediation plan
 
-After a migration or acquisition
-
-## [External Attack Surface Management →](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
-
-### For the quote
-
-Share the company domains or business units in scope, recent changes, and whether you need a baseline or recurring monitoring.
-
-### Expected outcome
-
-Asset and exposure register
-
 Before an AI feature goes live
 
 ## [AI Application Security Review →](https://www.zeroknowledges.com/engagements/ai-security-review/)
@@ -40,6 +30,18 @@ Describe the feature, intended users, kinds of data it handles, integrations, an
 ### Expected outcome
 
 AI release-readiness checklist
+
+After a migration or acquisition
+
+## [External Attack Surface Management →](https://www.zeroknowledges.com/engagements/external-attack-surface-management/)
+
+### For the quote
+
+Share the company domains or business units in scope, recent changes, and whether you need a baseline or recurring monitoring.
+
+### Expected outcome
+
+Asset and exposure register
 
 When findings keep recurring
 

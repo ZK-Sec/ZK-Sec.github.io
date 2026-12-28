@@ -1,10 +1,12 @@
 # Zero Knowledge Security
 
-> Zero Knowledge Security provides independent web, API, and AI application security reviews for SaaS teams worldwide.
+> Independent web and API penetration testing and AI application security reviews for SaaS teams preparing for releases and enterprise customer reviews.
+
+Our core work is web and API penetration testing and AI application security reviews. Exposure management and developer workshops support the wider product security lifecycle.
 
 Zero Knowledge Security was founded by Mithat Gögebakan. Teams agree on scope, deliverables, access, and evidence handling before work begins.
 
-Zero Knowledge Security operates as Zero Knowledge Teknoloji Anonim Şirketi, a company registered in Istanbul, Türkiye, serving clients worldwide.
+Zero Knowledge Security operates as Zero Knowledge Teknoloji Anonim Şirketi, a company registered in Istanbul, Türkiye, serving clients worldwide. Company employee count: 10.
 
 Markdown versions: use the text/markdown alternate link on each HTML page. The canonical HTML is the primary source.
 
@@ -31,16 +33,16 @@ The sample reports contain fictional scenarios. For current fees, scope and veri
 
 ## Defined engagements
 
-- [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/): Get an independent web application or API security review for your SaaS product, with prioritized findings and optional verification of agreed fixes.
-- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/): Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.
+- [Web & API Security Review](https://www.zeroknowledges.com/engagements/application-security-review/): Get independent web application and API penetration testing for your SaaS product, with prioritized findings and optional verification of agreed fixes.
 - [AI Application Security Review](https://www.zeroknowledges.com/engagements/ai-security-review/): Independent security reviews for SaaS AI applications, including RAG and AI agents. Assess document access, tool permissions, and release criteria.
+- [External Attack Surface Management](https://www.zeroknowledges.com/engagements/external-attack-surface-management/): Establish a baseline of your internet-facing assets, prioritize confirmed exposures, and track changes with an optional managed monitoring plan.
 - [Secure Development Workshop](https://www.zeroknowledges.com/engagements/secure-development-workshop/): Give engineering teams practical ways to prevent recurring web and API security issues through a private, role-based workshop.
 
 ## Türkçe hizmet kapsamı
 
-- [Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/): Web uygulamanızda ve API’nizde kullanıcı yetkilerini test ederiz. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
-- [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/): İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.
+- [Web & API Security Review](https://www.zeroknowledges.com/tr/hizmetler/web-api-guvenlik-testi/): Web uygulamanız ve API’niz için bağımsız sızma testi yaparız. Her bulgunun işinize etkisini ve düzeltme önceliğini açıklarız.
 - [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/): LLM tabanlı asistanınızın hangi belgelere erişebildiğini ve bağlı araçlarla hangi işlemleri yapabildiğini inceleriz. İnsan onayı gereken adımları belirleriz.
+- [External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/): İnternete açık alan adlarını ve servisleri listeler, sorumlu ekipleri belirleriz. Öncelikli riskleri raporlar, gerekirse düzenli izleme planı hazırlarız.
 - [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/): Sık karşılaştığınız web ve API güvenliği sorunlarını ekibinizle birlikte ele alırız. Tasarım, code review ve sürüm onayı için bir kontrol listesi hazırlarız.
 
 ## Buyer guides and sample report
@@ -61,7 +63,7 @@ The sample reports contain fictional scenarios. For current fees, scope and veri
 - [What to share in a customer security review](https://www.zeroknowledges.com/resources/customer-security-review-evidence/): Plan which assessment evidence a customer needs, what your team can share, and who should approve the handoff.
 - [How to verify security fixes before release](https://www.zeroknowledges.com/resources/security-fix-verification-checklist/): Plan a security retest, link fixes to original findings, and record what the evidence supports before approving a release.
 
-## Threat intelligence and monitoring
+## Complementary threat intelligence and monitoring
 
 - [Cyber Threat Intelligence](https://www.zeroknowledges.com/services/cyber-threat-intelligence/): Get decision-ready intelligence on threats relevant to your industry, technology, and business priorities.
 - [Digital Risk Monitoring](https://www.zeroknowledges.com/services/digital-risk-monitoring/): Review public signs of brand impersonation and possible exposure tied to your organization, with clear priorities for follow-up.

@@ -3,7 +3,7 @@ Language: en
 
 # About Zero Knowledge Security
 
-Zero Knowledge Security is an independent product security consulting practice founded by Mithat Gögebakan. We help SaaS teams assess web, API, and AI applications before a release or enterprise customer review.
+Zero Knowledge Security is an independent product security consulting practice founded by Mithat Gögebakan. We help SaaS teams prepare for releases and enterprise customer reviews through independent web and API penetration testing and AI application security reviews.
 
 [Explore our services](https://www.zeroknowledges.com/services/) [See how engagements work](https://www.zeroknowledges.com/engagement-process/)
 
@@ -19,11 +19,15 @@ Mithat’s background spans application security engineering, security research,
 
 Use our registered name for vendor onboarding. Let us know about any NDA or supplier questionnaire when you request a proposal.
 
-[Company profile on LinkedIn](https://www.linkedin.com/company/zero-knowledge-security/) [Company profile on Clutch](https://clutch.co/profile/zero-knowledge-security)
+[Company profile on LinkedIn](https://www.linkedin.com/company/zero-knowledge-security/) [Company profile on Clutch](https://clutch.co/profile/zero-knowledge-security) [TechBehemoths](https://techbehemoths.com/company/zero-knowledge-security) [Crunchbase](https://www.crunchbase.com/organization/zero-knowledge-security)
 
 Registered name
 
 Zero Knowledge Teknoloji Anonim Şirketi
+
+Employees
+
+10
 
 Registered in
 

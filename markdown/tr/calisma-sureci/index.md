@@ -15,13 +15,13 @@ Amacınıza en uygun hizmeti seçip kapsamını inceleyin.
 
 Kritik web ve API iş akışlarını bir müşteri değerlendirmesi veya ürün yayını öncesinde doğrulamak.
 
-[External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
-
-Altyapı değişikliğinden veya bir şirket satın aldıktan sonra internete açık servisleri ve sorumlu ekipleri belirlemek.
-
 [AI Application Security Review](https://www.zeroknowledges.com/tr/hizmetler/yapay-zeka-guvenlik-testi/)
 
 Belgelere erişen veya bağlı araçlarla işlem yapan bir AI özelliğinin yayın koşullarını belirlemek.
+
+[External Attack Surface Management](https://www.zeroknowledges.com/tr/hizmetler/dis-saldiri-yuzeyi-yonetimi/)
+
+Altyapı değişikliğinden veya bir şirket satın aldıktan sonra internete açık servisleri ve sorumlu ekipleri belirlemek.
 
 [Secure Development Workshop](https://www.zeroknowledges.com/tr/hizmetler/guvenli-yazilim-gelistirme-atolyesi/)
 
