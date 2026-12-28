@@ -1,5 +1,5 @@
 ---
-import { brand } from '../lib/identity';
+import { brand, positioning } from '../lib/identity';
 const { lang = 'en' } = Astro.props as { lang?: 'en' | 'tr' };
 const turkish = lang === 'tr';
 
@@ -15,9 +15,9 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
 ---
 <section class="home-hero wrap">
   <div class="home-hero-copy">
-    <p class="eyebrow"><span class="hero-brand">{brand}</span><span class="hero-category">{turkish ? 'Bağımsız güvenlik danışmanlığı' : 'Independent security consulting'}</span></p>
+    <p class="eyebrow"><span class="hero-brand">{brand}</span><span class="hero-category">{turkish ? positioning.tr.category : positioning.category}</span></p>
     <h1>{turkish ? <>SaaS ürünleri için<br />güvenlik<br />incelemeleri</> : <>Product security<br />for SaaS teams</>}<span aria-hidden="true">.</span></h1>
-    <p class="lede">{turkish ? 'Web, API ve AI uygulamalarınızı inceliyor, ürün yayını veya kurumsal müşteri değerlendirmesi öncesinde hangi riskleri gidermeniz gerektiğini raporluyoruz.' : 'We review web, API and AI applications so you can prioritize fixes before a release or an enterprise customer review.'}</p>
+    <p class="lede">{turkish ? positioning.tr.hero : positioning.hero}</p>
     <div class="actions">
       <a class="button" href={turkish ? '/tr/iletisim/' : '/contact/'}>{turkish ? 'Teklif isteyin' : 'Request a scoped quote'} <span aria-hidden="true">→</span></a>
       <a class="text-link" href="#sample-review">{turkish ? 'Örnek rapor' : 'Sample report'} <span aria-hidden="true">↓</span></a>

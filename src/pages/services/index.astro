@@ -1,6 +1,7 @@
 ---
 import CatalogSchema from '../../components/CatalogSchema.astro';
 import { offers } from '../../lib/offers';
+import { positioning } from '../../lib/identity';
 import Site from '../../layouts/Site.astro';
 import EngagementCards from '../../components/EngagementCards.astro';
 import { sampleReport } from '../../lib/resources';
@@ -9,12 +10,12 @@ import { services, threatServices } from '../../lib/services';
 const recruitment = services.find(({ slug }) => slug === 'cybersecurity-recruitment');
 const consulting = services.filter((service) => service !== recruitment && !threatServices.some(({ slug }) => slug === service.slug));
 ---
-<Site title="Cybersecurity Services" description="Explore cybersecurity consulting, including web and API security, AI security, cyber threat intelligence, digital risk monitoring, and recruitment support.">
+<Site title="Cybersecurity Services" description="Independent SaaS web and API penetration testing and AI security reviews, with complementary exposure management, workshops and security consulting.">
   <CatalogSchema items={[...offers.map(({title,slug})=>({title,path:`/engagements/${slug}/`})),...services.map(({title,slug})=>({title,path:`/services/${slug}/`}))]} />
   <section class="section page-intro catalog-intro">
     <div class="wrap">
       <h1>Cybersecurity services</h1>
-      <p class="lede">Start with a product security review, an exposure assessment or a workshop. For broader needs, explore our monitoring and consulting services.</p>
+      <p class="lede">{positioning.focus} Broader consulting and monitoring are scoped separately.</p>
       <nav class="catalog-nav" aria-label="On this page">
         <a href="#defined-engagements">Defined engagements <span aria-hidden="true">↓</span></a>
         <a href="#threat-intelligence">Threat intelligence and monitoring <span aria-hidden="true">↓</span></a>
@@ -39,7 +40,7 @@ const consulting = services.filter((service) => service !== recruitment && !thre
   </section>
   <section class="section band" id="threat-intelligence">
     <div class="wrap">
-      <h2>Threat intelligence and monitoring</h2>
+      <h2>Complementary threat intelligence and monitoring</h2>
       <p class="lede">Choose based on what you need to decide. Threat intelligence helps prioritize defensive work. Digital risk monitoring identifies public signals tied to your brand. A detection readiness review assesses how your team collects, triages, and escalates alerts.</p>
       <ul class="consulting-list">
         {threatServices.map(({ slug, title, description }) => (
@@ -54,7 +55,7 @@ const consulting = services.filter((service) => service !== recruitment && !thre
   </section>
   <section class="section" id="consulting-services">
     <div class="wrap">
-      <h2>Security consulting</h2>
+      <h2>Additional security consulting</h2>
       <ul class="consulting-list">
         {consulting.map(({ slug, title, description }) => (
           <li>

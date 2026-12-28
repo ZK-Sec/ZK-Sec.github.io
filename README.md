@@ -33,11 +33,12 @@ npm run lint
 npm test
 npm run test:e2e
 npm run build
+python3 scripts/check-brand.py
 python3 scripts/check-site.py
 npm audit
 ```
 
-The build check verifies the Content Security Policy, canonical URLs, sitemap coverage, unique page metadata, social cards, structured data, internal links, and the initial HTML, JavaScript, and CSS size. It also checks `CNAME` and `.nojekyll`, which GitHub Pages needs for the custom domain and Astro assets. Browser tests use synthetic form values and build in `.playwright-dist`. The normal build writes the release to `dist`.
+The brand gate checks built English/Turkish pages, the official organization identity, buyer-facing service order, disclaimers, source-backed founder research and consistency with public JSON. It runs in validation and deployment workflows; browser and live deployment checks remain separate. The build check verifies the Content Security Policy, canonical URLs, sitemap coverage, unique page metadata, social cards, structured data, internal links, and the initial HTML, JavaScript, and CSS size. It also checks `CNAME` and `.nojekyll`, which GitHub Pages needs for the custom domain and Astro assets. Browser tests use synthetic form values and build in `.playwright-dist`. The normal build writes the release to `dist`.
 
 ## Live engagement checks and blank responses
 

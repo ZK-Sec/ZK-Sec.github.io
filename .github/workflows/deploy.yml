@@ -45,11 +45,17 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Regenerate and validate social assets
+        run: npm run assets:social
+
       - name: Run browser checks
         run: npm run test:e2e
 
       - name: Build project
         run: npm run build
+
+      - name: Verify brand acceptance
+        run: python3 scripts/check-brand.py
 
       - name: Verify public content exports
         run: python3 scripts/check-exports.py

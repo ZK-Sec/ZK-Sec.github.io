@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import CatalogSchema from './CatalogSchema.astro';
 import { offers } from '../lib/offers';
+import { positioning } from '../lib/identity';
 import { turkishOffers, turkishOfferPath } from '../lib/turkish-offers';
 
 const { lang } = Astro.props as { lang: 'en' | 'tr' };
@@ -23,6 +24,7 @@ const items = offers.map(offer => {
     <div class="wrap">
       <h1>{title}</h1>
       <p class="lede">{tr ? 'Önce hangi kararı vermeniz gerektiğini belirleyin. Her hizmet için teklif öncesinde paylaşacağınız bilgileri ve teslim alacağınız çıktıyı aşağıda bulabilirsiniz.' : 'Start with the decision your team needs to make. For each engagement, check what to include in a quote request and what your team will receive.'}</p>
+      <p>{tr ? positioning.tr.focus : positioning.focus}</p>
     </div>
   </section>
   <div class="wrap">

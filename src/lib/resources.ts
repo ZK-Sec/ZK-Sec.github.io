@@ -23,7 +23,7 @@ export const workshopGuideLanguageAlternates = {
 const editorialUpdate = '2026-12-13T15:38:22Z';
 
 export const turkishResourcePublications = {
-  webGuide: { path: webGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:50:27Z', updatedOn: editorialUpdate },
+  webGuide: { path: webGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:50:27Z', updatedOn: '2026-12-28T19:21:30Z' },
   aiGuide: { path: aiGuideLanguageAlternates.tr, publishedOn: '2026-12-11T13:57:53Z', updatedOn: editorialUpdate },
   exposureGuide: { path: exposureGuideLanguageAlternates.tr, publishedOn: '2026-12-11T18:00:00Z', updatedOn: editorialUpdate },
   workshopGuide: { path: workshopGuideLanguageAlternates.tr, publishedOn: '2026-12-11T18:01:00Z', updatedOn: editorialUpdate },
@@ -48,6 +48,27 @@ export const priceSources = [
   { title: 'Nextralix', href: 'https://www.nextralix.com/pricing' },
   { title: 'HackNow', href: 'https://hacknow.com/pricing/' },
 ];
+export const europeanPriceSources = [
+  {
+    title: 'Europe Cyber-Safe',
+    href: 'https://cyber-safe.eu/services/penetration-testing/',
+    en: 'From €4,450 plus VAT for a typical small web application or external test, fixed after scoping. The provider describes testing by a vetted partner.',
+    tr: 'Tipik küçük web uygulaması veya dış sistem testi için KDV hariç 4.450 € başlangıç fiyatı. Kapsam sonrası sabit teklif; testin değerlendirilen bir iş ortağınca yapıldığı belirtiliyor.',
+  },
+  {
+    title: 'CyberScore',
+    href: 'https://cyberscore.nl/en.html',
+    en: '€6,500 fixed for one web application with API, about three roles, 75 endpoints and one environment; retest is advertised as included.',
+    tr: 'API dahil tek web uygulaması, yaklaşık üç rol, 75 endpoint ve bir ortam için 6.500 € sabit fiyat; tekrar testinin dahil olduğu belirtiliyor.',
+  },
+  {
+    title: 'SafetyBis',
+    href: 'https://www.safetybis.com/pentest/saas-penetration-testing/',
+    en: 'SaaS testing starts at €3,500 for the core platform; role count, tenant types, API and SSO scope affect the price.',
+    tr: 'Temel SaaS platformu için 3.500 € başlangıç fiyatı; rol sayısı, tenant türleri, API ve SSO kapsamı fiyatı etkiliyor.',
+  },
+] as const;
+
 export const guides = [
   {
     slug: 'external-attack-surface-management-checklist',
@@ -149,9 +170,9 @@ export const webGuide = {
   references: [{ title: 'OWASP Application Security Verification Standard', href: 'https://asvs.owasp.org/' },
     { title: 'OWASP API Security Top 10', href: 'https://owasp.org/API-Security/' },
     { title: 'NIST SP 800-115', href: 'https://csrc.nist.gov/pubs/sp/800/115/final' },
-    ...priceSources],
+    ...priceSources, ...europeanPriceSources],
   publishedOn: firstPublication,
-  updatedOn: '2026-12-13T16:52:44Z',
+  updatedOn: '2026-12-28T19:21:30Z',
   seoTitle: 'Web & API Security Review Scope and Quote Comparison',
   engagement: 'application-security-review',
   title: 'How to scope a web application and API security review',
